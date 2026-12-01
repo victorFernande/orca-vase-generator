@@ -29,3 +29,6 @@ Configure a drenagem e um pratinho coordenado com nervuras internas. Exporte **S
 3. Inspecione o modelo, exporte ou envie à mesa e revise o fatiamento.
 
 Interface em português e inglês. Os diagnósticos auxiliam a inspeção; a impressão depende do material, da orientação e das configurações da impressora.
+
+
+[Apoiar este projeto](https://buymeacoffee.com/victorfernande)

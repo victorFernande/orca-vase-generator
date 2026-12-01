@@ -29,3 +29,6 @@ Configure drainage holes and a matching saucer with raised inner ribs. Export **
 3. Inspect the model, export or send to the plate, and review slicing settings.
 
 Interface in English and Portuguese. Preview diagnostics assist inspection; printing results depend on material, orientation and printer settings.
+
+
+[Support this project](https://buymeacoffee.com/victorfernande)

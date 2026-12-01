@@ -73,3 +73,6 @@ Interface em português e inglês. Os diagnósticos auxiliam a inspeção; a imp
 **By @VictorFernande · Free / Gratuito · MIT**
 
 [GitHub & Docs](https://github.com/victorFernande/orca-vase-generator) · [Downloads](https://github.com/victorFernande/orca-vase-generator/releases)
+
+
+[Support this project / Apoiar este projeto](https://buymeacoffee.com/victorfernande)

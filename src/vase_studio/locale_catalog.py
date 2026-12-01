@@ -6,7 +6,8 @@ message identifiers and the public formatting adapters used by UI and controller
 from __future__ import annotations
 from .language_packs import load_language_packs, resolve_language, language_pack_payload
 
-UI_MESSAGES = {'btn_surprise': 'Surprise Me',
+UI_MESSAGES = {'support_project': 'Support this project',
+ 'btn_surprise': 'Surprise Me',
  'tab_shape': 'Shape',
  'tab_textures': 'Textures',
  'tab_print': 'Wall & Print',
