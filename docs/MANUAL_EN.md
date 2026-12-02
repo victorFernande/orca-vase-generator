@@ -15,10 +15,12 @@ Welcome to **Orca Vase Studio**! With this native plugin for **OrcaSlicer 2.5.1+
 ## 1. Quick Installation
 
 ### Option A — 1-Click Local Single-File Install (`.py`)
+Version **1.3.5** removes redundant folder permission requests. Use the corrected package from **GitHub Releases** or the matching **`dist/`** build.
+
 1. Download the single file **`orca_vase_generator.py`** (located in `dist/` or attached to [GitHub *Releases*](https://github.com/victorFernande/orca-vase-generator/releases)).
    - *No extra files required: the script is 100% self-contained and automatically materializes its own crisp vector `icon.svg`!*
 2. In **OrcaSlicer 2.5.1+**, open **File → Plugins → Install local plugin...** and select `orca_vase_generator.py`.
-3. Open **Plugins → Manage Plugins**, enable **Orca Vase Studio**, and approve its scoped local storage permissions (`fs_read`, `fs_readwrite`, and `threading`).
+3. Open **Plugins → Manage Plugins**, enable **Orca Vase Studio**, and approve background threading (`threading`) if requested. Presets, language preferences and exports use OrcaSlicer's plugin storage without extra filesystem permission requests.
 
 ### Option B — Via OrcaSlicer Marketplace
 1. Open **Plugins → Marketplace** (or **Manage Plugins**) inside OrcaSlicer.

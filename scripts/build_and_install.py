@@ -50,7 +50,7 @@ MODULE_ORDER: list[str] = [
     "plugin_main.py",
 ]
 
-DEFAULT_PLUGIN_VERSION = "1.3.4"
+DEFAULT_PLUGIN_VERSION = "1.3.5"
 PLUGIN_VERSION = os.environ.get("ORCA_PLUGIN_VERSION", "").strip().lstrip("v") or DEFAULT_PLUGIN_VERSION
 
 PEP723_HEADER = f"""\
@@ -310,18 +310,8 @@ def build_bundle() -> Path:
             payload = __import__("json").dumps(language_packs, ensure_ascii=False, separators=(",", ":")).encode("utf8")
             packed = base64.b85encode(zlib.compress(payload, 9)).decode("ascii")
             transformed = transformed.replace("_BUNDLED_LANGUAGE_PACKS = {}", "_BUNDLED_LANGUAGE_PACKS = json.loads(zlib.decompress(base64.b85decode(" + repr(packed) + ")).decode('utf8'))", 1)
-        if mod_file == "studio_ui.py":
-            # Pack the immutable HTML literal, never geometry or executable modules.
-            # The temporary compressed expression is released after initialization.
-            ui_tree = ast.parse(transformed)
-            for assignment in ui_tree.body:
-                if isinstance(assignment, ast.Assign) and any(isinstance(t, ast.Name) and t.id == "_STUDIO_UI_HTML_TEMPLATE" for t in assignment.targets):
-                    literal = ast.literal_eval(assignment.value)
-                    packed = base64.b85encode(zlib.compress(literal.encode("utf8"), 9)).decode("ascii")
-                    lines = transformed.splitlines(keepends=True)
-                    lines[assignment.lineno - 1 : assignment.end_lineno] = ["_STUDIO_UI_HTML_TEMPLATE = __import__('zlib').decompress(__import__('base64').b85decode(" + repr(packed) + ")).decode('utf8')\n"]
-                    transformed = "".join(lines)
-                    break
+        # Keep the HTML/JavaScript literal visible to static security review.
+        # Only non-executable language data is compressed above.
         all_future_features.update(fut)
 
         banner = (
@@ -388,7 +378,7 @@ def build_wheel() -> Path:
     proj_tbl = pyproj.get("project", {})
     plugin_tbl = pyproj.get("tool", {}).get("orcaslicer", {}).get("plugin", {})
 
-    display_name = str(plugin_tbl.get("name") or "Orca Vase Studio").strip()
+    distribution_name = str(proj_tbl.get("name") or "orca-vase-generator").strip()
     version = PLUGIN_VERSION
     whl_path = DIST_DIR / f"orca_vase_generator-{version}-py3-none-any.whl"
     summary = str(plugin_tbl.get("description") or proj_tbl.get("description") or "").strip()
@@ -419,7 +409,7 @@ def build_wheel() -> Path:
 
     meta_lines = [
         "Metadata-Version: 2.1",
-        f"Name: {display_name}",
+        f"Name: {distribution_name}",
         f"Version: {version}",
         f"Summary: {summary}",
         f"Author: {author}",
@@ -551,8 +541,7 @@ def verify_bundle_smoke(bundle_path: Path) -> None:
             plugin_instance.register_capabilities()
 
             perms = getattr(mod.orca, "_requested_permissions", {})
-            assert "process" not in perms, f"Unexpected process permission requested: {perms}"
-            assert bool(perms.get("threading")), f"Missing threading=True permission: {perms}"
+            assert perms == {"threading": True}, f"Unexpected permission declarations: {perms}"
 
             sample_stl = Path(tmp_dir) / "vaso_smoke.stl"
             sample_stl.write_bytes(b"smoke")
@@ -609,7 +598,7 @@ def verify_wheel_smoke(wheel_path: Path) -> None:
         meta_txt = zf.read(f"{di}/METADATA").decode("utf-8")
         wheel_txt = zf.read(f"{di}/WHEEL").decode("utf-8")
         rec_txt = zf.read(f"{di}/RECORD").decode("utf-8").strip()
-        assert "Name: Orca Vase Studio" in meta_txt
+        assert "Name: orca-vase-generator" in meta_txt
         assert f"Version: {PLUGIN_VERSION}" in meta_txt
         assert "Requires-Dist: numpy" in meta_txt
         assert "Import-Name: vase_studio" in meta_txt

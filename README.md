@@ -1,5 +1,7 @@
 <p align="center">
 
+**1.3.5: permissões de armazenamento corrigidas / corrected storage permissions.** Instalador com HTML/JavaScript legível; presets, preferências e exportações preservados. A homologação no OrcaCloud recebeu **Low risk**. / Readable HTML/JavaScript, with presets, preferences and exports preserved; the OrcaCloud homologation received **Low risk**. [Release notes](docs/RELEASE_NOTES_1.3.5.md).
+
 **1.3.3: dez idiomas / ten languages.** Русский, Čeština e 简体中文 adicionados aos pacotes modulares offline. [Changelog em dez idiomas](CHANGELOG.md).
 
 **1.3.2: publicação automática / automatic publishing.** Publicar uma release no GitHub envia o pacote verificado ao OrcaCloud, após aprovação da CI. Corrigido o envio de notas com Unicode e ponto e vírgula. O fluxo usa credenciais temporárias e verifica o pacote publicado. / Publishing a GitHub release uploads the verified package to OrcaCloud after CI approval.
@@ -7,7 +9,7 @@
   <img src="assets/icon.jpg" alt="Orca Vase Studio" width="210" />
 </p>
 
-<h1 align="center">Orca Vase Studio (<code>v1.3.1</code>)</h1>
+<h1 align="center">Orca Vase Studio (<code>v1.3.5</code>)</h1>
 
 <p align="center">
   <strong>Native Parametric 3D Vase &amp; Botanical Planter Studio Inside OrcaSlicer 2.5.1+</strong><br/>
@@ -65,11 +67,11 @@ O cabeçalho agora oferece dez idiomas offline. A escolha é salva e sincronizad
 
 Each language is now an independent JSON file. Add one file under `src/vase_studio/locales/` and rebuild: both standalone installers and the wheel discover it automatically, with regional matching and English fallback. See [adding language packs / adicionar idiomas](docs/LANGUAGE_PACKS.md).
 
-The standalone installer stores the immutable HTML template with lossless standard-library compression; the wheel keeps readable source modules. Wireframe vertices are created/uploaded only while wireframe is enabled and released when it is disabled. All twelve published preset vases and the botanical saucer preserve the original vertex, triangle and normal bytes. See [languages and measured optimization](docs/MULTILINGUAL_AND_PERFORMANCE.md). Install one format only, activate it, close and reopen OrcaSlicer. No installer or test updates an existing Orca installation unless installation is explicitly requested.
+The corrected standalone installer keeps the HTML/JavaScript template readable for security review; only language data is compressed. The wheel keeps readable source modules. Wireframe vertices are created/uploaded only while wireframe is enabled and released when it is disabled. All twelve published preset vases and the botanical saucer preserve the original vertex, triangle and normal bytes. See [languages and measured optimization](docs/MULTILINGUAL_AND_PERFORMANCE.md). Install one format only, activate it, close and reopen OrcaSlicer. No installer or test updates an existing Orca installation unless installation is explicitly requested.
 
 ## English Overview
 
-**Orca Vase Studio (`orca-vase-studio` v1.3.1)** is a self-contained, single-file native Python plugin for **OrcaSlicer 2.5.1+** that embeds an interactive **WebGL2 + 2D PCHIP Curve** parametric studio right inside the slicer. Design sculptural vases, thick-walled ceramic vessels (`0.8–25.0 mm`), and botanical planters with drainage holes and matching drip saucers — then inject them directly onto your active OrcaSlicer build plate in **1 click** with automatic slicer configuration.
+**Orca Vase Studio (`orca-vase-studio` v1.3.5)** is a self-contained, single-file native Python plugin for **OrcaSlicer 2.5.1+** that embeds an interactive **WebGL2 + 2D PCHIP Curve** parametric studio right inside the slicer. Design sculptural vases, thick-walled ceramic vessels (`0.8–25.0 mm`), and botanical planters with drainage holes and matching drip saucers — then inject them directly onto your active OrcaSlicer build plate in **1 click** with automatic slicer configuration.
 
 ### Key Highlights (`v1.3.2`)
 
@@ -86,9 +88,11 @@ The standalone installer stores the immutable HTML template with lossless standa
 
 ### Quick Installation (10 Seconds)
 
+Version **1.3.5** removes redundant folder permission requests. Download the corrected package from **GitHub Releases** or use the matching **`dist/`** build.
+
 1. Grab **`dist/orca_vase_generator.py`** (or download `orca_vase_generator.py` from [**GitHub Releases**](https://github.com/victorFernande/orca-vase-generator/releases)).
 2. In **OrcaSlicer 2.5.1+**, click **File → Plugins → Install local plugin...** and select `orca_vase_generator.py`.
-3. Enable **Orca Vase Studio** under **Plugins → Manage Plugins**, approve local plugin folder permissions, and open the new top tab!
+3. Enable **Orca Vase Studio** under **Plugins → Manage Plugins**, approve background threading if requested, and open the new top tab! Presets, preferences and exports stay in OrcaSlicer's plugin storage without extra folder permission requests.
 
 👉 **Full step-by-step guide:** [**Quick User Manual (`docs/MANUAL_EN.md`)**](docs/MANUAL_EN.md)
 
@@ -96,7 +100,7 @@ The standalone installer stores the immutable HTML template with lossless standa
 
 ## Visão Geral (Português PT-BR)
 
-O **Orca Vase Studio (`orca-vase-studio` v1.3.1)** é um plugin nativo em Python de **arquivo único autossuficiente** para o **OrcaSlicer 2.5.1+** que adiciona um estúdio paramétrico 3D interativo (**WebGL2 + Curva Livre 2D PCHIP**, 100% offline) dentro do próprio fatiador. Crie vasos decorativos, peças cerâmicas de parede espessa (`0,8–25,0 mm`) e cachepôs com furos de drenagem e pratinho coletor, enviando tudo em **1 clique** direto para a mesa (*Plater*) com ajuste automático do fatiamento.
+O **Orca Vase Studio (`orca-vase-studio` v1.3.5)** é um plugin nativo em Python de **arquivo único autossuficiente** para o **OrcaSlicer 2.5.1+** que adiciona um estúdio paramétrico 3D interativo (**WebGL2 + Curva Livre 2D PCHIP**, 100% offline) dentro do próprio fatiador. Crie vasos decorativos, peças cerâmicas de parede espessa (`0,8–25,0 mm`) e cachepôs com furos de drenagem e pratinho coletor, enviando tudo em **1 clique** direto para a mesa (*Plater*) com ajuste automático do fatiamento.
 
 ### Principais Recursos (`v1.3.2`)
 
@@ -113,9 +117,11 @@ O **Orca Vase Studio (`orca-vase-studio` v1.3.1)** é um plugin nativo em Python
 
 ### Instalação Rápida (10 Segundos)
 
+A versão **1.3.5** remove os pedidos redundantes de permissão para pastas. Baixe o pacote corrigido em **Releases do GitHub** ou use o pacote correspondente de **`dist/`**.
+
 1. Baixe o arquivo único **`dist/orca_vase_generator.py`** (ou na aba [**Releases do GitHub**](https://github.com/victorFernande/orca-vase-generator/releases)).
 2. No **OrcaSlicer 2.5.1+**, acesse **Arquivo → Plugins → Instalar plugin local...** e escolha `orca_vase_generator.py`.
-3. Ative **Orca Vase Studio** em **Plugins → Gerenciar Plugins**, aprove as permissões locais da pasta do plugin e clique na aba **Vase Studio**!
+3. Ative **Orca Vase Studio** em **Plugins → Gerenciar Plugins**, aprove a execução em segundo plano se solicitada e clique na aba **Vase Studio**! Presets, preferências e exportações permanecem no armazenamento de plugins do OrcaSlicer, sem pedidos extras de permissão para pastas.
 
 👉 **Guia completo passo a passo:** [**Mini Manual de Uso (`docs/MANUAL_PT-BR.md`)**](docs/MANUAL_PT-BR.md)
 

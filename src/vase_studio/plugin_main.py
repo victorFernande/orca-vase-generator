@@ -9,6 +9,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 import threading
 import time
 import types
@@ -1011,6 +1012,7 @@ class VaseStudioController:
 
     def __init__(self) -> None:
         self._lock = threading.RLock()
+        self._export_fallback_dir: Path | None = None
         self._current_params: dict[str, Any] = normalize_params(DEFAULT_PARAMS)
         self._listeners: dict[str, Callable[[dict[str, Any]], None]] = {}
         self._manual_language: str | None = None
@@ -1061,12 +1063,14 @@ class VaseStudioController:
             target.mkdir(parents=True, exist_ok=True)
             return target
         except Exception:
-            fallback = Path.home() / "Documents" / "OrcaVaseStudio"
-            try:
-                fallback.mkdir(parents=True, exist_ok=True)
+            # Use a separate folder so a blocked exports directory cannot redirect
+            # writes onto pre-existing files in the storage root.
+            with self._lock:
+                fallback = self._export_fallback_dir
+                if fallback is None or fallback.parent != base or not fallback.is_dir():
+                    fallback = Path(tempfile.mkdtemp(prefix="exports-", dir=base))
+                    self._export_fallback_dir = fallback
                 return fallback
-            except Exception:
-                return base
 
     def read_host_context(self) -> dict[str, Any]:
         """Defensively inspect `orca.host.app_info()`, `orca.host.app_language()`, and `orca.host.preset_bundle()`."""
@@ -1896,10 +1900,12 @@ class VaseStudioController:
             if msg_type == "open_exports_folder":
                 export_dir = self.get_export_dir()
                 lang = self.read_host_context()["lang"]
+                opened = False
                 startfile_fn = getattr(os, "startfile", None)
                 if callable(startfile_fn) and (_is_native_orca_host() or _is_mock_callable(startfile_fn)):
                     try:
                         startfile_fn(str(export_dir))
+                        opened = True
                     except Exception:
                         pass
                 elif sys.platform != "win32" and _is_native_orca_host():
@@ -1912,6 +1918,7 @@ class VaseStudioController:
                             stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL,
                         )
+                        opened = True
                     except Exception:
                         pass
 
@@ -1919,7 +1926,7 @@ class VaseStudioController:
                 send_fn(
                     {
                         "type": "action_result",
-                        "ok": True,
+                        "ok": opened,
                         "action": "open_exports_folder",
                         "path": str(export_dir),
                         "paths": [str(export_dir)],
@@ -2083,8 +2090,6 @@ class VaseStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
             write_targets.append(Path(__file__).resolve().parent / "icon.svg")
         except Exception:
             pass
-        write_targets.append(Path.home() / "Documents" / "OrcaVaseStudio" / "icon.svg")
-
         seen_dirs: set[str] = set()
         for target in write_targets:
             key = str(target)
@@ -2331,42 +2336,12 @@ class OrcaVaseStudioPlugin(orca.base):
         super().__init__()
 
     def register_capabilities(self) -> None:
-        plugin_dir = _default_installed_plugin_dir()
-        plugin_data_dir = _default_plugin_data_dir()
-        docs_dir = Path.home() / "Documents" / "OrcaVaseStudio"
-
-        candidate_dirs: list[Path] = [
-            plugin_dir,
-            plugin_data_dir,
-            docs_dir,
-        ]
-        for extra_fn in (
-            lambda: Path(__file__).resolve().parent,
-            lambda: _resolve_storage_dir(in_callback=False),
-        ):
-            try:
-                extra_dir = extra_fn()
-                if str(extra_dir).strip():
-                    candidate_dirs.append(extra_dir)
-            except Exception:
-                continue
-
-        fs_targets: list[str] = []
-        for d in candidate_dirs:
-            d_str = str(d).strip()
-            if not d_str:
-                continue
-            cand = f"{d_str}/*"
-            if cand not in fs_targets:
-                fs_targets.append(cand)
-
+        # OrcaSlicer's data_dir(), including callback-only plugin.storage(), is
+        # already allowed for reads/writes. Explicit filesystem declarations
+        # produce redundant prompts, and wildcard targets do not grant subtrees.
         req_fn = getattr(orca, "request_permissions", None)
         if callable(req_fn):
-            req_fn(
-                fs_read=list(fs_targets),
-                fs_readwrite=list(fs_targets),
-                threading=True,
-            )
+            req_fn(threading=True)
 
         orca.register_capability(VaseStudioPageCapability)
         orca.register_capability(VaseStudioDockCapability)

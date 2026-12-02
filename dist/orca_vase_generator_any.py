@@ -7,7 +7,7 @@
 # name = "Orca Vase Studio"
 # description = "Parametric 3D Vase & Planter Studio with X-Ray Wall Calipers & 1-Click Plater | Estudio 3D de Vasos e Cachepos"
 # author = "Orca Vase Studio"
-# version = "1.3.4"
+# version = "1.3.5"
 # ///
 
 from __future__ import annotations
@@ -4068,7 +4068,7196 @@ def _studio_ui_safe_json(payload: dict[str, Any]) -> str:
     )
 
 
-_STUDIO_UI_HTML_TEMPLATE = __import__('zlib').decompress(__import__('base64').b85decode('c-ri}YjYz>k|6fIe?>HAryHmOKs-nmi&bPFi)2;TOjWUtWOq+Dhs#L-2_l<7CMGjM66`72+I={a%uWxxlWEt^WVUxJ$z*4y4{JK<)@)@unQi}*`33tE<nHmvh{(tUz^dw=ldflq0OH{u;o;%o9^v8f^wWc*{nKyX9<ot78Sj4b6hGM53omyn7Z)$zygYrm_v+%+-kTQ}7Zo-LVm<lb<?-SE>C2-xl;@>hBOUn@UoUd{<>Bi?$VSM%H-L|cpL(o6^5Vo#cPg`V*x0JDHJK55SpPckZ>CY4R#-m@Q$K`)H^Cqs?F{_upzk;6N1X*>kOtnkk@UT>zte8EIG{90$Nuh7-1pemUgEQpbT$a0r)xa@lcz~K$ItCJiqiTgXL`d2UVK$KXFq(xSfkOqY<Sb@Hv2_;v%S^sKaq)3FZ9Ql>~~t7O_kjD;sK;~Hac6~mXX>RMc00edHrsy>#4jToX%1N^r-!~?W<(j`$ife_D;9+NCT*HdlA*`wAb5PDt9!4HpG`bui9C!v(BSB>vrp`)!f>wi84_<@Z&}@>j5#Kez)D-TyL3qX&i-@khk7m-`WrzO#R!mG4X;B(tUr}85-%c)W^O*_PlPdqh$<&2_$d&j~;D3;>i&VOT+8;VNfBb)$+C;Z{~6o!CI}}(A&u8C($q!{cP14P!IlWZeT~-8?}6K-Z6KD^(|2$NxgKIG@>iQ+uz#g8tFG)jC~&td)-#c$mz#HN;w-a_9AEG4Wb*-%of|4-m=a*{E-b1|8I6>Yh!N^0H_4WwK=^t(k4LJ$5z@HhNs<;iNgp<;)TgJyY}L$=sTv?S>?pPjC}Uh%SxRgJCFTFGEY)}QfJS`L3s7r>z~l?=T!VS0=A0k?5o}^OlNh5P#cLK2g90%YZ8UgHmmG=F!Kh1$M&Ov5AgS+Fp0)qf>@uwhBA#~|8h3=V#vcP$<*ruo4@<SoOI*ha+Kz0oz7+2tQ*pQ_N*Ij3?B_W_pI|hAI2s(>nuRltQ!pcb-!OU>-vud?Lpr)>o$O?vOlfn<5t1M8*B{v{<?eO^|t!m{xCoB+Wk(a({oI`jg8ILqgHO>J?d?3I;Iyf_}1e`y|Rh-=<#N6;l%5LfN6I~!n8ZfOgyc^`i5iTwR?~K^`2|u4IXcG+!Jr`xZCP%EHUxgG%R(tPIIq~BLlqnfEceA-8PcoE<pN=;eaFrI`QI5q(0%EdV>L#X;EEVE$dKzFef0iF2T%fwSI|(M?P|P_8VzC97i|XY!m>0g_zd!`d626Gz$lE^708lwCP9VD3<Ap5h#o1;n14|<GC!L#6VU6dgP;|Xl`&>0W;ojsAe^Z{bmWWo<H{ckQPQEUx;q}-c^tam=jnjN7QXE#1%JyWpzLV*xr^UlYShH$2~9BDIsK;#7IBixhgf%7zn{fLZb+zh9EU!;HAQfquHdFt0+jR&nu#eNa11><m%&+79rqmnh*uxHBRTO)SIPg6ry4RA_jyf5tS+%!xe-hkf^CON?NKIca;L5n+a(#z~KIPOdtnAG97yWZaDUd%J>NrKL(sZ1PlvMW)otvQoaP>YY*6$pq)WSpTYP&SX0<WJk^N~*x)j31h8}fA&~}tjLF~6k~A338$xs2W+e3+JwLtiIm=&qQ^d_#LrthhFiYi<=A0C?0O*4VqBxB}%(bB=tUJNL8g-JiHAR_Z6vKKa=J6dY0|Wndn|1g^ZuWrF1`R|yU8%d&8L>Q1g0LY--I8dbdGJ4PmPR_Bada8!^Q2=<6#3g?*GGBs;EV=ly~HBWsA{{rG4L<zQgvdjU)H5Gr|~9w+<PpuEWx7MDw-!U$y5@^D2riiNglhDu&$8Bf;^<DC#!O~N&XBP+7yjAx><c(g}gGFl}+axF<6iIvZM>#t`fL@nj$a49N^1FQ?U5W2vAbGk5cz0_NE-wHON-pWRfC9l1=C_+I(1MB3S&yiz(f+W=zN~AFte6q9sWRY;p>eELTzjZ3?=OU=R2Ribhdw(%=)MgiVO;Vbq^-o`_~CvVFE%=@1Hqb8`x;iGwi>YzZ2Kv@kBs5*n3IxoEeYv-R=g5^07S>WYKsATO$axz)a1!eOY++{#%36Q&A^<Mg)9Ha4$sYQ-|FrDPa1V-_daj%gG~%9M|0U88_Zu?Jfp8-2|!A6P-8S}B#ePFt=|*)8xuxLot8PJJ6j@kD4NV=wi;tpbf5TtzVN%~~7oRV1%9=Fs9SA+&Z~ZLm9=V#Rf7p+t);15}J)ngmG+8?7||a}7?WexJ|f{Hjraa3S|QlwmYFbJL^MRASw1(>&}KG-<`rELk><dFs~6bDhoEXSK{MX^efeblQ2Ts`wU{*R6#4AWpH@PSd-95~TvwsMEwcAP|cnX|pJfz<Tqm-OUy#Di(7LqEuIl9+_IvBd3_%;7V<&dalvU9$iGw)!c?hDn+uoo*>521-h4p_YnvsETm&p%g_ccLoFwLT#Nh)8bj&gwa7rV1ca0O7p*78+OdwSiM7IDn$GR5t)xW5!V%#s%yt;1)omCUuQvukQmkoNtB7k+vMo)4hp!_pMCHp0RhAXF&Vw3cI!6t1y`z&2U^l!mh;3n!W7S3gd_&a?26?2^St!CMMy}IE_C#I=NYes0k}}i6B#vRf=Z%JUdQ+Agl%?Az28>$iX#6q_mZZYnq{UkRRIK)7HLYc#pf3{GM!U-8v@E&`*PB3GBZr#?uVJ#YZ=(2$W*K`CgCNm%4{lV>51BPARU9eQ%?0)nK#-7wPY@`RDb9-qxA8!hb-QRqLUmAVs@-)`UE4z#<?iNsk#>Wl2mtv0!F_B>qooVBCS2$VJFe5ZN*jySet`fMwW+jTT`l_yYV+!RQ)}TU$i_E-G*a7F0z|GZD-ciH=;8cw5cRLv>uBJ!H{Nw{>0t$S>h%&<<>Z3Z5!Zen&|dm%0wrt2Py?vgNU@+Xe#-v)!23mpbtf!7>dboaLNA-xkSo4MX$22pNf`H9r7d|{xK+BcvFKFi9Sbu8B9%qgNc80zmLk3;6YuIo(agFMwV_PkumCnSEA3B6G8Z+me0Kt7$3FBjVV|)RU+AHlC`AgCD<~guCulOLeUPcYCG`!iK!K9|F?NzS4J_6kovm!THtvW4HGOP0o%%35iSORP+mL!|F%#c!labor^9Gms_P2^>X*NoktXg^_$~j5y&G}Xb7Bc+X*iZa4$@GRPB{YV?7-?R(WlL;_`usMNy91eYMoJ0*{ZTMAwcxJQg6%DVjbZ{95%c{_sBHJPOj74W@H?Y(OH07oa=WBXJx`2E(m<We9FPUtTI^4KFRga!Qe$gzZLMbSrs6i0I{IjBn3|kJ8<E;mC)>y&#!*so8p-u2_MuHcqm`%SBg?|x%vk5+8`zodvf^&*dTzIMJ+T*V)E&hJj-p!WIp@7iU=4x6stZ<O4bL(XOJjiSFj(v$bz9~ZQg_p>!F_-;F|8To%JxI?iJ(zfZQd@cmX(~cxVKJM+VRy|23%@4>~V9eaP?DC>jO7q;E$D3olR^o20+fFG_lELr^_2AM1%Mx&z-ED#I}1TubZOXWnN@nK3g6B59ZirUXW`pDn&ZCW7{`B**^eVT68R(>UOhT>p|jO`wan8`g`O|GJTh_pvh90)99I25hbDQ9C*pdFENg-wlt%uAG(wVt7vw#YT3j3WWDF9Yti}C3P-Q&ZZ$<{v0QmN@h>Mx$^kd1Pi}&=KjJ2Xe_7_p@Ut8ycQhkft=iboGHZFm)@XAlzV^iZ$?f4n%UASmH4V+Z%howy`?DB;?0ez0m#}BiEsb*@6C3^@NTZn4;S$y7<Etzg2RXOke!*MY=Up%uvo{8dxx`JW(`lI}1^qZml93niA&6%EkvO`M{6W?f;ls87lDwRHZ`;$DtXr%2Eh*u)z-h^4pcJ!l*5`f%uo^L#+tJM7eYW^~)P-v$JFuV`3;Z*9wNVhJdHYwo&E)$(2qwy)JOO&b(zXvZ<7mt`Q2J>+USLWV?_hM5ZH`c2;6CmK1|k`IJ+Vz~ivI3my~_|<8?BZG_1YU}B4Q;w$Rt5Ho9OEGMj7LOfHh^^GQx28UwRN}77giqD?0+T7wqG_%liEO&PN1k76xh2-cAu`8+u7wZmAJ%&(ir6<{hj-mwx5ENk|hu1%A+cc)cl@;ZUfrHQJR{AbvMib#BTz-R4N<*w$FkA<aRTeruNAeY@GUOoHx*@Gg*?-cg*cc}SZ6kZpbzkh>GIZrJ^ovDYhe?Pw?Wrk-X9XuF?unX2067iqXyJ&i6e$EJ!&UsrajTv8yaedCl6H#oLsHg<$_g{@I^*R8SMDmurpP-b>QcK)uxZRtRb`k6bs+hPquFhh#%jOF~+SM;6ON^&jS-tPG@>~g<Wj7p{Qq_E*~_Sh6%m;SE9RB8L9=yaByR@y`<WOlO)`XFuhM}Gebtf7Z2KL(3k_g4XF5Y6Ss@tbOUQ~C$u^Z{W$gW`MrJ`e$qJYRWpR8#1@2d5K=`voUFwi5Y)>@(+<%wpGE+1{ofW*#a_pRLi%_HRGNfsk>VU@7-o*A9EGduDT&-ju{zbRKn2)$38QEt>PlmiT~YuVdl-vy_&RsgH%TE;s78z>Wh+7ae2X&F``1<%gx!U8&rTks7-#K6bW0+p=a;xkfL1po%(^Z=T#gq7zygAJ#o!UyJ*IG=0_OK)|)i@x!uL85X#q;FJdSUb#f|gSZdNwU?rlW!;W)fU<5m>b_Cd6-UiK%5BYGj&)Oh!M(S<rSCG@ZJp<xhDCSC)=Tw(VR(bCr%-epOi==54O_hUuH1AXC>s7X&^pN)uWl4=NN)KCcZ5zyLH{cBlZ5@#8GKV`o}aO|ejH4E<fkvu<V8lhff{m)@_whE$}d>X7C!R`usRNP?|H6oS;kg3Gq&v2`zJgCU2*TC^HKd-6djjzW?ABxY?%W$9rH)<dMUUdvC5W@vw5W_&C8k1d`93*DcTrXUvjf*2~PSL`#NstgM#_A%5W}u@K8En7GW1UY&;)Fu$qOJ+46V9_gA?Z3o<y3BDy@Q+#O2}?Bx0`d>Kofj7)jA%q^Pi<_oL~{VED{)?l5D4r%6^yl#tqGHCtf*h`XPC44j+s0llWqp5II!Np+~SGNS<59))ZZyAUay6lE~O*LG*X<XX!g|g~HpZjdMFA=uO9Bv#cIdwAc&Z9y9_y-&%H2eT3N%y%hCj6ZwZ9d$Zl)?NdJd7l+#%=7)SH1REwtK6?E$YZp_os)$tzoOh+THtHa&X;)Mq%f^2rYKqn#nYXL8(U<=tj>AL%-mhy+poBh0c_(g@SQY$S>!eBF6<fH)~rFCc37m?L4tv*t;c**b)~vi}dk#E((I7mIOWF9(wP~zi!YNrNnm7Z@4@{uwc#URk98o&|L>sSXY5#idOH^1~|P{Itabf;h@*Em80)X)ZwU`m!#YL#^zGXwQh^J*4X|mT@s;NKadwEitw-M(<cEHwH0Zclyc0UhC_w>R)W@v%!jH_A^i#bD_Se9{Dr<`#U`57<7F1be69C(+mHYYPIHS%u=4F^=}HY0^LoKJNayU!uMVU>4oZu5d1wh`+?rnU@_5%aW*%#C4^}-@-z=DM*jT<_`r!|j7W3deZv!mjmw_D<;$H=yF#Pr(m7cLKx(V=zANAX4n$eYeK>(ej(}F)+JaE@mq4#2RRdWJfu-3F6Jr-w~omL@iu?{+*qw`@2^vv(F(^=$qDT%+b>w0?_<3HW1%#I}y;>1tmpud_^$veGj<7x%pTIuAX*S}ufwWr;@PxKbqWgIc!*yR46G^VHj<4%#IzmAb6d$B{1v6yX^di5^g)poa*(@s0qnr-WFWlM_Df#sQ61h8DBM(Paid+EfRLfK0{9JtMdB|_Rbq|7oNy7!G)^UiL#TRT_oySz{%x$&egfLNOzn<vqaojlO7Rw~m`fG&FbgN8Tu@%-a{=GI0>S69UWxBGawu^|jeQxolQ7FLJpOSs%{4r+HZ_mRh~T0wlS1u?7Co{VX(Qh=jPX|5WmL<Gld9p7*nWb*D#VLS$l@b7J<2{}!Ghe4Xxdpp|U@UoY?+|fNZH)_SAMK5SBvi7JfqnE50Cc~ycf!DvgwcU<VERRWf+#{jRo<|X$SD|jn&+cHYp_Ct7*F`_5H|(nG&7;zgEU*T}k?ZKv=!BYxMrgO<AzEfXclFSHW_%6T?vib~<)-g?(QZ?x_OY&==yTEJRK9601A*lNx4g>+s5oGS+IS~(1&>#&?Plvy&8+@D(N{Qxq7W<_8#>)?JQ<|ZzvU<BP(NqFET?fQacQ~+kNhznZ9`WamxC7@Axmyj6lguRy_*jzljD8Pc=)fC>%fQDE3<XCmgcPJB`JFo0b2%r9$|u9tT0($+Ow5>7~J{;W8-OawUu1wA-t=={U!{D!6L5#!|A2Hx%ez&GN|1@reMLwMPc}+#UURTollulU(f_iH*4y55<`=C{P?l8SN*tkeIp$8vVk;I1x4`o3d7Z^<$?Nf92JKj%<132b2}gKKS0a&k6yps+dpL|FAokI2S@wAX0MM94q5egv>A+>R67+6Gg0{+gO-L~jKW6x?<DN$4ttEz{%Q#8L$(cP5_(9T+3m0*$khu=*@09o1sh{17u0mcMU{)Ua*Hpj><mb>g56%+D%<r-%)Cb1xWTl(QFQHi#n?1uO|f_T)ZN#PBUs!cZU0zY@hAeU+y2EPyWD}*yRzo%XAvva(~lG!p?f58bCG-&LUr$(YqwDH+cza6R1n2TvY%j`Rw)b_OR8R4!j2b}EjY#TpB5nHART&tehTxBUXG(4Fhp6&QbLu~S3a3;06axfd#3_R($vqBX36FhLHh-{Xo=t$D+x0jqJZ(iTA0D(ZA^mkD4OBcb^V?Y;3sZ&1X1{5+LezfqHheYNWPT&*C+b)c%No!@Z=Z=A(sX9`+~THKR!y(_hb}k$cO5t1jZZahu8i%ny$bhdTrU?g5Ld;iI303RCRrh6cj3-56tb@czcHhoy&NkMb+7AWx)bFn_95Ime`?qC-k?YDYCXVX45$O9v!KY*_7PdK-rrotOu02Vd=<ch#3d5FK(DNMc5*$)eyCQ&{z4^6Y+jX>xo=HaHqNj5?6CR6;`wEJkf4$yvu=R-Vc&8#tx<q8do{4vD$`UohR_`zv#8Vh}fvro@8qn9q8$5{(4I^bKv)*n5?O78WGL@;J^7Y({eSLoAE!`aG<UqV;`J#=)z?~==VR!8-$r<3br>MJ?~>jpNQ;6G#sL5H|jg44FxIhK6$z(UjBNzCf*_=Z-0%|vv<o--&U`h*|HyM4uWgeM{hw$(;nu4EXJOG+Gw!TqqpqK!@YyUW7cR;s(4Goti=<l8Who>YVT2qTvtB6BT-?bPVZFg7td5ZsF_?}a(!^8(%!5H#gu<X74}(lyHjbQbJ9Bezk>TK<DCkQY=xm$*cE`+DK1kR0%oV#QAs!weQ&x`A@(qmzXvN=re}?V=1skH#0EQ+*ITSR+8Q^2`Pq7Nqu+r~{MUtl8{+%p=0>CW2){Nu%`RJSK+&YJ-t1zn#ztek-)J}1S*yXzK=D@q^{%q!#<&R}@x6vV`~wJE>=7owXS>Z>dL>|=>q|8hYcLkY<H8@X&<7w_M7~O45(30p=m1r5JZFbRjk??}3ZPT)t)c9tiiBrbP{22IUliwM1=ruPA70{MZnc0ZyzvZKDjawTJBly8Fz9<pg?Vw{ai@lz%7LGN>|$>She0TvHpUPBKn}H07y7a(JX<x`D#E#Ze;oXNh5<rjk0n9akE1ZS1LZ%MpiYs1bYXbo#$$tsA<<68L0`?V9F4WW<CR^Tro5!x*ajz<qm4W#Kb|=V#<1jbc3=2lJ_UWeX!MrnI)>W~nj-7FVe_orfA~9$sPW@p@;@6bHkmL;Yc<y=lN<$>qX>q1FThDT#5Mf-5b#?(gD(E@pZ{Mb@TY5h^o1zoY?Bj<W~BCti?ML?6$DJA8ie+n42rGT=qo6}s{3g?e)wGtU$*2Mz0j`zV74R=JoXm>KlT;yZ%yETw-7kY`Dg-*aSj9SsM&11`;UM9-~8|HL86r_Xm5oC;UbyEFfa*F{sh1IKFsXK#4j5ISI=R2UDS0f0zLiv95CUej==DNQQ@?%gTuvQj!-g1u}zzzQojMK-IPJE0MN|4^c8-UuzNwzmVUMO;_%|=ExuBEa&ZCOC8R|iBtOgY4jy>%6<cGk$Q5(<kAL+aos5fLIIj{DlS+_n<elz4JCSNZ=qct_`vYblxxiOpVWqMlnr_vl-3os2A>U-p6c?Q-Ao)V5GtZ-V;#u7&hOUEEc8(2MW$g0X&t7sb_}t2{f%DYemt5li_&-JWgw3tdJanGEE3WG4z@M(caAhO<dhg{M)@|$`z543)8}`l7@vl$b?(HASp~cN~OW#wbiyTD+^Xl;VDdRx4+1um8lf%;!_K=;teD&qgSBIykhwuY~Kz()m^&vYvczJpxl}egb{A^a>$s(Og8_}sgW>LX)k%Em;L0P@=*pKIQOI=}8U~t0d`yUmnpO|N^ggSB=4%jGRt;|_8Ut@%zyV(f6K)(SnEC)UXK^sR&ew}noa&gr^iwEbHwNe;K;UgX})9odG^j66UTL3LuS=ohw^u}O$+43-_9T~*60^4QuwbHGwnmV9f*w8t0vG59&!A-CRz~1cpqi77$Y^U-jn)s+&@!HL1)6o4~^aklU4B|;C!TF(7j^r}7R*u5a6)a@;Agd8!Sl5%Rz{3@Hmqc+rzOW%{`yLoo9%`#vdm-@x({@jzL6o@KTZTY~9C1ZF2VJIvm2mmv-@v!`Lv!gz+{ZA7D9ZsIHJbeR@9_KkAp_<@buouZrtj{1{gFTY@&9-)EcnQ24h1FdzV>IyeVB-EURo?95_hf2x;m>Q?K86G)ZQ%njJ?Dj3)gcM_3w}Z{FR8{Y<u@7mBJd@UF^jSgWi5djrO4RPDz}Z57BteLxooiR6J>SKZyJIaJ0khu_$TwNrk?wl#8Tk91TS*ByH&u;V6w6&HIbnLl?6AE)O%efFBK16xz;4l*hn}?Q#;n3a(?H2wBLRMI&nmhP0_6A|wz8X<->Fa*L?jYGr#wU?(C!^CA|Y98xXbqJ>l+eMf-6iV4Te+x-r`gV0L-@vqpU%_iEcF8<0>UyK>7`PLZd)`q^oZ(0kyYw<}VIZ}cX*dPD-zvPTxz!N!9QYc%pAcz)4Mz$u53A`N{XYR$IX@e+<5;lcSz(<I?Bw}(#Gv=Yg7UhdAY(HUM&kJs&W&ux;G9sv$O?ffPBn9QBG#$)Y$LQh|9Zy~H(7EDZA?g)Jf+jxl-Nj^*lcJ^&_F_+X!VdzE0%;`pWcLSXldDxd5Y`tGQBmWZ75(ve{vI_2IcU>->8dwgkfirQ%4^;WY3TQ_?uBz4OfQBY?ft?*FW`e5l%9X>k4ss{sDi7|Wd!;<{7hD?L%Z1MdFZIO%<BKzPe$xGJ6By`XJsd_Kj|W`q21+;{qcVVgByym*WP&K6)w<aB+P(b;BL(r*NWAu!77smeQ#W(Xytz3#t%(>xu=Ljuz&dG^zc|&-Y@aj-u~%Ju(G=c?3=@9FJ5)n*Dnvhd3$txT4-_WE<l;Btu3)Cicx+U)r;jK80p17(KzQcnl@hH;qPlNMe}zIS{DZ7$l~5+Y^3vo6`sS`OU$<B;A>+d09UlCa<@+3nUW1K*)O8gRC$EpPe7#|4^UmaGBqC1z(po3q&{%eVZwiUv~mA*jRPuy4cI|lj?&c2LDsT%_x<?CznK8Puv3w`3~+#wf=UK0npl<)!l&B|mEE^d-1os!@z^sAGwRWpECIY9;kCkxUL1vYehxU#t?WLdY#7%bXo81HKe`5eXbI>T@E`}25_kXcumAi1jU9U+H-5v`*jo^~1D{n-$s_W|zwZZwsI~+GadRh!L#FS(_NKHggYjWTFv(f<AO6+>*xrxLD{$95e1p!3WOnPZ9gJpNPfL25SI->y#4Jo~oHiO&4p9B8{}x6mg_(?s=@K{;0n1S+dO~OZ7e&maFx-H$vj{wu+5O|c_)96wmw=miGdxdQ09llRcK_G^H+zeEL^z68fDaO8u3H5Pjiua?^MQ?=*S&znIrTxd9KyT|ZfWK$gMS)?d9-5le{Tkc#4$xS1iJn8zt5d<7%M$V>n|g02RkA6Nd8uXik|c`97gOJJ(y*QY?8z|kIHQ6&pTVn@I@8ZX`Lv~i}Ldf7@B|a7scm$W(|I@35}0H3{lQDn;^?D)Qj14jWxTkpQC}+JUM-ZZZxTX39^Ls*VwZN#Nu8LR&38cZORerXqGm>T<-Y;HpWd5;dbhxj(u$`v+V2)`^@Z*|N7q)_dBc2`+N{g{4n|P{{%b9zwLtvnXrgmqxs;Y5|o`ff0~17@fKdh0`3vVqXkFa+KsK8*$L?vvi9yC8ggFDe*8D6NqS2#BB~AiHrFd8tr0QcGsgQ#&kkbv0FB@tYR6JTQ69$n6v^C<T}-H--s%_p9S7yQbvqke2-k<Kr2}u^mz{)LH_0nHUj6<(?j9fgI)B)0s*+a2`Nm#>o}JyxE>pDi+us$tw-}KP%%CWO(G~0R8hef>+2vbl+&z0dZt%JeT-TM|PIDcgb(<aM&WT(3{%~EJfH)pqj3OM(AO8wE6-Oi%7I%zlHmIh%V*qYz<7evDAebbEgs4s?wZ(m+YVO{&+nYcBCI7S8`sq6q2?YaYht%6%|M+ij7k5cjEa1Ma=K4SU?N8qy?!{QyeIATGd@Ko9ue7<ubn*=mXLjblSl?ooKYd?L;{Z?7<KV}?L7TbYsMF|1id702t+jErun#VQh_F$=7MJ!bnq!W3mp?Dtcb^8bsBx2DX>^)L=`UKt!DhdM_HVG8TN$AG1xN*41P^cFBa~vKU}abd^KiJ;?{1Y~4!BCO?_JYs#6I&T(<g?QUS?UL5i%+EaR}M!Z*6pWcmDWa{m<(g&RKX5D)sP)fWWSA{P8dT)y4+{+#N{3pIxR;TyP8Nsa;btxLzghTDwD}*_cYwzK2^7!U=-C1!bXRH$~i6s^oP(r*Q<ucPc>=Rd!z{CALU$-C-PAX8@3V!BcmiqjRo*AFydO%>l)<UC<cs)lPojDhE>}@8Y@Vy}BPbIuB`J;QfB)4dT2nfI|y@MvY(xGcd-4M-`Z1=o*QKtl|Nw>epg_5f~vF24kOn%N~Ly7YBDhYfK)4WFXH{_Fb)nLBz$h1!}P#X|BTXP-dqh&Q}aSFwxxoSxR=KDI0933we9Z+&a<kv^mZ>aaRK@=Q$X+|KmSn`(UGjwJK>*ee1_S4EAl!c_dlXfV-jwxG>+LUHUKoANJf!15c;;cYq!}0z9_yOAt5|55d7imTWNHVd&jBY=UZ$_C}60$oTU)cx_~-(jr%wok|<eLzC2>!dK-R-7=k?)yg~WjUAZeOHxYgareeeysMDE2m%V&aJa~zL|Tr#@v!tvQ^xqqJ1y;Qw0^mGN2E^{`7rN*GrTum>Y8(+7Vgv^zkKm!<|6ma-m6z&vL3xXeDm_n3syZndRv3}d3yMp)31&X*{i*850BA-?(ogmhp(U%e0{NZe85XTWVpqD^yXwq7dme3uI5A6ZrZ{BKZ6+ymJB<Z@>^il!?Azu;p?5Cl!BaP(NKh1*{7q)Piv(<ck(`(^DIa$torTs;vl*o(M=CesHvIKpyk>UZ3fL^ZwY&e3|q0yRpcyk)Q@oI2~FG*EATx%MyL&7hmND0r5#2@@!hYzBx2agW1qw*r-eUZ)cs|gNC-RMcw6j6BFY)tb*$QEuYz#o)mCsPA?(qu=yoHTqMzqSIPs^Qk5tZ;g(v^|D;cOGWZItfenzFpJH)y5rk*em6xD!%*l&V4(iZy+t`S=nxXCOA4q#xuQS-hyT)@|xpjNL7&zTPmd<%hZeI(%R4TO$=3&Ahu7WL49#Vc7l*hl{*+r+J1JjQ|f*=nxy;a<WifUCBPczD4y6I<@iX-4N9t4}lg7y-lYXqILcQwVJ&Ly};skR%|-@CYL}n~s<vVJ^{dnoa1XoQR(b^k?5k7#uHRKmI!w`;+Jz&jhCaIATLo@CKlASMlVa*2DukkMa0PpfS@iLgM4@I`eS3i0Yt<VT`Gf$2@+(z&#PT_Y%MJ_37$fBch9VJMn^4vgN%;L{%~NV|>#sDVJPgC}^X032tl?%Ofuiaesj&KmL0_9Tj1a>w<clvA_dQ*GS2<Fa{pfS2^y<B#P1z-Wc+(>5kogl+d~@hx|9+7I@+Du*U+C@w8s9O@@}<A6?05Adm}zK~M3Kcb9yWZ_NQn@1Fi*UuCzToom$4<(&2GX=`d(7{+cv@D@FqCQjHTm(b0Ex%~l$I~`v{pqMI!<u$opvmTz@(d>hd$ef%XW8hO1etxLbte=1AKRBr|x*NJ{(&0FrCVS!_FT1Nsv<|NWm;3X36B!%O5DobMB7vdAWU3uxyb2}(kyjpQAkilt?r2Q-hS>)vF*QLu60xcLlT+7NwI<%}MdA&8MWc&>e|b+I#!eHKgh?-;XENEzEFNM|j#C*7q}YPZ?hXEgzKr=hiK6vC{@ZImSa6=g)%FIx5m{)7wz(RzlnpBO366svdONJKecW;I@ZK=U{;@YrAhkD##ee9{#wn~Td`sbBM&4nNf^>#qq|hY8Xgn}C4NU6E2QTFnNbys@?NdB4<@={vWx=KV`OIP{c{tgNsFhul@3Y55LI3$5{(~T6-ZuaW+BcDSH1=bE9QZ?Z4&!n@E}7UY3i}`!uXZXFrLmd7Lj5+5rrsq5EUDsFi8a-+$=YqH{7hdwvF{@%<x8cN^6u$kau~(jw^KE@F+~SQOYKJys!CkQ61yiLJ5WUhEuB)Fjn4a#I&kG2N*%(`^fg3}@+ce_%@p7+WZv!p|H7Vw0KzM~c@IV>?6L0+FX+Yd#0g)|-+cu?*a`hu8bLos7uk!xKOVa=7zK9s=@;9_UrXb_nePuSrhe)bATdkqKBu4TE&W^?jWl<_c$qk{7zK8P!`n0bwKR@6m`*LpEuo97-DCO$xfx!rFbomxoVn;vIlKG#!CpZkXhua~^WLgOi>zE~nra3#2mZ9!xLgtjamj@z0_eOioI)r16(FTIbkW4AK`aeqI-<)p<v`>vNel~S6y9r>WYcxkM+r?OAq9rt&ph;vt1O{(@){Si#_lowX8)A`E)bS^aan-4OjhQlW$X>jV^RU`g6HfW;79Sq$pH*8IK<cqQDp7Dq0bdy4ujBlLZpn{=kRw0Xx_k^<~HCZM3uR_C%%;kje_~TBpVAZDBVR`71+XE@l^r#XYsgXs;vfWI7TTNUQGLGIlTOiWBw|m2@@|r&|@>Wb|nBHN?>73Bhq#Ivnd0eZ4`kj1{4bENDVVMjHJm<Qs194Y2qYo;>~db(hI^T+{&fmWCss0lmTAiX?_5T@cXaR4>ejz8vCG{E++8O@Vv`QKmJgI1-isBJvqU5Y}B~$;TkYOjVTU~8k&8Z{LoUcaGKIZ9yh8P*c2>+GBH!3CB4{Zv(UTtf-#z#?$NscB7~&IkQd5L<pY441cL$UEFS<AIpmbDjyN#7HL}b&YGxESo>-7zY_${*q$%PhX#LX4_Zi>h#-QUOrj<QNu!u4bF#BNj2o<Zj%!SVKL)t>yH74u%y$n|;h;plS!S;>Yj4h~SnYFStYBykwJ&%LL?d@5_?(bvcF5ce4{)uM({99WK4dUWS#{2Lddbt452ML(oyY^rPN=kp;zmJ#@Ad-<6PYZ4$F9+d0w0HrbT!mj|x{Lip5o?lt<6VO|Sz|l`<>GBE=7;>H7Cx{2ysWrEi0>sTTo8UXNg*1eB6L#RAMa00PVh$l$(=LYM_f=>-a}gO`qJj6;TsDr;oi{1?fHvw)bo@30-+0KLm%{vz7HD9?S0|k-;3nRzqv1f4<kdmC_{ovZxVp?_%=#L!32-2@3Ao+aWL;CGTbnJHld-KBT0n&re5(e*v}+3WHbMh)-OaS-a}+a2=BM;XF|FErk{cn`#4YEL+g-`%B<04r~7)7cFR!=;vpJs<KAPg_XUjin(PHYezw`3wFgLKP^f$Gr#0bKOaGIe@v;~1G36BqI&>-tkFy#arFN9JX|Wr|@{SmBFu3%E_xIO+5GCmFybrc)>ai+uVXcsvSMt8d`(MyjI-Sw4pm^ScuL?M8^<5}6T2VjcYJD*Tm;bf?I42!{_~D@R#6tr_4??wN42=>-^8G>azM&&fxIZWlr2WRfVJ8HX2Qe@38(w~CD0Ni<weST!D8&xNOE>H@c8YdyiJOXi6z3;(Q&C8FvzF4eiPI?NF0Z^J_X@owoK=V3pdi?qgG;07O6B>xT^GfB3eNF)As<NEW(Tnsgx)0%&<O>DDH$R4uF_9BL>boIU%^*u?F1X{(>G{1hP;VZzKc>McbAp913|gUE{0ejFLu=?3{gcFFCAV^E67_*)+&sP7w#3st3$Ld@Sm4$`QRS(3UH|pecpXu)>AifEQ-iW<O%EhmmbFIgl}Mv;f@aX^~ReBJjTv88`6-1@*O1T8P9${^LsJqbP<K}jN&k2KmI+&e#YqBx@Z19yy9icn;3cHqIidMQO!lsAWQ1w>E8u^zNs({<<IPy{ph26W(S~M&+tl@2&eTDe+RLOs0Hdg_9XP&L1Nz1kyT(<A-{fV-Tae6ClC=N>;p}7BkVo_7IzT%t(d~=G7DpoVKFgwMKXXfx*hnCuNdt6nT*;y@e_=omyky(2Awi5+i+c`I!k;R#P6t25q{Bg+y?=H@o@)HQfuB%H|4Ev;z=F`HuP7qW<=dMm|T<x^DU{o+?~J@0CdUby&zDi4?K}emg~lcw4MahfEtbmvr|8XNiV#XQM?n+fWR+MGd_qJC8h#4;ZMkpT2lEhjQ{XWARY^0Ctwj@&DkEm`~93hGpmJi5D(9aei-lG7DxO*D`(`#kr+^33zf!jfMLVwh053w)a4)l`d|M=QDigwaS?<i0Ugpk5&jyQN0H#nchB;{Q*synHP+=fd>UlI*#X*e{j|Es>t1vxLki*WAKi_IQoP8ax=hr4{am?17l)Ntgf~gY6o>P_E5=Jj4jq@6mcy%Auto#u<`j9@#@SPhkj6NwggxhZ*t&nVAY_F;7}lGZFnK&Siv1z1L}@xrw$}jEeByikXgKu!W<Q#&T?ZJ&WQZ}5LJST7{k+60v=_ax7hY9Bd8AhzvBkjIVFb|pIJREK5cn<xer<~{7*=nBa1h-zF^<3&&1saRz;X$wYqcNv{vWzh!RG<LwNR}+(JJWWt3RMf+5Vh}Coq0q=OndK-_@SH^T)8xW$62(IGXrhG;jPKI&Q7h5?)tU{cvr%xm~FlH@61rU!5GiL1!P(LWALarItWbD!Y5r2;~4qJmrtr;<Dh$#p>xAms`0A8~6jA;<6{L_M^!Z5V3=(e`Ux?LqL`ZN0xuR+x=wOa<bA6EV2cvJUz>xMHcDkI$e=K{jkE+dU9;B5M5n>a>?j^k#Bi%$mQH3C?7$%WiR3VXQB3=h1$myYEsQpR$Ll+NiHt1naHDT@u09W%vNyi)B6q-*<Arm`f)H#cR#5PXCc=WtNh(^d{hcwHwON!JV5~p(<e#Uv!kQai?@5<zB<}FU_0#M;^=sP@8avdlf#RX)2|L*9$iogB+kVJ)mvL*J0I*n4zJzB3x!e0gP8HBQebwRfZ{&ESDLuXesJgU4q-SgEQYaw$$>Yag3al?_7U30>GZ3Ui-W`GdtbdmY8~&rJ^^C!_uTQRx^0$we7H`T$`spX?afxR#Z&F)S+?n!AdzRkzydYfEi+et@MN2{n%#Atn|nxQn{95%s`<B4u<GU(&$XXJ*=AcESyO-UWSgz)$?^%4Z4CdwlZ|Ie0EL;V9wMQ3Z}3cD&5Qml!M*+|4`H{>h8|3AQJ1G(zyu3ZsCXt8hBG7!>p~CD>sb;IgKcb>Y0yj7T{qJncj|1tt*2oZ*g96F6p@jC|6`kV)?2wud1|?h4;G8jGR`l6q>@J3DFqCXOtsG<kVLYAIN{nBOb3OfFEk_xZ$e2l>B|gUsb2}KGkMax&AQlC-BSYwa9yTkJ!wNJy*U6{x;@b^%MBeWXldM^+)TqgOH8nCpFo4wRieHNf_&9cIr2IP6yM5HwR;`ZsNCfS1d@T*ZYjWsXvyT>fi&MxiQ--k5R&ftypycL{YbOHV9Xi<m7bBj)7;FGX_Fed(a}mO-&$%zE6Y*NEBc%vuE>Ta6D~Akv{7odM6zl<Ij}h!kFQ<3+TPWHyS)OTgPVFO!`lzqm*v<leAvcytyju5Pvif^of2+3tBpywsSSWN9dbF@wAj+JEdL^G+as+rI$P!1ERU;KWu$ctzV3Npv@GXKfr3e=XXf)@54<?ohYA`v9~-sak$w0?>q!<n4`xa-f?oLp8J>lgz@RPO_{N(jdh8Y*FU1<6$5$^w(21xcdI4ALBU-^WjC>=&(Ka(Pd6*s@YHsINqpu@Qmc}x?!A1ZNW6+$TD}aJ(5s-&R+335+K0DQd+D4+eUT0&QJB^|#wxtgl-!IKj>s#j*ENx%hWT7(JF_z!bHe{e{zZwfD=o5^)d~uDlORRo;+&+=)_m0$2rRNTOf4V=8LcbdIzORXnfvBIwAtT)$EafDp=408~6NF{}qj7ycj=Z#b?TvBe9Da?T<EYL?frK6mSryHMXo$BvQSD@vUKHVdq6+)NA5>yE8;|whAYgo4PzHKprBaj4<=CEl!dD7ZKZl@hzL`yWevIv@JyGaC<*Cgec^-sd3RH(RCm50R+Dk`G;LIv^g#QS_>L{qQVIdh_hX21I0{x%`06{nil19&<YdSfWA%kknwQPy2bV!}Z3frB+KC>^_GY*vh+&22>g34LFQp;vK(J}#ALYXGyPO7zL8oi2c{CFQ`TU8L2gG)FRoOm>v;&)sBF~?gI+0RJpFxGQ`Bl)J+Y3V=0$N-12d$XSzYy$G+lWaB0jkq~>p|B!-5hnXBnG@C6yLp=?l0JgdK(b+^cOX(GR&pj_(=<$UhQy~$=P-2isZc;K_}3;^o7hv<(Yr%9b&e;IHGo!}o%3Y8u~;4ZDGMO6^#neinjj(R;X`|{(bo>j^MYr=xf~G$ba(9CFg`o=<T#&<9W(odaBJ+d&j^9+)9wy-DpP0#0xWXYQmC24K<RCj{*H-F9Y)X*xZr5s3F3$z?TQs3Y2L9<4e|1YOx_k>C=`IRA<fubH-@@Z{*AAylSx5AmA$Pes44Z%7?(RuqG1nIF`gZ3*|DDOlzDeUVz69#jKUC|Zh|nIi=45V(^)dAo+)`q_Oud+WDWz=T0N7PTSkdaX9IsDhVz;}6S08;#X?RO<&r2)wM{Fp&U!GwvWf?+!y2rI9K_z$^qP=_nLB6{80lsM8mukKwXvKw$>{zspJit{$hwB0eSYqmfo(nm4NT4%I8C9n0GG`_o;UUq%oWWz6Q6p!^>Lr3oD^6KzddDbzp<{*g{;&rbym+~WoVEBH0V&feXdPaF)4L0guczmzQG;<Nkqa!Uc08%{-gkkYy#&(YO=&_O_+?UtY()8P|?pEca#u7;}2~;5e3T@6x_0;mBd^|lDH4>FkO>l_{$VyUr-w8;_r0X4@&O|uMc3F>dtxw$Vj#!8ksg|(7FX^jzrvx)nJ?HHgGf7h7R_-37z&E^1yj=0c@UWg9ant1TC!oJaCy&0A6O>2*4sY5l9m~k3r=WpiucXj!Qo>aj31lJd!M{083WDMl*;*jeiEpP1)cdmF(glm1%<p<52_6O-T!|NOXY}SsdsmQsKZ2Vhr4tkSG*p2NpN>lk2#_2mkM^YuZ*;b(giU9a+Lt)~y+!yN2kWPWak?LP|16r}i>(E4-DR-|MKAsM7)=R;PpN9f_QjbiO@-#%=`=nZNUR^2^s7Z{nN%z+(w#4=7_hf1p7bst2_HQUywHwMebVoo^UzP?B(<jz#3bh-#kNxyY=2&C14>shqkvEMZ;xyU~J=nyjBcJh8yo1?v2Cg>_ndf8PL>KW(w0*(K`YJf;MmdC1}fs28d8BOF|!w(#%PMlIW7$(`s};BqDE{LBYPm~Woz49E%3Zr&y}ti6GMA9obI{Hc)z%`Q;q$4bt|na4~PAU(5AXHcxsChZe-Py<GGCgp%3GwXC<#rP0v0Ibt1B|7YU?HtR(k}FZ?yY?JcTf^l#_7WQm2q>Rj=QeNFSnFV{z{2Hn%P>{d?w;dt%aFeL0(Cn5Vw=FQ-OZK@QnpcE1WJ~u(^(nY#6f6jv&cF(vuBWzU8mhjPTftNpNvB`3xt+ervo@g{rqv91;j2OfHWR)$v_`jYjP)e<{6%*TW7~HoEf;n&=kow6L5=19Qd870Hk&M@Xw6y3BS!an{{T!%!J<}h$U8~xRd8i;bWi3CJDT_vYRQ)K6}&}o1J86^c2-)9`F_r5`@l{(NFV;Msb&@tmoG0JhO{D>VV+jPy<HBpLhb=A$>!K;^qkfLgxq04a5uPfMsV{c>pR?YCHNo<EJUsv1=ZNRiuuGuGkef9C=h*0*4n_0EdouOMpPW8$#|pI1j`sQim0DtG?B8fiVvq3PI_`>UhrFYOdGUT>!I#=R#nzNF9%++gq*rde_-D<FvXEnpUdbg8ywgVd+QQg`l!Rbvy=dxqE1wiWkDtN&)d(_0EPHmN@e)fkP$gc-G#kw_QNg(firw6btn8`saLkgD<Gg!iS8O`FUP2nLuh^IFq*ppgi(0y1N_u<#bhLh;3THKEOh?Y}Z3SXtlis@-m*A<YhA6DK<s5Ol;x_o79Zjx@M$#9VnS6YEyC@oe@xAwyim(`z1IqtK2&GT0k|C{yw&3R(3+3hoUkIb){mdD?n&cce7*}E*8E5jxKzaUeG1Qz%{lxUyA(D^8Ju(Xz@&B@yLo=+JdO*yt$Dr^2x{pbeF7i?+vb4w{sM;oH-N&37AGU(4PeSy18`cy*~17v&+=EXNa2{G&hkvB$X+3GO()1v|54@1c((G!Qp?BX9d20wel<%)pTCyl+1Fsk|cmwN)n&*o2})PBm+jKByEw7v|$0sdB)^>WS6OP?-}=iyOtFJN3JJI1c~adfpR(B<VT8c1g<<%qM9y`*Kwq{(c7_mWIFFCG7Bh1wxsg93xwh2lW$J0P@Vg6FwQ_Nd%7E*K?Xgt9ETiJZbNoQL<Y4Vv_De;;f_VQzWYe^bzb2y{#VN%C}ehU=6|Gi*kop*>rrNDyNg&oEOJoFz&J}-P~2WjmSO2CROhZvC=rRdHG{(K`DEDMt|Bn}d_*>ENXku0BaxnC^~vD}l-pFYN{ER;QrXzRar#`j?SB&<iNtnpL&)i+l^Zi7-=6FRj$BrwoTcjA-HUZ;qHXF8%X@$2g%IDuFBU?&XP6ppQ7OxVM(|l=*DTt&(;=99chncT_gT|5+?>N%9$u~xG4qyMUN^UD_QbZm)NDUBeGKSK!ngu%G<d^mu;JB~hhr3w;<BCJBwEP*99+=^An#_gX)eFHJivS@q5BiWO#`Ca)h-XyRjy7hd180Wfa>(m6BCQW%a;&>!#vxS2RYU36rt$|E-pjne)btFFDSO4c6N3?H@3Jw&kn*h0NL8H^SOD<^7#`-X?=TmrzJ}aqqr(gLhy7Y8iLiztv)bQ$wYupp&`OIse*idUUT*341t`>4(}BCIb}7~(ey{So6~8slM%*jAh!>nKSnoJ&!-)Rml$fjdU%WXFrNi!18C8JPve5l+j%;Q!jE@5=iu-~=a?=qk#EY|muwB~SbmVti=2LQbOGr*$j|J7EN8lqPNM`g2lPFeSPrDss>gnbsSoiFe9L<S@TD<H{VBe><i%AVR3(@-_yN-Q)^ZKN>zzA1lQrnGm7Qo(?$aG~?Rc#G8*bSyFUP*1$5yvBp9X?Cll?F7<*D9EOf{en;;7XOPlp*02LDw-WU_{!)Xd=qIgK%5hkp``N72lO>Gta|N|WkT_K`fuyc_L^)^VDVO-FKxU{mXm0=hBPJc6dF<_~lx+@i>7q*iCy&-Qsua}lz9PK5gdhL%#EE3#_t+|c&MdWHvgj%xM+p<VAAJW<Qn%N^X=_1^g8fM`{-Pt@#MuY#%024v84P!BU8`e|BCLEyu1rX)PSUq#e9&*c7@)pPx*uvQmja+c2@En;~hk6xZ%&7wBz$;86gy>pRvE@k2;qVf0fA%kjp7a>eUcne*}U~!pE$#G1<sY{UME@K&Zr@z?UuerbGS#Yj7O^PAb^4e}+GHTZu{Vnn%0}P9t$e@VJgRB6!@*azSeQ(#X_}9z$jd9f6YwYgVgs{+G%xLCQ-7{5i#SiQjuN2BH0~o(K{#JuncX9&^u2fu%HCX~jm>jh!#I7`cyb_Ekd3?T9oi^3UG$&Iq_h!L(@D?AZKbfNWSiMcKL+09pzQDK2VOWuhd)F3Ghy&V&e{}|?;n{71L)L(F=mt<}fJ6jE5xyc~Pu$%xsl@S*(6QLRVWfO+u5(}F2@=-ul^OWs)LT?k&8;i$5Pb!MO!@FtpH`!@t8?o1845z#@+-xugp8M|&b31L{T!Fekt(crW#DX|t8MM#wsAfs{Cp-o$eOc@Qc0hG!pE+yG#TpIL;Nu2xGLF!lA?^NV3iz*jsw((PyxG(-`AMYD$L5#v?-UHpB$VLr`fDj%E6$8_^Pr&E#3oIyH(#wR#T2lY124V_0k#h4qAH6r#mLu2%Tz==3}mEWJpA1v@>WG^?C_Fufa&DpWUX8t!Cjdb9J5>@Kt1BE+Qe0CFhHbKA}OMuq}r`eD7$Kl9>&yppn;+gmZz>NEqfo=I9uf(y;)$lcHfEMFo_ah1OBTq-{uR${-ZPEt6g&l2?OFRFRG45~%*QH|Fw`EA<J9RZ!=(t3P}gZ_&MwXE$#XU69SSoVk%xAc;j;-Z=EW%ZX;;BK#@{7wY_9V~lw&rjZR)VMBn|xv8P)f}DEugwHm@^ngU86pJm><zEnCA9oeV4Nymf2vob^H*x#9pkgg!`(SV@=0ayR@s3nexSwWX-cV@>_*EwMda>_axfBPnOkHKeHadga=Z1SWPEduC$cRN~sW9&Fq$q$>AYN*ub}_YMCy!b!CD@@zLvTG5e3<#Ai=u5TN`*REAqyIcmWBfNP=PZ6wIv{#Ax0lt^8m*hdxlb@P2%VZ{s_7ZR2HC;MfuwKkN`W1Q+9r)jl5*k{i@rk;<;Zihkti<IvmiAN>m-HV#J7{g2`+QHP|1>Pv+73qs?~raTo0Le4#lnw7I#}+1%)Cx(nU$Lha6@^>$~o{pgXa6t+r~+j#t_+g;y;a#RY0+Ab{FoQl-g5&LuegURh~Etj7G9hq3m;B1<3<Y)owt#=-;Ki+)QdAz}y#UwF3LHZ^N62E&O<XInx-3Ma#f!OMp#-@52rFfk%ll+(njDIql*r~(V|Gj>PLX^~##Hx4HPjxBLR``*!h9ZcDImTYc=_n{KWV{j&Q1vBEZ;%n<`%^+8f96drEZx5a-oz%GRuo$K{kb#i4zuo5mU+$Ywk3N++q2bM%Qz3_R)M));La*=SF>;ovDvtf1IWy}Lu~aNbLMsqHu?^8?phYO8G;)U6>jZ~pP}9S8Dba`UFNyMc2{PIbV!uC%N5RbE8*NAN7@9{Z;@2g1VjrZ1pc|hAS6)NLf&uZYM|6vRIAl?;t^E~akUF^EvVTd`Rwi&uj=kwyR>h`HCyd=Y5z)aw%ZH)Xw){Uhqp8wG>#9E=YSt*h#Hh;Aq#KYymVVH-R7m+`O-uVqNN7A&0)9muzBgWUb@Xox7+!K(~PC|KSchA;?%qbrR9Ln+q`sJFWu&)^T59*p-MO&;(Vdvb6$L&0q4^9;SR~s2UJaF2^q}u)L{gQ;0L5dXyq`a)!Z=m%)}*aLZGRJ9IVg@)iQE%@#664_2KF9%l(UAom^Z{((%h@&yL>k-$vwsXfmCpK92(IA5hTgzCZE9R4hEO-rQkauR1>5ntI~nMO`^c*M$Q%J$rHN84J=Nmg|mrs}1!S^R35BsfOSB8Im$RFkSj<piRQ}+|9Lu&QZ0?xKM?XECxVlIDJjiif4XuHKOaLRh3*|Obp5^#wwZ$f|#Y1{~H>H;ylExM-EN7ddkhosApBgjZ1MjQl)W1O;a}G0Ut=b`6)0UC{D69aqhz1ajX?Wk_txwaWs%Yv989snX+AG<;-wj0w`RwP~4o*p-i^bi038`dF6hTROM+AsKoiIVno`saHYB7n&J^cmFLn>Vap}Lhhjh<2smn+DaOgF^M&HP2OOv|LDhvyow4aWG2?6a>EvrnU&PlpV+XrpMYoq=%{7eV^q27z);9bBt>Tm5)+}s0{n-=a%D*uyDBr%?BL2qGOYrv<sw!1+KnUCn%ycuZY5Z*Bxx!6J-s=ZU&IVIf$vI)MR9jLz0mcQa4-wWw-o*!cPL3HnR?P;~tT~y=9Cl!N!J>QuAbpW3ae-1Pn9!*?7%z$go$<s0cE);;;AA~aUno-d$OSPQEUctEC)z5=*T9ml(vnr}^5j}*Rj}L*ZC2x6gk~L)XfNJ4Be~dnz?)_XtbpKXn*6neY={u9QL;eMykHb!R?1J3sDfe-IrImzy%t=oJp;HJ?wQ?saY;x?x2hUCp`arGI{10W?5t~%WfLzNraF^mqP0rUP_)-{F4qfO%K|1$3SuKi@_}mgLn(H74v9{{?wk%LD?Z2~@ED8^oTM|l^v}pR9a5Z}j_HdyJ=qH{GoHd4hGVBqN5SW|RL<&Yew<E$EY0X0>{e4Vsx3s^q9(Y?sy5CU(bp47$bdswGV}kmS*kxDqh^N{sKb(Tf#&P>a^Am{9mGYLD}Kb`0)|z3uJhHx(%jfx<Ak(TZXWe$`ArZPKXST!A(>F~Cqa$~6|ZkIF=eteCySaqRK%i}ex$Rga(Bvj6iWba!iSSpF};{od5aWOU16{4dO9fRP^jh#yA->3&u3nWYiKY_UI67N77~TasI%}p_;-p>&7E}Ax*V}J_%~x`D5RA;{LZ@QjxJ(64dWN#?L;-3I*68bm~eciu1l%8{U=iWtGuNSOj&vkTUU0_jZsJdfl%L)B_D~`lT2((v)l1T+wQ;`OvE81KYa}E%mO%g<t0v1pGba(T!D<O(62$a@94C(rn?)tqELl*Zbyb|q8$f~k)n7kI1UtWDO4C>3DqWSjG8CZyR!h#b?&ZJBK3%;s_LAdvGIU$O{E*nHs%v?bDnsqL7H?VXd`6V8t{Teg6}yAzDE+I@TrqP;W+yq8~Z)!iwM!to-6dALNlw#waN&<LEGuLVP>EA6PP9*ckyp?bHb1_Py4`iYOT0psnHdH_$U+|lBtn$DVLVUtZ}-1uR3SZifJihdQ45X%xonSlgUfoM&!9AYV1-NkgR|=21TE5Z&AT7ST%Da<aKI!Z@cs++7lJIm?tm>v1J4Ry>q$n0Ori^;jMJNym{H(<W9S+cB|clieA@&TL!E$mvI`38ENf`hf*Epd0HSj|5=pken-56{6x5|AJ1VyTDsL#wwxRto(7^07b@r%*`g{rS4`S6Ak4s&1;N<-(+FpJs<%%y!VNLy5S0*WXut)~5ak~=^8sP76p}c)amyduS23G!3c^w%$PjnfJxwG%ag})?3ptJ2@JaU09XWYoqzT!)Cx-W!m`zsnF`;_mBN^GAlG^$cQ>q4()Mk@m<YPb%p=T-$(&LrZvJ{S?rq?%`su{-FM1;f){6nVC(99>z=zg{jsrMWQ-PW&!j<vJg#%P$^6`eK<_eJv_a}4>4uQ^H;q3fNT1`mlX!Jdk9Q-K5p7wQ1QklNgh*KuEll%P8+?xV0X@ANe~(<ZDfA@BA8Ni(>UigXI*hLUQ|n>E^+P<vue2t$-{Z-KxyDf+XRTq${<?dcHSrdh5!v|efMWqV{e^0OGnq`~`}XKmVL6@?z=3nBfXNtpW-0M?lJfqPMUIpvch@^>j#uPQtW93GY~0utpqNX1=F%|_$rrl9CVIR!<b0tyQHatewcg%lL|oPw&bPC*MO-jK-(Zt8-ekk;k>r;`gJAm`+B4N)%LK>5yb(j(#CU4X`xZ1dH;u4}6zLoE|^T`+9(50!So-})76Q;|=qGy=ty5pE0WcHo^5bN96ZSFn~G?n&lxf`p~66x=DNC{5MLn;i=Bnr_nAM^rzdl3%8lho*M;-kSIdibH|Yu&hQ;axK&1?e#`#^0xYJ?|iw{4^55FX&~>TeH3XPE@QybLEQF2&X)RsR)eOy3WZ#`)$K@T=UTR@$}dorrSdI+nRDvHsNNE^0l7f`mLW1RQ)z2}a<O(Mu&k=2>4uCQhQ3%eqd^vsMnTfd@281rZYDl)*D?gKR?$ee>RJ*wFO#kEU!w<4IvWHLc27lv<S}#Jj=gYO`!1f@K=F1=iLd=+v~4Gd2dYf8+jaskm8ZqFBh4&pbbs5OEMD^x{x93=8&A(~DQ`Q{)RPq-;g)8%$xdT0Ovdy?TEePtPaDsU*=OwVO%48@&|A^$HLxi@Gx*W&VZJ)r-+Og<aj<u~M~}(TJ8~lN?cV;cPw)*nRe0~si?8-x9A3OWJlzvjGyu(sXl=d*KE9T#ZQPm>q3PAV8H&Z;j|RTH`DL{CYxsEf)vLYZZ>=U=M}4n{TeS16&dc`J8{})!bV!SnSFgg$8Ai*6X{;J*sx*D*%{aQukYtF@Wc73O_m<&y5to*;!;UDFZgUt%lfy8L13#&XBwzeADM(KnCN+~bSahDd=5t2L<f<*&c~+SP+ZB>YJO{p3wzU+z1qH2@#f?PuLo8SFH4Rt%>{p_PRhl%qqfeiQ$`x^KDVw6v7KGYuf?kCJySjF<c3EeY29!gsC#|lXHUG)^T1{QZpb+{9U0ttLW0nOIt4w*+V*JF2hJIM#wQoiNEYDS5U-v<G0HHz(3-O@RDX4S!q2X*0N=j5gc<C2jlY1Es{M(};mBKZpQgNKb$aWgU9s?`WWpP~FfCVncK{8sNJ@M^HY(jWxFsSU6;s63G7=XSPH{=^H4sld(_@{M0I-13Oq>ji1{zjnk*EHp9@Z|lPPsW>QJI8olv->2{wcSz~pM644@#1_JbMVTaClX%GWQ<Q`ac!i3s5o9`$ifID+PfdwgCIP-=8i%y`MdhtAI`kS-TA}czN@WS6CP}h)HW*D{yeMjXKSFiBq=Y4Qj^g08<v<R7_p6!j9?xsKC3n#eo?DD(f6Hr4pmZf@vQma;TM1YXFt5F*8Xtz+w<T4_M9f?Z-4t|pH;FQs9N*;2n?`FCAT}2_EC}G<G_PTRB^}j*uOlyomMM<jsi&%1|-y<Rcgjd8B{~>KG`6CG8@yg3u2fhJ+&<gP6Zh9Ll00YYGQJo1$=c8Q1}<sWf)p$3B`hd2ED7)c`w8!NG-d5tkH~va9u|c1vmk6^C_XV{gv1A$6(?4eQnh<=R9V@G^#yu)&D94CYr$?EAW8{qWVMPUv5`U{7Y1clS;ksO|~nqD4bBGJ`1-i`{?#psYm^EyK=;j(kt(3X9$^Q9-)wZ-~)Vex_A0=|6=d-^!VkouTE)o=X|f)h%cE0)Q*!B15oI?PF1#e5cOx+tmf}$emp<%$7F@=jmOo>89fFKE87{3&xoFZ#-IEtU8LPPEEV~oHUzvj`GMPF3iDAR$QUD6gN#2j$d&W_z8PQ1P?-k7e(9%s059l)<xxe*HFG~%tcp20@d^4vNO7-1iphnwx9M-4;}DAIJNtrkel<=7O$CWni!uUh{ioF(36N`4)>oWnN{my5Cbh+Q4@%@?5d1e0OqW4~n<I&zHk(aY2vz;cTS}!lg;_;F4!rmZOz~G}78><WqsvQJvrk80%{gkLpI4kF-vsHXTKOu3W>ir+tNP|Vpb{1Ij;gTgej1M-epgdK)%KwS^0B`NGL|qPe``T5sK}GmFmrkndnG!1@pR50MwNHc+!T}Y)ysp!<BOBGhx;cgD8vsaX2C$KsNFS`YysGG-4=?t+ii^1kI%jO{Fzsr?NFS``S>2~DY=?|N!2Sd&XWRbN8pgqI}-Z(Mk#dKUpWx<9pLRq9V^492q23P=m9Py1|Hg<aA16Yi3B$~6rPcZh7*Y$6PO&TT=Wo$slB;eUwBlK;=bgAb!2_PcK}3RFjPlbUpSibzStp6R_zK!H!1Fk9_&PdZm2GFw87YLa_p30OqJ&d!3|u#DWC`>o1H=K6hJ->ChQqj&qFqLKyA>S^*ljB3HU9q$@o5LwY9S!#CY+b7>C+iwDGjH(ari`BRW>qa~Sg8P7(z^AV4^}n`(5o6bjHYB$hqlC3UPom7<YuTndjG4ox(*6e7@IB%-gS1DJ)$n&igTs!g!Xasfhhnb=-r&jCihFWP?WYS59P%0b)v`D!{mQX-JPaU9un_=mrhI9?D0n9yUQ6zy+1h~x;%X2oxpsHIrkYL(AJz8}cG!Rij072?xF<Yf|UJwHX;#Yj&jj8zcJfbdG1Z7D|VI)*VLu|T>H^;f~Cg^Vv|n~bu*w9q~0)$y&+6_94Z<x7NL31yFX{Z&wEG3awraU)MxyPqe#`f3=-&%R7HZscU6LdWYagHC$qs#&S##sXTxWb}vZ0IM&BNWW&GG&m)V^E6cQUKrW?ARQ-RvH~t!D0fQMF&o=)bh8|)_Yi9mS0>LEAyfB?Y_{lbE`{msh#vP^0+aQWM~>;8Z203}T5FDAk`n=JHO&0+k5w_hrdscZ85YA;(UM-}z*&Hl-xJMGKBXbHH_G)mnCT1Wo<P#)yCdd|Yi~K0gITD9r(G3RJ@CT>pR-tuD7$W|Y3;2{Yj2h6b%>G{TCk)K@J{PKL0X7aU94J7job$iDMcBbE?8s*p7)sO*tNX!Qi|=qGhOPf*-S6MLl-*Vg8{#R`U^RbBXQsBlqjWE)b5n(nMzOoMgduf*tim!(-pSLCV-^lE2_E(k$s(XMOMU#=En^p>1(LH2%Wl&s)mhXnoCQ+R7D^pCs=n8miw|GVOYq2;$G)_aNu*V@23k{P~s_5KQ>Ec;Xc-6{2t`eh>CQNjZ##K$xj2^++G5ib-8q98Hk%#%LqY<@P2A(bYtkG1vumlNC!`Jl#nRriGBJ0?IN~NxQuI&_GqoQmXQ&Nl#%n)@(8v2loF}p`_^)TkfROmmclA-7%IEaHkdL@5t%rI>cCIEV9ex^$}*kv{eg{x9@5C;`Gu{VVhkP!d$``E&}?eOfz6IvzsM+eLXg-ibZ{&%>0M7&*i6xO7<}4>j!=D1qH!=_;*`p<(P@R|&w8}w*duiBrNZ!+Y!WygtWYD<Y&np0iuaD5<BjezWKMT^C1xdOZ*G)rLA>^E*$KcP`y637m_a^Zp}jPbW4E#?dmvwz{u1hQ4L9Ez6NzJwSgsqL1=~l2q<D{5;mJKxVT)J(7OsQ2<4na2FPU(%%XYji=B9@&jMpl1JzB6aeZrs7eu<AZuzd;0F^@PZ<3S5GP|IyB3RJjRU37FKuoO-vdX|DOyUkWPqYG?{CY8XLe+VOwa&t+P3+I-=>3S$5x97G9Cm%R93&1czgr87c^N-^sxZY&kHIwa4r)UDvxi22~`s_1?N1AJNJ_#xPtB>X*h-dlxDMkROK07+X*T=tob+mVYw}|xLO>yRr4=Ul}hE7ps`Rb8+70V;_mHR1w8p^0nPq@>O@gVA7(W~qH3m%KWfQTn+$Mj%O-cwEVf?SG31n-F#&b+ZK!Tk^LF&`N}L9c=(NI=KIK)&cR^}_*(4hdkJu9Neufe#i<><?t#SJMG>PcIPy31sfE|N9wO)X0mf4?O)kNMOjfrSEsHMX@M>o*MG47ku;sP|33NlM`;tMZp*98wye{z7nLPmsRlf9^oD3B}s4@%IKXx7;ZLrvf#sf2>Pshz~1tj+N;4}hhLyfq$eGX)VVX2LMhR?5GYJiq12wPxxKhU32W5T9{t1vg3MhA6$kz09GuTtuKAJ|)a=-=7)jCzf^Y{k9xgQVfKG#uyEr7<{4QuSNcf#lSzVO6;QkRwjjq$X^F%~pf&Yu5Vj_Q=RZWb>L>Yn{?twta@LChmE&%Y(&PC5=i61ZM78cQAyV41y<SI;g4*fvZssL^=uwEbEg5}6w4p4gz2VQa!#g|?PvQEB1J$1W}tLE^09HW9xs{CJ_TpS!e-}~wnmO9>heIoiS9Q;ni+f@`=n&<H40~FC{MhCVqNl8ZsK`Vc-Kfo#jGNB?w3iL9-Cm1U*>p&d_&JM=e1oN*+w|!k&>=vl~ngpQM6m%V#`tgwvK|+*ZOYjQ_PQ2*Jsvrt(Mt(>z7_5zWvxUO@%~C<|8h_IXgMCJE-yg6j6c3eYNy8y`n+;-r7}Ipunu3_X9th3$&C<Qw0LG~@7X+GD0HCtC#0&TA+d8Y<Va}Ie7T>{AfO#O#(B-}Fv+p>tI7*WJS^Bn5LJ`5WnoSHqi7rhF=C=&WuqsA;JQ@ypK;JupLlwywgsK}^RSoHP0%Mhj9t8kwjXg(Na+Rs}iG2Iwg&!Swsi#YCOn#1p+4pe#^sFFxi9!R3jVqBxqTVc-@6m7=$)hMqkNs&Br#hJaIPk;tHSMlz@6`?hoC{}dR0R2-&DOd0@ZFJmGq07s_7{hOkkU^x4pK7(uq1jFqQDC+Wf-K%GkWO`ct=m<#4^)SseBExwUbF@()uv1o5^A-7KBzwO7(87)CtVM(a{VDi#7pRD%wgwd8D23yseE4$H+_ei0x0+lV{M-Pc(5q12u{is7z$R!ks0lTOgTpV{*c06>uL1UbUPsx%aY|5`68w!*#dHGZc^FJ1#9AXGT=X7$0AfaJ=LcB>P+vBo=CNVB<hcQK3b;5zUhdj<dM=!jxH5N+y)1E-E<Mo5s~Ee{TAU4+07vOqV4rM{i7P`k~PVEPe(+&aGHJUuZeo3_kMMFa7k{{4Ll5)u{J<ovZ@u(ki<8;mtw{S4E!Lm1aeYaL+GHL+#?|8wA7sIFPt(%<K_RolvgRga&US6STA7{M>O-0P-F0nC1IOzN8<wqmEnp@@BQ_f$TO8Y&xI%(a`K6jb|kyZL?zd+?r67`@a?fq?}$^hTUd@Cn9zc9eG#?@A4${rpbtIP-2@6cjlgd8H8wWy?{j@q=+%;KGkdM0lEyB1K*$SkE75RQ)#MSi+-0I)P6LX1nH6}Id^0?Bz|>r^af94VF3z;^Qu`GX>JuTT9oyGCoB2Ly_XGOhFh*xT9AAfpP9~qN=Csjt*ZJwTZvs+cPEQ*HzNZI>G5oqrsPF#JSO5EK<g1aXg@-b1*<(DxLoLyvfJ)XtHCp>Xm7FHzxRv!UeI%^YkmyvnqVoDQQYk^S;lUG)n$`A^eWSWE2cSWOrvR4RxKRKWFGeSK{tz|aq>KlCbZ8{Rm%}wGCk>o(OKos>WW(Zkw2J?{Vzd_+6%q${LU{S5N?;a2xODrMW8~SxHo|`lK)%;`UtyL8%=f;_dU{aV)l*S`#SJ%I_wz_!&v>@O#ofHX@aHULBA8wap}_I??C<j9bF)%UmxS`Q55w(YR0ke4dy341qxKpwbIiUoI<C;gyO+UL4sMR^NWp+6BvotiJYUDDfWV1)0UD}%7%|)h_;i7z<O2%$;ZiME0$sv<s{_Gr&1*<xWAwg7k?V%b0p`Qsl;4ysTSejG(yg)PQCd!%7VI!fKhr&wJ>_|TwBZwkSmC}i&dzhXA#8ube*gU%Bg)T2Q<?rBu8<zg6$AP%k&OX_BQU|#&NCWs+Jm~ocbuoGPn#qT8F2xAwQ<Errp2~Q>Bp??<$5uD_`ssw`8YrlWv~zd$Q7Uk>MWVChetRZl}}2`?Jr3TYpgP6qKBol*|ySJvYLt@47j_()JsH-B{27wIxRzlFjw3bk|YZ+Nk4oIt%LP+jjzsQH5%pi@S+`sMMUJdN2oy2YoTPuL97uvTIW!M8~ZWjf;X<h-L`k&MWibsR^n#t(S1-D*%}n0GZtBKsJhj&^Xn^K-oZo5bXEge5*hKd3v{XXrWomyA^jo43t{H9l9{2#j2jz0e3Kr6WHO#qqaJL^$iPvY*~Y?*Q^JQ<%9?F{AL@5q@Ml$7Jkpw7Jz`Ut-fh{BHuyko%UO9S*WjC9^XL_U$pf7S$ypuZ)<UB%`ilr&IW&WokFzp>b1gGKV!b(udNeRei*S2i{=#_Oznf=4PrBVofzUqD~9r2Fo3b=gyYYXvkj;0KD+ifxwyGZ5e*NpJbbMhL)jON!0XFg!Wk{&>qkheh}#=xChgZhDQ-F<Zsb?h8W@@qudCIrWjKtqr>iwQ*@{uJKI_Yku$2SaQC0U-L0}w?DX7e|`O87IBIa8I%T){`2vhWB3V%2I(B$M*kfcp-0JTvCK(Br4(x{;s)EJ#K<M(KmT6tMLTboGyR94BJqcx+mSuKkFNp$Ty8}+Wv);q1TRZ~+B)Y3nvV;lr`F||&G<W7Ep=4{+^HM9_y2CGd9U1zfhXJql7SQ_2}k~zAlIw>G&=Tyt|kY#V3*IB3K+T-)4)A9Ue*pFaBT?%Hc3TnRPT2meR5k^qKe>vR84PT6KM7#HUBHhwb^vZ_DVq`eAmz>C;bBq83H@FleV@)#6A#t9zW1TSm@UCu_s9WtaqkH?e>1x=8Fymz6(cGy0v@yz|i7->hx2A6J3|$wM3C3+Rk@Xg)(pN7n0}K|Q7u+j;UTT`Dv8m<;5~ZVPEG_2FVa>(@nON_%^+H{OmkG0wEIHk;VufVkLcI@_NFB5uObR9mMJ_;Z01jF){}-%U`SGtR@&yX=`OK-Wcu)GrzswghRLq)!xh*0)uLjIegIB`H?{R}-`44}`u*x!;ZJR1hCW=(aD7ra~V413B5(8|M6qBS-yg*I^o2{maW-S^8+5;Gc!eJrEv-Vm+RU9I$s)nkT$tPky*;Uv6GUvLyL>l-h%-5IU_v9jh))w8%H^i`Mo9<Y)X(n=nJqVL`p9gOnoTT$HKc>ixQ6+t(32q>fOS22jr)u4nU&P|=0I6H5(hp@$(E<xvSuF&vs{x;KC|RHBca!8*H1*?j{x!vuSlHz(9{5c*h26lal|}<?>_!h(aWm$U(KG<%L_|SWFwCI$rp_+qmmdG3LjVBuEH<|N7nOXdjFEp!L1b@a6dJo3V)wwmRePN~MrcT4NII&B6CV^?EGpg*r!RQuX+(;?v<tUo;dZ`o&o11Ng*$d(?Y(TRwYxiPv%Ilc9H>rhVPi$%4rp7og^d-3*Xz&(yRk(v*Rz+aaZGqPp0)V0=Y8?p>Ti<=)wACYn&%H|@U>q2b1krjZ&E-4dZM5@$sT*RdM)!i=kAWm{O)<JI2JE4GMCL@`#eWi5WgA|*XNQi-O0UL$#fgjJGs?Xv(xTuf<YJ4>syc78~Fb7CH-hU>fnza#u4poY-C}4WgMOv2Ac(Yu;cKzlFzY=y{(H}Y`3gQ?;P(ghXbw*%bheBS9DO&<FHMVOFrNSA|Rh3K1Dj8!~7hmQnY=?A<>Bu4Uoc?+oHSBSwi1GH;o5w3?`SFc*I{W)l)O-lFKF*7EPW_(O=?%hhVB$k-M;L1h!vse4)=lSBel*LqKBQ=UFr%pvx}%fq4`h6gS-YKJn+HG@T~fYiqsPeByikXgKu!CMfA^*8u_^`f&(D<A1J4i_-g{#br0UgB*E5I-J!NEH)Mq+r>$R+i6jrF;U?ihx?<1WG_>6u#t$<|7hUTvhD~Qo+PK-kC0K*@%x2;i%zKlUxc{_(HA9}!nQHd#Bs5LtNABlghC^o=8P$Cc*})vqblwc-KxPh5-VdN7FE7nFkvxi>112*dg@NWvG>YWk_I&QG5|Kkbl}6%E}uk4x;h548)tex3Zht*murdPMwmyWIU))ydW9!Nbms?d7TLuqTshT?j_NW9ITE|JqU?>d#Wp45_C7K2UZ`A#tC|b}sUnF%Z*m#13y%cLY|@egL-On5er>1G*JKl}B+aCS!);}LEOp;GA>UI?_{JS72?ZN@PZn?VY5N%RL@&HNiiz<1YIDFSwUQ8~cQuM7FRgHyn9j4{^1_?Bn{FJO{mICAVZmUCo@;*~!LKIzzsQoeU2>Q<QY;iESVyLS4WnjeX5*CFRI--@qoS_QE*u~C+L5oOV_zUA-s$4R-agdk8g~G$XVYrc`R$AA+DUGXn~W_-UffYoA?#&I#}x*{(3CkeLgM>VZL;WhBx;t%nK|WH*EI4>FA8M)Xl4b=?t!-RID8lCMv4#$_!F9{byA%3Tm%E&JM^LBz?;FqZn1bQVSxaV^=%R2Zr!K3)+s{nnrDda8!KNFjgwS3-PO4GFdlQVy86yueodNdt{3@-zvQIL80ubK01BvtFUq^Kt#@ZZ$Mtr*Syew7b(c`*yRxf=!(d`6SeH!6vtY3?P%f{cEFn1Pyd(({X|_qB5tH+~?RS{D#f!y=7c(6KNxFHxU>v0LFK2^QH5F3p@`{S#5Xka=gANbQ`>2u2DQ_+Xt<a~-+<wk>ontUeVL7<N9cOXdV`ZU_+NVLQrFHsMH2M-{cR41bO_Kc100vd1Ea6o5Y?jO|s!CusKQ76U3whEuRz$Ra1Cbg#tw5d0EsfmkZw5v3KEz=N0>I%-ws5=NT$@Dv^mzU(pf|`}2c-ydvGbYo@3UObNVm3J^K`o8z4lC9%88?z+bPqJ&b5PGd7v93e7qM-m#?&SGZ&3nogN@Xs+u2gaVNBcW>K%swlamsmECQ%YzOg=;IFyaWczg4sDbfE@j53y;=-Px@BzcDiY6d?m|c8+$i(gIhYSo$hI8~|IBRBX48xLwIy?)n_M<W1#It<0rjZ_dUmO$1lU!PKJ<6rw1p%JOubH*zen8^WOYNu=QfG}<V(Ea$s1V`JB)Yn^*3;_Jy>r(0u0a&6k+;*D3|zopuL3@frfeKc*YJW~-<xW9g28RBv3Ma*B)Z(BfDYUEN1pfr4Yu)*{0;rz#y^@zM!HRZ)e~{hxo!HZF2fFPxABj<pB3OOD*P)`t|=CTc3I3D4DgPg4;3>}aa(6|dO9wIZy|gQ@$q(XUG2cXtW!H)0^29zAs=W&URkFXlu~@Th@*Y@Fq_lRbMBihaB0&Wh`_Tl>{>36gy(AQ(X#1v1ogPWOT%Rqolq%DYjy6PlAcFVDDqCPfw~IxP9x)K9OyLk>a161edB3}!7axx^ITxQfzdkgFOA`71C8L{9sIlPz<2m}*Rda+;4)BM1Fg}x3mUrtI0U8T`{vD0Xbv9)03EEz>IjBpG{+O`_&4<TTlnpbhkM~AupysYJUoZxp{ZVS1`zlL7u3h2ygC2=t?B)NuK;2x_#?`|pN0+{lC)n>j0<Z?KlcP-508J)X_1=H*RE3az~(!phi1_mu-fQJ=Y!<;aau)SHQfV5^%cxR`4C<MA2?gjJ(q{2NYrWcX{hh#xrbG+_~orDfZTx(*PE)`4&ac_u5wR;#<#}PdB!G`D4~2@lOS}K82EGp3Ww(b7H`n-;P+e8_$4S_FR4O}8h_+%%k{Wudh8+6YCI?Uj&AY!zxbB_nAh-34j|;;8%;z#(G)72wT1vW>XNpEHK{=xsH+g5-5u7D36%eokG$Dprq}_?=y2Z^Yz4h@J~~HG(8ILt_80?w<}F=vLH!)&))g3Pr!!c9#`vU>SU2Ttf~oo}O5yKmG{xtmrtpaocM_O+@IjK5e<eRyh9`s+8b?ZLb0%UzkT1xY9plY)uw4KhnV?k#m~_83ZAM72KsuOHn{-rbC3cKOof?TJJ`(U307-MpZEGE1*@lwxOx_!hqZ@zlWvszaQ5UrNy(K9Hd_f-OD)fR`NI3v&r8|1%tTzv`Ns>Kxsi1{|{GD2jfIQkXy{bpCDS*~B++5CNqow!Lf`UTVBp-hpQb8W^vu?d>jy%!51~#jK@kwj0E?c-kOr6M=JhcZuspCQ%x&)UfU`j8kieYD}r{5f10IUb>s-^)n_O+wrSeIjQWWU=E!*Z<4F<!zb(u-0a11SH@6J*ilbVn8_cty1!ORr@MZ+^iDKAx%x2EUv#{1rYeVvr(1QmAUSKsJRs)y_+8Q?3^jf)0?QL2gmUZz!%{r3B>>pw%@Fkla$!o~IYC7q>6z!Cqq2hsa;BnBUrHaeo_2QSLmKd&^rTflwpeV0b}UV4iEv4Q~#$>H%k?2FLz@SjL8UGuO)#Q$3XBv39P!Xew{AhJpWdqcE!|BpC#)8<J_c(xw)Irqa=?*u^?ET&@Z&`hTNMA5tqvtyLR-$?;`yp+KECcNxfrCh)1YCYkH0oKH)3h!!}G*2LO2`@__1T)Icgf_|5E4Gc!UCbRy09N<nD<Iybf-49_{qUo4KOd5*#SnCZ~lI%AP)G=^B;?tV_Zu<>R=tgyLo3YSfE_fq1XTzI$R$6cmmByMz>1CJ&aO0o3B!y0d6<`rDmx1-p6v`=)Q#_!ZVd2Ihkf9@1MqLcvL&7FFtE&k<2UlaibP86jgJ8B*<-|Kn&g*KnoF$?0>%6uC1o0!Z;4MFOav0=XA`FuMtskN3sJASPkpEI`cFzYfhCSK|$wu-a4O?#6N>eHarC}IynZ33XNSKF01);bF#qL-SpRG>mPrJ6bAjkj!n&(sgW~FmTgmOZ&moHZCRiaNbR+exr3V>kW7j8qYxz@*-)yJ8oi>*exbjk|A$NX^gOtTGFnn9~;DP_t)vD)HN4vO^`Cc9QF?+aJ`dhr6kkia$9A?Us6xlkrKcvbO9U3Q;ORrRCT?N&Q-ak4XS)UaQ`ft(=ai>9d_4_!KQ!p+R}tukSrl&H#i{!0v^4NDXNW#VK^s2e^Rv(=VX58kcb4Qoh;{W>(7#4mhg{D8I39oP4)cv8p=Q~p5AUiw}2?rU!hX6R)c3_1t+kn#8>s_%EFUVQ1Nrr96j#bl}=qaP^_5#`xaQQ)kVJ=Du#L&_P4ex9$kE2{wt4BBJY70D(5a_Ne)$SL@HgyD;LY2zhmNN-@_U8I%C!4ukIu0keAoS?>bce7=J+DHw9Qs>k=Nf^RB$+mIH|CG?H#CQ68$y3j81Zew>$92)^QE(2e<KM^8xnV_<!7It67eYn`n8x*KK`qFZl!89t5>gd8fJx;v9K{`5P5qJIzuF7uBA}WG{WUc?16w(5${6R)h+=|F)l@#);fG#t%)RK;KH&e$-n%WgktB(N@AVZ~Xge*W2tWXM5e15pNt9I5Y3i~h>!Om$*hwHkWC=u~kpM}sT5IzG`?zL1wlBM%uy5yWALjhY`GWm~^-J6%G671ep0+d7)+Hh{BRnEJB0StZ{4#g5y~Jcx-`++|k%quY7s3GSWF6u9GD3eCf}3t33`50n4+HT6^oOD7j5=X3e)1^^M-{}?G%rs_1YAma#-Ngqz{pWEEO!JJ1z9Q_ET$Z;SQ(p6(bfQypbO{p%hX9=E@>H_8Nq8lYw6RXe{(}dnif>0y93%gZ3S`*0@3a6#!AmsUaZ?~huWOqqD>J<1Df30DsNJi>Tb0q2hUC7F2n@9n0ps6!nYA*2?6MoI8eXlR(FXUpl2);Z{3^%2<skWJ~F@0N9jEA%3v(@OctSsz11XNe58x{QOQ@1^YQwENP`OcVGTVifTtK!K!Pb-D{3RVS}}qxlnzcuRK&_8Pk}^UIyW@CB~db*s3WlqJ7NO7%!;2Wh$UX)%1%9oPI>XtVS=ZvP@V-799{kXYQXYU&K)b9gu)f7f-&^}v=zun5C^r=Tia!THn$qOvsRu4_$+XU3f@hvkCEB0i}dYqSfuk`h~?y<6K2?4x)h<;X3ShMaTp#KZFrl|yG<0zU^H%OU*uYLS`-Vj-Lmcwu<^reIREtvnifHNV})<ngr#xlF)MwmB4WJ8Hucb=V+CIDV3K?CU)$MYo2ZGsJApN<E~c2k-<S#f4b|Us_-m`ai<1w(eKa+=yyxJhHYb6mj6%qix`hNkfA3!OZkG1h$u&x^fx20C3lS$*V6sHsgD4JOq{Zm;93y}y$cj#vQGGE5fj`1HDCj_q8>JA6Djk6)pQT6kmfEE2hi+@z308Cb2_wVWW!tUo?T9m%n5C(=KQPrq+zO=L*tj3()3m%$DBR`b#tCpKngeuQTC}DSAvf7^#Fy+1M!7e_?JygPg*UvygPUWYA>5V>A%W67A@$&++uY=c2xs}~(x_Nna;=r9jtqGT0Efi~;3$9dZ;_L$W1IlGwB=$nBwV6RS&>GC>l3eF2_G&Pn#5mCEHyVRx=By6F;mng?`Bd9P-mM4g}-au&7<yhLpF0){4k9*UQNsyouTSd090$Xq&Rd|?tlh<F#Tz9>Ug)p2g62ftlo1^JWE2k@&W5)ZgeCA;Y51D^EZNJZG3VQ%_d0EUrmPSgSe!tLwwPcZ}!Zh@7<#BON#0^)MN!=$YU6cT3iB~Vj4!I4!oXY_IXk$9w!%5zWFsiC)4RHzkULY<LisAY)KNePAlTeHL_o$<RntVju#H5RTvgSOuZTuRU`zxJkV)266%9{xFc>$J!bipZU)%N&2GsqRg4zQ-`+nf0s10pQB5j-6QisD2E8N|K4~*1bFZKn9u-t&-22JdvzxCZIsk&=vDS5`B{uXMMhL*DvqciG6;m~j=$TMt1lAPN@w_3R-<1cpO|d3RQC=SBO;uh%aLVKK;GU#=Q5d>+^>di2IUX&i`P{IF`w2rv125dszU&e9_})HMGu|x&@2F+<+Uiw)IeL~_lt8LdG88JwZH}rxBzu}ITi2;-vlLvI1_^cyHe#WhJP@+udG`E=?$MKHt}Ty%_{gMFu|u@DOli%nZDdsyF*A)2os!#BQqecF<Yylju}|`_hIeV~EhB?N_wS4CMdW=aN+VzpqwQQML32$@1b9g2Ml4Sc_xoOTZNmF6u{>&4)LwFH?_+rYT`j#51o3?=Po%4*GXN&XOi6q-I_&y+I@Qz`sR@xfb58A}W`hwb4urereqv}1Ng4>4AUNSGFg_6Yln>vM;vFgcXPM6agvttDWWvaz-D-PEW%FcXHh^2R_<-=?6^QRH$hWe0)_|R0H65=6q2Y^o%iks*i7(ZJ&)R@SKt24yJB?Wf|Hf-n=;#W*##}NKKT9iE5J_?r^$W)^8z=sib%I)PE&-?aqVBG36ea8Z*NS>`sJGdTS4k?kDpfb!Su?o_d#nF}b0W-+>!u%|KKRS%SHmeJ$QIg;2LVkqq)7#+iH3!9eWPFnBOI3E!^HA`)u^f5L|CUAFlFzSF=yTQAB54siU=UNyB6?n3G}W7z8vjxpLJU@M<VMVEY=<G&Z0j@lrlcMh@PgGss7lt`FfD0I6>f7t6U@`L!)BLb0xQEN<M2uzcqvwFpfPbj6S>?Tp!Qb7sbA+vcJk@g<KOO*!oU)QbOIhf#%Aau?=3a6Nc^tZ+=Y&8kmIVqz9s!WX~BT^9TiR2JNagaf*bMK$%#xrfQ3&{I-;MNq+UVh&7<t6e1Lp-4tuJ!8~+RElSBELnHR7H5uQ6F}6lses-IR0JVV1_EAY;*>inCEoV2dWszNnk<h5c4`$5qw<;z11-gn3g#*;9g73nu;l_IbzQLN3N&&cBuANn{pxcU>q<b+nBmv%6DU?iYi7!@}D=HwNHN(Q2T4|>0=HE>cQyy@Hm%37`deWCc{~t@2j4zP7OgN^-oL2aHyM`5LEBA{m=IxZo7HiB8HYaV1o3AG33oGShWb7F42=n*NEK}YvpUVy0jap`IrB5Ziw=QnD>lmE3`TZZucS|<9eG9(Z=hIz&0MGivY#Ke8OekeMp8F*yzBE6?BISg{w#%<BD>R?b2PA(&MP_R}Z*#IumF`Pgu#jk|sg!<g1u~hk6l`=O_PbR~eKV6YWRP(6mtQ{8&Ga~%o>E!72cx^f?FKo%Na<E>e5V_DhHP0kW6n*^07_Tm_!bDXZW?@Cg(-h&xz}_XB)s$p^oFIGH<nX5wVElj`yg+uZ1kD^Q1`JWT_SXA80uNoYPTM2u`L<SK-ZA;6@Du^h{G)JAb$;YP_G@kvxZ5V*B@h7RrIKWsynp21Yu1VW6gC@_W8C;u9OglETN6%(y*5g5=LXPCg%0s3OH6Z>#+ieS;_-p&C+CTC{8u!g@3QS*@~W$l|e)X+2-{N$Z#y=v4nO{hZis<J?HiqmkHZiYPq>Zk!k9j4VURc`=gurgc{+Vn(|w>WtvLZEf^PijgrO$n;u)vywjF++>jPr?t;3MVxH@*V8q&~a_01pRU=WhHCFvTzyno@5#P(B!bokP$AyN*r+sn}E&Xg*b_5F{XLQPz1@H$QOHJwIJBPore1i>YA$)|lP4-1??MswPE`>mHnNeC12jTGAH?5Xsrg`yU6G+M>>PPm&Drz@|8!URsrp(~X%O}yV`)wek^Q#oteP<;mlL6*r#<+$YKVq7Xm*@H99tPisJs?+e&<XKqm9S(xCLVnw*~)CboWMH+Ev5BdIYqv`^QLJWICcO9bBGmZjzH!bnyj{~$XdHIpZ{o1+d+TB8T`b1vzCLA3C(yh3BdP;8d~v!w5(qChNi=|{2$M5v&f<NH(lgr^MB+b50GG=yRw~f%%N5?SS!^{C2FSIcj^yc^v-lNTqL+Js%6g=&?fxG+6Jy@YDd^tgtpQF%R+to7BodI@mqnv^(?AUtiR{J;hFMJK)WM3r2i<}O0C$2o&iDf*El=Wf@~OgGk#YnbT*&1qL(?E=0?Y4iyTo-dEhwn^I0+-Wqs87G!K$#gsd+tu0hsEGgEm9p)7L0w;XB^6jVA`)2V=bWhJBQGU@$fs#~(9Pfq`^wf9|_|E1rPij9g5t&pi*N6c@fAV&mO>q(T4q%cCP8W@2q-xd5-ZHG06{jE1Zxc4Pak-r%}kyUGXs};SSqC*F+Vrd+``Amk$!$^9zH6tp`(Cme*Ur5OOWzR41o=d#v67LQ9GGGAjX&K3Vf(_Xn@(xq-I=ME5;41l9trTuYhA~l4Hlm_M>Gm+<hjMw)Cqyz!Pqa<pJekxxY#k@B2pqd)a_#Btx^Hb8#yR@(xSN9qt6dZ-T@lQTWu{@$2Ih`bv%+C`woxT$4j;$tJAvR^V1JEVws-aTVJ#{>wSOBT2B27wBINY?Ds)Y&9EQgESu#Gk%8L0>Vnjurw)o5G96y~7((_p3-nZQ}EEixVoVz>Iu`fe2N1QCv<Wybnv4)nEo;FInlBA|B!j2f^r0C+b87%DwBx5^od)97P5i2KUFJQthf=FQX;4J%>X<>p~yqSA_%GNIm#Ps>(()8Sr!IJJqbJL<UL>K{}M;W#Em*xBX8@Y_W34}@O+rA|M7yDvjdzM&5h?1q(&t|U4r=Vb*gX$Ew-l=dAr4VX7?njYt0~#6dwouJ0%HnZDek;Nm71#wzgNIpvj{6DBb^V57wc!6p_#e!yvt91uNA0WHaK6Xkh;7b=gi<N;;-NcHwWKz<_ZFml1*a)46>uS%q)lHaV9XR6TE9ULO+{|VWvoFor@=k3+1!X1<4W~>plw#oW7FvP(1fO&_~bU-RxR7Ys}b~FlRFW3^C+_d2O1QQ3uIP-&nu``z<Tla`^DiUyshGJ5yqI<h@cU<uO{w0VII0F#>y(t3QYL@D(D*53cC5qgzglbd>hcEEe3;8*hk~j6@s_3hTF#fg(%nwi`>PF6*9LEIdnYPTy7^UcVk<xv%%^^V%;^oCdHSAH)lU5mnogbA;(8~2RzNMM65yKD5VaGU1ICt9Efcm-n(ku!3$;cXg0RI#=*+VO!IUK&?%#kIG-A2jD{Hdidp*n-524%ih@*bazVoUt*$?~+tK_Ie^E0fz{<W<xAIhL7t9vh0W#HI3G9VdHrT7gd7i8UV^uYV)&3ZK^>qLz75#I`7_VSN3W!!d`+8fU!%u@#>X&WgH8%xRo4n~wCc21ma~<i4q^3O|+Iy2h(r+6gc(Vg{uPl$L)jJ>FFDu}EeTN*;|1}_T6#bbzog+0d5y#FbqNG2|;ZZnI^BgHbzgS#Qb!g<sb&-_cUQMh|YpFpjxEtk$GG-eaRXQNkmgqu2PG=ZqRtMj<8bzl_`}&>RnUvMSE{IBom*{x>TKIqa?xplKxu&l^de*f@y_H(&N|;!gcJ$41<5KcVqACydSYm5fSGKF6uJK5ZFSdqi)$kIky7_H&vwAdU`^x`$&-^Hwaz1|k&I;pOaLgYebKyZ<5)w!|<B9|mNO7X6ksn3wmhYU{w4Qd%2uW+{#Y{IYLtkrtKy{V&5!SM_ZSUbcTcHCm@W@a3_~2p_>7wllcGvJE->}-cD-Hf(d3V}vC#pqS%zviN{(x+k(ZXF|Ji1#}^pM4Pe54}Bz`;{k2E31>EsUTLQ(O%{!i@V`#=3C=uN-8v{!<Fnt+I@pK~v7s!D%r{rm4y-o*(8{>Fj{=L-KioW((M&6`BPq9%dKW{FnEp7B3i>1>3kL!{=_dT@t(n%PeIXi_Q$QdBFovgZa+3Vs?)UP5EQ=nlO4QJSUV@qfre@uF?Hiz#zqjK6ffBFWt)C_+HYA!GOg#<)C1gr#B30TY(a@%_aM^8()iqYG2WZL3UB}q7O1$^Wa9=QX9^(J@Y{&1xaR;cl~)U;IWS$zAytF+yJl^bpU{SeqoCKB4MJ>?0PVD^ng_`VZ=o*u%XmAcuV$-?b*;tQE`3s<PY;b&r8qv-7u-@MNbonhUr0qUzkWVToT>WKN~KE?&+Uuf~>Q-=R8}b)LGnfo@FVQ!uPy4GPlQfW<I%M{zIB`T5+|a$kC(6f7Bd|_$B{s7*TC{^l!rmVbi03RdO0UeS7?;;fBEI8QxZo+g4BgvatWFi+p){^wckv;zmwiU?vSFxEFFzP#1?i-_%YL@m}Ow+}&~#{6s(*u5CcGa($EP1k1uLR;hw0UtM+i$?PK5sf3sURM*HaN3oe~Xhna}oy*KbR9zfP#CjbJFp4%;_%WLV%4dV?*vw+|ZY?BXNmWhVAy(B5Tr`@PR-fOLqC5b>#J&3bwqg<jFwEJ|BPp4d&?wCLQQwbBCMp2HnlbhLRoT=9AeeJ_PP-oeEz31TVF_OVwRhqY&XOxm%eW#w;dI|k<EU!Jjq`ndYoLQBTG>w))BV!Oh;GA%Q9}LPjQ)suBj-?V0!-GOVLl!Jt1wOBlq>FdITn!$A7y7}`9!v~Z{{NvR08_tOLx<8GTEO|-FNV_vWHGFOrqF=!E+L!N1JW>Ukns}2K?#s*({&c?{K#$a2OCfIH&Vyj3EqL(NQ`8fjeTL5g8UoAe{9_d0wPZ5@9Bjnf&~>MS_Au>rU(iE!+==OvG`uCN~?M#%9d%41q(M)}d$nkKiAD+no*Tia%|&xM<uAg#3HB-*v`zGD;Dta$J*Sh96PF1crbPYxHSGV-y(Be1tMkK1AnUX(o;1oiQ40b%HxiLPEi-iZO~N1~5!M6x}In<a8G8L+4uROb}jX_cmQA=^5~U`vDfQg^XdV7{e~LBXW*0rZ(^>`yZOJKH&3Sx1k?9_}Ko~;G)U({s+6HUC;;&X(#EEw|e^?x1q#;mj3tKd)Y&QCU3}l*~b2+r2=3L095+z;pQHT{&G+t(eJATVZ3a3&_84wsKAs%)D=PCFkY5cROvkZ?;khz)!17B6Z8<su2;zj_3-(-N@^kCnYjNghY7AHjkCtda+=2bkA7ESv-Xi<<J)>7FuZXle#Cq5y#-yZC;I1EBT=6PErL&bpY<Fv=uhb~%7@X1J8D>W8g~ST0>2dR0l$f>fWO2p-1!*eKKuanKkj3{>+(tBo*&F}%8n8^0!*cYefK1iXck<C8bo022@rb4!I~29U^@35NI1j1M@2Vaql!;z0P;mcfN2;#Gl;U6tIxIyqKGB?L=B0=-tFG4*A;P$@AA*ZhIn<iE?;zF=duc$*!PZmf`4}>HeK<r_8lktDTrm+Al)|`HX7RVdQ1xs*IaO~VoyF?ZER??>V1&h-Gt4xck6m*T<`OqLnI0yg;M}Re;;Z*@(YBjO5zBiApCjQr9bA^>;{*~&BJ|x0{CrxUf}12{JenQ!7%pwb!zu+cLN)M>0``pWY)}WWD8TrSO>u3V@&7;>?Rwg5f7HR5oK<SGX5N?ob0ebEpA$`TkCa$QicY0-e=oaYyX1^G3fpH*tozGM1>q|1b%%CZOYL3Ck}(~A#mZ)e|~OQa0K<fa40@M2aA3#Q^L>*yD!fQVo>Urjo)D5Up9@SM_?=j05uyM`<0AYd1ayY*ihTy5+j+U2N#=nU1j9i^?rr+>+gR@)!o^0ze34HWvpP4%&+aYZ#i?iripug)i44pI5Xi-P3L3ms@nFewV;3h`<*+E4ivd_sR6z7xO-Q1<)L0hXV-w6xJOH*{jrIQs{Qfd{@L}P|BSCX{HlYmmKAd?G*J5$-~Rk(_)*0gsWa3*r~(iTb)QD`ih>QV8NhpN<pB^vh%K-cq_YEV<jI`%X!RS)+k$r?reJnHP)42}D@Y>L`9P(N&;pPVrTiSjpO*wGzd0B~H%OIS67vFTD-BVkdT4X%Zx?f*a%)6|p1qo^Dk!c6+1AXxEF^13JIE?fi}1}E-z_^=5!vK8A7=v@D@hIiA!14REpR?sH}cCG4*NNonA_2j0IW<iB0|hld?eYhYkiy%2&0cOX=No`JNA+XTg;D$x|{E5m7#u{8P}y09l$KfnBOpq3HFEpV!*%5yoJBQyFi$jSWeHC{q+&ePAuohj@9d^_jt+m)TpFJ<mTsmHXi8rXze&?`C3N<nLX>NVPK~xab&1ddjdi76(&x6ohFl>ajT1%q6=MB=+%VF1Se5f1aw;UuDF(j*<_ScichUy2VC~(U;QSz?$N)MTA`QuEW61k^JM(%F$%T^aOB>a#^5E3poD;_YY_i2^LOp0ra#;e^ml#AY12WiNC{cGk=d~f;zEdVz|du4tL+3gr$qH(+G%Q*im}uFZRlb@AFq|C<AxneigAnAqv^dcZkda~^SXIOx4+PkVe%zbu(q>9QjBe^<u;RlE2kOTVmBPF2!@AyhF!m)-`W|*8AL^$P!yxm!Ip<2THCx~th`_-(NnIhnfRCKOS6_EWWJ^YVfG(vVqCN9@{Ycm+`6Aem4Ed5S?zWx7g**jE#sGKXIEMUP3p30udLf$g{^-HcAM+3buYfwzVcfCvWu=roTKmFJ+#pHM*m}Y_gm4=>Ddp5UG#SQDNC=W`D`9NpPXltG^%s1+LNoi`7S9iBi%D}_s87NcmQui2gx{_rn4gc13HI`_8d<tdBT$LQ;6PT9w#7L@;zQhyqo3cPI1(G1YTq5r;FhbGv?S|)K%4r&#xwf^xDdF;D1Jis`Zu8Rt{W!FM)1<cfq4xh5<Wp@dHvQ4<Lxa!3yv`SUwAOE3-TEopyA+NN3uJV3}O?Fuc>wF0cM+Ht&zng>G|)UkpUb@m{pKse<)!cC23XLC3n>g?};31YemeZtx<RZ@n6T7z>h;!vS8HLYdrR9jW5H0NI^_wZgA$^{b;_cEnqgDqZ;OD0blWVm!~#4>M^*XLcvZT(_bdicm9q2BaE)JdC#JhcA&)uH7?C@CWC`7W#X4%opT(0WZ7G%Pzj$bY5;Mn@8xS0!c6SqXhADH==C4$%ifa-J##RP~<K)fe)Q7ec22^;z;ZWsbfIeHXuE)AZ=Db>N2FR0cpp8)ZxwwNLy8qHW|{U0qMR8sbfOgHX(gBmjd2=1Q)|Q*y7WajVOot<?<*288)F;4Oj@6G;Wy8>{T)piNo({Ut9Ln5CAL&eWFX(5gv$E2ypKfs}3<jD}5-NL@kNzB;_^K1!*4)^)v60I<$!?K2jXZUFeiifTq2v;-AvHEvm%g;*jhb-Kwh)dzj~+p3Hy!aavE8X(Q^BOM%2A1!5-YgI?q4nh}(PA6kJjT<QWHS)gMUxX}f=vOxEvoea*7`#J=!d$@%EZtS41Lkjph9PeSP^4E>{rER4b(_dJn(}17v_0L~<j<xWo0%&1Fm^1Rhg9n;8a9yk*>MA9X5vaOA{0uQwJeFx<ckt(XLm!0*60gyMcX-W(jS`f<kzb=7uK@RpC(jxvDgZ?Vpr~+AR1k^^Kuobzziz}YQ?^}T#|vy}hz9Njc5t{fn_OVW`8_72D6XljRRTNC@0VDDpj}(d@UF2>6lcE_*L(a#%eh#JCnSm3zIf~qwQAO>IbMY5fw2@%9eTPEPu-73BeZiCvJu*O3)#p6YGk1r+2lqRRwE0mkwvf(?i~!Co_6?Yxo2$dCg9H8wnM9pq1DDP*ameDRwF;%x1N|j=*Pf88zchgEu4*svzsLs_4Dz;99Gt4aXiBu%J|2os+W{26HB#N?QuLx2I-6|wtjkkbn^U{)8m&<o;^PjJ?Ae46+6xsvwm8?EJPDl5z!R^@Uk$qG+YAs7ye2HM`$HNp!nm#+t=@29X>xjK6!HT<8f>s@*pa-QnE~`{d64BuU<{oRA66ChWTNBj%~+|fsocsnU{0JN^HD1dh)~T=Wk9{;$v7yT$kfxxE?-+x5med)%X~$i;pP_2qs44%Cd%*%;!meBu0jna6POlF|<p7K=Mff#{xn0hyofv42r)WzIyYQmFPKyW&#KjfF*{g1FLW(USrw7MkH*#R^rrgI_G61d*%!AJqyuXt*#~a*+q2$5Xh?wpd?;h0!8rZ5+Hhq3zVs%@qUH`Qz=0^5=cLpTqd~f26=x$<~%SP&&Ooh^K|)YP_Lbjn_Q@7E(uW&&PwqU>mB41v{#fGU~zJhsO%N0*RImD^Klne!S7K5M;Qq02^wwB7Qi_r<LM~ru_WDyC=)e*iar~?I3MeEX2{=IZZD)itnA5`b|eal{$>}?$Ar}Dc{(XzPU^L{&yP=2#_=f$si%u<GOyVg5_sb|xRj>`F6_-V3R-{t(<N~8IMw(pQU<|do2C7XUXQZ#(G=~_6QwlECedZu-;9z|SoZ!)Sn9@0stIpleFxs+q7J;ql`LN`CK-s37sRzhi_?qCsUh`no0n!sjJHNl@GV2XG`nKHHv3|}FBY?5(oc_!K3(RNYc`wIO<f~(14S>hI}!JTUK{<1xF7V|=uag2!BC72MRrH%yNM-Sou|^41(_&B6gq#U{jEB6C=|WzuhzO4exr498Cn;Y!F6#NTo;$&brGBjxjd+m#VN39C122x^B^DRvy$)ZRU0h9%`X7qi}Mj$y_OZYK(ptuG_v-;kAUW0B-66b*C4`TsJXK5{c$#3_5G)0T=sdI6h&3_F<#1@jDWB>dua=Q2+YVGfJhU=p)YlYLP4C2ErG>~WSBlduT6MBLxnC1;P)vG%htA`S679f>cX8}EVe6x{kw(HSu2u-VR@4(ZHKC~y~5~)6=}#1s92Y(barCf)fI+;4s2U^U#C=K8HUt=p)|OYAfV$dHkG|cMU5zlCGd6v@Bk2wqrs(`qEQUp)(%7Al#K=yu8!l=Kz10&0}F^WZJA|r&(A+h(|A^KVR4QGFGZ$al_axoqep;VYSBY{X9uql3neQkIjT|rAz*Ghrl@B~L0Txqszr@%a&`5DDH*BEP3(qmBESzhh`Sx53BL4`*`O?7l2N&X3)88sae$hsrYL)l%Z6bJ{-GRA_Rt;FJz{kH?sQS&=AnrjZ)ipW$9wmp<0+7Bz#3h4bb1lpa7Wt2Ao{gQ_xI7klV{NZ#sz4~yO4uq>dd#%!O(nn!t*`Cm|CbpfCVPTaE(D2c{Hdc>$Wy+MDngprcc}*&a|W34wg2EN1L|z1EM#(q0$GWlEy8B%}_)|*p1v(99?&t%s_THt9z$whsY8%k=xs<BeaG=#RYy4zymZS={QlYBxkn9ly!Sn^ieY^sf<LbgOFlO(()-QnI0SkTU5x&Sz4VHr9^~3jyuQ-T%6Dud4)UsK<@M8oa|K6X`QpS4AJ>RuYsny1^~%hu|H8G7`&dV0JZPz#tn63w2fKs!h7yD#r_KQka%<&RA-k))ujZ<*zdbsw`$f!*95D-?gZ1Q-k=6s`ft^VL9)We!+_6{{-+nf@jyx7=1*VDV7tOIbjqf}vRq6+n{W1<rhc-TA~s1P-aRG{J9f7asZE&bE+sM9!K5Xv?VZ@G*7d9L>@;y7iSyg5wHd0_-sZXEL^H7!0-4v;aM<BU3-v)hufJ(PuVX)4vMk$m%62QtZaQT*RatX)s+;4JSu!cc3)HAbe5rho6GDm`<cO6f&VIB>L}))w1{h%xwc(;8KgEHiJDjD(B*lG!p|AK{Vx|P@8{7!mQgi~u_2spN{zJSV`YF&3UYq<PS}~CG@>(FL5p5&4LVIj$+d!3Q=Nfj15B2&9Zkavrd^6=7b;j7Q1IG-_3x^{TF>TOOP2{*_N9qQ}_Ln(6kgB9b)Wm=$zy+U=^D9auiH70#`Z-Y8?=A4OA+v%E!_a~~6%+KPCGIPBcK56bG<0fSMDDaIKeo@btxZA4;H0oVY%`x~pFMIRX_j3sCEea#Bx$=&pRSpV8l@uGa9d3HwzrA!;pW=l(~lp!u?2(vw_*2km*~RQ4z7W^T$W67@hX7U55=o>hQVvV#|_>NcDWb3c#pvli3y}kN*glym;7RJV4Cl8R?~jTy1^W76l@@ZT?<<nQ$@hS07ki(M&rdrHpv%7)L$l(=6OCI(6JE0s~})qW;}>Z*=3yIMCx7>l4FTP6mYN*p{WEv6q?S(M_|z2&?v|Pdu_sqii`ZyGD^{cVLZ5p1A>K*gzPGV!M_j_hr>VDnb?fwOohdA4z9n)iuvNzOE}o>s%33c_xoFcWi3=70^s^BcDsDa$d%Z$g~;t~-cE6FN9bmFN3?lIbnP9{UA-f)ZJK?-e0n?L{%+-VTD=fDV)+{j!P;ZpU0WP+2(0E61WY0n_jg=EECn7!bGzeinrqFET@(LflLMNB?pEATa?@R+MrGR{PZfUP)Mywrg)5c@xb^sNI{3IV#>ppME7(FP*p6?*jL+fV0Qo9<J5Bz!NTYX8kD7<sJdN0Eo(_4FBCsZOe3lN-y}(@0uv#ru6D-nzYD$uKp<oHI2@1NUgdu&J8I-hI0{zmnRyB^(&kqe-uOd#Zt=LoC7+q4_tt|{!jn->W1V_Ek3vM^|v`WTIGTSjumg!8y6UFZGZfbX=Fe4NT@U#gsO=tUo0ZjA*c8r4Jvf3{@)jXBps7Bc&qj-EgrUyH;Vz<aPLMs~mda%no0Zy!=I57n|rkG*Z>Nr9r8ncLY15OJ-S~Ew)0}jXG+kr_!&ni<OL(z?OX+k(xD`J!0Z{8P6p+QY}Bb$+KMf0)7=zdaz+iZ22%j|Ytyd!2#GP_Sq0pxno`dLpkDCmfs-l#4IxIqNlIs`V=Az+^gn*p*O3BpVrW4hi6mlC+*LyGmCyL1)+UW}oxBFu6mq|?CPE@5s9ZqgylB|Aof!)akcDu5aUR_=RCy7P!LS6g)jaakO~+Wp2?Q{^{EVV&o<xJmiCVHj5v*yFx=HUxC?Rf91m!T}V<KVAWKxZ~^eG?~w5*%`2y0la(Pj2j^REpS2Te>Crd{IBa>7hWc_B?@@{9hLLN=%)M<xUF(OnO$_h{Rg{3yv6$Y=bDuNyiEK9FB8|iGBmHt%!@8dr_aaO*47#qWUKB5ZSW<xf}j5<z9b7=i+NXJYhHeR{>rN&QgJ8e7Uv-6<i3z7gj8KEysdxz5pI$fz^>Ww?wU=mq1qS5Ii@;aEAGEQZ@;cmxm;arE1Dh6ap>lZg#X*<YAvq!u_e1P&)aR=WwgF%r&M1g7=T-Lh1H8&%)V1rc3ZtDu7S3;OVo=&9$cWr9G6mp>_t+=!P<?ksok)28llzLr`x65tUe_zI~oKSctBf#gI-@n@%7h5`mSZ=6%Gs3Ysu3fSp~#mB{;HC#a)_k2R?Ghmh49&9tnO@0j@N)*o?FB+?61}p#X+IZ8gO@;#X)5Fr@XQr*Fi)uPHUH%QRNVNw?^5m0;v`%fzBA>vY3#uk>v18`?7Sv0*dW(?XI}VrZ05Y_N=vqTMxDH6sPbo}Nvo8C^o5FE)mweK5mD%rb6|?+{vDKH%h8S;2DKJRds-$6UsA)C?36mev#x<7qlj!AWK9Y%-8`$<Hs-$-Jnub#Ck%GKZju6H=VUWQ?pj6k9Y_hL$oT?(9~DfWHogfInNV4ImstesnD~b9bRL)`zA3V7U!(ta*yF|E(kEW1xPS?$Pv(nx`0D1CaG7+U&LwDvX<dKaMsjq>AD7r90?_=6Py_ID%b0x^BQYz0{w7!*DiO^e+AJf-@k>ngoRIfa_HD9(9whTHx;<6nZG2ur3(iZ0w6dZZv_yOwm&OZ8oplVVJN_%?KTeu3bAouKI{bA|sHq$6aHlI?nOZWElrN%8VD~@eh{kjBn|UZ&^LQUsjF}U8I(w@%<7Q9}Vu8MzmDpb6)si`$TM|$@y_gHb?in-qaTCWK{rPCkw(;FdSjqN;Fo)bjK^IxMe$5*?K`?Bf>R|A)4$NFGrOGEI|&$e2Lc#^pdP$t7>*aH3g&8Esu_2q8=6UO@h&kwnURr;AI?idMMpTK#PLAXmnk@hn!VETAE9Kw7m6tA1%YH9o|>2brVHMT690mrz*@UP*k5r!pOBBRk1*+a3Ni$87|Zelv0qtbJm2l7IvwiwG!M{aUiKqVh4be?$!iapXFw71*joHG{N+2N>{NKp4sAnho>h;M^E0LKK=2<i|0oT%?-r5I6Y%rE5A6jfG%Jy^cj0~aQf`%$<Kj<e=&s)4>W%Q5aCZlhh1sNs45K|G^N2YQ5qcaq#@&(G|+bF>c=8ESJ7)%4T)N7X>onUn2cWOrj#SpI!$R!!-}TVsK2lwebKz4Ap@&l*c1h!Sr30aZC}_9#jshc9kDJ}xAXk)IXRsM+rvmW+VLEoFxrU88VRl+SSUBdC~hh^XLq)@Hw`;?uh-$`1Iu|&dkBh<Cs6yxH^;Ajc=P<(>8m#<B_45WwI`zhb#|C+i1y?4J8=B+?a@iVd-Hb=$KQ+Wz}Jmv4lsHO*yj*k7@&u+l4^c<_hV2Z@Z_G5WYCBDDJopbL-$$Ek5n3<^DifAH?iEtq*jH`ag{+<tm2eX-M9qMgDS?Q65Vj0G$pd%OR{0V)qC85Li^Ev$9u<qCs(9iSI^$RdGcD2_3w=HtOOf4SP}0!R7@->Dm53IEObtwEPImUS~ySh&~h*&?9f6`>sf_n%nFt7U~&!ukTbNX=Nw^{EQQ*P*Ok*~^hY5tG<)a%)SZXs?cANTb9cth{pnJpHYdsosw4+uPLUa3Nqy(Z(Js2sn45=%a*hPv%k6{7x1flt;BdvuVp@$^Uqzz%FRS@?F0P&LZ)~(XU*Ebj;6gVi!})e(&Px<TivDU(lEEK_V}CJv%=wDKVZcPexjMR>Gom82m|`-6#CW}<TdSGYJGl`_cHDRG5OU*+c~u<7)`{K<oz*I_C!}F51lwsl&yVx|yPRWIpocdX#gM27r!G~Kji^R?)S8>w<PDhwtgZ_jp;z}U*$u3&3rwC@_Z=G-tkG#G=+zdc2dir%(W%7-EfDB>WF3yT<-e&0CokgQmfQuAB7#~lOI{jf-sPk)6Qvr_CP^PJ4&OdGX-E%$RPTF!_+qZUq~qqjVRgsf*d<Fk4yA6_aa<^0(s9!awYuYP?UE%Ohf)+9bnTAQD*d9hqJ@o>i^VBgwpyUr?K&@=6>i;mLxNe=`6H)jN$0WHnw|eL;pelCtoZuL$@8OEPYzGt9X&sOesZj0EDC>x(;^#x>P5iy<8>qlPwZ;z-<?g&XHFNF^o{LN*<zr({Sl?M#W{s$L{9-Suc0`N?dY=z%9sLj`uTjG^zhMW=Kce+H{sj6UAq~!DcKZ_na!Z(fNG}QmCamWy0lZMo?K-8p4rTU4&4v)RpEWR8NNDXV}$!wGdnxMX8QSbn$AwoX8GhMwVDyW_uTJ}-OMJN?}{sV3u$IE_f<1!cF@xrOml9w^p)rRt}{1A7q+`*GaVCYoo(5SxVY{Gn%Oqv3E0he-&8YbbfA&8O-tB`yom=CML9eeXVV|~=CQDZL_4<nKF3x!g31j2@aRsI_1~k5e316o;NnvBCi?6q8XC@j4F!7#dBS_A!|9XLvXkHl^A9LUQ_2*mQ<_zUbB{K-8%|Uu+5fKUKeh1LC29gw=vscTz_hujqFoaWQWnB|CFTX1HHfoxJYJs4e04CGhCN7JE)}0AY5$Y?nQaAj&<m)uYp0{Yi~IL%x_})5oUtX1OcdaaRHD$%FCvHBQA1|HpF@|Iz&g)J8T0}}XVuFjQ@Ufu2YKNfR#u3ZO?cx<zpbxD@w18KPD6$~;$$j6X9M7Tp^cp_`)(2{zO1S!azjJStzEn3U^+AJ`L5s$$*)?2^b(g~cAbuokUgZpijAmiRlRarH0}jxAa@bCo%m!_S>>f&g$z7+6jwBG%%5<@svCOCdxu_+3<=Y$Vr0^=D?t@Y3c^EJhS}m^=vR%%P_k0^sMksHsg4n(^m{(!@xXod{N2gR)05}NCq}KTke?5JJUl#o@#Nrn@axmV=Wm{w3^%XjIr-WVZ6lk`n#Gg!$7#Z5LUri`x~rltXnPf3Z)jC)KOj2Yq2sT!xocJZ&a6ShczgKvNU#&9PhXuxe~;AI_1oCer1bORot${QSmPkhEeh6bEf2J?+mAk|38P{ht(jv(idQnKGn#TC?7JT9WpWiaf^a&k;ov>rN;usx92Wo&k|5Yu_0w7Yn}`Q$#`N9XB}(?}`48QrC(mFN0tEx^n|zbDx?XY*T(bg-8^G4=tyKq&g!b*o(%6{>0dr;!s3HdTBSAcPAn!RTBZ)>Hs3_goSP%bc;N<oq?ix^s9{o$dU()ZF4b@stw<}Xv-$QfP=-Di}5^jL^*m?0C8&X7gnTq**q8Hf=`dz=8W%IP)pl{Jx3Y|?whyb)l{XSOv%(^*y<S_k<LfHx_qHb{Q!XOH!e3o5r4KM2~SPSGR$y!zg$(k&*YO!MD;mJ)&vY5XeK84;4@RazzUXjL&6m2D+nc&A}I6DKf?QkQ<u{B(00A$Kli?x@nU{{6jl)kgou7)dV*;n;qljB>kgK^h!LG&E6zoH?-*Kvo#V{DaJPJrl!#$go-CZi2Y!F20;+EtRK=*JqurYN~mMZrfG>_lp#z%CxXdh`643Ypu<zRQLk+!Z?*lR}`gcYPx|CUGH-P-&;{-n6o^Vn<4z>kD?Iq3f#Jks9FUdZ2*1At?BxT{|TMJ^xF(RLs9J7k?bp@OKTw1^xmB(^;lnKU8%*KpheN14I3YERp-IWs2=zJRoIxjKhM~h?D<v{1}GK5+J_{fb0y{fv6mLBs_ZY#o(mdkAz0gUkpu%%?Paiy)*HOcFPH8%BZTq%IHuEG}9>iwjGeIVGq28_x0eVUra65XLkz)tFM9xBCG}Q@+)RQI-k@W>-O8i(GFD_mEL*g;8ZjfzLGGnGF4H1R?2BIk4O>u2#3V+u9`sefl>|xV}poixBduyE(**gKZ%Cu=E5&T3|tgq_Bs8lc`9l_M#>__M{4N>h{X8)_~_vD$>F<~Pw1R@`{w!S>sN1nJU&(L?YdfW;zswvt(x+YS)#ufk1<XGmU(gX_RWa{9S#%`^O%mJ6Ci?bemKPANFO5&ec#FFSXl#4pB((<Tf;Ar0d3RG(8apEOAYC{^argiddSKx+rjF~_lp}cFT9X_6OBE){R#wzM%@Tm517n{<sx4un3oIKC2V0J&IsaREnv6lhN}hmHmeMKPf;Z?gyc(%pqPduOeWLl$c&ZppKI^S*B&7KWe%*z+zJVKoL*#23QRXmW*Ef6j2$WCMPigl9W>IK4KsJ2sUszifm5RKG!1;Se~S8MoDj2G;Le|?(<t<P{gzX!&7IvzE<ZTF?&w%?czoRg>#n!JTr-witS^5S8UY&)dv#S)l2ugbb12~<tkTUEkTgUGtkIvdSvo`&O@y{D<7DY59Iw=OSP8Z*h9C*wXN9yCSqP0#J^uI8np7;nFJF9?lE9?X>uL+Wv-hyUb(7O8-?dZ~da%1rq4pYux?L)?>6xbg;i?MHI_RHFS79x0t3r5>=^eGziVk7jqavgEDC$1r(9I&~sMuIh{ZE(EW}jb*G#s(GgTfmnQCyU+$A4%(&Zku!{_DlXUv;nl>UaCEe?%rub-{+ZXCNq)4f-TM?$6S6Qop)}`B}n$Hx1SvYi+TU1O;7Vpaka=yh8sMe4-qES4;84IR&q7#AC<Kxz=9_5FHD|wguvW17gz#aU(!<Ef6~v2+ks?L2TI|t^|lp3&edJM8^iP{n5B8yP|8|R;M(J_+&tVWc%nm)W34R;H_$ZX?$_A>|FPvIsv$=!;|4fElrFlvm_V(?WoBB?;2%Zs$@Ka{;xem7`9ZF`Ubb`K{9|{n_s<5lR>?Yxwz)p^cVW~J&3Z|>=*hMegl!W7sZ79rSPLQNStS^=U!q$eU6^HCBDqBTW9HcHhGuKM=E_eyu8RS)04ce`(b=TGAX{n_^}y)iI6w2J9qIq5o_?b_xc;U@?EV1r&$4~>BH%db2x{c0SvS8xE`0{`&qsKx<^=Nj9+&e(Gvc<?!sUAPec+MBn3zqHqI$I`*jzcFFV!+Gh%&-@0a#_4zFS)^1}?{gQao#E25xm>3}kOZrZ*9u4OFerRy6k178vx+F?2|ue|TKwj11=yE4>>!dH<XccbxF%xC$h^mx7`J4(X?ULv>T6He;S;zGL9+SxY7C{Rhz(>We&&)`-4!xkKFALI2FBu|sSh<Mt({#zq5+m!8vx1U@L%>{bAEtU<1&gyDn?O?4yCG5luq^NwBR;<i-xNr$vAO8a|nEt5|o#nHE&?uW{L?fDxlYTmQnqQ~twktHD!<?*)Yxmo25OZ3))9dKYK~nUSL6$@Zz(d_>z#mM5mH@YL=Qusj)9A-n@b)5~<RIhqQ_C-VnhcP{-nTr@^J_HD=vsy>b0j=8g=tbOX6XrLv!V=KY`Ne7K(i32vcV19jk-pXPs=kN1MsV*O=cKPuHTICQ~z2%GjTRtpe+CRtt}hOORn~kvYX%p$Y%vc@<u;^Ff>ld@e#z^G46yhhm=S#NCaJz7kM;=2`!>Y3gyU2Z46>@n)F9eJ|BsY?YKRNZ);@*^N8l8#=e&<sYb~wnSN24WBg@1C1c4^Hg_|A8E`%^kWT=?Xi*rR!+RT^nk5W@qKkj{^l{HCBSwl#<Qkx#Q5uf37EbII3Rm=qvxCo%@Ovo?Jg=7oV@WVZn0y#vEE&d2dPW#aH-3)l1(cT1+z`XK8tO~5m^;Jl5Ra=?gV}{G3~6I6qqEl1DDK1{=84c*-@Gg?cHAZ?9!F=hH2LISyqXh5?zX=p$AZqpJ@hBO>JeTW(Wu8=`5f}JMN_El3X+R`Kwpb|$YcvI(~p36W%Y@qS;ob-RjSUe&D;;{L?fDoO>~$h25MMlIqsQLel1a(ou4K3?lusBE?$v$IqK7ctr#yJ`D<sJ-H}C*uXbDuu??Z)Y^&^iG>CKP2)gYc{?ys(B;77``A@^m;r-#6(MP167(yKTh7|oG8w|#&GYCax8?@Dsm^So=F*)0k!^w1h#PucjD^*3h*mJ>^niRSMpp)Bie6TXTqbI02X&xmA&h#jrg2^6@hUb*#I#9Y^>kjM&Fe7Im#bH0WAS)otXx6X`3Rpa<Dv#CA7JcfW383uDdPa~XuwI5>{ULUd(=RZLoPL32q#TMij+_eXNcqJukepf;l6F<BxaWOShLTg;QZmRFL$$OHJ#0`nO(`TzW<>nhsL~MQ4P(devqJ2KLTVJ*|JSp*=B3QD>X2D`o4T&K2CmNsA#-luLQbt76@E*|k>r6j03!7hFc6Y0Feg)=MSh5$tYF7v)rWOe@Ma4)uO?(MNVz)%yvI=;I>od0y3(8+k7%Q)mt4I_E~euY@bW}#kh*No-2TP*_7ed7;lU^e!88(VFA}pT!QsQ?PgA@Sp?FF2To^F2h2so0Q^1~KcHjje7>N88-f#aT`ONq91pp<qf`o}5vU8%TCzErYRAJW%WSTY^1)2d$y;tQ~ur%hyG%vU8ldOi&`X9&pOOu8N<fe#bw4;)74kh4-!#-2KH*xL6<NDrnCQl~kM{+Obc!g2dEj1zzmSa&9sBoALgXQ(8gEfDX4N)OtUFvn!{ykX*FgAhX<G(}`OT7L~wCYr*x8b^4`k>@9$D@n@DA$SGPX~U`bYI$$hF-SRZCc07S7`Udj=rSMgJRs8y<N;dFup#DY&(rWBWS)7;x(sG{Sap;r2drdyRsF;;72Pq5n~lSLtrQ4E#TYX5M=pZ8kJQkf|0Ij4ArQ2Lw)h|uBLyv9>USOLr{n^$3QRF7=&F}j6zlZqG4F}>Eq|u^A*fzyM6z`&KWbGok9BGY{wG(0mjRGB?mhI5bd_$V28=sR@((a`O8-IWOs9S$Ut_shQmSP0-<b9E1>juHiw=2vMcx7Tbng4#H;&4X*n=TF_Rie?M!zwJ`gaj!blq$%<~Jr>|VkQKs_Uz3ZGJLAb^{bYZd_OH6Y@rH>XssrmvgfSfS&zUi<y#bFHCHzScZ{0c_Zy-id>Sr~Nq=x1#Q;lTb%a^VLhtpb<BZ`IE4N4Y5MXHB9ay*J+8=PtSx`le%oFr!to~1*U}K>I_71k^kzRIJ}}?8GYJJov8&-G1_x37STEE9rEou`w)LvLa&L)V0Dtixu{?2NR&DXm2x<~5?v@jF~6UW^Rr}Zq|n+nzuF>X*8*&+BsUE;Xo*yAsX}?AFp*-&@t&y=RbLq~rar=faU@|Jg<u>>7)KrqTgB?JM)tb%6z+BhWe;RydLi1@5W;%~Y9wbAVp{GecvXvyU2%zf0%+p^z`jnCiMfkPw*-f_l(<8&nL8D$PmIkC?qrOrMwm9)o!jr8ZcF46e2Q)xXl4UT%-czSM#BaomnWmF|B3SXh;Js7+R7$m8$~qH-8gVWuR4SI6nZuJl0&$p?&?!`<pJj1<HJaf)*i{1oW*6e*Eo#V8;xNEOVfhH4hCf^CQEk>lyAwuOZs~xo{#WZ9L|l%v8WMFiSWtYI3o&x5!yMgCS@C^V(U=<aOY6RV*A5Vepn*@&~aY%$mn|Y<}obO1Okr&r$vaAmk@K@SauQTddn|hlJu_B3RX~Uo90?m7W<HcbU84Fx?>o5Kxrgx=@NcLAT@p}P@v=-rGG}xE19cNgsm@1hu3NCe9iEHLhd++iv4{f+9`qKpdbLrE#booAWHBNDPLa+7*Mslvll4y-e4BcM|-aVQQg}iN^gv#@L8iUBo{$=t<X>!+}qOOn{WLyS~1iYT32H_+PRpydYw(4;bOCtGC(u%1Mu1Xix#dfczAu`*G;ZV>L%Al-Q?P@JIOD8W{uQkR^YZYi=b?cHHn<q@q$TRln9L*YQ`5cibGvjooT8u#S{?*gXbezA;OPoE6Pi@ckLS`)dz#f;=9us93Cda@9^<NcX5P4hTka+k~tQaU0JJ2a?MqEAYr;5Nbg!U9{<pAJ0Hp%;T;^j6E~vmEwP62YOSGLZAcQl&cWaruRYD@AgM(xCVJdcRL6K1?Won_%+0^X<`o&<u^jSpn<axR`_TTV*&7V)VQC0njAzi;3dTghybWh%S6R(a2`ChrV;#)~^c&L>|1<QP=RiZO9)p$`1?rIt;L+IX+BF0^S|4RXn{mRgA(e4w=vWdzm$3_3l!Knia`<yuB3+frlG|U<Ej&i8uDPA!QX5XGFhm-FhA0LR9Hxf2&QLjR$M{g5(njxH!JkXLSBVMKAn4>&?O`w1l*+3y>9lffv|^s!!A^u0f*55(4&)0&Y>5b1!!Dtwmp-Ldn{6$zSWZMU!mQV#pADnIhT21GioRh}C_KSu$?zSruXMAZ%vOvG<-aYU-Vxm^TLEfxMf<YX0;tU|1fVCA?1GHHIpU3K$4I;u?vbssPZsn1c$!Tt0mQg}AwHqKYo>#<#^Ks{_@Q_N`T}-i!)(sC%_sR!oJ`|)Ck{<G43ll5cu|B|zZQN9#`P(^tUn(+m-OPQM&9EI2y{{5-%#Vl#^X>hpnJjMy~wh)93|tSx+sI4{Xj<;af=yVW8(57nI{uYLV-U_P_aD6#Qn&2Lk!0W`U6#7<d;@D5d%uYX;;(*PUT5-hIdG~#)|1E1@06>TSRCxwv^X{aD1Y4oK5=U1(obC3gm6z+y;Ra^{bPCgf~k8N5hCTuvGReUFIkXj#A{(GE{gM*?5#M(mBj{1UvdNjmXH4jKi?p%O9V$Om+xZphe->vBKK;fYICNM@RnXevHkFMk_uGUK5J|6Y$T7%YC#8su(k-oxpw03BsMYr<n?Ya%`~E>TJi>?l!lVA3iml)JN<dq(wjo&(FPm&-Ql{ay#)p;5GX%I`FJ~^`2jSXGCX81_NsN5JsDVTn_Y_txsShEr3L8QiN9t5oXd!vHY`im@LNgI_A2HSAm?eBgr7Yns^{JwU>i5jnni9>uKw30bKNiFAz~~vfgz0O@YkZUs8RtOH@dL@{9T5z476_6SoSuNZ|l;kW5ijd)$IPh@re17^HBm!Q;7IHh9vUN({tK!aKv-Ta5v43~*ddnWZ@#QRe-ZAi~sa@eKG`X5hmyTA}DWej_Rqo->^-S8%55_+L~?6DRCbu=M*t94n`=8?~xQR_b?UYj;&o%j$HTI`7x0gVCtS=G`yq39rTxEZd=Tc-sR`!K+My)9g^#NJYo_(JH;cy+DZfx8uMW9ysDZ+xM~X?HQ~-q$4Z#rp0)OB@a|Sg%f|B&9b-FR#{A8qliAm>s9IFx*J>7s_R{iQYs%DaDd9$JZ{pT=gM3yy`I8Y2kCg8yq8PAqid9(CYZU`oZH=PI$iwT#O=j~p-*T|8$h4Y`Z~KzdpuEVP^ZD!7<PUC6QaWA;7r+8*x(+eMRt?EJuA`~nvtWKTMhVybO<uUpys7C%S9F)yIPRDEoDVn4(L8RSU}z9gADLs@TnRjc`Il5W>!4j1%H&2-!9&oiEIbJwsfCG$BLJUsJ{_+7=8Tu`20t@_u(1OJ^9NdpTDB>qDf3C+25ntx&6Tj{wh%XI+;%K0^epswCh$lJm#itEjMxtYO~L-?UgZ22B_QG>|!>X0bZ!#bqxGG(LbM}@}q0p`{i>hZYRbn2I9)#=+9B?R(R=F7;(uH{`1r}ZB21zN$5wA8=^^*ofL)u7aXeZ*>ZvbjzxI9!|VbW=enH_F&(@FE>UR+pek<rr|ICA_ipG{v#Vl-KiJlO#}X7Wo9!KCf>RkGmMx~b;lfV1*s8K_>{zF4rvv@;^?S%4|4jZG5{+9sD&?i+_ITBct|YKgFB&xzCpb9l(Z9x<BYJaWyg8vaC&rtn^yaC0gFWc+AM@Qyey7|f#R}-jAM!m;PmlgpD#nxi7rKq@8K()}e9NK9#k2vhL1@6bC@2t4_GHLshJ%{PRbZOcU~Vu4$4UO)1amVn;Lw`ikb!*h(_J3A0p$85KQaMa8})TgPwV)i^_*N26*+1|^*XA_M4vIAAoUa5qK?N#W6P8LSM0Re;4;*pZ4%fKX}b|2OR<-+AsS1plJExn0bsuxl=~$}tRT2L8jGo;vC!s`Qw+Fp%3|-S5PJ<hjX-isd^sf!rGWlVjgxPR!DR;5_5mpT9N;}Ab87HZ!n&N3bUUM8DBgYov9TA`xC=EMK>Ks-Cq|mRfeovO&eYq#mXn2y1S>kxR$XARx2K@^0j5Qt&L}>Lnpy#<qsJmBlhFUnQ0rww_Cs4s(D=oN-8EoeCBWE}!{*N+*!0DRy=fo-WBdXv!l$Z-*z~JyscId8H+}HX3z`!+R9fR~dO92@vlOFnE2!|cCMNM?*h91X>~%KDo+g9yw9-oxvne04rO0ZZ%$;^SdeGWh-zBq1CTL4N%Z9ZtcD1~cj+PyZF*qZQ__mjknEffQ{F9i{4YQl%$ol#R_?4Xjvd_>@><a$FV8JWA%Ixx$K4oIM3?H&>;XWpP$hxKv8TyZ*Kg@lOMZLZcS!bmWS(OuWNss@8?qc0O+qkCbaBG-+g~QkxUTTn!SG9{+Xm?oRg5&75N^xwm>W+h#;oWr$*RC)1>-q|pC^&7HFAcNxUL1@PPbdJ>x(c~Z^+(l}Mr%Zt@0Wy@@0Z7x@0SLb?|(y|DH=8Z8O4q-(V=Ls#M0Zu(fKSJz&;9WYRnQssqQ;nQbBiij6Ln``1bwSf{X4gVYmo!^FD&z6k(Y)Sp0?=S2{Z!zPW7!<vs3!McelW_k|UHyL~oHwykPp%XM5*x4*N!+1Zj7?+;Sf_&&MJ=F1nb>DL-fd#8Lf_{|D3l8nb|1McpY1KxDdL@T@;a<_wE+xIypQmeb|&T9t+&+Q%AtaWN$&wUhbCp$a$h10<9&I6#YhSLDWUnisX5?U@+V96Q4uay&i#!mPd2DRCOzoyf@Fk7c6_Q2T+0U`rtdy6@Gcu5k(+V|H2&S4`8+9fdIY0Bn~++rnn^*66CY;UOY)Gr-?&I7Ojn<pF3i1k%)N)KAwz$HmeD8L9g2b%DTfbId4x5XaNo1Pi=0SQY{vAh8Obhf08zGh?;K@&>Cj6jQ9>xMQ#j7yPM&9)!u#49$^v-Pwx0E%lka1XE1u2H8U@72y1*&wBbU7<eFo?$%2tayQ;4Nk9xqDf`FF}^LuH{)QEkRS5uX1Us4`DfSCO%F>bfnQdQZ{xUOQUl7gMRZ0HgTVB4Z|RaDdh1P}HGx*4z~rrE`C+f$=a<QN0SJ%Y9lU(?&bZl){v4&(AZ$m|(XyaBaU{_9h?quaAbv;nCx<^jd4C)gqx@>}eY{c*m&ftTd_2yPftmUNJ4YZd!i<loh(&70$ugb2bes)=m436hI7?^FilV}&igu8rG*E9RD@Y;y$W)gele{?|pU$PZ9}*rEQbi<DoQG3lY#b{HLJJWx2}~gWvB7a!nvkhQ+SoA?Bxy1_wAxo@nLTspn989P7N&YreHI`IB?am*8Ic=&QpVmWezgKWarQVlynD`QjD~GUs3b+d6breV6!^Pq%Yabw7({5hB$`N4M8>VQ#mjw~<nw|I4pWRAt9AFNCNJt!s}IFgNG+7}`dxpNO^@kSoxrrNK{DoFOPjl9*KTZQ*KR(A%|cE$N7l95&BVJ#d5d?mP?}qX-IKr)rN$emy>on$rbXnK`G}*j?K#)pU>q~3;DEU4n3L8KB{u>k2eYcKb<o<a^lRINbz?~sX%p66{RU5IC`#HJy*%ui#dvC6nQmHpgPsPcFdf{)j;p+`B-WTw576F}3#t*(licOfnDlS6IVn*$s0(-T-#FG+orZ7X@!||)G|kdJ>_a%{h_Ylr{Fn!hkWnZ<or5fzSXe<u?FP4i+<;2cD_$TniFFeY9Bj^BO~j<~>a2T9?Akj9p^j5VvWij}Z9*aURGIhP460@_d89}&Bdh6;pM9igWRNjD{B1V>VMwu=BB{kEq%=Gvc*>vBuz|`h*c6j|^^W1gcRWfkJHbY@wcQ+~=d(0bvB^1FIj!EOc;5b5*rFegle1D5(_4tp4D&(kx`UQN`2tRGwr+1eist$BD^{$5e+T`yp@4zq`43;53Q_FqBoPJZK`e<i_YYmh{vu`E*lT*#f<+ra3jZJm#vB|+*?@tKVcj=44F>*nMlU=4)$8P2jGngWtp`tmHSEPN=9KrqS4?SW@mF-aWGj3VieqR`%IOVerNgK(1yL6A;@c4GVVaMZ=fKRsSGFLg=*J@@MZyPv11iieMDYS>P&9`l(dc0|wJ*<?M6TXlyE|9TyjAvTKKDx+iTs@5nmQf31nC3~O@-)0Ln%CdZfF*QlER9%o2qPVMK`qs!H`-CLq>9zw@p*sMS4Qk32t^By_BcgZ||+aN?=H)CW(G~@cSX_JTc0#e6_J3-M8;Q9L)_Ho>hyOW=Sbv(iOX@MN)6Qb-I@7U{eNuFl=vFANj5MssDLSCucHO(iI9})$q4d2%Vj;LFXSs@4n$sE057Hgl7{4rH2pi?ykAJ9VIBc8gd|q1C}c!n}@D-2jakTc1N{d(bn&mQJl@~y)}2+AI+%y+sirQzhtk;roNG|^3TratWA3Z*?2g*HZn!celn%g9$o&s&kSv#8HJFwG@i->)~hRVnHh@2<gvr3H5RMXI?C8T4Too&?RKr)DQ~A#FS~V1y{s)B(imYba2Tuk^z!1jQqi*Sc_>v?CbJ`%lSWtJRdM0gN=_xFOGaU|Caf%E;%z6fpLBOCCUL8D61Tr#5(QI(an?D=)*3fh=rbBDf2;Z1Zi)CBltbhIxNeX}ieB{J|22BCnB|S=T{24taPYiXOa}RP>uxDAL$5I?)&VQBog?ePrd9Ns<M@PDv{UTJXL!tVxUQ&FlVLuJI=i>?n+_dOw+nfN0h({K1hAtG16!f#$1#<bS!>GecsUr2iS7hK398EyQ&W&Lnry5dt80YSWz{tSiZ$pLW6qgtfTl;Gjb!!hpm?QKt(x~oX~#g3EQ(&k<FoN;cTf@*NF&5_9G2DX1)<)uv}L*N!-gW2n7SgtXuP<iko=JbqrjWUI-SPt);7?zB4>3+lfI1DbQBS~jL3|{j2Sz5oefOQv_8+<tqzHC+x7;$#@>i9m1}aq&_wLR2<%Ra2k>ewDU1nq*WnGY=-!&#;%%7M%Jdo%4-M6^K&}lj&|sNL{$;&2>@HZO_*+}bwO-HFhQhgCg9@J%n$2I=;m9T8f<Y~6;})xfw_O^3vF7rAp*1XWX-{C4N|i0|QCrV43$Rr|HH!*0Qle-13Nn#R>hfB;)7DY%MCUeS+jzlrKSVZ4;thza$FC+DJ0h<-ImTh;GDQe5HUN<ad?9s&mLCL{+b^?0FV#@Uswyi+Kx!Bb@Z=T+KV%<metF~zM^K^V>K{g)P=uxE!6}(xC?h<QSWL3LkN*Dmh+mtoM|K#Il2bOB_3I-Lp+?JwXyP$o9JA_ewRXu~!iu9DvPk7hin*s`?*RtEG?5Ll47=4lC;qQiey&#rnXp{I|4@6?kY(yDO$JB{RzrmiGiZw9HOFfdJqZu6KvCv7DqAxGE?`4XMU;U9;y_5t>fX#!HWAa`8G*F;f??USyqsqoopvhyAU<2Y9A)zpz&>v<tDhvLJ6&DNZuXX&nLY5%QcAzo?6@zVabB*@raT?LVEb2XaYYS`onEomb#Z&kt9yDo_5$j<akHY~{m2XuNV&E!U5*%{9i7Y=_+Za@k2|<5$*Ni(SkRg7F9~R{(&3kbnwnOGA?Kfv$NqFq(w5pIbvJx$My{CF`m9emWRn@}i1biURD@c`pAX$s#g?ZLuMj*swOmkH@)2+r#_V7=pC3VbJf0-eVgz$+f-q*d3NkXNaPE>9Q>Ua3dI!S_OUBtv`i|a|wG{Si6+VK#XRG$8B5R#vU@=lJopFKp;)`+mGRN>c$#{8_x&d%*=RI8-*x^4{&ws9-FAa-=(`Sb{`NHLLyMv9AgjK99qjy;L(SBs*q9?`<7r_rue=)N{f4Z{)_1y{13U!!z0by<#o@GS<fyhCois=hX{;Ns!VwR?uds=w&qity;q79E7!yE2VDy$#SyETF-E~12D9<T{4ngo9Dh3P6K1r$3FgSkE0H)SIX8n@<Vd}yi9s%PRB9_-G=M1P!IOhL3v_;y_S@78H`G&q(&$bqEdc(CgScJV==zcDQ_sJ=;l#q^KmQ|!T+&I>oJm`g~Aju;i83TLbPaD!HTADvG{KARg}x=ABCGyISfiY^nK!Jj=N_CzHuv&a;Gp=DdZXbUHDGGzcyarumwnC}5oaSvz>S<z*Y_4$i-;80n2vdJ^Fp?vV*K}m|m4yRaLkNTIUUDSq}7?8FC*oRLa8DYkyn&J#^(B=SpjQEvZAKdJz(S6zrW+imV2NnN=35azPSP{)Xf4dk^e*_($K@q{=(+0CtS~@Dh7SZ)<_j2@RqO03m++;3<Z0O4(?2A)pD0fSu|HXzb#*;J{fKWgKlyG6u0dg-T4@-8@`8BG+(6AF5@ay0H8(xv%n}K+9aZw9Ka<>=QL;GM8$K$K@crS54V(IT)MToVr94-WFm>Z_@0Q<b^D7zJzU*nJpL;_nyhrKf=Da25xHqEgR=WO+Thshv{jlqzC#uy2#tWTYf_ECeYNFFeqcGU?ZT)D&j5dHUiBR+^eb^Jc50^y!*bypsJr5zI-zPo;deHA<OFy|@wU{`{fpb>1)A-?Tr#Jzc$1uJfdicP<wS6JXkktFDhVSNuRG?)Oz@d_{{m~5}cWLdm6IEqQ4pqnwFcp+VHw3rTHkr$XOXn-CtV@!N^yG2_ac*h!vrhJX){tgbMYpz+k(_3@JcB(qzg$gR|MTa*{RX2jb&4?T}beiLa@H1jBtafX6d);w$E5_wT`zRmR4pW4kwTI;g8Yvmp4h^UyLpQ8Btj&sHc>$P8N448sHLA)^Y=vkB1uKCjiM42oo0-b~mEzEhePR!S-ohTnjyF3LC9k_}7=@UpUa_3?k9j-3os5^EAjV<t&53~sN8A)gUlj;3Ky;n`U8QRX^QKNt^jpVN<PluJF<v6(eYGCr7C{?LB;Gc1qgVHjire>~75(^%%pqs_xQL!+bQjTx-px{w35w{4WIV=z$A5-TWB9U2#?g;V`2T<oNgp;`!AI#3IjP@2+tK-W{;0&y*#LMr9jhvIQ*eCv>e=(7)8lu~500yD3o&vu)G~|vcZPXk-4gw60hl?4#fbqa>vui?R+1)ne!q4HJ>dW-Z16e8CB0Moc*j<xBe<BZMY9QtWVQ!j+9y5|A;2P;BJ<tqM2{o9`m39-JK{pzwFt~6+59I8q>YzMOS)P#Nlrs|PmA8zrxp;OqIknOv}^tOY}}kFpJ7piZiru=ygrQf)%LmbaFAU_RC%AP!6L3b0z?=@@6N+wnoO)xV+>bcix_**C4LdY;G>84u(k)%ZTB)6H?L-i*Ep8VCey{-Dm__T)FKRkv|pQ$&vOlBaHD;AqUJGJoB2Aq=GQn8#(SC<`hYIrDSr{()M8S!@P_jobLo45-g?Md0Dw|F+yg{dFN3cv4CFv_#F~{z;G8&r01o7el%sW)Jhl6rF70uNIlGH`{lV;^v7baLqQ%8p)x|7(^=aLeL8yIj7U;*CwVg%fSVD0`a7Hm@W}w~cG>y|*+Hy<JywxOEibdsMgFnJ2rWRO8?{iIJKd3E+qQmbreLecOA!no~e>51yJ^s^>L+!~Q4bhd}s!=qEzV(>OeYRBSqA4pFAiuiBrGb0DTCVq9PfPaMR8E$6hZb2yNAPUIOay`$NI<kjJguN6ePmoL{K!tx)UF^y<4Y;!UcxB=Ofo{=v_`gy?l+>#Qm%geD<z!?Y<BU}n#YYjR9a3kuPVldMiN1F=%rborO;>T3|P$p*;W<y{FW;$op}{JJy5A)bc9o5alZCU8h4r2%5g8G)@F5A@U1I2*A={Lq@!Z4v73l_HP8^RQ@1}NnjEfZ=@i9eYi#ngSAi^<1Q`ow$N@11X*xX^=YXElh3afTW5NAL-F{!R=PWvHQ88qpIlL3Yu+&xVWjN2=SM287Zv!tcooj)H611%qCi^TmAnq+fUGtFOsKvleCPm>TFiA1{pKm2LRA)Gy(sV#u;sX?MsSUhpDYk51fVS@^hON*6t6z(%auT_7uFAT<m{m&_&N8Ejhg=7B|0+tpy`9ZoIEzWCLb*dKI1vMlLum~^JHz(Kj(S-+<j<B_l{uI7n!32DDU}k(b{Dnn(yn^57ScmGRa|A{8g)EH-x_sXEmg3Jxc7w*!F*Rtq)u{nsuKI*%XiIsRJ|mk-M$wP%_-r}*LT+Hes&$syjA8~Lb<vgmwrO+elM~@`eGx?Z`(-6YXk-e)3Hd#$0$Y`_X{+{26v)St%Yx_(2qB&6`oG~r(t?RDP!CYZEC%&$O3?N9;D?|CcO4&9y!oF3M%x_PMh~^r0jjS-bI8FMN!8%Xoo_+<Bn;p%qT#;Gw9aJJBY9AKp_7?We-BP1)(0WI(>~E_yAY*AfVX)styD)HMs42*S(fb{*kTQu2SBM!>Iz8Y&?|e(LA`G%x1|FL<jm?WnL1SeGBP9SKGOGR@9ZIJRdS~*(e5U>8;jFim)2Gnj?j$u9-@?^wf7QG1uDM-eKVr!qBzRdK=dV?vv4#&`UR^2R#tle<k#?4d(%O3x;3|f$#PLO|^`G%(=X(crnW_juAjz@h2scftQR^04o<2F!1I{o)q&sx>3#X*C{}mr-M@w2-9+>0$wIXk1D}I+7UDHBl`c;-pQJABhuaTr4Q@=&d$OC^MQDLdxlA&Tc6S;;82MO72Z-*vFi3CC~n{`bZ$T{SMdB;#iFN|Bt07pzrOCU4Y{tL%;#udB}Euyf<#gRTdF}}T&n3G+uwSU7+uDtLeDxvhUiU0gNr?YLY&Y-gd;*<YMO;*3=ujka~`Mk`(QDb3*4FftoT*4i+0oji*KG!-dA}t!S^OqZ=(5bb7^OTg>S#EUH8VWn@y%wRpE1!Vx=JfyXN?8TvZc3`!y+2F^n{(@$!WgDvki>=jUVClYI3Id-8k0n_cNws`P7BCA$vv-MIChOzAFUpC;sSRNJP&R61q`6(E7K)@j?Xo%O~5+?WqNImb9=SPt;c@`9(khO@DK504!-PHxS~Xt<B|?Kl*q4m)#i4aRw&DD;3Lb=Tewhc(|qB49kVeyH)X7#Fsl&g+<4Z6m7vm#A)7HG-&7Tf>~G46=c4HdKPC2_b`SU%eXGo7zg<Qc$^NQ}}$mqz_d)0t+?Iu#~wSR8^O@Pdsx(Q<WM0JyLdg3WS592`V@NAM+VEe%jAweGEka$WZSH+Uf9OZXb=txoAYzF}*Ldv$LGCs_t98#4apmDY{7JY<$*AC+J>0@T~s>Md2`lvvvYAd1si92Y7I&b2xPG?0HQ;&9C>%aDC@2zix7|W<H%4cND_ws&cI1v<h^H#blK*{^h<N+T%OJae95HcW07MQo9e775XKx2IZX?!Pll5o7o3dIW_=Q^n#l2-8qAm{V9No{{^JtY`!e-Ns*2vI{wCGJ&Xt#u?>=G-^v;0I;R4*l?^?e&PU>C++WWEBLJVEpn~h8(QgxUY&EnRlQgZ0@v4g*hb$j3E+6h-jdXCQapx+zObhs%&$9F6B7<LjkN_4S58nCcZdg8!$|s>e`qYH6HScU-Lk4G3=bEvAfc>ToV|3h)r^3O^4@Nl<){1=qM?W3=T-?B(SwFU*mA9`^MT};H@6!oo9|$qUX+q}+;OU6!MhEaXzw@ynzh8>{?YhKao=*!ZQOsw=>WT>MP~<5`cn~Fz#do_fXJCTDujxm1;dwrVk{Ex%EA}zKT<;sK^_{@FytCox_mOFQ+)_3L$U+9}3d|L0A68U2?wM8xl2s1G)M3U4Dy}?xxFjt<?*y`;Xe^*G(%1Rd)iQU_C5ac4)t<L_3rX4!0>s9KU4XV$#dopgDoV($SW(0~gsd|5$eq&@Pe?9s3Lh#@$bRsIgj#5fg_7Tg8lwZM)M(uJLktjq%8}r2)#cj9a>-D_t`ZK>TS}JmY~uRKY_QTM4wnlSWHX>oA!|7N922wvV=izGqk5X><1}$J5^~{u`1DatPY97&A)@nn{uxfP49@RxiP;++`A7k%6p{=|=}A~BNylmkB3XwGA-`Uu55To>^Tf4y5Z34eK;Y&r2ttJ79>f|U)xwl0Zh?@o4%N>ULYxmnA|lo}vCnIg(FC$UP{X5|WHmgxYZf5Y8Tqpk5Y<OO1ks6}MXQKNBRYUI$v+meY7|HWN7)p^J)@&UG|6vn;FOtyG(eiPXrzKZtE^os$uSn<wc=4@RbOvs^~#}8a&SsWVpg9Lwh-J?xt0yOb@jRCsBlB6Tnxpn*4*}7@N%J7g7@;r_{wu@w`2JO!gv{ZdNLkMvpzy3Pm{9i3(-pjw2EL}@#VPC1gR<*Mg%4hRZH2~Vh*Epo33do*s8V8)<CH!?1<_o-f2=7W3nl3Z-<aa%Myi&m8*|RHgWM<(x|NO;)Y@h*~wQhoOd|ckhzjXs-dl}YqW`MUnu`#KoQ|%;vRR%_4X9;|Gr6t!CS=`w2~3g-Bz`dej{QZm-4HoW~hXR2sM5+aRDxdzMbM!GZ&-!T*A)K)WpGJW7^+@`yh!hie>{WDzLR;&lgjQ@wRH=inEa-pm|HzfZ;9P(buKPa!vH%46p&BYg7;*pBBb8a6uJQGa#l-k-bD!qmc8kpk1%C$q~6im^rav9b#YaV&u?m^ES?{oLrlgDPvN%-Ei}3Nm#qvaR`_(1A$d221S!sz78)g=l}t%tX!rmQ5Ig8FbD(!f6PT0DtQHnz@h@TC1sLpE<-5vV%-M9OaGLmSJQkpk6ulNIcBn%SkVi4B>Z}f%^<i4EM0T5eQ7wa`WSg-B`gNh%=(x%x(pV|sq4eSbztvO4M}fP^KIbNyv&LWqywKR)qZc|<79{|S5VM^&!@@wDp?k%`81sfzQtI#m91YTvx(6(o+96i25lPz2jQ_d1)c_*dkwtl|M!3WZ~sEP>HqjY|L<BE&=X40Y}hh5-%7#b_T%{w9N{Ti*C;)({fRQG41BG)T+wRz{?a^3mJN*GoWTi0!~zZ)L{RiHP39Qnfo7pF1G~<W<<t3Ol^At7ZDL7#5#pP}^t`Gr7HN*t^K>$>>-GUpYc<>F(Kxc#=wiLvBObR~c}1^9tzgHCbPRZ{+;1rm0fBmRrwLTY66aOisJ&~j0#d5jfd<2f<t$Y0($(O2K4LL1)ncevU<F$!)=e-pFELL~CAV$&L^FaCajZaarjJ{oQPZEwF@JdzJjJn?YIWP_zyl&dTS8qlO1MIhExU|%Qhy&%7>qJP83>f&s6jCNkFa!DwI2|IQ0f=85F8FjwGI@D<7va79zV^mD{tIX0EDJwzKiBre(lf(1ip&(<Vd0}&uJqhb`Z2e{^P0ep%GeQ3rQ<Bhzm&KCRSJqC`QCe2q;Dj({Dyhta0S2AQTupNl3<^vZupYs!tf>y|Ez7Yogg?#ayChYcNZ)NphYBv||9^O+K$&O{zArOcN+=P9^ss7CrIsWo;7)N!@H#sHsH9V%ftI9gaXC_UcrESLz#qMf;=HGFq0pi#6~FrTV~|`B;PxKLfW@dE9Va!Q~NeWM>hc9#e@mPD=(Au6~#-SH$+UfHcQc-Xg1niddkeWJ0q^f4mr^qRSQ2C@>RC6nXIKA%GaHQgW;aoi1=g;N`Gmg@CFpA80D}VKE9d!)U)>7a`dMrTu0IFCNH{fkt6XCs~1kKm-h?Sn-$BQ=Yq1@m{WW{Q*rBYL!-40pmi;J_9dYpO04=I^o4Z6N{S5h^xi|gmXGe^$vV9k6}BKhsDj!4@RFXZ=!6_KwoQDWsz3(HXB%iM+&vmajQQ{`=8Q*akgJ7K}q-#a{K6_$5+wnRw{hK@7&>qVaWTeFbMmWFAPCngoR<aH-TX&#vNK1jCWlahNJJ_8qu1TEfxiXudJwE#k4ChO=0z7E;|J!)&RqcuiT2pA77vBKnCaOY9vuHx?Bt32}H{#O49PG%e_&klDADb$zq;2DZZsQZTRUFFgnc6p<}09DAW}`h>D9mpN~qeHuz(pGKK4DV&FRTSq*mqi=4_L0T}W?c5Ay#LZGT3w(=mXBJ9?X`N)Gg^Tx|Z#|367rF+m*F|o1b2p90vv}x)^@+sv=GMM?|`0~8Y7aeQ>?%2KsEX1wSd;j=+^>fZ3-w|og@G^)Z+`gm6Yc>5EgYnyMm1Q#~eY&sGy@a#hVM8m@LsAhh*QRN-eAK8)z3C<gd^<#&@A`~gqK+_+UZ>k?`#AyYo12ty54v(U+C*E;fc99SWkaRFKoiQ^>xfSK=rF3ql)G=6a>QfnCK!rBiPoIU^0ejxN9&{x{^!P(Tq}SoLX5&ob4|PmSIj#Pi_7zfF39$4o9$Y}7Y^`yrxsmi=@ptb*4i);oACb~GaAmFhveEWEHd=u>AppGqF-wfCI#7-8F@PoI*rcGcB9?ucH^4JBC=omQ@edOOt$5Vrsz<owN<-kHF*!Z`{+)HN?>00f(gX|(3SIiwybCK^a8^Pj49@q;y>|FQ!kkjr1U`&DLQb6)Y#1plWTz4>Wdc0E2D<kKFqHWoc0X~G_ojA#E`8>&WHe>X2p+%#X386fiq^;4_O_$AgOav=g&2|*|9&IC$m9134Q4&fUzlmvHBvMZBSs)kLnC5d+(erfgxyareqLUAk<UIlm$K|v;HVJxY@FpuRS)~ocR&P3oIQ)K08k)<`}*Y4gxjvp{`nv&~l;KYngL=i|A=T0Q2KW5a;l!T7uv+uV`XPD}xPJwSE5iof(dc&L4CA=ND(_dV|(u6^3AZ{No}QeJ?X`U}zjSTsR_ue3_k3>c4+(_+UO{9~;r{k=P<V!dmn>UX>750Kx-%o=v_%muyIGugD+E>{e;NRBILXAGkU(hNCEI*v!#9R*^e->x-XW(AtelL&UkJcl}ukmBm`B*9O_8zI@S!buz9Sw?SrkbO6zo!kl;eQZ7h@CqI^ZMY<_r=tw7eEq1yy&*q$P${>kQi2+M5IC`Lxr_;IfBAp07IW~oXMr@l_uc!x1)!lPq=@tF5j^VdiHpRVbLN#9t*kwJs4FrucoR5`3^u!#^M~jOyI=ur7wMiMFk>5X4G`UdRHy<!i^rTi5O;3~~UB)9HX1H{*I13e)eR7t~gk!c5LfnX9X7lb%?b*s|*bhs;G2tjv7hbG1T0_=t=^2*9f1Q#zt5&!&ivjS0fe%vmy3pCAoXo`ZvEnMhy$YY2XY)zTE9^vj|L^}tporL=j!)Awz}h?wv>yn^<mdLewB5<l%NE8heK*Ue$vHZ1PwHOSpzjMfAWw31x~>0C9-cipzS9ABrV(X>UL@(!=h$u}^3NEh$uN&EKKYIO6$>MI#R4H?C>qg<oxy?+dG8!I3w#cQ6cW2SnNFeZ!3adnIwRAMgT)2cK=GF+6LP4x9_qRYgbc#sgz}-a6#J@6cPDX@ZB)%Ldl|7>0flyyP7s!`j2$IKq<B<$8B#yX=g6%k<47>jqWJf5z|*meqYVT!uyxa3tUt5&&#$MLyHa*ZXhCTHiU{>OaF}Bc$4h7DL&?9S%dfWCx7d(5vmtY~+eh$<3z>)0lgx$fK9>D3|L6w|oA+;Nyg&D>_tmQCmpbNsm>ZV)(57)G0h^#+O9{)Sv51|@p<*jmh6MP^h|l`C7Hqb;waH;&uhP?#JpPlj41L*NE?h}qmQEGn!g!fSDO$r=qU%LCK#+aonbGbIMkB-t!Dir(9Z3XUV$7g)Qb2FX{xc?Ldgm=LJpBs_F65}R-d>K@XjA#`lSj1DeFB|7xBU2J+g>4Ro|@yAW-qQt*YU&cx{((14DB5Tr(FFs+>t;r>WXO7>;_Coal1Z14HydWtbKH83%2hRp|-Ihv*BSjFP@TE2Os4Fv{Vmu1Q^5bu_y2s;bZYrAW3utntMWn=D=7Qx_G`#1FVg*+HlPC$;`7_8XheMY#}eQ7+VVwZGvCs<8(C$D%#`(>U+-aSzQ}T+4b_v(dugIKESGabv|EX$b>t)BCLSb6>*t31}@onyt*Dv>Y`|3VW+#vY_iT2%_gu8T>Bin8(3w33Wb`<IGxRd)~9F8sjde=8i{@rpD*b|BNnOW<Z(>#N@O6y3$m$yeStfm+uDkawB^b$14FmF_SQoej7ZCka5h`rkowr@l*9Q`pHO3bk95XE`KZ!6=@1ge-q9m7UV1VGCydhlwA~l5yZ7(g{dF@-nb6s2pr4QP8Rg8jZDLnn0UEv)waa8yZ^{LX3o))4-W1|9#W_#<nCGiW8K&ZzrRyOR8zKg=APNo!44)Da(vJoRvKIVtKX$4<c0U?gJt8D}2I$dgna^7XvH$k}D7<nV8>8ZkeiUtQdnoG9vU!X;oVqHtwOxWpjX?1_{}k7}cqBy9Vy0~F!uekn3Vi1rah}G!RL+f!N3<?xlIQsVWQB-kf;UWcdZs8M#$`*JK$3}!Q2k>u&xmnGxjny^$0wd*#$gAK1|C~hXvM4$22S4#FnBT=_-wUJ^|jyv@Msi-<~*66LXSShW`si~)p|AXv#kqoh&A6Hi9Wy_;^flYiVi-G*zO!BGXG>am<iaP86LwSM+<7@lpw|yNaHITZV6Kx@y=++*j@TC089w7?h;it)hd|}*>eS`(vB8QmQ0n7la^0(AmCpDUry8Oewva%VhA~gx5nAE;XmSgn+c~KgmfLpWiXcO!dRBWxLF4V^3^wS9Ja*gV-C-F(@_+ky;}t{0#=DoA^Cun@d(Yr<pBuAQA=^bba_LeZgO&$>ng*|%aMT*km;&L&*j&GLPM5a`dbqF)<l&F?MH-TU1(+Ue$W1JMs{lc`;lP(Na-%Obgkxfqa=9K&y1-0l~qB^s->UGF3W=`R!OxWj|2Vq@s%6DXr}orE@p9}Gl4OI@2L?T?+4U?W&LRLS)>Bx+4S}xoAs@_xHXDVG7ZldvvnA$h?FZX)6Z-dL;X&&5_Mp6oD*BLb4`3*w;ev#r(%y$q3yQfeB`bL+W7?_Y3qMkyXI&o`Hkg|JT<%tg)^aB{#kaO%?mTLtpIWtj@hVbcER`nd;SsSI+U!g0~MNNtaBZ8R;vbMj^kzDU#=Ek#7YauF00Ko&AQe-gU$+7+yVlXcceDhqPKuxi7?u3lvHcn8BHODDXC2ac#~<DG^*n=W&ifyIQ^^G2qGygzEbnF_nngyj|ZY#=jUMSCcrh?C})7=Ey_H}#_y6Dt;r9!Ys0#Gg|$DO<$d&drr1d)Xudzz<i#o&J5Yw%IKdfQ4aP31;CM9@6|Nn=G)1kc=S?h}iA~R0-Z;PoAO7stHGSxn3%yrWN=zPmD6Wmn?*5i%lX@-sJ6m+sqW|$P|2s8GF5<kFPf;y<I?tw_xi#j1%IK6rO>NdcnI)5AOqWH{$w-|ya8iwzCnMM@PbP!I1e4F5Ym02PpX3j*sW6wd8)IRPK$MXqJ&BI331w`Wb&j<Gr%W8heR~a90%RRNdGo`MPkwlQ`uh3FlV?v(p1>jiQYptpH!H?v6dNT;O@wYjUrMbz)C?~Xtj;{P9$Qd?UAvH-7|&;x<BDwLEFUcO7PMZ6aEm$=g&M=o*K*9qUaYoe#!}6KikUsrm16^tW5qmH`r)})QeuUv{<=<Vv<%kp$K=Ih^hZ{V6^Nk60)1pQWRT20p`$|WfBftJ%kH`V`Y$!hl-A*@td36dLAq8HldQ8lsSIC2kXFTdqCzFXO0Wg{QvFk`D|o`xr(kT6f5$M!GJLO!tY+r}S)IGhiK6D`8IeiZ^zZV-Y$|%ONX}-Usv;3i>3vwqt&^Z3WqH$QDJ&<venO}rBW~vgt(Yst|D_5pWa{kp*NF4IW*|t#sO}pHaZ4g&G~i@I)6_<%)m<lEI4&+|(AISquO>iNvcbOX)+#!-d_J4yGh4fkciH)(_(7D|{~h;9Ptv4f4j-Pun+6Z8=mqZc8a&#<sKrqQCD6~3ur1Ykg&s+R_7{us_;|h;WVtNwMCO)bap%qn1aA#;e*#dAc!U}?zLg8>?aPBlQUG<K-M?em64cK`0EaVIp)*S_^2@Y-M<{geH14F>EvGs`KFKZ+L?6aD!{7O0ZhmmI9%yUYAJqw3?4$@V=4;=b*cQ&KjWBBx{R$WIw$^RJo?O48SPoUQBlt@i1vFF?aKiun@2Rmo$<^Zt?ck?mWK=v|6iep@TnD<h?Sew9zG3CgGmTI`e^=U^G`=jB{7q3R*vW&}X)!v<e|YyJdMQ~nEJ*iCDOe@lTS?xyHX7E5jypPy#VY;)#NgbP`Bplu&Qe{4GI_?)LWN7!=1gepGf(=T#F@ul6}lFz-<e+vVTWru{*Iyf!kMyZx}H0tH^tI%z+a0oNeDnCYl5J{XFGmD?!p);_QTY#ms4pac#r{&q6*072m+@OqO(509zciq=O&R@!=JKdQaa0aJ9X@~Q}0#-p46v61WfFS5fMZ7Ee_NnlNzZAH`&&;iKT@nSSPYz$S&>w@9x^0n>dpA|9px?SCvSIBxKoEWH~??%mprxP?iZ72yv~YRkUYmSGT*yF_gdib@x1WUi*+NldDVJ8P(3ar)Q?8r~B7h(|p%9Tfb?0yMtcOvG{1);VX9$ocO@;OW1{)X%I}|5-Xa)$s;oh{vGH37^ggnubQZLdi+?Ae3hWpmOFeW)k7MraCy0Crrz&RE!D8I-)ejP{@!5N@9*y%;O%y|KN#!{4-R&|(;AUZ0K8<c1$Xbg{=weC;Jf~Td@8!px|C=gTEuN{9xB(sMU0*}(C;R?7d7Xh*MV=XL%o(&RY<gz1AIddH@eauzr98}4;HYj1Q3A8<bHY8%;i=NM7=z^ZPMK74%^<I?gS;f$sx813-?*!J!fGn)*I7CVw;Ge)`zLg8!8Rw1w{t^wzt#kD<#SUaIKsXy^?0HdjM_kboYj4RlK_*CRsj6kXQHGsFNA0I+<2Z-qJW+D|cistadQOY7eZsN_w(SMTR|RPs-zQt=s{=h$Ki{7-e3SJ6aZIZhPN#_nq^tJNY~k>jVKT`$M=`e*nS{pm^IG;#|W2`yW402g#nIDc9AYr9{bFb^lnz=RR=o74@Frm2}?d>>&6Z{J|Bzk2UNY>gmaaC}cFXCwpJu2#*^PD^K2%Xgj40Yu_%eIl*hCcWRV2+~2kGeLK79=C0-6EgT!SYBN_QOwK^z0kf0<<~OzvD7D)iI61-~N<jrftYBED0#uX1XwQHlg4F8&E^<_>gh+TW8GMkSwZj4Y*UJk!T*0*+m7fKcAGG7>1pY%1d=3(E8k1mb$gcIGXx4J6E^@3Am&`AoeePI}Rea4bJ${Kdn()hZ3xq47GylM+T4X036rbr`jI*VsUu)?wn;$hpmXdIEnsq!&c|!?J=!#3D;XHzsbMp?OoUIwojB^hh`y3OiBq*7WI{VMT^FPr*d7K5yCVTZzISmEMNQt5=-gQ6uX{-P{Km73fZ&$x{y57eJ5C3ShSKB09HkBN|r7Y>p@V8_w$U0>|A3nq#X-ogH`gVF<k6bgncVR+?yeN2QchHz5@_86d-@Yt}{Y7^#9qJ|c1UHmfv<0{q%MC?TeW-;#jw2J?27MRo5bZ(B9d|L(p8kVwMlo5r5??&vGgcss4wME!7NMkH#DptG`Pd)r<rlkC;y=S<W|K02E8EAg(3-d^LGIBERti+|y4I`6)<L&3Ag!?>EZzD0zvAHFSo-Q49onB1M>1SF!xt*~afFy(j#S%56s?;&Yp4L3g;^(yJ0hB*I(G%3q+2=A{`(+_5qEqUrYXG>3O^j~pX%{yX(#or=D^jk*YSM>mva{5%Z;~MT>cS89$Y=|>(6YqXBJ&(Nwwr)d7a5*EqNK*!P!fYycugR4;EJv5!*DW1(c*4J@YEKg1rN7X7>rEK!jRsC~gNVgEcJHBQXx8O9lCxjTwwBEp$+;ISwaqH{L-{V2>?!M{2;06qVc^%FE2Aw8u#WWKGtV(?EW!Pln<m81sw<8F2PpmmoX+ULi%4nLP<oICy_PPlE(G*fGPhk9xeFD?fb^PNzYHYem2Q%jZx3`~;Jt;L2!6(euFgk}ycsK~eR%^-1b5J@`8`G9U|sLoM&zkvBK6?dh(CygeKl|0%SX`Iis9kKGAVoSo2{uxc@gJ#**lk`;t%5H~N*JJ&2uRc|!1mqg5-K6Zajzl<&zv^U%fbBh`+V|g9g{8g})vep!vKKYI2y&JQ+&X<bLgJPd1-L|qj!>$XG>Jo)lUO?m|mA0MpB%qvnR-xvrI<p1Xoq4rlM<CTgH*LIRk-Bb216pvo8mnz%#UuLLW&o$@sOX|(xFN6SiYr}g%e0-_^J#P(`Eu0LM%@#dAt_W$P(3<SI2!+Re0Kc&A4hLrou0ipIyrhhHVT^Vy4qSW(2bp`9E%&h2$PU9sgIjRNL{aS-7u2W(4hH-Wkw_=j|7=mK7}O{SP-qc^n#~No@zwn7SZizPtrojd6A}8^$c~G3~x-@(vL3vg{X-g;<Sv_-B4I<&{jrH>JJ{U;!*HtCJLXhbc35<ZG$K$@<7oq;dCUcYGV&a`S5OJs5ZAvS>e7x+eQP?34|e4!>qfFiu6%#|J3HaI8!@>`$tjFb8fU&p)g!4U4=RL0kJrA;gp#kX~foyl1faJ7G!#kMoRRl7U6Cb>HIjJT(AHYr~bK$*$<oE)5`ZkG;zD=KvqJ!D0wgBwYfD!JQ4Lh>!K{kz9RYZY8<vukjkXc23esubV<fAr>iuh6XS-C!QYm{{r`du{=zZ%3)68z^!%bUcvPN?cpx9H(+|J!{k`Cs-67fndoa5tFZJP`_6>)3W0BEx#;3k^Fq;UDRZCbn_sfHw<n?tRtBER8BZ|3NgAPnXPENi91qPqb(5(p)mDxaX(+?wrNLvLO1dN_f%o^otQ)LDo2i1?LXlkHxGw8Ujj6u$Q9b9^fb|o)HH@zp_X0dySxm6LyYO-8^%5FvUZOpo^n!@fdVshF&QGSoA=qQv}ZtA);Vv%C5FCdX#`(d;;%CrDE!on?HiJX45l`0$_Bo{_Df+8dOyRLX_qw$csUSrKES|Fo5e1=M`{4u|+WKw#d?rj|Lt0*Oi>=c3dIO0H#YFfqEoJc<<m?SsmcAzh3VIrX~dbgfV&W0tn-{=;?9Oke(+Tq{$DqsatkHaK&a04zoZIuSxC$5rVlT+8my+cu6uhVe^!?f}v7%@Q0&rH`4taDRsvi$7SbJF>#_jg?^8~dotpWv80HNFb7$z0oXwb&?iG~iWXS~M%AO)hwq<|ntg9M!!883A8v5autUizc9d6|!(<LG8Om9Osj=BHGK4U8ixpz%#cgV|6`XVZ1yL@cbm0qI=e}qhoKm6mh)}Qdr>lh`3%Y*)uKpROQ1Ghkrr!o%W8T9&k%`tzqH6ter+t80hM`oEI#ufyA+?rB>j2zLJIwot_!x$y@5ZS~B&o4E&VunV-fn%-Cy3NwM*iSk)GY?iSyOP-?aAqRJ?ZcvgqjnzJKal~CR!XT=<Bb@(!*TP>*;78i3cHlmJIsiy8j!NaZgTX4*}Gv|0Sh!_-4SwJ#$qb}l1Jg5WIZ7rr}X}Gu`;0RgLR3J%qj-+kuwn%anCN;Gxm~)meN&UX@$+&~m2r@+N>K8_k5357;$R?{#1J`h6T!<P2Hnpwy9iMM|ViosM#9yk_RXrq7jW|IKiU35>huF88T(!<HR$)}H_xNf(UeP`8zW!x>zM@t);49H$%ifk{QpKtQv4H8Txn?KTu=kfwYkCMk)>8KXUR8njA4}X^-FFd^xwuk~^RlsQ7@8MW4w)>(yTA7Zs{mSbuYG)o?4TX)q4>5!=^aPZ-5ne{^!&;-K|T@Y4a}05f&`dN&|BD>m)_r@-hD?~y$#yR;?>$M?R59{)^CX!fv??I2U_cIK*Nwxu%w)Q3p>7qLx@Mj^qyT}xMlR&%#cZc0cn{4YPnUQ_bW)bFXANpjLJRuyznEBUWmN+EnQo7nX&kR*Y$5F@{Q^dy;7NXl9Gokr4IEmi_DIt*p)wJeUDFB4q;1s2;1+u#Vip#)L)@zSF6?*TcTR7ccx2ne%_FrpR39F*+I^nW(<+cCYt&{Xp`|VMadz9;FnR>gc`h#ovjVT#)tj3H{3^&Y4E>7delQwKXC$(^6-IvIInFbq%WhIq>g^sLpy(<%0B(8?8~L3C>?LXl}%^+!rt`ge`;U0c>O^Bp8Jd0Ex5ayF_kZmaD4-3B14XprGDq+b?;Kt7riH2CT={N)f3w`u?F}HRwo=>ryQ*OXflbDDFUo`-+0d%5<62RY9ZAb2=|M?pVkuC5Eh(2(y@}I;+s;rTZB_G+(L{CFb0=VmFwl!?0dtq?lps})PP3E)-7yw7Nk6xwv-Sox@V__eeN`nMEh`<P*>DXXjcIcjp$p20&O!3rX0^5n*6Bv1qrWIxh3)tqIXVJvI;aCH7Q*PF<-j!Zi^hR_<!be=ZKgpq64&w^UA0J>_<sXC9HsqyH%W9jXWTKm*iI?nyLZ84mCBd9geh;9XHUX7e^~C)C$)O!fL35!<li?!+G@WEM5RFovi{8^3!h}4_SqcAf3}QpX~P^4G-5W_le&(9_^XO;JN@Tclg|(G6RFM===xnP+@lM<b>@r0tb)bjXrX7!xo-X%t*L*$mNc3x^?#5Exj3`Vux*3+cgHQ<wxl<_U&oLzK&SgTNyrCD}_-;udg85cb?(sy?6d%A(UNhZ+!a7`x!$Rzead-Z|u*4>>32EA1HPsdYfpnmLMrzRv8xb+Ru|^*!5d@s5H<4EMWXi)urq491%!{g}x<$bcBQL)5wLOaJOX2gJ>{LtgC0GSQ^aEqEuklYj(@*dY;Y2_A7=@t3Z6&H9MquWhiJK)9(_J!VtZUx~f88BT={31RG^sU>G>IuNJMyaNux9Sl|9BRfrT)c|Mh{kWyHuI(K_JGW<FYtIojj)q}EnU<Q_7rw>}(`3>5(;?i$_^4*9AUqdp%0g7;McQQ0HmfWp5dP{@mZ?WpLZVi?)A9n9(C^rAIhg}f$?q>6$>bn$Fm!y<45v1=nTxiIEOFy~xI11V~9s@$~IBuHP6pup#?<tAr_!^YOlX%fmj%o&h_H=uIX?cb2(>YJy{ABh?ld0F_IEj7kIjbvZe6GB0psDd0>=G*k<xLt!NJbY7odz}NG+EYyb#n7%qn);vr^3ot&&=1#8Dp-IfitJABsDUJBUWiO24guAW8>#!;*Z(cgHZy#bH-v(jL|Eih`CiYL6C^1J`M|SCKz3_)kUGmBIJ$B5mnAqK%9NHyPP%9SjYSh2Ytg8pkub=Y+~2)#B0#MI6c{-VTa(DaWi-a%7|qxPXGs93T?H_4)2DEc<1po*We&@XZ5oYw*8e@%V;0E#4O^8X8%uoM`9x>)$HxTc2l6-Y@Sk4O0&){e$4-Y@V>ksgX{Ac^~d8mR5H2DVD_G6$>PC#?;-o~tN1aVhqLU#`znBli{N@1Uq$5>tC^3okvxtx?KPzRL@fTq!blNG-7J2)TFC$>BO@pe)sEDB`O}-Xr?i0Or_<;EIz2jheq`N!u^_ZGfuRCXuuOo!wf>Lzs6hRLk+~wP=ue8w+7Bpl9L)U7Mb<RVf}oos9jR8uGhEF^T%q`vTMvgDclEk<SDjtEQ8b&xNjel3gOEF&hiMm$Nf;6{Dy`bQ(E^a>QBeY0^(jcyivYeIakPYy{i&VTpBtULr&asRUyTY=Sh-aa<2c^M$pV(xc#;I@Ipg}u@&hX#U&GE5PB`kot8f|O$|*=_OEfDz^(pGUp;%E0D@XpOFQZAkgtfraN6xS9du~94k>eZ7TZAz)DokPJra=azc^Unic0b%9$su-Bl)y@X#5-kz{c8r)JhDG=T1n*kk@CBp<BM_kvwKoN&GDn)hRE1R3Cg4(iHNO>tq27}1Y@ifm>24M1>3^#EO?ft!oj#;;7tW~Rxg3Aa}Q&L&#=<S=h(cu2&ZK=y9(XLgm@y@J3OT_c~L3iG1);7I^G56KfDsI4Nc|!%lYtb0(BkUtMrcE4A89r2!J2HNNRT5P%y1^COEuz)55>sKTIb{xXK>GFZ4dff9Kh9@%Y|<0bp$tL;')).decode('utf8')
+_STUDIO_UI_HTML_TEMPLATE = r"""<!DOCTYPE html>
+<html lang="__INITIAL_LANG__" dir="__INITIAL_DIRECTION__" data-theme="__INITIAL_THEME__">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Orca Vase Studio</title>
+<style>
+:root,
+[data-theme="dark"] {
+  --bg-app: #16181c;
+  --bg-panel: #1e2026;
+  --bg-card: #252830;
+  --bg-card-hover: #2c303a;
+  --bg-input: #17191e;
+  --bg-viewport-top: #232730;
+  --bg-viewport-bot: #121418;
+  --bg-hud: rgba(24, 27, 33, 0.86);
+  --border-subtle: #313640;
+  --border-strong: #414856;
+  --text-main: #eef2f6;
+  --text-muted: #9aa3b2;
+  --text-dim: #6e7787;
+  --orca-accent: #00a896;
+  --orca-accent-hover: #00bfa5;
+  --orca-accent-soft: rgba(0, 191, 165, 0.15);
+  --orca-accent-border: rgba(0, 191, 165, 0.48);
+  --status-ok: #00c853;
+  --status-warn: #ffb300;
+  --status-crit: #ff5252;
+  --shadow-soft: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --radius-sm: 6px;
+  --radius-md: 9px;
+  --radius-lg: 12px;
+  --font-sans: var(--orca-font, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Ubuntu, sans-serif);
+  --font-mono: "Cascadia Code", Consolas, "SFMono-Regular", monospace;
+}
+
+[data-theme="light"] {
+  --bg-app: #eef2f6;
+  --bg-panel: #ffffff;
+  --bg-card: #f5f7fa;
+  --bg-card-hover: #eaeff5;
+  --bg-input: #ffffff;
+  --bg-viewport-top: #dde4ec;
+  --bg-viewport-bot: #c7d1dc;
+  --bg-hud: rgba(255, 255, 255, 0.90);
+  --border-subtle: #d5dce4;
+  --border-strong: #b8c3cf;
+  --text-main: #1c222b;
+  --text-muted: #556070;
+  --text-dim: #7b8696;
+  --orca-accent: #00897b;
+  --orca-accent-hover: #00796b;
+  --orca-accent-soft: rgba(0, 137, 123, 0.12);
+  --orca-accent-border: rgba(0, 137, 123, 0.45);
+  --status-ok: #1b9e4b;
+  --status-warn: #d98200;
+  --status-crit: #d93025;
+  --shadow-soft: 0 8px 24px rgba(15, 25, 40, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 12.5px;
+  line-height: 1.4;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--orca-accent);
+}
+
+button, input, select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+.studio-shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+/* Header Bar */
+.studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  flex-shrink: 0;
+  z-index: 20;
+}
+
+.brand-group {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.brand-logo {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: linear-gradient(135deg, #00bfa5 0%, #00796b 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 191, 165, 0.30);
+}
+
+.brand-titles {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.brand-title {
+  font-weight: 700;
+  font-size: 13.5px;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.vase-name-input {
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 3px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-main);
+  width: 165px;
+  transition: border-color 0.15s;
+}
+.vase-name-input:focus {
+  outline: none;
+  border-color: var(--orca-accent);
+}
+
+.printer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 99px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+  max-width: min(560px, 56vw);
+  min-width: 0;
+  flex: 0 1 auto;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.printer-pill:hover {
+  border-color: var(--orca-accent-border);
+  background: var(--bg-card-hover);
+  color: var(--text-main);
+}
+.printer-pill:active {
+  transform: translateY(1px);
+}
+
+.printer-pill-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.printer-pill-name {
+  min-width: 0;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.printer-pill-specs {
+  flex-shrink: 0;
+  white-space: nowrap;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.6px;
+}
+
+.printer-pill-sync {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  line-height: 1;
+  color: var(--orca-accent-hover);
+  margin-left: 1px;
+  transition: transform 0.38s ease;
+}
+[data-theme="light"] .printer-pill-sync {
+  color: var(--orca-accent);
+}
+.printer-pill.syncing .printer-pill-sync {
+  transform: rotate(360deg);
+}
+
+.printer-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--orca-accent-hover);
+  flex-shrink: 0;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s, transform 0.08s;
+  white-space: nowrap;
+}
+.btn:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.btn-icon {
+  padding: 5px 7px;
+}
+
+.btn-accent {
+  background: linear-gradient(135deg, var(--orca-accent) 0%, #00897b 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+.btn-accent:hover:not(:disabled) {
+  background: linear-gradient(135deg, var(--orca-accent-hover) 0%, var(--orca-accent) 100%);
+  border-color: transparent;
+}
+
+.btn-soft {
+  background: var(--orca-accent-soft);
+  border-color: var(--orca-accent-border);
+  color: var(--orca-accent-hover);
+}
+[data-theme="light"] .btn-soft {
+  color: var(--orca-accent);
+}
+.btn-soft:hover:not(:disabled) {
+  background: var(--orca-accent);
+  color: #ffffff;
+}
+
+/* Main Workspace Grid */
+.studio-workspace {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 332px minmax(340px, 1fr) 364px;
+  overflow: hidden;
+}
+
+.col-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--bg-panel);
+  overflow: hidden;
+}
+.col-left {
+  border-right: 1px solid var(--border-subtle);
+}
+.col-right {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.col-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Dock Mode Navigation Tabs (hidden in wide page mode) */
+.dock-tabs {
+  display: none;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 4px 6px;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.dock-tab-btn {
+  flex: 1;
+  padding: 6px 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.14s;
+}
+.dock-tab-btn:hover {
+  color: var(--text-main);
+  background: var(--bg-card);
+}
+.dock-tab-btn.active {
+  background: var(--orca-accent-soft);
+  border-color: var(--orca-accent-border);
+  color: var(--orca-accent-hover);
+}
+[data-theme="light"] .dock-tab-btn.active {
+  color: var(--orca-accent);
+}
+
+/* Cards & Sections */
+.studio-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.card-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.55px;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.card-badge {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: var(--orca-accent-soft);
+  color: var(--orca-accent-hover);
+}
+[data-theme="light"] .card-badge {
+  color: var(--orca-accent);
+}
+
+/* Presets Grid */
+.preset-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.filter-chip {
+  padding: 3px 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  border-radius: 99px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.filter-chip.active {
+  background: var(--orca-accent);
+  border-color: var(--orca-accent);
+  color: #ffffff;
+}
+
+.presets-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-height: 205px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.preset-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 7px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-panel);
+  cursor: pointer;
+  transition: border-color 0.14s, background 0.14s;
+  text-align: left;
+}
+.preset-card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-strong);
+}
+.preset-card.active {
+  border-color: var(--orca-accent-hover);
+  background: var(--orca-accent-soft);
+}
+
+.preset-thumb {
+  width: 30px;
+  height: 36px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preset-meta {
+  min-width: 0;
+  flex: 1;
+}
+
+.preset-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preset-sub {
+  font-size: 9.8px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.preset-del-btn {
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 17px;
+  height: 17px;
+  border-radius: 4px;
+  border: none;
+  background: rgba(255, 82, 82, 0.16);
+  color: var(--status-crit);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.preset-del-btn:hover {
+  background: var(--status-crit);
+  color: #ffffff;
+}
+
+.save-preset-bar {
+  display: none;
+  gap: 5px;
+  align-items: center;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border-subtle);
+}
+.save-preset-bar.open {
+  display: flex;
+}
+.save-preset-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-input);
+  border: 1px solid var(--orca-accent-border);
+  border-radius: var(--radius-sm);
+  padding: 4px 7px;
+  font-size: 11.5px;
+}
+
+/* Segmented Mode Switch */
+.seg-group {
+  display: flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+}
+
+.seg-btn {
+  flex: 1;
+  padding: 5px 6px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.seg-btn.active {
+  background: var(--orca-accent);
+  color: #ffffff;
+}
+
+/* 2D Curve Canvas Box */
+.curve-editor-wrap {
+  position: relative;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  overflow: hidden;
+}
+
+#curve-canvas {
+  display: block;
+  width: 100%;
+  height: 220px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.curve-overlay-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.curve-coord-readout {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--orca-accent-hover);
+}
+[data-theme="light"] .curve-coord-readout {
+  color: var(--orca-accent);
+}
+
+.curve-hint {
+  font-size: 10.2px;
+  color: var(--text-dim);
+}
+
+/* Slider Controls */
+.ctrl-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.ctrl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.ctrl-label {
+  font-size: 11.3px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.ctrl-val-wrap {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ctrl-num {
+  width: 58px;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 2px 5px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-main);
+}
+.ctrl-num:focus {
+  outline: none;
+  border-color: var(--orca-accent);
+}
+
+.ctrl-unit {
+  font-size: 10px;
+  color: var(--text-dim);
+  min-width: 18px;
+}
+
+input[type="range"].orca-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 5px;
+  border-radius: 99px;
+  background: var(--border-strong);
+  outline: none;
+  cursor: pointer;
+}
+input[type="range"].orca-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--orca-accent-hover);
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  cursor: grab;
+  transition: transform 0.1s;
+}
+input[type="range"].orca-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+/* Toggle Switch */
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.toggle-switch {
+  position: relative;
+  display: inline-block;
+  width: 34px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.toggle-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.toggle-track {
+  position: absolute;
+  inset: 0;
+  background: var(--border-strong);
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.toggle-track::before {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  left: 2px;
+  top: 2px;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: transform 0.18s;
+}
+.toggle-switch input:checked + .toggle-track {
+  background: var(--orca-accent);
+}
+.toggle-switch input:checked + .toggle-track::before {
+  transform: translateX(16px);
+}
+
+/* Texture Accordion Layer Cards */
+.tex-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.tex-card.enabled {
+  border-color: var(--orca-accent-border);
+}
+
+.tex-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 9px;
+  background: var(--bg-card);
+  cursor: pointer;
+}
+.tex-card.enabled .tex-head {
+  background: var(--orca-accent-soft);
+}
+
+.tex-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.tex-chevron {
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform 0.15s;
+}
+.tex-card.expanded .tex-chevron {
+  transform: rotate(90deg);
+}
+
+.tex-body {
+  display: none;
+  padding: 8px 9px 10px;
+  border-top: 1px solid var(--border-subtle);
+  flex-direction: column;
+  gap: 7px;
+}
+.tex-card.expanded .tex-body {
+  display: flex;
+}
+
+/* Center 3D Viewport */
+.viewport-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: radial-gradient(circle at 50% 32%, var(--bg-viewport-top) 0%, var(--bg-viewport-bot) 100%);
+  overflow: hidden;
+}
+
+#gl-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+#gl-canvas:active {
+  cursor: grabbing;
+}
+
+#vp-caliper-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Wall Thickness Quick Presets & Perimeter Hint */
+.wall-preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 1px;
+}
+
+.wall-chip {
+  flex: 1;
+  min-width: 48px;
+  padding: 3px 5px;
+  border-radius: 5px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-input);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10.2px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.14s;
+}
+.wall-chip:hover {
+  color: var(--text-main);
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
+}
+.wall-chip.active {
+  background: var(--orca-accent-soft);
+  border-color: var(--orca-accent-hover);
+  color: var(--orca-accent-hover);
+}
+[data-theme="light"] .wall-chip.active {
+  color: var(--orca-accent);
+  border-color: var(--orca-accent);
+}
+
+.wall-perim-hint {
+  font-size: 10.4px;
+  color: var(--orca-accent-hover);
+  font-family: var(--font-mono);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--orca-accent-soft);
+  border: 1px solid var(--orca-accent-border);
+}
+[data-theme="light"] .wall-perim-hint {
+  color: var(--orca-accent);
+}
+
+/* Floating Viewport Overlays */
+.vp-toolbar-left {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  max-width: calc(100% - 252px);
+  z-index: 10;
+}
+
+.vp-glass {
+  background: var(--bg-hud);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-soft);
+}
+
+.vp-select {
+  background: var(--bg-hud);
+  color: var(--text-main);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 5px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.vp-chip {
+  padding: 5px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-hud);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.vp-chip:hover {
+  color: var(--text-main);
+  border-color: var(--border-strong);
+}
+.vp-chip.active {
+  background: var(--orca-accent);
+  border-color: var(--orca-accent);
+  color: #ffffff;
+}
+.vp-chip-xray {
+  border-color: var(--orca-accent-border);
+  color: var(--text-main);
+}
+.vp-chip-xray.active {
+  background: linear-gradient(135deg, #00bfa5 0%, #ff8f00 130%);
+  border-color: transparent;
+  color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 191, 165, 0.35);
+}
+
+.spiral-mode-banner {
+  display: none;
+  position: absolute;
+  top: 48px;
+  left: 10px;
+  max-width: calc(100% - 256px);
+  padding: 5px 10px;
+  font-size: 10.6px;
+  font-weight: 600;
+  line-height: 1.3;
+  z-index: 12;
+  border-left: 3px solid var(--orca-accent-hover);
+  color: var(--text-main);
+  pointer-events: none;
+}
+.spiral-mode-banner.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.spiral-mode-banner.warn {
+  border-left-color: var(--status-warn);
+  background: rgba(45, 34, 14, 0.90);
+}
+[data-theme="light"] .spiral-mode-banner.warn {
+  background: rgba(255, 245, 224, 0.94);
+}
+
+.vp-cam-bar {
+  position: absolute;
+  bottom: 56px;
+  left: 10px;
+  display: flex;
+  gap: 4px;
+  z-index: 10;
+}
+
+.vp-cut-bar {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 10px;
+  z-index: 10;
+}
+
+.vp-cut-modes {
+  display: inline-flex;
+  background: var(--bg-input);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.vp-cut-mode-btn {
+  padding: 3px 7px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.14s;
+}
+.vp-cut-mode-btn:hover {
+  color: var(--text-main);
+}
+.vp-cut-mode-btn.active {
+  background: var(--orca-accent);
+  color: #ffffff;
+}
+
+.vp-cut-label {
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--text-muted);
+}
+
+/* Printability HUD */
+.vp-hud-right {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 236px;
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 10;
+}
+
+.hud-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--text-muted);
+}
+
+.hud-status-pill {
+  padding: 1px 7px;
+  border-radius: 99px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.hud-status-pill.ok {
+  background: rgba(0, 200, 83, 0.18);
+  color: var(--status-ok);
+}
+.hud-status-pill.warn {
+  background: rgba(255, 179, 0, 0.20);
+  color: var(--status-warn);
+}
+.hud-status-pill.crit {
+  background: rgba(255, 82, 82, 0.22);
+  color: var(--status-crit);
+}
+
+.hud-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px 8px;
+}
+
+.hud-metric {
+  display: flex;
+  flex-direction: column;
+}
+.hud-metric-k {
+  font-size: 9.8px;
+  color: var(--text-dim);
+}
+.hud-metric-v {
+  font-family: var(--font-mono);
+  font-size: 11.2px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.hud-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 92px;
+  overflow-y: auto;
+}
+
+.hud-warn-item {
+  font-size: 10.2px;
+  padding: 3px 6px;
+  border-radius: 4px;
+  background: rgba(255, 179, 0, 0.13);
+  border-left: 2px solid var(--status-warn);
+  color: var(--text-main);
+}
+.hud-warn-item.crit {
+  background: rgba(255, 82, 82, 0.15);
+  border-left-color: var(--status-crit);
+}
+
+.heatmap-legend {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  padding-top: 4px;
+  border-top: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+}
+.heatmap-legend.visible {
+  display: flex;
+}
+.legend-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.bed-alert-banner {
+  display: none;
+  position: absolute;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px 6px 14px;
+  border-radius: 99px;
+  background: rgba(213, 0, 0, 0.90);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 11.5px;
+  box-shadow: 0 4px 16px rgba(213, 0, 0, 0.45);
+  z-index: 15;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.bed-alert-banner.visible {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bed-fit-btn {
+  padding: 2px 9px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.14s;
+}
+.bed-fit-btn:hover {
+  background: rgba(255, 255, 255, 0.32);
+}
+
+/* Right Action Footer */
+.action-footer {
+  padding: 10px;
+  background: var(--bg-panel);
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  flex-shrink: 0;
+}
+
+.btn-hero {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, #00bfa5 0%, #00897b 100%);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0, 191, 165, 0.32);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 0.15s, transform 0.08s;
+}
+.btn-hero:hover:not(:disabled) {
+  filter: brightness(1.07);
+}
+.btn-hero:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.btn-hero:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.export-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 6px;
+}
+
+.helper-note {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  background: var(--bg-input);
+  border-left: 2px solid var(--orca-accent);
+  padding: 5px 7px;
+  border-radius: 0 4px 4px 0;
+}
+
+.helper-note.warn {
+  border-left-color: var(--status-warn);
+  background: rgba(255, 179, 0, 0.10);
+}
+
+/* Toast Notification */
+.toast-banner {
+  position: fixed;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  pointer-events: none;
+  padding: 8px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--orca-accent);
+  color: var(--text-main);
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: var(--shadow-soft);
+  transition: opacity 0.2s, transform 0.2s;
+  z-index: 999;
+  max-width: 90vw;
+}
+.toast-banner.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.toast-banner.error {
+  border-color: var(--status-crit);
+}
+
+/* ============================================================================
+   COMPACT SIDE-DOCK MODE (`data-mode="dock"` or narrow viewports <= 960px)
+   ============================================================================ */
+body[data-mode="dock"] .printer-pill,
+body[data-mode="dock"] .brand-title {
+  display: none;
+}
+
+body[data-mode="dock"] .vase-name-input {
+  width: 118px;
+}
+
+body[data-mode="dock"] .studio-workspace {
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-mode="dock"] .viewport-col {
+  order: -1;
+  height: 245px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+body[data-mode="dock"] .vp-hud-right {
+  width: 172px;
+  padding: 5px 7px;
+  gap: 3px;
+}
+body[data-mode="dock"] .hud-warnings,
+body[data-mode="dock"] .spiral-mode-banner {
+  display: none;
+}
+body[data-mode="dock"] .vp-cam-bar {
+  display: none;
+}
+body[data-mode="dock"] .vp-cut-bar {
+  padding: 4px 6px;
+  bottom: 6px;
+  gap: 4px;
+}
+body[data-mode="dock"] .vp-cut-mode-btn {
+  padding: 2px 5px;
+  font-size: 9.8px;
+}
+
+body[data-mode="dock"] .dock-tabs {
+  display: flex;
+  order: 0;
+}
+
+body[data-mode="dock"] .col-left,
+body[data-mode="dock"] .col-right {
+  border: none;
+  flex: 1;
+  min-height: 0;
+}
+
+body[data-mode="dock"] .col-right .action-footer {
+  display: none;
+}
+
+.dock-global-footer {
+  display: none;
+}
+body[data-mode="dock"] .dock-global-footer {
+  display: flex;
+}
+
+body[data-mode="dock"][data-dock-tab="shape"] .col-right {
+  display: none;
+}
+body[data-mode="dock"][data-dock-tab="shape"] #card-presets {
+  display: none;
+}
+
+body[data-mode="dock"][data-dock-tab="presets"] .col-right {
+  display: none;
+}
+body[data-mode="dock"][data-dock-tab="presets"] #card-silhouette,
+body[data-mode="dock"][data-dock-tab="presets"] #card-resolution {
+  display: none;
+}
+body[data-mode="dock"][data-dock-tab="presets"] .presets-grid {
+  max-height: none;
+}
+
+body[data-mode="dock"][data-dock-tab="textures"] .col-left {
+  display: none;
+}
+body[data-mode="dock"][data-dock-tab="textures"] #card-print-mode,
+body[data-mode="dock"][data-dock-tab="textures"] #card-gardening {
+  display: none;
+}
+
+body[data-mode="dock"][data-dock-tab="print"] .col-left {
+  display: none;
+}
+body[data-mode="dock"][data-dock-tab="print"] #card-envelope,
+body[data-mode="dock"][data-dock-tab="print"] #card-textures {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .printer-pill {
+    display: none;
+  }
+  .studio-workspace {
+    grid-template-columns: 280px minmax(260px, 1fr) 300px;
+  }
+}
+
+/* Optional project support stays below the working controls. */
+.project-support{flex-shrink:0;margin:0;padding:3px 0 0;text-align:center;line-height:1.5}
+.project-support a{display:inline-block;padding:3px 6px;color:var(--text-muted,var(--muted,#b0bac5));font-size:11px;font-weight:400;text-decoration:none;background:none;border:0}
+.project-support a:hover{text-decoration:underline}
+.project-support a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+</style>
+</head>
+<body data-mode="__INITIAL_MODE__" data-dock-tab="shape">
+<div class="studio-shell">
+  <!-- TOP HEADER -->
+  <header class="studio-header">
+    <div class="brand-group">
+      <div class="brand-logo" title="Orca Vase Studio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 3h8l-1.5 4.5c2.5 2.5 3.5 5.5 2.5 9.5-.7 2.5-2.3 4-5 4s-4.3-1.5-5-4c-1-4 0-7 2.5-9.5L8 3z"/>
+          <path d="M6.5 13.5c3.5-1.8 7.5 1.8 11 0"/>
+        </svg>
+      </div>
+      <div class="brand-titles">
+        <div class="brand-name-row">
+          <span class="brand-title">Orca Vase Studio</span>
+          <input id="inp-vase-name" class="vase-name-input" type="text" maxlength="80" value="Ondas Organicas" aria-label="Design Name" />
+        </div>
+      </div>
+      <button id="printer-pill" type="button" class="printer-pill" title="Clique para sincronizar impressora ativa do OrcaSlicer">
+        <span class="printer-dot"></span>
+        <span id="printer-pill-text" class="printer-pill-text">
+          <span id="printer-pill-name" class="printer-pill-name">Generic 3D Printer</span>
+          <span id="printer-pill-specs" class="printer-pill-specs">· 220×220×250 mm · 0.4mm</span>
+        </span>
+        <span id="printer-pill-sync" class="printer-pill-sync" aria-hidden="true">↻</span>
+      </button>
+    </div>
+
+    <div class="header-actions">
+      <button id="btn-undo" class="btn btn-icon" title="Undo (Ctrl+Z)" disabled>↶</button>
+      <button id="btn-redo" class="btn btn-icon" title="Redo (Ctrl+Y)" disabled>↷</button>
+      <button id="btn-randomize" class="btn btn-soft">
+        <span>🎲</span>
+        <span data-i18n="btn_surprise">Surpreenda-me</span>
+      </button>
+      <button id="btn-reset" class="btn btn-icon" title="Reset">↺</button>
+      <select id="lang-select" class="btn" style="max-width:116px;padding:4px" aria-label="Language" title="Language">__LANGUAGE_OPTIONS__</select>
+      <button id="btn-theme" class="btn btn-icon" title="Dark / Light">☾</button>
+    </div>
+  </header>
+
+  <!-- DOCK MODE TABS -->
+  <nav class="dock-tabs" aria-label="Studio Sections">
+    <button class="dock-tab-btn active" data-tab="shape" data-i18n="tab_shape">Forma</button>
+    <button class="dock-tab-btn" data-tab="textures" data-i18n="tab_textures">Texturas</button>
+    <button class="dock-tab-btn" data-tab="print" data-i18n="tab_print">Impressão</button>
+    <button class="dock-tab-btn" data-tab="presets" data-i18n="tab_presets">Presets</button>
+  </nav>
+
+  <!-- MAIN 3-COLUMN WORKSPACE -->
+  <main class="studio-workspace">
+    <!-- LEFT COLUMN: PRESETS + SILHOUETTE + 2D CURVE EDITOR -->
+    <section class="col-panel col-left">
+      <div class="col-scroll">
+        <!-- Presets Gallery Card -->
+        <div id="card-presets" class="studio-card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sec_presets">Galeria de Modelos</span>
+            <button id="btn-toggle-save-preset" class="btn btn-soft" style="padding:2px 8px;font-size:10.5px;" data-i18n="btn_save_preset">+ Salvar</button>
+          </div>
+          <div id="save-preset-bar" class="save-preset-bar">
+            <input id="inp-save-preset-name" class="save-preset-input" type="text" maxlength="64" placeholder="Nome do preset..." />
+            <button id="btn-confirm-save-preset" class="btn btn-accent" style="padding:4px 8px;" data-i18n="btn_ok">Salvar</button>
+          </div>
+          <div id="preset-filters" class="preset-filter-row">
+            <button class="filter-chip active" data-cat="all" data-i18n="cat_all">Todos</button>
+            <button class="filter-chip" data-cat="organic" data-i18n="cat_organic">Orgânicos</button>
+            <button class="filter-chip" data-cat="geometric" data-i18n="cat_geometric">Geométricos</button>
+            <button class="filter-chip" data-cat="planter" data-i18n="cat_planter">Cachepôs</button>
+            <button class="filter-chip" data-cat="user" data-i18n="cat_user">Meus</button>
+          </div>
+          <div id="presets-grid" class="presets-grid"></div>
+        </div>
+
+        <!-- Base Silhouette & Interactive 2D Curve Editor -->
+        <div id="card-silhouette" class="studio-card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sec_silhouette">Silhueta & Curva 2D</span>
+            <span id="poly-badge" class="card-badge">Circular</span>
+          </div>
+
+          <div class="seg-group">
+            <button id="btn-prof-sliders" class="seg-btn active" data-i18n="mode_sliders">Sliders</button>
+            <button id="btn-prof-curve" class="seg-btn" data-i18n="mode_curve">Curva Livre 2D</button>
+          </div>
+
+          <div class="curve-editor-wrap">
+            <canvas id="curve-canvas" width="300" height="220"></canvas>
+            <div class="curve-overlay-bar">
+              <span id="curve-coord-readout" class="curve-coord-readout">Z 0.0 · Ø 76.0 mm</span>
+              <button id="btn-sliders-to-curve" class="btn" style="padding:2px 6px;font-size:10px;" data-i18n="btn_to_curve">Sliders → Curva</button>
+            </div>
+          </div>
+          <div id="curve-hint" class="curve-hint" data-i18n="hint_curve_sliders">Arraste os pontos na silhueta ou ajuste os controles abaixo.</div>
+
+          <div id="sliders-silhouette-group" style="display:flex;flex-direction:column;gap:7px;">
+            <div data-slider="height_mm"></div>
+            <div id="parametric-diameters-box" style="display:flex;flex-direction:column;gap:7px;">
+              <div data-slider="base_diameter_mm"></div>
+              <div data-slider="belly_diameter_mm"></div>
+              <div data-slider="belly_height_ratio"></div>
+              <div data-slider="waist_diameter_mm"></div>
+              <div data-slider="waist_height_ratio"></div>
+              <div data-slider="neck_diameter_mm"></div>
+              <div data-slider="lip_flare_mm"></div>
+            </div>
+            <div data-slider="lip_bevel_mm"></div>
+            <div data-slider="polygon_sides"></div>
+            <div data-slider="polygon_roundness"></div>
+          </div>
+        </div>
+
+        <!-- Mesh Resolution Card -->
+        <div id="card-resolution" class="studio-card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sec_resolution">Resolução da Malha</span>
+          </div>
+          <div data-slider="resolution_angular"></div>
+          <div data-slider="resolution_vertical"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CENTER COLUMN: INTERACTIVE 3D WEBGL2 VIEWPORT -->
+    <section class="viewport-col">
+      <canvas id="gl-canvas"></canvas>
+      <canvas id="vp-caliper-canvas"></canvas>
+
+      <!-- Top-Left Material & View Controls -->
+      <div class="vp-toolbar-left">
+        <select id="sel-material" class="vp-select" aria-label="Material">
+          <option value="emerald_silk" data-i18n="mat_emerald">Seda Esmeralda Orca</option>
+          <option value="terracotta" data-i18n="mat_terracotta">Cerâmica Terracota</option>
+          <option value="matte_ceramic" data-i18n="mat_white">Porcelana Branca Mate</option>
+          <option value="copper_bronze" data-i18n="mat_copper">Bronze Cobre Escovado</option>
+          <option value="xray" data-i18n="mat_xray">🔬 Raio-X / Parede (Translúcido)</option>
+          <option value="heatmap" data-i18n="mat_heatmap">Mapa de Overhang (°)</option>
+        </select>
+        <button id="btn-vp-xray" class="vp-chip vp-chip-xray" data-i18n="vp_xray">🔬 Raio-X / Parede</button>
+        <button id="btn-vp-calipers" class="vp-chip" data-i18n="vp_calipers">📏 Cotas mm</button>
+        <button id="btn-vp-heatmap" class="vp-chip" data-i18n="vp_heatmap">🔥 Overhang</button>
+        <button id="btn-vp-wire" class="vp-chip" data-i18n="vp_wire">⌗ Malha</button>
+        <button id="btn-vp-saucer" class="vp-chip" data-i18n="vp_saucer">🍽 Pratinho</button>
+        <button id="btn-vp-saucer-layout" class="vp-chip" style="display:none;" data-i18n="vp_layout_nested">Encaixado</button>
+        <button id="btn-vp-spin" class="vp-chip" title="Auto-Rotate">⟳</button>
+      </div>
+
+      <!-- Honest Spiral Mode Viewport Info Badge -->
+      <div id="spiral-mode-banner" class="spiral-mode-banner vp-glass">
+        <span id="spiral-banner-icon">🌀</span>
+        <span id="spiral-banner-text">Modo Espiral: malha base p/ .3MF · .STL protegido c/ Boca Aberta</span>
+      </div>
+
+      <!-- Out-of-bed live warning -->
+      <div id="bed-alert-banner" class="bed-alert-banner">
+        <span>⚠</span>
+        <span id="bed-alert-text">Dimensões excedem o volume da impressora!</span>
+        <button id="btn-fit-to-printer" type="button" class="bed-fit-btn" data-i18n="btn_fit_printer">Ajustar à Mesa</button>
+      </div>
+
+      <!-- Top-Right Live Printability & Dimensions HUD -->
+      <aside id="vp-hud-right" class="vp-hud-right vp-glass">
+        <div class="hud-title-row">
+          <span data-i18n="hud_title">Printabilidade</span>
+          <span id="hud-status-pill" class="hud-status-pill ok">OK</span>
+        </div>
+        <div class="hud-grid">
+          <div class="hud-metric">
+            <span class="hud-metric-k" data-i18n="hud_wall_floor">Parede / Fundo</span>
+            <span id="hud-wall-floor" class="hud-metric-v">2.4 / 3.2 mm</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-metric-k" data-i18n="hud_mouth_hole">Ø Furo Boca</span>
+            <span id="hud-mouth-hole" class="hud-metric-v">Ø 85.2 mm</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-metric-k" data-i18n="hud_dims">Dimensões (mm)</span>
+            <span id="hud-dims" class="hud-metric-v">116×116×160</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-metric-k" data-i18n="hud_overhang">Overhang Máx</span>
+            <span id="hud-overhang" class="hud-metric-v">28.4°</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-metric-k" data-i18n="hud_weight">Filamento Est.</span>
+            <span id="hud-weight" class="hud-metric-v">~48 g</span>
+          </div>
+          <div class="hud-metric">
+            <span class="hud-metric-k" data-i18n="hud_Tris">Triângulos</span>
+            <span id="hud-tris" class="hud-metric-v">105k</span>
+          </div>
+        </div>
+        <div id="xray-legend" class="heatmap-legend">
+          <span><i class="legend-swatch" style="background:#0fd6c2"></i><span data-i18n="leg_outer">Externa</span></span>
+          <span><i class="legend-swatch" style="background:#ff8c38"></i><span data-i18n="leg_inner">Cavidade &amp; Fundo</span></span>
+        </div>
+        <div id="heatmap-legend" class="heatmap-legend">
+          <span><i class="legend-swatch" style="background:#00c853"></i>≤45°</span>
+          <span><i class="legend-swatch" style="background:#ffb300"></i>45–55°</span>
+          <span><i class="legend-swatch" style="background:#ff3d00"></i>&gt;55°</span>
+        </div>
+        <div id="hud-warnings" class="hud-warnings"></div>
+      </aside>
+
+      <!-- Camera Preset Pills -->
+      <div class="vp-cam-bar">
+        <button class="vp-chip" data-cam="iso">Iso</button>
+        <button class="vp-chip" data-cam="front" data-i18n="cam_front">Frente</button>
+        <button class="vp-chip" data-cam="top" data-i18n="cam_top">Topo</button>
+        <button class="vp-chip" data-cam="bottom" data-i18n="cam_bottom">Base</button>
+        <button class="vp-chip" data-cam="fit" data-i18n="cam_fit">Enquadrar</button>
+      </div>
+
+      <!-- Bottom Dual Section Inspector Slider (Vertical Profile Y + Horizontal Plan Slice Z) -->
+      <div class="vp-cut-bar vp-glass">
+        <div class="vp-cut-modes" role="group" aria-label="Section Cut Mode">
+          <button id="btn-cut-mode-y" class="vp-cut-mode-btn active" data-i18n="vp_cut_y">✂ Corte Vertical (Perfil Y)</button>
+          <button id="btn-cut-mode-z" class="vp-cut-mode-btn" data-i18n="vp_cut_z">💿 Fatia Horizontal Z (Planta 5%–100%)</button>
+        </div>
+        <input id="inp-cross-cut" class="orca-slider" type="range" min="0" max="100" step="1" value="0" />
+        <span id="lbl-cross-cut" class="ctrl-num" style="width:62px;text-align:center;">Off</span>
+        <button id="btn-cut-half" class="btn" style="padding:3px 7px;font-size:10.5px;">50%</button>
+        <button id="btn-cut-off" data-i18n="btn_off" class="btn" style="padding:3px 7px;font-size:10.5px;">Off</button>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: WALL & OPENING (TOP) + TEXTURE LAYERS + ENVELOPE + GARDENING + ACTIONS -->
+    <section class="col-panel col-right">
+      <div class="col-scroll">
+        <!-- 1. Wall Thickness & Mouth Opening (Elevated to Top of Right Column!) -->
+        <div id="card-print-mode" class="studio-card" style="border-color:var(--orca-accent-border);">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sec_print_mode">Parede &amp; Abertura (mm)</span>
+            <span id="wall-mode-badge" class="card-badge">Oco · 2.4 mm</span>
+          </div>
+
+          <div class="seg-group">
+            <button id="btn-mode-hollow" class="seg-btn active" data-i18n="mode_hollow">Vaso Oco Real (Parede em mm)</button>
+            <button id="btn-mode-spiral" class="seg-btn" data-i18n="mode_spiral">Modo Espiral (1 Linha)</button>
+          </div>
+
+          <div id="box-hollow-opts" style="display:flex;flex-direction:column;gap:7px;">
+            <div data-slider="wall_thickness_mm"></div>
+            <div id="wall-preset-chips" class="wall-preset-row">
+              <button type="button" class="wall-chip" data-wall-preset="1.2">1.2 mm</button>
+              <button type="button" class="wall-chip active" data-wall-preset="2.4">2.4 mm</button>
+              <button type="button" class="wall-chip" data-wall-preset="4.0">4.0 mm</button>
+              <button type="button" class="wall-chip" data-wall-preset="8.0">8.0 mm</button>
+              <button type="button" class="wall-chip" data-wall-preset="15.0">15.0 mm</button>
+            </div>
+            <div id="wall-perim-hint" class="wall-perim-hint">≈ 6 voltas de 0.42 mm</div>
+            <div data-slider="bottom_thickness_mm"></div>
+          </div>
+
+          <div id="box-spiral-opts" style="display:none;flex-direction:column;gap:7px;">
+            <div id="spiral-mode-note" class="helper-note warn" data-i18n="note_spiral_honest">
+              O Modo Espiral gera um bloco base cujo topo é removido pelo fatiador (.3MF). Para exportar .STL sempre aberto, mantenha a proteção abaixo ativa!
+            </div>
+            <div data-slider="spiral_line_width_mm"></div>
+            <div data-slider="spiral_bottom_layers"></div>
+            <div id="spiral-floor-hint" class="wall-perim-hint">≈ 1.0 mm de fundo sólido</div>
+            <div class="switch-row">
+              <span class="ctrl-label" data-i18n="lbl_spiral_smooth">Suavizar Costura Espiral XY</span>
+              <label class="toggle-switch">
+                <input id="chk-spiral-smooth" type="checkbox" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-subtle);padding-top:7px;display:flex;flex-direction:column;gap:6px;">
+            <div class="switch-row">
+              <span class="ctrl-label" data-i18n="lbl_stl_open_hollow">Manter boca aberta ao exportar .STL</span>
+              <label class="toggle-switch">
+                <input id="chk-stl-open-hollow" type="checkbox" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="switch-row">
+              <span class="ctrl-label" data-i18n="lbl_auto_slicer">Auto-ajustar OrcaSlicer ao enviar</span>
+              <label class="toggle-switch">
+                <input id="chk-auto-slicer" type="checkbox" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="switch-row">
+              <span class="ctrl-label" data-i18n="lbl_clamp_overhang">Limitar Overhang Automaticamente</span>
+              <label class="toggle-switch">
+                <input id="chk-clamp-overhang" type="checkbox" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div data-slider="max_safe_overhang_deg"></div>
+          </div>
+        </div>
+
+        <!-- 2. Combinable Surface Textures -->
+        <div id="card-textures" class="studio-card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sec_textures">Texturas Combináveis</span>
+            <span id="active-tex-badge" class="card-badge">1 ativa</span>
+          </div>
+
+          <!-- 1. Ribbed / Canelado (collapsed by default so Wall + Textures fit above the fold) -->
+          <div class="tex-card" data-tex-card="geometric">
+            <div class="tex-head" data-tex-toggle-expand="geometric">
+              <div class="tex-title-wrap"><span class="tex-chevron">▶</span> <span data-i18n="tex_geometric">Geometric Relief</span></div>
+              <label class="toggle-switch" onclick="event.stopPropagation();"><input id="chk-tex-geometric" type="checkbox" /><span class="toggle-track"></span></label>
+            </div>
+            <div class="tex-body">
+              <label class="ctrl-label" for="sel-geometric-pattern" data-i18n="lbl_geometric_pattern">Sidewall Pattern</label>
+              <select id="sel-geometric-pattern" class="vp-select">
+                <option value="diamond" data-i18n="pattern_diamond">Diamond Facets</option>
+                <option value="leaf_scales" data-i18n="pattern_leaf_scales">Leaf Scales</option>
+                <option value="crater_cells" data-i18n="pattern_crater_cells">Crater Cells</option>
+                <option value="folded_petals" data-i18n="pattern_folded_petals">Folded Petals</option>
+                <option value="spiral_bloom" data-i18n="pattern_spiral_bloom">Spiral Bloom</option>
+                <option value="ripple" data-i18n="pattern_ripple">Ripple Rings</option>
+                <option value="coral" data-i18n="pattern_coral">Coral Lattice</option>
+              </select>
+              <div data-slider="textures.geometric.depth_mm"></div>
+              <div data-slider="textures.geometric.cells_around"></div>
+              <div data-slider="textures.geometric.cells_vertical"></div>
+              <div data-slider="textures.geometric.twist_deg"></div>
+              <div data-slider="textures.geometric.phase_deg"></div>
+              <div id="box-ribbon-opts" style="display:none;flex-direction:column;gap:6px;">
+                <label for="sel-ribbon-quality" class="ctrl-label" data-i18n="lbl_ribbon_quality">Ribbon Quality</label>
+                <select id="sel-ribbon-quality" class="vp-select">
+                  <option value="draft" data-i18n="quality_draft">Draft</option>
+                  <option value="normal" data-i18n="quality_normal">Normal</option>
+                  <option value="fine" data-i18n="quality_fine">Fine</option>
+                  <option value="adaptive" data-i18n="quality_adaptive">Adaptive</option>
+                </select>
+                <div data-slider="textures.geometric.ribbon_width_mm"></div>
+                <div data-slider="textures.geometric.ribbon_thickness_mm"></div>
+                <div data-slider="textures.geometric.ribbon_curl_deg"></div>
+                <div data-slider="textures.geometric.ribbon_flatten_pct"></div>
+                <div class="helper-note" data-i18n="hint_ribbon_flatten">Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.</div>
+                <div data-slider="textures.geometric.ribbon_overlap_mm"></div>
+                <div data-slider="textures.geometric.ribbon_stretch_pct"></div>
+                <div data-slider="textures.geometric.ribbon_stagger"></div>
+                <div class="helper-note" data-i18n="hint_ribbons">Round hollow cup with closed overlapping ribbons. Check the sliced result. Spiral mode and other textures are unavailable.</div>
+              </div>
+              <div data-slider="textures.geometric.strength_bottom"></div>
+              <div data-slider="textures.geometric.strength_middle"></div>
+              <div data-slider="textures.geometric.strength_top"></div>
+              <div id="hint-geometric" class="helper-note" data-i18n="hint_geometric">Relief is part of the wall. Combine layers or disable other textures for a clean pattern.</div>
+            </div>
+          </div>
+
+          <div class="tex-card" data-tex-card="ribbed">
+            <div class="tex-head" data-tex-toggle-expand="ribbed">
+              <div class="tex-title-wrap">
+                <span class="tex-chevron">▶</span>
+                <span data-i18n="tex_ribbed">Canelado / Frisos</span>
+              </div>
+              <label class="toggle-switch" onclick="event.stopPropagation()">
+                <input id="chk-tex-ribbed" type="checkbox" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="tex-body">
+              <div data-slider="textures.ribbed.depth_mm"></div>
+              <div data-slider="textures.ribbed.count"></div>
+              <div data-slider="textures.ribbed.duty_cycle"></div>
+              <div data-slider="textures.ribbed.sharpness"></div>
+              <div data-slider="textures.ribbed.twist_deg"></div>
+              <div data-slider="textures.ribbed.phase_deg"></div>
+            </div>
+          </div>
+
+          <!-- 2. Organic Waves / Ondas -->
+          <div class="tex-card enabled expanded" data-tex-card="waves">
+            <div class="tex-head" data-tex-toggle-expand="waves">
+              <div class="tex-title-wrap">
+                <span class="tex-chevron">▶</span>
+                <span data-i18n="tex_waves">Ondas Orgânicas</span>
+              </div>
+              <label class="toggle-switch" onclick="event.stopPropagation()">
+                <input id="chk-tex-waves" type="checkbox" checked />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="tex-body">
+              <div data-slider="textures.waves.depth_mm"></div>
+              <div data-slider="textures.waves.vertical_wavelength_mm"></div>
+              <div data-slider="textures.waves.angular_lobes"></div>
+              <div data-slider="textures.waves.interference_mix"></div>
+              <div data-slider="textures.waves.wave_skew"></div>
+              <div data-slider="textures.waves.phase_deg"></div>
+            </div>
+          </div>
+
+          <!-- 3. Origami / Yoshimura -->
+          <div class="tex-card" data-tex-card="origami">
+            <div class="tex-head" data-tex-toggle-expand="origami">
+              <div class="tex-title-wrap">
+                <span class="tex-chevron">▶</span>
+                <span data-i18n="tex_origami">Origami Diamante</span>
+              </div>
+              <label class="toggle-switch" onclick="event.stopPropagation()">
+                <input id="chk-tex-origami" type="checkbox" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="tex-body">
+              <div data-slider="textures.origami.depth_mm"></div>
+              <div data-slider="textures.origami.cells_around"></div>
+              <div data-slider="textures.origami.cells_vertical"></div>
+              <div data-slider="textures.origami.crease_sharpness"></div>
+              <div data-slider="textures.origami.stagger"></div>
+            </div>
+          </div>
+
+          <!-- 4. Cellular / Coral -->
+          <div class="tex-card" data-tex-card="cellular">
+            <div class="tex-head" data-tex-toggle-expand="cellular">
+              <div class="tex-title-wrap">
+                <span class="tex-chevron">▶</span>
+                <span data-i18n="tex_cellular">Celular / Coral 3D</span>
+              </div>
+              <label class="toggle-switch" onclick="event.stopPropagation()">
+                <input id="chk-tex-cellular" type="checkbox" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+            <div class="tex-body">
+              <div data-slider="textures.cellular.depth_mm"></div>
+              <div data-slider="textures.cellular.scale_angular"></div>
+              <div data-slider="textures.cellular.scale_vertical_mm"></div>
+              <div class="switch-row">
+                <span class="ctrl-label" data-i18n="lbl_ridge_mode">Veios em Crista (Coral)</span>
+                <label class="toggle-switch">
+                  <input id="chk-cel-ridge" type="checkbox" checked />
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+              <div data-slider="textures.cellular.octaves"></div>
+              <div style="display:flex;align-items:flex-end;gap:6px;">
+                <div style="flex:1;" data-slider="textures.cellular.seed"></div>
+                <button id="btn-reseed" class="btn btn-icon" title="New Seed">🎲</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Global Envelope & Twist -->
+        <div id="card-envelope" class="studio-card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sec_envelope">Envelope &amp; Torção Global</span>
+          </div>
+          <div data-slider="bottom_fade_mm"></div>
+          <div data-slider="top_fade_mm"></div>
+          <div data-slider="global_twist_deg"></div>
+        </div>
+
+        <!-- Gardening: Drainage & Saucer -->
+        <div id="card-gardening" class="studio-card">
+          <div class="card-head">
+            <span class="card-title" data-i18n="sec_gardening">Jardinagem: Drenagem & Prato</span>
+          </div>
+
+          <div class="switch-row">
+            <span class="ctrl-label" data-i18n="lbl_drainage">Furos de Drenagem na Base</span>
+            <label class="toggle-switch">
+              <input id="chk-drainage" type="checkbox" />
+              <span class="toggle-track"></span>
+            </label>
+          </div>
+
+          <div id="box-drainage-opts" style="display:none;flex-direction:column;gap:7px;">
+            <div id="drainage-mode-note" class="helper-note" data-i18n="note_drainage_spiral">
+              Cavidades cegas nas camadas sólidas da base: furos reais sem quebrar o contorno único do Modo Espiral!
+            </div>
+            <div data-slider="drainage.hole_count"></div>
+            <div data-slider="drainage.hole_diameter_mm"></div>
+            <div data-slider="drainage.ring_radius_ratio"></div>
+          </div>
+
+          <div style="border-top:1px solid var(--border-subtle);padding-top:7px;display:flex;flex-direction:column;gap:7px;">
+            <div class="switch-row">
+              <span class="ctrl-label" data-i18n="lbl_include_saucer">Incluir Pratinho Coordenado</span>
+              <label class="toggle-switch">
+                <input id="chk-include-saucer" type="checkbox" />
+                <span class="toggle-track"></span>
+              </label>
+            </div>
+
+            <div id="box-saucer-opts" style="display:none;flex-direction:column;gap:7px;">
+              <div id="saucer-spiral-warn" class="helper-note warn" style="display:none;" data-i18n="warn_saucer_spiral">
+                Vaso + Prato juntos na mesa desativam o Modo Espiral global (use Parede Oca ou envie separados).
+              </div>
+              <div data-slider="saucer.clearance_mm"></div>
+              <div data-slider="saucer.rim_height_mm"></div>
+              <div data-slider="saucer.wall_thickness_mm"></div>
+              <div data-slider="saucer.floor_thickness_mm"></div>
+              <div data-slider="saucer.inner_ribs_height_mm"></div>
+              <div class="switch-row">
+                <span class="ctrl-label" data-i18n="lbl_saucer_tex">Repetir Textura do Vaso no Prato</span>
+                <label class="toggle-switch">
+                  <input id="chk-saucer-tex" type="checkbox" checked />
+                  <span class="toggle-track"></span>
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wide Mode Sticky Action Footer -->
+      <footer class="action-footer">
+        <button class="btn-hero" data-action="send_to_plater">
+          <span>🚀</span>
+          <span data-i18n="btn_send_plater">Enviar para a Mesa do OrcaSlicer</span>
+        </button>
+        <div class="export-btn-row">
+          <button class="btn" data-action="export_3mf">💾 <span data-i18n="btn_exp_3mf">Exportar .3MF</span></button>
+          <button class="btn" data-action="export_stl">📐 <span data-i18n="btn_exp_stl">Exportar .STL</span></button>
+          <button class="btn btn-icon" data-action="open_folder" title="Open Exports Folder">📂</button>
+        </div>
+      <div class="project-support"><a href="https://buymeacoffee.com/victorfernande" target="_blank" rel="noopener noreferrer" data-i18n="support_project" onclick="if(window.orca?.postMessage){event.preventDefault();window.orca.postMessage({type:'open_support',action:'open_support'});}else if(window.chrome?.webview?.postMessage){event.preventDefault();window.chrome.webview.postMessage({type:'open_support',action:'open_support'});}else if(window.wx?.postMessage){event.preventDefault();window.wx.postMessage(JSON.stringify({type:'open_support',action:'open_support'}));}">Apoiar este projeto</a></div>
+</footer>
+    </section>
+  </main>
+
+  <!-- Compact Dock Mode Sticky Footer -->
+  <footer class="action-footer dock-global-footer">
+    <button class="btn-hero" data-action="send_to_plater" style="padding:8px 10px;font-size:12px;">
+      <span>🚀</span>
+      <span data-i18n="btn_send_plater">Enviar para a Mesa do OrcaSlicer</span>
+    </button>
+    <div class="export-btn-row">
+      <button class="btn" data-action="export_3mf">💾 .3MF</button>
+      <button class="btn" data-action="export_stl">📐 .STL</button>
+      <button class="btn btn-icon" data-action="open_folder" title="Open Exports Folder">📂</button>
+    </div>
+  <div class="project-support"><a href="https://buymeacoffee.com/victorfernande" target="_blank" rel="noopener noreferrer" data-i18n="support_project" onclick="if(window.orca?.postMessage){event.preventDefault();window.orca.postMessage({type:'open_support',action:'open_support'});}else if(window.chrome?.webview?.postMessage){event.preventDefault();window.chrome.webview.postMessage({type:'open_support',action:'open_support'});}else if(window.wx?.postMessage){event.preventDefault();window.wx.postMessage(JSON.stringify({type:'open_support',action:'open_support'}));}">Apoiar este projeto</a></div>
+</footer>
+</div>
+
+<div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  const BOOT_PAYLOAD = __ORCA_VASE_STUDIO_BOOT_JSON__;
+
+  // ==========================================================================
+  // 1. Canonical Parameter Schema & Normalization (100% Parity with schema.py)
+  // ==========================================================================
+  const JS_DEFAULT_PARAMS = {
+    name: "Ondas Organicas",
+    height_mm: 160.0,
+    base_diameter_mm: 76.0,
+    belly_diameter_mm: 110.0,
+    belly_height_ratio: 0.34,
+    waist_diameter_mm: 68.0,
+    waist_height_ratio: 0.68,
+    neck_diameter_mm: 82.0,
+    lip_flare_mm: 4.0,
+    lip_bevel_mm: 1.0,
+    polygon_sides: 0,
+    polygon_roundness: 0.35,
+    use_custom_profile: false,
+    profile_points: [
+      [0.0, 38.0],
+      [0.34, 55.0],
+      [0.68, 34.0],
+      [0.92, 41.0],
+      [1.0, 45.0]
+    ],
+    resolution_angular: 240,
+    resolution_vertical: 220,
+    bottom_fade_mm: 8.0,
+    top_fade_mm: 6.0,
+    global_twist_deg: 0.0,
+    textures: {
+      geometric: {enabled: false, pattern: "leaf_scales", depth_mm: 3.0, cells_around: 14, cells_vertical: 10, twist_deg: 0, phase_deg: 0, strength_bottom: 1, strength_middle: 1, strength_top: 1, ribbon_width_mm: 34, ribbon_thickness_mm: 1.2, ribbon_curl_deg: 382, ribbon_flatten_pct: 0, ribbon_overlap_mm: 1.4, ribbon_stretch_pct: 8, ribbon_stagger: 0.5, ribbon_quality: "fine"},
+      ribbed: {
+        enabled: false,
+        depth_mm: 2.6,
+        count: 32,
+        duty_cycle: 0.50,
+        sharpness: 0.35,
+        twist_deg: 60.0,
+        phase_deg: 0.0
+      },
+      waves: {
+        enabled: true,
+        depth_mm: 3.0,
+        vertical_wavelength_mm: 26.0,
+        angular_lobes: 6,
+        interference_mix: 0.45,
+        wave_skew: 0.0,
+        phase_deg: 0.0
+      },
+      origami: {
+        enabled: false,
+        depth_mm: 3.2,
+        cells_around: 12,
+        cells_vertical: 8,
+        crease_sharpness: 0.75,
+        stagger: 0.50
+      },
+      cellular: {
+        enabled: false,
+        depth_mm: 2.4,
+        scale_angular: 8,
+        scale_vertical_mm: 22.0,
+        ridge_mode: true,
+        octaves: 2,
+        seed: 42
+      }
+    },
+    print_mode: "shelled_hollow",
+    stl_always_open_hollow: true,
+    auto_configure_slicer: true,
+    spiral_line_width_mm: 0.65,
+    spiral_bottom_layers: 5,
+    spiral_smooth: true,
+    wall_thickness_mm: 2.4,
+    bottom_thickness_mm: 3.2,
+    auto_clamp_overhang: false,
+    max_safe_overhang_deg: 48.0,
+    drainage: {
+      enabled: false,
+      hole_count: 4,
+      hole_diameter_mm: 8.0,
+      ring_radius_ratio: 0.48
+    },
+    saucer: {
+      clearance_mm: 8.0,
+      rim_height_mm: 22.0,
+      wall_thickness_mm: 2.4,
+      floor_thickness_mm: 2.6,
+      inner_ribs_height_mm: 2.0,
+      match_vase_texture: true
+    }
+  };
+
+  function deepClone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  function clampFloat(val, defVal, lo, hi) {
+    if (typeof val === "boolean" || val === null || val === undefined || val === "") return defVal;
+    const f = Number(val);
+    if (!Number.isFinite(f)) return defVal;
+    return Math.max(lo, Math.min(hi, f));
+  }
+
+  function clampInt(val, defVal, lo, hi) {
+    if (typeof val === "boolean" || val === null || val === undefined || val === "") return defVal;
+    const f = Number(val);
+    if (!Number.isFinite(f)) return defVal;
+    return Math.max(lo, Math.min(hi, Math.round(f)));
+  }
+
+  function toBool(val, defVal) {
+    if (typeof val === "boolean") return val;
+    if (typeof val === "number") return Number.isFinite(val) ? Boolean(val) : defVal;
+    if (typeof val === "string") {
+      const s = val.trim().toLowerCase();
+      if (s === "true" || s === "1" || s === "yes" || s === "on") return true;
+      if (s === "false" || s === "0" || s === "no" || s === "off" || s === "") return false;
+    }
+    return defVal;
+  }
+
+  function normalizeProfilePoints(rawPts) {
+    const fallback = deepClone(JS_DEFAULT_PARAMS.profile_points);
+    if (!Array.isArray(rawPts) || rawPts.length < 2) return fallback;
+    const parsed = [];
+    for (let i = 0; i < rawPts.length; i++) {
+      const item = rawPts[i];
+      let zRaw = null;
+      let rRaw = null;
+      if (Array.isArray(item) && item.length >= 2) {
+        zRaw = item[0];
+        rRaw = item[1];
+      } else if (item && typeof item === "object") {
+        zRaw = item.z !== undefined ? item.z : item.z_norm;
+        rRaw = item.r !== undefined ? item.r : (item.radius_mm !== undefined ? item.radius_mm : item.radius);
+      }
+      const zf = Number(zRaw);
+      const rf = Number(rRaw);
+      if (!Number.isFinite(zf) || !Number.isFinite(rf)) continue;
+      parsed.push([Math.max(0.0, Math.min(1.0, zf)), Math.max(8.0, Math.min(225.0, rf))]);
+    }
+    if (parsed.length < 2) return fallback;
+    parsed.sort(function (a, b) { return a[0] - b[0]; });
+    parsed[0][0] = 0.0;
+    parsed[parsed.length - 1][0] = 1.0;
+
+    const cleaned = [[parsed[0][0], parsed[0][1]]];
+    for (let i = 1; i < parsed.length; i++) {
+      const pt = parsed[i];
+      const last = cleaned[cleaned.length - 1];
+      if (pt[0] - last[0] < 1e-4) {
+        if (pt[0] >= 1.0) {
+          cleaned[cleaned.length - 1] = [1.0, pt[1]];
+        } else {
+          last[1] = 0.5 * (last[1] + pt[1]);
+        }
+      } else {
+        cleaned.push([pt[0], pt[1]]);
+      }
+    }
+    if (cleaned.length < 2) return fallback;
+    cleaned[0][0] = 0.0;
+    cleaned[cleaned.length - 1][0] = 1.0;
+    return cleaned;
+  }
+
+  function normalizeParams(raw) {
+    const src = (raw && typeof raw === "object") ? raw : {};
+    const texSrc = (src.textures && typeof src.textures === "object") ? src.textures : {};
+    const ribSrc = (texSrc.ribbed && typeof texSrc.ribbed === "object") ? texSrc.ribbed : {};
+    const wavSrc = (texSrc.waves && typeof texSrc.waves === "object") ? texSrc.waves : {};
+    const oriSrc = (texSrc.origami && typeof texSrc.origami === "object") ? texSrc.origami : {};
+    const celSrc = (texSrc.cellular && typeof texSrc.cellular === "object") ? texSrc.cellular : {};
+    const geoSrc = (texSrc.geometric && typeof texSrc.geometric === "object") ? texSrc.geometric : {};
+    const drnSrc = (src.drainage && typeof src.drainage === "object") ? src.drainage : {};
+    const sauSrc = (src.saucer && typeof src.saucer === "object") ? src.saucer : {};
+
+    let polySides = clampInt(src.polygon_sides, 0, 0, 24);
+    if (polySides > 0 && polySides < 3) polySides = 3;
+
+    const pmRaw = String(src.print_mode !== undefined ? src.print_mode : "shelled_hollow").trim().toLowerCase();
+    const printMode = pmRaw === "spiral_vase" ? "spiral_vase" : "shelled_hollow";
+
+    const cleanName = String(src.name !== undefined ? src.name : JS_DEFAULT_PARAMS.name).trim().slice(0, 80) || "Ondas Organicas";
+
+    const normalized = {
+      name: cleanName,
+      height_mm: clampFloat(src.height_mm, 160.0, 30.0, 500.0),
+      base_diameter_mm: clampFloat(src.base_diameter_mm, 76.0, 20.0, 450.0),
+      belly_diameter_mm: clampFloat(src.belly_diameter_mm, 110.0, 20.0, 450.0),
+      belly_height_ratio: clampFloat(src.belly_height_ratio, 0.34, 0.08, 0.85),
+      waist_diameter_mm: clampFloat(src.waist_diameter_mm, 68.0, 16.0, 450.0),
+      waist_height_ratio: clampFloat(src.waist_height_ratio, 0.68, 0.15, 0.92),
+      neck_diameter_mm: clampFloat(src.neck_diameter_mm, 82.0, 16.0, 450.0),
+      lip_flare_mm: clampFloat(src.lip_flare_mm, 4.0, -15.0, 25.0),
+      lip_bevel_mm: clampFloat(src.lip_bevel_mm, 1.0, 0.0, 4.0),
+      polygon_sides: polySides,
+      polygon_roundness: clampFloat(src.polygon_roundness, 0.35, 0.0, 1.0),
+      use_custom_profile: toBool(src.use_custom_profile, false),
+      profile_points: normalizeProfilePoints(src.profile_points),
+      resolution_angular: clampInt(src.resolution_angular, 240, 64, 360),
+      resolution_vertical: clampInt(src.resolution_vertical, 220, 60, 400),
+      bottom_fade_mm: clampFloat(src.bottom_fade_mm, 8.0, 0.0, 60.0),
+      top_fade_mm: clampFloat(src.top_fade_mm, 6.0, 0.0, 60.0),
+      global_twist_deg: clampFloat(src.global_twist_deg, 0.0, -720.0, 720.0),
+      textures: {
+        geometric: {
+          enabled: toBool(geoSrc.enabled, false),
+          pattern: ["diamond", "leaf_scales", "crater_cells", "folded_petals", "spiral_bloom", "ripple", "coral"].includes(geoSrc.pattern) ? geoSrc.pattern : "leaf_scales",
+          depth_mm: clampFloat(geoSrc.depth_mm, 3, -8, 8),
+          cells_around: clampInt(geoSrc.cells_around, 14, 3, 36),
+          cells_vertical: clampInt(geoSrc.cells_vertical, 10, 2, 24),
+          twist_deg: clampFloat(geoSrc.twist_deg, 0, -720, 720),
+          phase_deg: clampFloat(geoSrc.phase_deg, 0, 0, 360),
+          strength_bottom: clampFloat(geoSrc.strength_bottom, 1, 0, 2),
+          strength_middle: clampFloat(geoSrc.strength_middle, 1, 0, 2),
+          strength_top: clampFloat(geoSrc.strength_top, 1, 0, 2),
+          ribbon_width_mm: clampFloat(geoSrc.ribbon_width_mm,34,8,80),
+          ribbon_thickness_mm: clampFloat(geoSrc.ribbon_thickness_mm,1.2,0.4,4),
+          ribbon_curl_deg: clampFloat(geoSrc.ribbon_curl_deg,382,180,430),
+          ribbon_flatten_pct: clampFloat(geoSrc.ribbon_flatten_pct,0,0,60),
+          ribbon_overlap_mm: clampFloat(geoSrc.ribbon_overlap_mm,1.4,0,4),
+          ribbon_stretch_pct: clampFloat(geoSrc.ribbon_stretch_pct,8,0,25),
+          ribbon_stagger: clampFloat(geoSrc.ribbon_stagger,0.5,0,1),
+          ribbon_quality: ['draft','normal','fine','adaptive'].includes(geoSrc.ribbon_quality)?geoSrc.ribbon_quality:'fine',
+          ribbon_nozzle_mm: clampFloat(geoSrc.ribbon_nozzle_mm,0.4,0.2,1.2)
+        },
+        ribbed: {
+          enabled: toBool(ribSrc.enabled, false),
+          depth_mm: clampFloat(ribSrc.depth_mm, 2.6, -15.0, 15.0),
+          count: clampInt(ribSrc.count, 32, 3, 180),
+          duty_cycle: clampFloat(ribSrc.duty_cycle, 0.50, 0.10, 0.90),
+          sharpness: clampFloat(ribSrc.sharpness, 0.35, 0.0, 1.0),
+          twist_deg: clampFloat(ribSrc.twist_deg, 60.0, -720.0, 720.0),
+          phase_deg: clampFloat(ribSrc.phase_deg, 0.0, 0.0, 360.0)
+        },
+        waves: {
+          enabled: toBool(wavSrc.enabled, true),
+          depth_mm: clampFloat(wavSrc.depth_mm, 3.0, -15.0, 15.0),
+          vertical_wavelength_mm: clampFloat(wavSrc.vertical_wavelength_mm, 26.0, 4.0, 120.0),
+          angular_lobes: clampInt(wavSrc.angular_lobes, 6, 0, 48),
+          interference_mix: clampFloat(wavSrc.interference_mix, 0.45, 0.0, 1.0),
+          wave_skew: clampFloat(wavSrc.wave_skew, 0.0, -0.8, 0.8),
+          phase_deg: clampFloat(wavSrc.phase_deg, 0.0, 0.0, 360.0)
+        },
+        origami: {
+          enabled: toBool(oriSrc.enabled, false),
+          depth_mm: clampFloat(oriSrc.depth_mm, 3.2, -15.0, 15.0),
+          cells_around: clampInt(oriSrc.cells_around, 12, 3, 60),
+          cells_vertical: clampInt(oriSrc.cells_vertical, 8, 2, 50),
+          crease_sharpness: clampFloat(oriSrc.crease_sharpness, 0.75, 0.0, 1.0),
+          stagger: clampFloat(oriSrc.stagger, 0.50, 0.0, 1.0)
+        },
+        cellular: {
+          enabled: toBool(celSrc.enabled, false),
+          depth_mm: clampFloat(celSrc.depth_mm, 2.4, -12.0, 12.0),
+          scale_angular: clampInt(celSrc.scale_angular, 8, 2, 40),
+          scale_vertical_mm: clampFloat(celSrc.scale_vertical_mm, 22.0, 5.0, 100.0),
+          ridge_mode: toBool(celSrc.ridge_mode, true),
+          octaves: clampInt(celSrc.octaves, 2, 1, 4),
+          seed: clampInt(celSrc.seed, 42, 1, 99999)
+        }
+      },
+      print_mode: printMode,
+      stl_always_open_hollow: toBool(src.stl_always_open_hollow, true),
+      auto_configure_slicer: toBool(src.auto_configure_slicer, true),
+      spiral_line_width_mm: clampFloat(src.spiral_line_width_mm, 0.65, 0.40, 1.20),
+      spiral_bottom_layers: clampInt(src.spiral_bottom_layers, 5, 2, 15),
+      spiral_smooth: toBool(src.spiral_smooth, true),
+      wall_thickness_mm: clampFloat(src.wall_thickness_mm, 2.4, 0.8, 25.0),
+      bottom_thickness_mm: clampFloat(src.bottom_thickness_mm, 3.2, 1.0, 25.0),
+      auto_clamp_overhang: toBool(src.auto_clamp_overhang, false),
+      max_safe_overhang_deg: clampFloat(src.max_safe_overhang_deg, 48.0, 35.0, 65.0),
+      drainage: {
+        enabled: toBool(drnSrc.enabled, false),
+        hole_count: clampInt(drnSrc.hole_count, 4, 1, 9),
+        hole_diameter_mm: clampFloat(drnSrc.hole_diameter_mm, 8.0, 3.0, 20.0),
+        ring_radius_ratio: clampFloat(drnSrc.ring_radius_ratio, 0.48, 0.0, 0.68)
+      },
+      saucer: {
+        clearance_mm: clampFloat(sauSrc.clearance_mm, 8.0, 3.0, 25.0),
+        rim_height_mm: clampFloat(sauSrc.rim_height_mm, 22.0, 10.0, 60.0),
+        wall_thickness_mm: clampFloat(sauSrc.wall_thickness_mm, 2.4, 1.2, 5.0),
+        floor_thickness_mm: clampFloat(sauSrc.floor_thickness_mm, 2.6, 1.2, 6.0),
+        inner_ribs_height_mm: clampFloat(sauSrc.inner_ribs_height_mm, 2.0, 0.0, 6.0),
+        match_vase_texture: toBool(sauSrc.match_vase_texture, true)
+      }
+    };
+    if(normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
+      normalized.print_mode='shelled_hollow';
+      normalized.polygon_sides=0;
+      for(const name of ['ribbed','waves','origami','cellular']) normalized.textures[name].enabled=false;
+    }
+    return normalized;
+  }
+
+  // ==========================================================================
+  // 2. Shared Mathematical Surface Engine (Exact Bit-for-Bit Parity with Python)
+  // ==========================================================================
+  const DEG2RAD = Math.PI / 180.0;
+  const TWO_PI = 2.0 * Math.PI;
+
+  function posMod(a, m) {
+    return ((a % m) + m) % m;
+  }
+
+  function smoothstepScalar(edge0, edge1, x) {
+    const span = edge1 - edge0;
+    if (span <= 1e-9) return x > edge0 ? 1.0 : 0.0;
+    const u = Math.max(0.0, Math.min(1.0, (x - edge0) / span));
+    return u * u * (3.0 - 2.0 * u);
+  }
+
+  function prepareSilhouetteKnots(p) {
+    let raw;
+    if (p.use_custom_profile) {
+      raw = p.profile_points.map(function (pt) { return [Number(pt[0]), Number(pt[1])]; });
+    } else {
+      const rBase = 0.5 * Number(p.base_diameter_mm);
+      const rBelly = 0.5 * Number(p.belly_diameter_mm);
+      const rWaist = 0.5 * Number(p.waist_diameter_mm);
+      const rNeck = 0.5 * Number(p.neck_diameter_mm);
+      const rLip = Math.max(4.0, rNeck + Number(p.lip_flare_mm));
+      raw = [
+        [0.0, rBase],
+        [Number(p.belly_height_ratio), rBelly],
+        [Number(p.waist_height_ratio), rWaist],
+        [0.92, rNeck],
+        [1.0, rLip]
+      ];
+    }
+
+    raw.sort(function (a, b) { return a[0] - b[0]; });
+    raw[0][0] = 0.0;
+    raw[raw.length - 1][0] = 1.0;
+
+    const dedup = [[raw[0][0], raw[0][1]]];
+    for (let i = 1; i < raw.length; i++) {
+      const zK = raw[i][0];
+      const rK = raw[i][1];
+      const last = dedup[dedup.length - 1];
+      if (zK - last[0] < 1e-4) {
+        if (zK >= 1.0) {
+          dedup[dedup.length - 1] = [1.0, rK];
+        } else {
+          last[1] = 0.5 * (last[1] + rK);
+        }
+      } else {
+        dedup.push([zK, rK]);
+      }
+    }
+    if (dedup.length < 2) {
+      return { xs: [0.0, 1.0], ys: [raw[0][1], raw[raw.length - 1][1]] };
+    }
+    return {
+      xs: dedup.map(function (k) { return k[0]; }),
+      ys: dedup.map(function (k) { return k[1]; })
+    };
+  }
+
+  function buildPchipSpline(xs, ys) {
+    const m = xs.length;
+    if (m === 2) {
+      return { xs: xs, ys: ys, h: [xs[1] - xs[0]], d: [0, 0], linear: true };
+    }
+    const h = new Float64Array(m - 1);
+    const delta = new Float64Array(m - 1);
+    for (let k = 0; k < m - 1; k++) {
+      h[k] = xs[k + 1] - xs[k];
+      delta[k] = (ys[k + 1] - ys[k]) / h[k];
+    }
+    const d = new Float64Array(m);
+    for (let k = 1; k < m - 1; k++) {
+      if (delta[k - 1] * delta[k] > 0.0) {
+        const w1 = 2.0 * h[k] + h[k - 1];
+        const w2 = h[k] + 2.0 * h[k - 1];
+        d[k] = (w1 + w2) / (w1 / delta[k - 1] + w2 / delta[k]);
+      } else {
+        d[k] = 0.0;
+      }
+    }
+
+    let d0 = ((2.0 * h[0] + h[1]) * delta[0] - h[0] * delta[1]) / (h[0] + h[1]);
+    if (d0 * delta[0] <= 0.0) {
+      d0 = 0.0;
+    } else if (delta[0] * delta[1] <= 0.0 && Math.abs(d0) > Math.abs(3.0 * delta[0])) {
+      d0 = 3.0 * delta[0];
+    }
+    d[0] = d0;
+
+    const n1 = m - 1;
+    let dn = ((2.0 * h[n1 - 1] + h[n1 - 2]) * delta[n1 - 1] - h[n1 - 1] * delta[n1 - 2]) / (h[n1 - 1] + h[n1 - 2]);
+    if (dn * delta[n1 - 1] <= 0.0) {
+      dn = 0.0;
+    } else if (delta[n1 - 1] * delta[n1 - 2] <= 0.0 && Math.abs(dn) > Math.abs(3.0 * delta[n1 - 1])) {
+      dn = 3.0 * delta[n1 - 1];
+    }
+    d[n1] = dn;
+
+    return { xs: xs, ys: ys, h: h, d: d, linear: false };
+  }
+
+  function evalPchipScalar(spline, xVal) {
+    const xs = spline.xs;
+    const ys = spline.ys;
+    const m = xs.length;
+    if (spline.linear || m === 2) {
+      const tLin = Math.max(0.0, Math.min(1.0, (xVal - xs[0]) / Math.max(xs[1] - xs[0], 1e-9)));
+      return ys[0] + tLin * (ys[1] - ys[0]);
+    }
+    const xClamped = Math.max(xs[0], Math.min(xs[m - 1], xVal));
+    let idx = m - 2;
+    for (let k = 0; k < m - 1; k++) {
+      if (xClamped < xs[k + 1]) {
+        idx = k;
+        break;
+      }
+    }
+    const hk = spline.h[idx];
+    const t = (xClamped - xs[idx]) / hk;
+    const t2 = t * t;
+    const t3 = t2 * t;
+    const h00 = 2.0 * t3 - 3.0 * t2 + 1.0;
+    const h10 = t3 - 2.0 * t2 + t;
+    const h01 = -2.0 * t3 + 3.0 * t2;
+    const h11 = t3 - t2;
+    return h00 * ys[idx] + h10 * hk * spline.d[idx] + h01 * ys[idx + 1] + h11 * hk * spline.d[idx + 1];
+  }
+
+  function hash3U32(ix, iy, iz, seed) {
+    let h = (
+      Math.imul(ix | 0, 374761393) +
+      Math.imul(iy | 0, 668265263) +
+      Math.imul(iz | 0, 1274126177) +
+      Math.imul(seed | 0, 1597334677)
+    ) >>> 0;
+    h = (h ^ (h >>> 13)) >>> 0;
+    h = Math.imul(h, 1274126177) >>> 0;
+    h = (h ^ (h >>> 16)) >>> 0;
+    return h / 4294967295.0;
+  }
+
+  function valueNoise3DScalar(cx, cy, cz, octaves, seed) {
+    let total = 0.0;
+    let ampSum = 0.0;
+    let freq = 1.0;
+    let amp = 1.0;
+    const nOct = Math.max(1, octaves | 0);
+    const baseSeed = seed | 0;
+
+    for (let octIdx = 0; octIdx < nOct; octIdx++) {
+      const x = cx * freq;
+      const y = cy * freq;
+      const z = cz * freq;
+
+      const ix0 = Math.floor(x);
+      const iy0 = Math.floor(y);
+      const iz0 = Math.floor(z);
+
+      const fx = x - ix0;
+      const fy = y - iy0;
+      const fz = z - iz0;
+
+      const ux = fx * fx * (3.0 - 2.0 * fx);
+      const uy = fy * fy * (3.0 - 2.0 * fy);
+      const uz = fz * fz * (3.0 - 2.0 * fz);
+
+      const sOct = baseSeed;
+      const c000 = hash3U32(ix0, iy0, iz0, sOct);
+      const c100 = hash3U32(ix0 + 1, iy0, iz0, sOct);
+      const c010 = hash3U32(ix0, iy0 + 1, iz0, sOct);
+      const c110 = hash3U32(ix0 + 1, iy0 + 1, iz0, sOct);
+      const c001 = hash3U32(ix0, iy0, iz0 + 1, sOct);
+      const c101 = hash3U32(ix0 + 1, iy0, iz0 + 1, sOct);
+      const c011 = hash3U32(ix0, iy0 + 1, iz0 + 1, sOct);
+      const c111 = hash3U32(ix0 + 1, iy0 + 1, iz0 + 1, sOct);
+
+      const nx00 = c000 + ux * (c100 - c000);
+      const nx10 = c010 + ux * (c110 - c010);
+      const nx01 = c001 + ux * (c101 - c001);
+      const nx11 = c011 + ux * (c111 - c011);
+
+      const nxy0 = nx00 + uy * (nx10 - nx00);
+      const nxy1 = nx01 + uy * (nx11 - nx01);
+
+      const nVal = nxy0 + uz * (nxy1 - nxy0);
+      total += amp * nVal;
+      ampSum += amp;
+      freq *= 2.0;
+      amp *= 0.5;
+    }
+
+    return total / Math.max(ampSum, 1e-9);
+  }
+
+  __GEOMETRIC_JS__
+  __RIBBON_JS__
+
+  function computeTextureDisplacementScalar(z, zNorm, theta, thetaG, textures, globalTwistRad) {
+    let dr = 0.0;
+
+    const rib = textures.ribbed;
+    if (rib.enabled && Math.abs(rib.depth_mm) > 1e-9) {
+      const count = Number(rib.count);
+      const duty = Math.max(Number(rib.duty_cycle), 1e-6);
+      const sharp = Number(rib.sharpness);
+      const twistRad = Number(rib.twist_deg) * DEG2RAD;
+      const phaseRad = Number(rib.phase_deg) * DEG2RAD;
+
+      const phi = posMod((theta + twistRad * zNorm + phaseRad) * count / TWO_PI, 1.0);
+      const u = Math.abs(phi - 0.5) * 2.0;
+      const t = Math.max(0.0, Math.min(1.0, u / duty));
+      const wSmooth = 0.5 * (1.0 + Math.cos(Math.PI * t));
+      const wSharp = 1.0 - t;
+      const shape = (1.0 - sharp) * wSmooth + sharp * wSharp;
+      dr += Number(rib.depth_mm) * shape;
+    }
+
+    const wav = textures.waves;
+    if (wav.enabled && Math.abs(wav.depth_mm) > 1e-9) {
+      const wl = Math.max(Number(wav.vertical_wavelength_mm), 1.0);
+      const lobes = Number(wav.angular_lobes);
+      const mix = Number(wav.interference_mix);
+      const skew = Number(wav.wave_skew);
+      const phaseRad = Number(wav.phase_deg) * DEG2RAD;
+
+      const kz = (TWO_PI * z / wl) + phaseRad;
+      const ka = lobes * theta + globalTwistRad * zNorm;
+      const w1 = Math.sin(kz + ka + skew * Math.sin(kz));
+      const w2 = Math.sin(kz - ka);
+      dr += Number(wav.depth_mm) * ((1.0 - 0.5 * mix) * w1 + 0.5 * mix * w2);
+    }
+
+    const ori = textures.origami;
+    if (ori.enabled && Math.abs(ori.depth_mm) > 1e-9) {
+      const cAround = Number(ori.cells_around);
+      const cVert = Number(ori.cells_vertical);
+      const crease = Number(ori.crease_sharpness);
+      const stagger = Number(ori.stagger);
+
+      const v = zNorm * cVert;
+      const tier = Math.floor(v);
+      const fv = v - tier;
+      const u = (theta / TWO_PI) * cAround + tier * stagger;
+      const fu = u - Math.floor(u);
+
+      const diamond = 1.0 - (Math.abs(2.0 * fu - 1.0) + Math.abs(2.0 * fv - 1.0));
+      const soft = Math.sin(Math.PI * (fu - 0.5)) * Math.sin(Math.PI * (fv - 0.5));
+      const val = crease * diamond + (1.0 - crease) * soft;
+      dr += Number(ori.depth_mm) * val;
+    }
+
+    const cel = textures.cellular;
+    if (cel.enabled && Math.abs(cel.depth_mm) > 1e-9) {
+      const sAng = Number(cel.scale_angular);
+      const sVert = Math.max(Number(cel.scale_vertical_mm), 1.0);
+      const octaves = cel.octaves | 0;
+      const seed = cel.seed | 0;
+      const ridge = Boolean(cel.ridge_mode);
+
+      const cylScale = sAng / TWO_PI * 4.0;
+      const cx = Math.cos(thetaG) * cylScale;
+      const cy = Math.sin(thetaG) * cylScale;
+      const cz = z / sVert;
+
+      const n = valueNoise3DScalar(cx, cy, cz, octaves, seed);
+      const val = ridge ? (1.0 - 2.0 * Math.abs(n - 0.5)) : (2.0 * (n - 0.5));
+      dr += Number(cel.depth_mm) * val;
+    }
+
+    const geo = textures.geometric;
+    if (geo && geo.enabled && Math.abs(geo.depth_mm) > 1e-9) {
+      dr += geometricDisplacement(zNorm, thetaG, geo);
+    }
+    return dr;
+  }
+
+  function evaluateRadiusGrid(rawParams, nZ, nTheta) {
+    const p = normalizeParams(rawParams);
+    const nz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
+    const nt = (nTheta !== undefined && nTheta !== null) ? Math.max(3, nTheta | 0) : (p.resolution_angular | 0);
+
+    const heightMm = Number(p.height_mm);
+    const zVals = new Array(nz);
+    const zNorms = new Array(nz);
+    const zStep = nz > 1 ? (heightMm / (nz - 1)) : 0.0;
+    for (let i = 0; i < nz; i++) {
+      const zv = (nz > 1 && i === nz - 1) ? heightMm : (i * zStep);
+      zVals[i] = zv;
+      zNorms[i] = heightMm > 1e-9 ? (zv / heightMm) : 0.0;
+    }
+
+    const thetaVals = new Array(nt);
+    const thStep = TWO_PI / nt;
+    for (let j = 0; j < nt; j++) {
+      thetaVals[j] = j * thStep;
+    }
+
+    const knots = prepareSilhouetteKnots(p);
+    const spline = buildPchipSpline(knots.xs, knots.ys);
+    const rBase1D = new Float64Array(nz);
+    for (let i = 0; i < nz; i++) {
+      rBase1D[i] = evalPchipScalar(spline, zNorms[i]);
+    }
+
+    const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
+    const nSides = p.polygon_sides | 0;
+    const hasPoly = nSides >= 3;
+    const alpha = hasPoly ? (Math.PI / nSides) : 0.0;
+    const twoAlpha = 2.0 * alpha;
+    const roundness = Number(p.polygon_roundness);
+
+    const bfade = Number(p.bottom_fade_mm);
+    const tfade = Number(p.top_fade_mm);
+
+    const radii = new Array(nz);
+    for (let i = 0; i < nz; i++) {
+      const z = zVals[i];
+      const zn = zNorms[i];
+
+      let eBot;
+      if (bfade <= 0.01) {
+        eBot = z > 1e-9 ? 1.0 : 0.0;
+      } else {
+        eBot = i === 0 ? 0.0 : smoothstepScalar(0.0, bfade, z);
+      }
+      const eTop = tfade <= 0.01 ? 1.0 : smoothstepScalar(0.0, tfade, heightMm - z);
+      const env = eBot * eTop;
+
+      const row = new Array(nt);
+      const rBase = rBase1D[i];
+
+      for (let j = 0; j < nt; j++) {
+        const theta = thetaVals[j];
+        const thetaG = theta + globalTwistRad * zn;
+
+        let rProf = rBase;
+        if (hasPoly) {
+          const sector = posMod(thetaG, twoAlpha) - alpha;
+          const polyScale = Math.cos(alpha) / Math.cos(sector);
+          rProf = rBase * ((1.0 - roundness) * polyScale + roundness);
+        }
+
+        let dr = 0.0;
+        if (env > 1e-9) {
+          dr = computeTextureDisplacementScalar(z, zn, theta, thetaG, p.textures, globalTwistRad);
+        }
+        row[j] = Math.max(6.0, rProf + env * dr);
+      }
+      radii[i] = row;
+    }
+
+    if (p.auto_clamp_overhang && nz >= 2) {
+      const dz = heightMm / (nz - 1);
+      const maxDr = dz * Math.tan(Number(p.max_safe_overhang_deg) * DEG2RAD);
+      for (let i = 0; i < nz - 1; i++) {
+        const cur = radii[i];
+        const nxt = radii[i + 1];
+        for (let j = 0; j < nt; j++) {
+          const lo = cur[j] - maxDr;
+          const hi = cur[j] + maxDr;
+          if (nxt[j] < lo) nxt[j] = lo;
+          else if (nxt[j] > hi) nxt[j] = hi;
+        }
+      }
+      for (let i = nz - 2; i >= 0; i--) {
+        const cur = radii[i];
+        const nxt = radii[i + 1];
+        for (let j = 0; j < nt; j++) {
+          const lo = nxt[j] - maxDr;
+          const hi = nxt[j] + maxDr;
+          if (cur[j] < lo) cur[j] = lo;
+          else if (cur[j] > hi) cur[j] = hi;
+          if (cur[j] < 6.0) cur[j] = 6.0;
+        }
+      }
+      for (let j = 0; j < nt; j++) {
+        if (radii[nz - 1][j] < 6.0) radii[nz - 1][j] = 6.0;
+      }
+    }
+
+    return {
+      z_vals: zVals,
+      theta_vals: thetaVals,
+      radii: radii,
+      r_base: rBase1D
+    };
+  }
+
+  function evaluateSurfaceRadius(rawParams, z, theta) {
+    const p = normalizeParams(rawParams);
+    const heightMm = Number(p.height_mm);
+    const zClamped = Math.max(0.0, Math.min(heightMm, Number(z)));
+    const zn = heightMm > 1e-9 ? zClamped / heightMm : 0.0;
+
+    const knots = prepareSilhouetteKnots(p);
+    const spline = buildPchipSpline(knots.xs, knots.ys);
+    const rBase = evalPchipScalar(spline, zn);
+
+    const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
+    const thetaG = theta + globalTwistRad * zn;
+
+    let rProf = rBase;
+    const nSides = p.polygon_sides | 0;
+    if (nSides >= 3) {
+      const alpha = Math.PI / nSides;
+      const sector = posMod(thetaG, 2.0 * alpha) - alpha;
+      const polyScale = Math.cos(alpha) / Math.cos(sector);
+      rProf = rBase * ((1.0 - p.polygon_roundness) * polyScale + p.polygon_roundness);
+    }
+
+    const bfade = Number(p.bottom_fade_mm);
+    const tfade = Number(p.top_fade_mm);
+    const eBot = zClamped <= 1e-9 ? 0.0 : (bfade <= 0.01 ? 1.0 : smoothstepScalar(0.0, bfade, zClamped));
+    const eTop = tfade <= 0.01 ? 1.0 : smoothstepScalar(0.0, tfade, heightMm - zClamped);
+    const env = eBot * eTop;
+
+    const dr = env > 1e-9 ? computeTextureDisplacementScalar(zClamped, zn, theta, thetaG, p.textures, globalTwistRad) : 0.0;
+    return Math.max(6.0, rProf + env * dr);
+  }
+
+  globalThis.evaluateRadiusGrid = evaluateRadiusGrid;
+  globalThis.evaluateSurfaceRadius = evaluateSurfaceRadius;
+  globalThis.normalizeParams = normalizeParams;
+  globalThis.VaseStudioMath = {
+    ribbonPlan: ribbonPlan,
+    buildRibbonMesh: buildRibbonMesh,
+    normalizeParams: normalizeParams,
+    evaluateRadiusGrid: evaluateRadiusGrid,
+    evaluateSurfaceRadius: evaluateSurfaceRadius,
+    hash3U32: hash3U32,
+    valueNoise3DScalar: valueNoise3DScalar
+  };
+
+  // ==========================================================================
+  // 3. Translations (PT-BR & EN) & Slider Metadata
+  // ==========================================================================
+  const LOCALE_DATA = __VASE_LOCALE_PACKS__;
+  const LANGUAGE_METADATA = LOCALE_DATA.metadata;
+  const LANGUAGES = LANGUAGE_METADATA.map(function(item) { return item.code; });
+  const LOCALE_VOCABULARY = LOCALE_DATA.vocabulary;
+  const I18N = {};
+  for (const language of LANGUAGES) {
+    const catalog = LOCALE_VOCABULARY[language] || {};
+    I18N[language] = Object.fromEntries(Object.entries(LOCALE_DATA.messages).map(function(entry) {
+      return [entry[0], catalog["ui:" + entry[0] + "::" + entry[1]] || catalog[entry[1]] || entry[1]];
+    }));
+  }
+  function normalizeLanguage(value) {
+    let code = String(value || "").trim().toLowerCase().replace(/_/g, "-").split(/[.@]/)[0];
+    if (!code) return LANGUAGES.includes("pt") ? "pt" : "en";
+    while (code) {
+      if (LANGUAGES.includes(code)) return code;
+      code = code.includes("-") ? code.slice(0, code.lastIndexOf("-")) : "";
+    }
+    return "en";
+  }
+  function localizedText(english) {
+    const catalog = LOCALE_VOCABULARY[state.lang] || {};
+    return catalog[english] || english;
+  }
+  function localizedWarning(warning) {
+    const source = warning.en || warning.pt || "";
+    const catalog = LOCALE_VOCABULARY[state.lang] || {};
+    if (catalog[source]) return catalog[source];
+    for (const template of Object.keys(catalog)) {
+      if (!template.includes("{")) continue;
+      const names = [];
+      const pattern = template.split(/(\{[a-z]+\})/).map(function(part) {
+        if (/^\{[a-z]+\}$/.test(part)) { names.push(part.slice(1, -1)); return "(.+?)"; }
+        return part.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      }).join("");
+      const match = source.match(new RegExp("^" + pattern + "$"));
+      if (match) {
+        let result = catalog[template];
+        names.forEach(function(name, i) { result = result.replace("{" + name + "}", match[i + 1]); });
+        return result;
+      }
+    }
+    return source;
+  }
+  function sliderLabel(spec) { return localizedText(spec.en); }
+  function sliderUnit(unit) {
+    return localizedText(({seg:"Segments",cam:"Layers",un:"Count",oct:"Octaves"})[unit] || unit);
+  }
+  const STATIC_ATTRIBUTES = [];
+  function initializeStaticTranslations() {
+    document.querySelectorAll("[title], [placeholder], [aria-label]").forEach(function(node) {
+      for (const attr of ["title", "placeholder", "aria-label"]) {
+        const value = node.getAttribute(attr);
+        if (value) STATIC_ATTRIBUTES.push({node: node, attr: attr, value: value});
+      }
+    });
+  }
+  function translateStaticAttributes() {
+    for (const entry of STATIC_ATTRIBUTES) {
+      let source = entry.value;
+      if (source === "Nome do preset...") source = "Preset name...";
+      if (source === "Dark / Light") source = "Toggle Theme";
+      if (source.startsWith("Undo (")) source = localizedText("Undo") + " (Ctrl+Z)";
+      else if (source.startsWith("Redo (")) source = localizedText("Redo") + " (Ctrl+Y)";
+      else source = localizedText(source);
+      entry.node.setAttribute(entry.attr, source);
+    }
+  }
+
+  const SLIDER_SPECS = [
+    { path: "height_mm", min: 30, max: 500, step: 1, unit: "mm", en: "Total Height" },
+    { path: "base_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Base Diameter" },
+    { path: "belly_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Belly Diameter" },
+    { path: "belly_height_ratio", min: 0.08, max: 0.85, step: 0.01, unit: "h", en: "Belly Height Ratio" },
+    { path: "waist_diameter_mm", min: 16, max: 450, step: 1, unit: "mm", en: "Waist Diameter" },
+    { path: "waist_height_ratio", min: 0.15, max: 0.92, step: 0.01, unit: "h", en: "Waist Height Ratio" },
+    { path: "neck_diameter_mm", min: 16, max: 450, step: 1, unit: "mm", en: "Neck Diameter" },
+    { path: "lip_flare_mm", min: -15, max: 25, step: 0.5, unit: "mm", en: "Top Lip Flare" },
+    { path: "lip_bevel_mm", min: 0, max: 4, step: 0.2, unit: "mm", en: "Top Rim Bevel" },
+    { path: "polygon_sides", min: 0, max: 24, step: 1, unit: "n", en: "Polygon Sides (0=Circle)" },
+    { path: "polygon_roundness", min: 0, max: 1, step: 0.02, unit: "", en: "Polygon Roundness" },
+    { path: "resolution_angular", min: 64, max: 360, step: 8, unit: "seg", en: "Angular Resolution" },
+    { path: "resolution_vertical", min: 60, max: 400, step: 10, unit: "cam", en: "Vertical Resolution" },
+
+    { path: "bottom_fade_mm", min: 0, max: 60, step: 1, unit: "mm", en: "Bottom Texture Fade" },
+    { path: "top_fade_mm", min: 0, max: 60, step: 1, unit: "mm", en: "Top Texture Fade" },
+    { path: "global_twist_deg", min: -720, max: 720, step: 5, unit: "°", en: "Global Helical Twist" },
+
+    { path: "textures.geometric.ribbon_width_mm", min: 8, max: 80, step: 0.5, unit: "mm", en: "Ribbon Width" },
+    { path: "textures.geometric.ribbon_thickness_mm", min: 0.4, max: 4, step: 0.1, unit: "mm", en: "Ribbon Thickness" },
+    { path: "textures.geometric.ribbon_curl_deg", min: 180, max: 430, step: 1, unit: "°", en: "Ribbon Curl" },
+    { path: "textures.geometric.ribbon_flatten_pct", min: 0, max: 60, step: 5, unit: "%", en: "Ribbon Flattening" },
+    { path: "textures.geometric.ribbon_overlap_mm", min: 0, max: 4, step: 0.1, unit: "mm", en: "Ribbon Overlap" },
+    { path: "textures.geometric.ribbon_stretch_pct", min: 0, max: 25, step: 1, unit: "%", en: "Ribbon Stretch" },
+    { path: "textures.geometric.ribbon_stagger", min: 0, max: 1, step: 0.05, unit: "", en: "Ribbon Stagger" },
+    { path: "textures.geometric.depth_mm", min: -8, max: 8, step: 0.1, unit: "mm", en: "Relief Depth" },
+    { path: "textures.geometric.cells_around", min: 3, max: 36, step: 1, unit: "", en: "Pattern Columns" },
+    { path: "textures.geometric.cells_vertical", min: 2, max: 24, step: 1, unit: "", en: "Pattern Rows" },
+    { path: "textures.geometric.twist_deg", min: -720, max: 720, step: 5, unit: "°", en: "Pattern Twist" },
+    { path: "textures.geometric.phase_deg", min: 0, max: 360, step: 5, unit: "°", en: "Pattern Phase" },
+    { path: "textures.geometric.strength_bottom", min: 0, max: 2, step: 0.05, unit: "×", en: "Bottom Relief Strength" },
+    { path: "textures.geometric.strength_middle", min: 0, max: 2, step: 0.05, unit: "×", en: "Middle Relief Strength" },
+    { path: "textures.geometric.strength_top", min: 0, max: 2, step: 0.05, unit: "×", en: "Top Relief Strength" },
+
+    { path: "textures.ribbed.depth_mm", min: -15, max: 15, step: 0.2, unit: "mm", en: "Rib Depth" },
+    { path: "textures.ribbed.count", min: 3, max: 180, step: 1, unit: "un", en: "Rib Count (Density)" },
+    { path: "textures.ribbed.duty_cycle", min: 0.10, max: 0.90, step: 0.02, unit: "", en: "Rib Width / Duty Cycle" },
+    { path: "textures.ribbed.sharpness", min: 0, max: 1, step: 0.02, unit: "", en: "Crest Sharpness" },
+    { path: "textures.ribbed.twist_deg", min: -720, max: 720, step: 5, unit: "°", en: "Rib Helical Twist" },
+    { path: "textures.ribbed.phase_deg", min: 0, max: 360, step: 5, unit: "°", en: "Angular Phase" },
+
+    { path: "textures.waves.depth_mm", min: -15, max: 15, step: 0.2, unit: "mm", en: "Wave Depth" },
+    { path: "textures.waves.vertical_wavelength_mm", min: 4, max: 120, step: 1, unit: "mm", en: "Vertical Wavelength" },
+    { path: "textures.waves.angular_lobes", min: 0, max: 48, step: 1, unit: "un", en: "Angular Lobes" },
+    { path: "textures.waves.interference_mix", min: 0, max: 1, step: 0.02, unit: "", en: "Counter-Wave Mix" },
+    { path: "textures.waves.wave_skew", min: -0.8, max: 0.8, step: 0.05, unit: "", en: "Wave Skew" },
+    { path: "textures.waves.phase_deg", min: 0, max: 360, step: 5, unit: "°", en: "Wave Phase" },
+
+    { path: "textures.origami.depth_mm", min: -15, max: 15, step: 0.2, unit: "mm", en: "Facet Depth" },
+    { path: "textures.origami.cells_around", min: 3, max: 60, step: 1, unit: "un", en: "Cells Around" },
+    { path: "textures.origami.cells_vertical", min: 2, max: 50, step: 1, unit: "un", en: "Vertical Tiers" },
+    { path: "textures.origami.crease_sharpness", min: 0, max: 1, step: 0.02, unit: "", en: "Crease Sharpness" },
+    { path: "textures.origami.stagger", min: 0, max: 1, step: 0.05, unit: "", en: "Row Stagger" },
+
+    { path: "textures.cellular.depth_mm", min: -12, max: 12, step: 0.2, unit: "mm", en: "Cellular Depth" },
+    { path: "textures.cellular.scale_angular", min: 2, max: 40, step: 1, unit: "un", en: "Angular Cell Scale" },
+    { path: "textures.cellular.scale_vertical_mm", min: 5, max: 100, step: 1, unit: "mm", en: "Vertical Cell Size" },
+    { path: "textures.cellular.octaves", min: 1, max: 4, step: 1, unit: "oct", en: "Detail Octaves" },
+    { path: "textures.cellular.seed", min: 1, max: 99999, step: 1, unit: "#", en: "Pattern Seed" },
+
+    { path: "spiral_line_width_mm", min: 0.40, max: 1.20, step: 0.02, unit: "mm", en: "Spiral Line Width" },
+    { path: "spiral_bottom_layers", min: 2, max: 15, step: 1, unit: "cam", en: "Bottom Solid Layers" },
+    { path: "wall_thickness_mm", min: 0.8, max: 25, step: 0.1, unit: "mm", en: "Wall Thickness" },
+    { path: "bottom_thickness_mm", min: 1.0, max: 25, step: 0.2, unit: "mm", en: "Bottom Floor Thickness" },
+    { path: "max_safe_overhang_deg", min: 35, max: 65, step: 1, unit: "°", en: "Max Safe Overhang" },
+
+    { path: "drainage.hole_count", min: 1, max: 9, step: 1, unit: "un", en: "Drainage Hole Count" },
+    { path: "drainage.hole_diameter_mm", min: 3, max: 20, step: 0.5, unit: "mm", en: "Hole Diameter" },
+    { path: "drainage.ring_radius_ratio", min: 0, max: 0.68, step: 0.02, unit: "r", en: "Ring Radius Ratio" },
+
+    { path: "saucer.clearance_mm", min: 3, max: 25, step: 0.5, unit: "mm", en: "Saucer Inner Clearance" },
+    { path: "saucer.rim_height_mm", min: 10, max: 60, step: 1, unit: "mm", en: "Saucer Rim Height" },
+    { path: "saucer.wall_thickness_mm", min: 1.2, max: 5.0, step: 0.2, unit: "mm", en: "Saucer Wall Thickness" },
+    { path: "saucer.floor_thickness_mm", min: 1.2, max: 6.0, step: 0.2, unit: "mm", en: "Saucer Floor Thickness" },
+    { path: "saucer.inner_ribs_height_mm", min: 0, max: 6.0, step: 0.2, unit: "mm", en: "Inner Drainage Ribs" }
+  ];
+
+  // ==========================================================================
+  // 4. Studio Application State & Undo/Redo Stack
+  // ==========================================================================
+  const initCtx = (BOOT_PAYLOAD && BOOT_PAYLOAD.initial_context) ? BOOT_PAYLOAD.initial_context : {};
+  const state = {
+    mode: BOOT_PAYLOAD.mode === "dock" ? "dock" : "page",
+    lang: normalizeLanguage(initCtx.lang),
+    manualLanguageSelected: Boolean(initCtx.language_override),
+    pendingLanguage: null,
+    deferredLanguageUpdate: null,
+    nextLanguageRequest: 0,
+    languageRevision: Number(initCtx.language_revision || 0),
+    theme: initCtx.theme === "light" ? "light" : "dark",
+    printer: Object.assign(
+      {
+        name: "Generic 3D Printer",
+        bed_x: 220.0,
+        bed_y: 220.0,
+        bed_shape: "rectangular",
+        max_z: 250.0,
+        nozzle_mm: 0.4,
+        layer_height_mm: 0.2,
+        line_width_mm: 0.42
+      },
+      initCtx.printer || {}
+    ),
+    builtinPresets: Array.isArray(initCtx.builtin_presets) && initCtx.builtin_presets.length
+      ? initCtx.builtin_presets
+      : (Array.isArray(BOOT_PAYLOAD.fallback_presets) ? BOOT_PAYLOAD.fallback_presets : []),
+    userPresets: Array.isArray(initCtx.user_presets) ? initCtx.user_presets : [],
+    presetFilter: "all",
+    activePresetId: "ondas_organicas",
+    params: normalizeParams(initCtx.params || BOOT_PAYLOAD.fallback_params || JS_DEFAULT_PARAMS),
+    includeSaucer: false,
+    saucerLayout: "nested", // "nested" | "side"
+    material: "emerald_silk",
+    prevSolidMaterial: "emerald_silk",
+    xrayMode: false,
+    caliperOverride: null, // null = auto (on when xray or section cut active), true = forced on, false = forced off
+    wireframe: false,
+    autoSpin: false,
+    cutAxis: "y", // "y" = Vertical Profile Y, "z" = Horizontal Plan Slice Z
+    crossCutPct: 0, // 0..100 for Vertical Y Cut (0 = Off)
+    zSlicePct: 100, // 5..100 for Horizontal Z Slice (100 = Off / Full Height)
+    lastGeoData: null,
+    lastFrameCamera: null,
+    isInteracting: false,
+    busyAction: false,
+    hostReport: null,
+    clientMetrics: {
+      dims: [110, 110, 160],
+      maxOverhang: 0,
+      warnPct: 0,
+      critPct: 0,
+      tris: 0,
+      weightG: 0,
+      fitsBed: true,
+      fitsHeight: true,
+      wallMm: 2.4,
+      floorMm: 3.2,
+      wallMinMm: 2.4,
+      wallMaxMm: 2.4,
+      mouthOuterDiam: 90.0,
+      mouthInnerDiam: 85.2,
+      hasActiveTexture: true
+    },
+    undoStack: [],
+    redoStack: []
+  };
+
+  function isSectionCutActive() {
+    return state.cutAxis === "z" ? (state.zSlicePct < 100) : (state.crossCutPct > 0);
+  }
+
+  function isCalipersActive() {
+    if (state.caliperOverride !== null) return Boolean(state.caliperOverride);
+    return Boolean(state.xrayMode || isSectionCutActive());
+  }
+
+  function tr(key) {
+    const dict = I18N[state.lang] || I18N.en;
+    return dict[key] !== undefined ? dict[key] : key;
+  }
+
+  function getByPath(obj, path) {
+    const parts = path.split(".");
+    let cur = obj;
+    for (let i = 0; i < parts.length; i++) {
+      if (cur == null) return undefined;
+      cur = cur[parts[i]];
+    }
+    return cur;
+  }
+
+  function setByPath(obj, path, val) {
+    const parts = path.split(".");
+    let cur = obj;
+    for (let i = 0; i < parts.length - 1; i++) {
+      if (cur[parts[i]] == null || typeof cur[parts[i]] !== "object") {
+        cur[parts[i]] = {};
+      }
+      cur = cur[parts[i]];
+    }
+    cur[parts[parts.length - 1]] = val;
+  }
+
+  let dragSnapshot = null;
+  function beginUndoGesture() {
+    if (!dragSnapshot) {
+      dragSnapshot = deepClone(state.params);
+    }
+  }
+
+  function commitUndoGesture() {
+    if (!dragSnapshot) return;
+    if (JSON.stringify(dragSnapshot) !== JSON.stringify(state.params)) {
+      state.undoStack.push(dragSnapshot);
+      if (state.undoStack.length > 50) state.undoStack.shift();
+      state.redoStack.length = 0;
+      updateUndoButtons();
+    }
+    dragSnapshot = null;
+  }
+
+  function pushUndoSnapshot(beforeParams) {
+    state.undoStack.push(deepClone(beforeParams));
+    if (state.undoStack.length > 50) state.undoStack.shift();
+    state.redoStack.length = 0;
+    updateUndoButtons();
+  }
+
+  function performUndo() {
+    if (!state.undoStack.length) return;
+    state.redoStack.push(deepClone(state.params));
+    state.params = normalizeParams(state.undoStack.pop());
+    updateUndoButtons();
+    syncControlsFromState();
+    rebuildScene(false);
+    scheduleHostAnalyze();
+  }
+
+  function performRedo() {
+    if (!state.redoStack.length) return;
+    state.undoStack.push(deepClone(state.params));
+    state.params = normalizeParams(state.redoStack.pop());
+    updateUndoButtons();
+    syncControlsFromState();
+    rebuildScene(false);
+    scheduleHostAnalyze();
+  }
+
+  // ==========================================================================
+  // 5. OrcaSlicer WebView2 Bridge (`window.orca.postMessage` / `onMessage`)
+  // ==========================================================================
+  let bridgeReadySent = false;
+  let analyzeTimer = null;
+  let lastPrinterSyncMs = 0;
+  let pendingManualPrinterSync = false;
+  let syncSpinTimer = null;
+
+  function hasOrcaBridge() {
+    return typeof window !== "undefined" && window.orca && typeof window.orca.postMessage === "function";
+  }
+
+  function sendToHost(payload) {
+    if (hasOrcaBridge()) {
+      try {
+        window.orca.postMessage(payload);
+        return true;
+      } catch (err) {
+        console.error("Orca bridge postMessage error:", err);
+      }
+    }
+    return false;
+  }
+
+  function getPrinterSignature(pr) {
+    if (!pr || typeof pr !== "object") return "";
+    return [
+      String(pr.name || ""),
+      Number(pr.bed_x || 220).toFixed(2),
+      Number(pr.bed_y || 220).toFixed(2),
+      String(pr.bed_shape || "rectangular"),
+      Number(pr.max_z || 250).toFixed(2),
+      Number(pr.nozzle_mm || 0.4).toFixed(3),
+      Number(pr.layer_height_mm || 0.2).toFixed(3),
+      Number(pr.line_width_mm || 0.42).toFixed(3)
+    ].join("|");
+  }
+
+  function getDynamicPrinterLimits() {
+    const bx = Math.max(60.0, Number(state.printer.bed_x) || 220.0);
+    const by = Math.max(60.0, Number(state.printer.bed_y) || 220.0);
+    const mz = Math.max(50.0, Number(state.printer.max_z) || 250.0);
+    const minBedXY = Math.min(bx, by);
+    const maxHeight = Math.max(50, Math.min(500, Math.floor(mz)));
+    const maxDiam = Math.max(40, Math.min(450, Math.floor(minBedXY - 4)));
+    return {
+      bedX: bx,
+      bedY: by,
+      minBedXY: minBedXY,
+      maxZ: mz,
+      maxHeight: maxHeight,
+      maxDiam: maxDiam,
+      maxCurveR: Math.max(20.0, Math.min(225.0, 0.5 * maxDiam))
+    };
+  }
+
+  function requestPrinterSync(manualClick, minCooldownMs) {
+    if (!manualClick && (state.isInteracting || state.busyAction)) return false;
+    const now = Date.now();
+    const cooldown = typeof minCooldownMs === "number" ? minCooldownMs : 250;
+    if (!manualClick && (now - lastPrinterSyncMs) < cooldown) return false;
+    lastPrinterSyncMs = now;
+    if (manualClick) {
+      pendingManualPrinterSync = true;
+      const pill = document.getElementById("printer-pill");
+      if (pill) {
+        pill.classList.add("syncing");
+        if (syncSpinTimer) clearTimeout(syncSpinTimer);
+        syncSpinTimer = setTimeout(function () {
+          pill.classList.remove("syncing");
+        }, 420);
+      }
+    }
+    return sendToHost({
+      type: "sync_printer",
+      params: deepClone(state.params)
+    });
+  }
+
+  function scheduleHostAnalyze() {
+    if (analyzeTimer) clearTimeout(analyzeTimer);
+    analyzeTimer = setTimeout(function () {
+      sendToHost({
+        type: "analyze",
+        params: deepClone(state.params)
+      });
+    }, 200);
+  }
+
+  function applyIncomingPrinter(printerPayload, announceIfChanged, forceAnnounce) {
+    if (!printerPayload || typeof printerPayload !== "object") return false;
+    const prevSig = getPrinterSignature(state.printer);
+    state.printer = Object.assign({}, state.printer, printerPayload);
+    const nextSig = getPrinterSignature(state.printer);
+    const changed = prevSig !== nextSig;
+
+    syncDynamicPrinterBounds();
+    updatePrinterPillUI();
+    rebuildBedGeometry();
+    rebuildScene(false);
+
+    if ((announceIfChanged && changed) || forceAnnounce) {
+      const pr = state.printer;
+      const isCirc = String(pr.bed_shape || "").toLowerCase() === "circular";
+      const dimsLabel = (isCirc
+        ? ("Ø" + Math.round(pr.bed_x || 220) + "×" + Math.round(pr.max_z || 250))
+        : (Math.round(pr.bed_x || 220) + "×" + Math.round(pr.bed_y || 220) + "×" + Math.round(pr.max_z || 250))
+      ) + " mm · " + Number(pr.nozzle_mm || 0.4).toFixed(1) + "mm";
+      showToast(
+        tr("toast_printer_synced")
+          .replace("{name}", String(pr.name || "Printer"))
+          .replace("{dims}", dimsLabel),
+        false
+      );
+    }
+    return changed;
+  }
+
+  function detectInjectedOrcaTheme() {
+    if (typeof window === "undefined" || typeof window.getComputedStyle !== "function") return null;
+    if (typeof document === "undefined" || !document.documentElement) return null;
+    try {
+      const style = window.getComputedStyle(document.documentElement);
+      if (!style || typeof style.getPropertyValue !== "function") return null;
+      const raw = String(style.getPropertyValue("--orca-bg") || "").trim();
+      if (!raw) return null;
+      let r = NaN, g = NaN, b = NaN;
+      if (raw[0] === "#") {
+        const hex = raw.slice(1).trim();
+        if (hex.length === 3) {
+          r = parseInt(hex[0] + hex[0], 16);
+          g = parseInt(hex[1] + hex[1], 16);
+          b = parseInt(hex[2] + hex[2], 16);
+        } else if (hex.length >= 6) {
+          r = parseInt(hex.slice(0, 2), 16);
+          g = parseInt(hex.slice(2, 4), 16);
+          b = parseInt(hex.slice(4, 6), 16);
+        }
+      } else {
+        const m = raw.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
+        if (m) {
+          r = parseFloat(m[1]);
+          g = parseFloat(m[2]);
+          b = parseFloat(m[3]);
+        }
+      }
+      if (!Number.isFinite(r) || !Number.isFinite(g) || !Number.isFinite(b)) return null;
+      const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255.0;
+      return lum > 0.52 ? "light" : "dark";
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function handleHostMessage(rawData) {
+    let msg = rawData;
+    if (typeof rawData === "string") {
+      try {
+        msg = JSON.parse(rawData);
+      } catch (_) {
+        return;
+      }
+    }
+    if (!msg || typeof msg !== "object") return;
+    if (msg.type === "support_result") {
+      if (!msg.ok) document.querySelectorAll('.project-support a').forEach(a => { a.textContent = 'https://buymeacoffee.com/victorfernande'; });
+      return;
+    }
+
+    if (msg.type === "init_state") {
+      if (msg.lang && !state.manualLanguageSelected) state.lang = normalizeLanguage(msg.lang);
+      if (!state.userOverrodeTheme) {
+        const cssTheme = msg.theme_explicit === false ? detectInjectedOrcaTheme() : null;
+        if (cssTheme === "light" || cssTheme === "dark") {
+          state.theme = cssTheme;
+        } else if (msg.theme === "light" || msg.theme === "dark") {
+          state.theme = msg.theme;
+        }
+      }
+      if (msg.printer && typeof msg.printer === "object") {
+        state.printer = Object.assign({}, state.printer, msg.printer);
+      }
+      if (Array.isArray(msg.builtin_presets) && msg.builtin_presets.length) {
+        state.builtinPresets = msg.builtin_presets;
+      }
+      if (Array.isArray(msg.user_presets)) {
+        state.userPresets = msg.user_presets;
+      }
+      if (msg.params && typeof msg.params === "object") {
+        state.params = normalizeParams(msg.params);
+      }
+      lastPrinterSyncMs = Date.now();
+      syncDynamicPrinterBounds();
+      applyThemeAndLanguage();
+      renderPresetsGrid();
+      syncControlsFromState();
+      rebuildBedGeometry();
+      rebuildScene(false);
+      fitCameraToVase();
+      return;
+    }
+
+    if (msg.type === "printer_updated" && msg.printer && typeof msg.printer === "object") {
+      const wasManual = pendingManualPrinterSync;
+      pendingManualPrinterSync = false;
+      let langOrThemeChanged = false;
+      if (msg.lang && !state.manualLanguageSelected && normalizeLanguage(msg.lang) !== state.lang) {
+        state.lang = normalizeLanguage(msg.lang);
+        langOrThemeChanged = true;
+      }
+      if (!state.userOverrodeTheme) {
+        const cssTheme = msg.theme_explicit === false ? detectInjectedOrcaTheme() : null;
+        const resolvedTheme = (cssTheme === "light" || cssTheme === "dark") ? cssTheme : msg.theme;
+        if ((resolvedTheme === "light" || resolvedTheme === "dark") && resolvedTheme !== state.theme) {
+          state.theme = resolvedTheme;
+          langOrThemeChanged = true;
+        }
+      }
+      if (langOrThemeChanged) {
+        applyThemeAndLanguage();
+      }
+      applyIncomingPrinter(msg.printer, true, wasManual);
+      return;
+    }
+
+    if (msg.type === "preferences_updated" && msg.lang) {
+      const revision = Number(msg.language_revision || 0);
+      if (revision && revision < state.languageRevision) return;
+      if (state.pendingLanguage) {
+        const pending = state.pendingLanguage;
+        if (msg.source_mode === state.mode && Number(msg.request_id || 0) < pending.id) return;
+        if (normalizeLanguage(msg.lang) !== pending.lang) {
+          if (msg.source_mode !== state.mode && revision > Number(state.deferredLanguageUpdate?.language_revision || 0)) state.deferredLanguageUpdate = msg;
+          return;
+        }
+        state.pendingLanguage = null;
+      }
+      const resolved = Number(state.deferredLanguageUpdate?.language_revision || 0) > revision ? state.deferredLanguageUpdate : msg;
+      state.deferredLanguageUpdate = null;
+      state.languageRevision = Math.max(state.languageRevision, Number(resolved.language_revision || 0));
+      state.manualLanguageSelected = true;
+      state.lang = normalizeLanguage(resolved.lang);
+      applyThemeAndLanguage();
+      return;
+    }
+
+    if (msg.type === "analysis_result" && msg.report) {
+      state.hostReport = msg.report;
+      updatePrintabilityHud();
+      return;
+    }
+
+    if (msg.type === "params_updated" && msg.params) {
+      pushUndoSnapshot(state.params);
+      state.params = normalizeParams(msg.params);
+      syncControlsFromState();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+      showToast(tr("toast_randomized"), false);
+      return;
+    }
+
+    if (msg.type === "presets_updated" && Array.isArray(msg.user_presets)) {
+      state.userPresets = msg.user_presets;
+      renderPresetsGrid();
+      return;
+    }
+
+    if (msg.type === "action_result") {
+      setActionButtonsBusy(false);
+      if (msg.report) {
+        state.hostReport = msg.report;
+        updatePrintabilityHud();
+      }
+      if (msg.message) {
+        showToast(msg.message, !msg.ok);
+      }
+      return;
+    }
+  }
+
+  function connectOrcaBridge() {
+    if (typeof window === "undefined") return;
+    const tryBind = function () {
+      if (window.orca && typeof window.orca.onMessage === "function" && !bridgeReadySent) {
+        bridgeReadySent = true;
+        window.orca.onMessage(handleHostMessage);
+        sendToHost({ type: "ready", mode: state.mode });
+      }
+    };
+    tryBind();
+    if (!bridgeReadySent) {
+      setTimeout(tryBind, 80);
+      setTimeout(tryBind, 300);
+    }
+  }
+
+  // ==========================================================================
+  // 6. Client-Side 3D Mesh Builder (Vase + Drainage + Saucer + Bed Grid)
+  // ==========================================================================
+  function createChunkCollector() {
+    const pos = [];
+    const nrm = [];
+    const ovh = [];
+    const part = []; // 0.0 = vase, 1.0 = saucer
+    const role = []; // 0.0 = outer wall/base, 1.0 = inner cavity/floor/drainage, 2.0 = top lip/cut cap
+    const idx = [];
+    const wire = [];
+
+    return {
+      pos: pos,
+      nrm: nrm,
+      ovh: ovh,
+      part: part,
+      role: role,
+      idx: idx,
+      wire: wire,
+      vCount: 0,
+      addVertex: function (x, y, z, nx, ny, nz, overhangDeg, partId, surfaceRole) {
+        const id = this.vCount++;
+        pos.push(x, y, z);
+        nrm.push(nx, ny, nz);
+        ovh.push(overhangDeg);
+        part.push(partId);
+        role.push(surfaceRole !== undefined ? surfaceRole : 0.0);
+        return id;
+      },
+      addTri: function (a, b, c) {
+        idx.push(a, b, c);
+      },
+      addWireSeg: function (x1, y1, z1, x2, y2, z2) {
+        if (state.wireframe) wire.push(x1, y1, z1, x2, y2, z2);
+      }
+    };
+  }
+
+  function raySectorDistance(hx, hy, dirX, dirY, halfAngle, outerRadius) {
+    const b = 2.0 * (hx * dirX + hy * dirY);
+    const c = hx * hx + hy * hy - outerRadius * outerRadius;
+    const disc = Math.max(0.0, b * b - 4.0 * c);
+    let bestT = 0.5 * (-b + Math.sqrt(disc));
+
+    if (halfAngle < Math.PI - 1e-4) {
+      const angles = [halfAngle, -halfAngle];
+      for (let k = 0; k < 2; k++) {
+        const ang = angles[k];
+        const rx = Math.cos(ang);
+        const ry = Math.sin(ang);
+        const det = dirX * ry - dirY * rx;
+        if (Math.abs(det) > 1e-8) {
+          const tRay = (ry * (-hx) - rx * (-hy)) / det;
+          const sRay = (dirX * (-hy) - dirY * (-hx)) / det;
+          if (tRay > 1e-5 && sRay >= -1e-5 && tRay < bestT) {
+            bestT = tRay;
+          }
+        }
+      }
+    }
+    return Math.max(bestT, 0.1);
+  }
+
+  function appendPerforatedDiskAndTunnels(collector, outerR, zBot, zTop, capTopHoles, holeCount, holeDiam, ringRatio, partId) {
+    const holeSegs = 20;
+    const centered = (holeCount === 1 && ringRatio < 0.06) || ringRatio < 0.02;
+    const nHoles = centered ? 1 : Math.max(1, holeCount | 0);
+    const maxAllowedHr = centered
+      ? Math.max(0.8, outerR * 0.42)
+      : Math.max(0.8, Math.min(outerR * 0.28, outerR * ringRatio * Math.sin(Math.PI / Math.max(nHoles, 2)) * 0.76));
+    const hr = Math.max(0.4, Math.min(0.5 * holeDiam, maxAllowedHr));
+    const hDist = centered ? 0.0 : Math.max(hr + 0.8, Math.min(Math.max(hr + 0.8, outerR - hr - 0.9), outerR * ringRatio));
+    const halfSector = Math.PI / nHoles;
+
+    for (let k = 0; k < nHoles; k++) {
+      const rot = (TWO_PI * k) / nHoles;
+      const cosR = Math.cos(rot);
+      const sinR = Math.sin(rot);
+
+      const botInner = [];
+      const botOuter = [];
+      const topInner = [];
+      const topOuter = [];
+
+      for (let s = 0; s < holeSegs; s++) {
+        const aLocal = (TWO_PI * s) / holeSegs;
+        const dx = Math.cos(aLocal);
+        const dy = Math.sin(aLocal);
+        const dOut = raySectorDistance(hDist, 0.0, dx, dy, halfSector, outerR);
+
+        const lxIn = hDist + hr * dx;
+        const lyIn = hr * dy;
+        const lxOut = hDist + dOut * dx;
+        const lyOut = dOut * dy;
+
+        const wxIn = lxIn * cosR - lyIn * sinR;
+        const wyIn = lxIn * sinR + lyIn * cosR;
+        const wxOut = lxOut * cosR - lyOut * sinR;
+        const wyOut = lxOut * sinR + lyOut * cosR;
+
+        botInner.push(collector.addVertex(wxIn, wyIn, zBot, 0, 0, -1, 0, partId, 0.0));
+        botOuter.push(collector.addVertex(wxOut, wyOut, zBot, 0, 0, -1, 0, partId, 0.0));
+
+        if (!capTopHoles) {
+          topInner.push(collector.addVertex(wxIn, wyIn, zTop, 0, 0, 1, 0, partId, 1.0));
+          topOuter.push(collector.addVertex(wxOut, wyOut, zTop, 0, 0, 1, 0, partId, 1.0));
+        }
+
+        // Tunnel cylinder vertices (role = 1.0 so drainage glow in X-Ray mode!)
+        const nwx = -(dx * cosR - dy * sinR);
+        const nwy = -(dx * sinR + dy * cosR);
+        collector.addVertex(wxIn, wyIn, zBot, nwx, nwy, 0, 0, partId, 1.0);
+        collector.addVertex(wxIn, wyIn, zTop, nwx, nwy, 0, 0, partId, 1.0);
+      }
+
+      const tunnelBase = collector.vCount - 2 * holeSegs;
+      for (let s = 0; s < holeSegs; s++) {
+        const sn = (s + 1) % holeSegs;
+        collector.addTri(botInner[s], botOuter[sn], botOuter[s]);
+        collector.addTri(botInner[s], botInner[sn], botOuter[sn]);
+
+        if (!capTopHoles) {
+          collector.addTri(topInner[s], topOuter[s], topOuter[sn]);
+          collector.addTri(topInner[s], topOuter[sn], topInner[sn]);
+        }
+
+        const tb0 = tunnelBase + 2 * s;
+        const tt0 = tb0 + 1;
+        const tb1 = tunnelBase + 2 * sn;
+        const tt1 = tb1 + 1;
+        collector.addTri(tb0, tt0, tt1);
+        collector.addTri(tb0, tt1, tb1);
+      }
+
+      if (capTopHoles) {
+        const cwx = hDist * cosR;
+        const cwy = hDist * sinR;
+        const capCenter = collector.addVertex(cwx, cwy, zTop, 0, 0, -1, 0, partId, 1.0);
+        const capRing = [];
+        for (let s = 0; s < holeSegs; s++) {
+          const aLocal = (TWO_PI * s) / holeSegs;
+          const lxIn = hDist + hr * Math.cos(aLocal);
+          const lyIn = hr * Math.sin(aLocal);
+          capRing.push(collector.addVertex(lxIn * cosR - lyIn * sinR, lxIn * sinR + lyIn * cosR, zTop, 0, 0, -1, 0, partId, 1.0));
+        }
+        for (let s = 0; s < holeSegs; s++) {
+          const sn = (s + 1) % holeSegs;
+          collector.addTri(capCenter, capRing[sn], capRing[s]);
+        }
+      }
+    }
+
+    if (capTopHoles) {
+      const fc = collector.addVertex(0, 0, zTop, 0, 0, 1, 0, partId, 1.0);
+      const fr = [];
+      const segs = 48;
+      for (let s = 0; s < segs; s++) {
+        const a = (TWO_PI * s) / segs;
+        fr.push(collector.addVertex(outerR * Math.cos(a), outerR * Math.sin(a), zTop, 0, 0, 1, 0, partId, 1.0));
+      }
+      for (let s = 0; s < segs; s++) {
+        collector.addTri(fc, fr[s], fr[(s + 1) % segs]);
+      }
+    }
+  }
+
+  function interpColumnAtZ(zVals, grid2D, colIdx, zTarget) {
+    const nz = zVals.length;
+    if (zTarget <= zVals[0]) return grid2D[0][colIdx];
+    if (zTarget >= zVals[nz - 1]) return grid2D[nz - 1][colIdx];
+    let lo = 0;
+    let hi = nz - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (zVals[mid] <= zTarget) lo = mid;
+      else hi = mid;
+    }
+    const span = Math.max(1e-9, zVals[hi] - zVals[lo]);
+    const t = (zTarget - zVals[lo]) / span;
+    return grid2D[lo][colIdx] + t * (grid2D[hi][colIdx] - grid2D[lo][colIdx]);
+  }
+
+  function checkAnyTextureActive(p) {
+    const t = p.textures;
+    return Boolean(
+      (t.ribbed.enabled && Math.abs(t.ribbed.depth_mm) > 0.05) ||
+      (t.waves.enabled && Math.abs(t.waves.depth_mm) > 0.05) ||
+      (t.origami.enabled && Math.abs(t.origami.depth_mm) > 0.05) ||
+      (t.cellular.enabled && Math.abs(t.cellular.depth_mm) > 0.05) ||
+      (t.geometric.enabled && Math.abs(t.geometric.depth_mm) > 0.05 && Math.max(t.geometric.strength_bottom, t.geometric.strength_middle, t.geometric.strength_top) > 0)
+    );
+  }
+
+  function buildCupStudioGeometry(p, fastInteractive) {
+    const collector = createChunkCollector();
+    const targetNz = fastInteractive ? Math.min(p.resolution_vertical, 128) : Math.min(p.resolution_vertical, 220);
+    const targetNt = fastInteractive ? Math.min(p.resolution_angular, 144) : Math.min(p.resolution_angular, 240);
+
+    const grid = evaluateRadiusGrid(p, targetNz, targetNt);
+    const zVals = grid.z_vals;
+    const thVals = grid.theta_vals;
+    const radii = grid.radii;
+    const nz = zVals.length;
+    const nt = thVals.length;
+    const heightMm = p.height_mm;
+
+    const isHollow = p.print_mode === "shelled_hollow";
+    const layerH = Math.max(0.08, Number(state.printer.layer_height_mm) || 0.2);
+    const visWallMm = isHollow ? p.wall_thickness_mm : p.spiral_line_width_mm;
+    const floorZ = isHollow
+      ? Math.max(1.0, Math.min(heightMm * 0.65, p.bottom_thickness_mm))
+      : Math.max(0.45, Math.min(heightMm * 0.34, p.spiral_bottom_layers * layerH + 0.30));
+
+    const vaseOffsetX = (state.includeSaucer && state.saucerLayout === "side") ? -(0.32 * p.belly_diameter_mm + 16.0) : 0.0;
+    const vaseLiftZ = (state.includeSaucer && state.saucerLayout === "nested")
+      ? (p.saucer.floor_thickness_mm + p.saucer.inner_ribs_height_mm)
+      : 0.0;
+
+    const cosT = new Float64Array(nt);
+    const sinT = new Float64Array(nt);
+    for (let j = 0; j < nt; j++) {
+      cosT[j] = Math.cos(thVals[j]);
+      sinT[j] = Math.sin(thVals[j]);
+    }
+
+    // Precompute exact inner cavity radius grid matching mesh_generator.py (up to 25.0 mm walls!)
+    const minBoreR = isHollow ? 3.0 : 2.5;
+    const minSkinMm = isHollow ? 0.55 : 0.40;
+    const innerGrid = new Array(nz);
+    const slopeGrid = new Array(nz);
+    for (let i = 0; i < nz; i++) {
+      const iPrev = Math.max(0, i - 1);
+      const iNext = Math.min(nz - 1, i + 1);
+      const dzSpan = Math.max(1e-5, zVals[iNext] - zVals[iPrev]);
+      const inRow = new Float64Array(nt);
+      const slRow = new Float64Array(nt);
+      for (let j = 0; j < nt; j++) {
+        const rOut = radii[i][j];
+        const rawSlope = (radii[iNext][j] - radii[iPrev][j]) / dzSpan;
+        const slopeZ = Math.max(-3.0, Math.min(3.0, rawSlope));
+        let rIn = rOut - visWallMm * Math.sqrt(1.0 + slopeZ * slopeZ);
+        rIn = Math.min(rIn, rOut - minSkinMm);
+        rIn = Math.max(minBoreR, rIn);
+        inRow[j] = rIn;
+        slRow[j] = slopeZ;
+      }
+      innerGrid[i] = inRow;
+      slopeGrid[i] = slRow;
+    }
+
+    let minX = Infinity, maxX = -Infinity;
+    let minY = Infinity, maxY = -Infinity;
+    let maxOverhang = 0.0;
+    let warnCount = 0;
+    let critCount = 0;
+    let totalOuterSamples = 0;
+    let approxAreaMm2 = 0.0;
+
+    // 1. Outer Vase Wall (role = 0.0)
+    const outerGridIds = new Array(nz);
+    const dTheta = TWO_PI / nt;
+    for (let i = 0; i < nz; i++) {
+      const rowIds = new Int32Array(nt);
+      const z = zVals[i];
+      const iPrev = Math.max(0, i - 1);
+      const iNext = Math.min(nz - 1, i + 1);
+      const dzSpan = Math.max(1e-5, zVals[iNext] - zVals[iPrev]);
+
+      for (let j = 0; j < nt; j++) {
+        const r = radii[i][j];
+        const jPrev = (j + nt - 1) % nt;
+        const jNext = (j + 1) % nt;
+
+        const drDz = (radii[iNext][j] - radii[iPrev][j]) / dzSpan;
+        const drDth = (radii[i][jNext] - radii[i][jPrev]) / (2.0 * dTheta);
+
+        let nx = r * cosT[j] + drDth * sinT[j];
+        let ny = r * sinT[j] - drDth * cosT[j];
+        let nzVal = -r * drDz;
+        const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
+        nx /= nLen;
+        ny /= nLen;
+        nzVal /= nLen;
+
+        let ovhDeg = 0.0;
+        if (i > 0 && nzVal < -1e-4) {
+          ovhDeg = Math.asin(Math.max(0.0, Math.min(1.0, -nzVal))) / DEG2RAD;
+          if (ovhDeg > maxOverhang) maxOverhang = ovhDeg;
+          if (ovhDeg > 45.0) warnCount++;
+          if (ovhDeg > 55.0) critCount++;
+        }
+        if (i > 0) totalOuterSamples++;
+
+        const wx = r * cosT[j] + vaseOffsetX;
+        const wy = r * sinT[j];
+        const wz = z + vaseLiftZ;
+
+        if (wx - vaseOffsetX < minX) minX = wx - vaseOffsetX;
+        if (wx - vaseOffsetX > maxX) maxX = wx - vaseOffsetX;
+        if (wy < minY) minY = wy;
+        if (wy > maxY) maxY = wy;
+
+        if (i < nz - 1) {
+          const dzStep = zVals[i + 1] - z;
+          approxAreaMm2 += r * dTheta * Math.hypot(dzStep, radii[i + 1][j] - r);
+        }
+
+        rowIds[j] = collector.addVertex(wx, wy, wz, nx, ny, nzVal, ovhDeg, 0.0, 0.0);
+      }
+      outerGridIds[i] = rowIds;
+    }
+
+    for (let i = 0; i < nz - 1; i++) {
+      const r0 = outerGridIds[i];
+      const r1 = outerGridIds[i + 1];
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        collector.addTri(r0[j], r0[jn], r1[jn]);
+        collector.addTri(r0[j], r1[jn], r1[j]);
+      }
+    }
+
+    // Wireframe isolines
+    const wireStepI = Math.max(1, Math.floor(nz / 28));
+    const wireStepJ = Math.max(1, Math.floor(nt / 32));
+    for (let i = 0; i < nz; i += wireStepI) {
+      const z = zVals[i] + vaseLiftZ;
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        collector.addWireSeg(
+          radii[i][j] * cosT[j] + vaseOffsetX, radii[i][j] * sinT[j], z,
+          radii[i][jn] * cosT[jn] + vaseOffsetX, radii[i][jn] * sinT[jn], z
+        );
+      }
+    }
+    for (let j = 0; j < nt; j += wireStepJ) {
+      for (let i = 0; i < nz - 1; i += 2) {
+        const i2 = Math.min(nz - 1, i + 2);
+        collector.addWireSeg(
+          radii[i][j] * cosT[j] + vaseOffsetX, radii[i][j] * sinT[j], zVals[i] + vaseLiftZ,
+          radii[i2][j] * cosT[j] + vaseOffsetX, radii[i2][j] * sinT[j], zVals[i2] + vaseLiftZ
+        );
+      }
+    }
+
+    // 2. Inner Cavity Wall (role = 1.0) & Top Rim Bevel (role = 2.0)
+    const rInFloor = new Float64Array(nt);
+    for (let j = 0; j < nt; j++) {
+      rInFloor[j] = Math.max(minBoreR, interpColumnAtZ(zVals, innerGrid, j, floorZ));
+    }
+
+    let floorIdxStart = 1;
+    while (floorIdxStart < nz - 1 && zVals[floorIdxStart] <= floorZ + 1e-3) floorIdxStart++;
+
+    const innerRings = [];
+    // Exact floor ring at Z = floorZ
+    const floorWallRing = new Int32Array(nt);
+    for (let j = 0; j < nt; j++) {
+      const sl0 = slopeGrid[Math.min(nz - 1, floorIdxStart)][j];
+      let nx = -cosT[j], ny = -sinT[j], nzVal = sl0;
+      const nl = Math.hypot(nx, ny, nzVal) || 1.0;
+      floorWallRing[j] = collector.addVertex(
+        rInFloor[j] * cosT[j] + vaseOffsetX,
+        rInFloor[j] * sinT[j],
+        floorZ + vaseLiftZ,
+        nx / nl, ny / nl, nzVal / nl,
+        0.0, 0.0, 1.0
+      );
+    }
+    innerRings.push(floorWallRing);
+
+    for (let i = floorIdxStart; i < nz; i++) {
+      const z = zVals[i];
+      const ring = new Int32Array(nt);
+      for (let j = 0; j < nt; j++) {
+        const rIn = innerGrid[i][j];
+        const slopeZ = slopeGrid[i][j];
+        let nx = -cosT[j];
+        let ny = -sinT[j];
+        let nzVal = slopeZ;
+        const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
+        nx /= nLen;
+        ny /= nLen;
+        nzVal /= nLen;
+
+        const ovhIn = (isHollow && nzVal < -1e-4)
+          ? (Math.asin(Math.max(0.0, Math.min(1.0, -nzVal))) / DEG2RAD)
+          : 0.0;
+
+        ring[j] = collector.addVertex(
+          rIn * cosT[j] + vaseOffsetX,
+          rIn * sinT[j],
+          z + vaseLiftZ,
+          nx, ny, nzVal,
+          ovhIn,
+          0.0,
+          1.0
+        );
+      }
+      innerRings.push(ring);
+    }
+
+    for (let k = 0; k < innerRings.length - 1; k++) {
+      const r0 = innerRings[k];
+      const r1 = innerRings[k + 1];
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        collector.addTri(r0[j], r1[jn], r0[jn]);
+        collector.addTri(r0[j], r1[j], r1[jn]);
+      }
+    }
+
+    // Top Lip Annular Rim (role = 2.0)
+    const topOuterRim = new Int32Array(nt);
+    const topInnerRim = new Int32Array(nt);
+    let minTopWallSpan = Infinity;
+    for (let j = 0; j < nt; j++) {
+      const sp = radii[nz - 1][j] - innerGrid[nz - 1][j];
+      if (sp < minTopWallSpan) minTopWallSpan = sp;
+    }
+    const bevelLift = isHollow
+      ? Math.min(p.lip_bevel_mm * 0.35, 0.42 * Math.max(0.0, minTopWallSpan), 1.4)
+      : 0.05;
+    const midTopRim = new Int32Array(nt);
+    for (let j = 0; j < nt; j++) {
+      const rOut = radii[nz - 1][j];
+      const rIn = innerGrid[nz - 1][j];
+      const rMid = 0.5 * (rOut + rIn);
+      topOuterRim[j] = collector.addVertex(rOut * cosT[j] + vaseOffsetX, rOut * sinT[j], heightMm + vaseLiftZ, 0.35 * cosT[j], 0.35 * sinT[j], 0.94, 0, 0.0, 2.0);
+      midTopRim[j] = collector.addVertex(rMid * cosT[j] + vaseOffsetX, rMid * sinT[j], heightMm + bevelLift + vaseLiftZ, 0, 0, 1, 0, 0.0, 2.0);
+      topInnerRim[j] = collector.addVertex(rIn * cosT[j] + vaseOffsetX, rIn * sinT[j], heightMm + vaseLiftZ, -0.35 * cosT[j], -0.35 * sinT[j], 0.94, 0, 0.0, 2.0);
+    }
+    for (let j = 0; j < nt; j++) {
+      const jn = (j + 1) % nt;
+      collector.addTri(topOuterRim[j], topOuterRim[jn], midTopRim[jn]);
+      collector.addTri(topOuterRim[j], midTopRim[jn], midTopRim[j]);
+      collector.addTri(midTopRim[j], midTopRim[jn], topInnerRim[jn]);
+      collector.addTri(midTopRim[j], topInnerRim[jn], topInnerRim[j]);
+    }
+
+    // 3. Bottom Base (role = 0.0) & Inner Floor / Drainage (role = 1.0)
+    const minBaseOuterR = Math.min.apply(null, radii[0]);
+    const minFloorInnerR = Math.max(2.5, Math.min(minBaseOuterR - minSkinMm, Math.min.apply(null, rInFloor)));
+
+    if (p.drainage.enabled) {
+      const vStart = collector.vCount;
+      appendPerforatedDiskAndTunnels(
+        collector,
+        minFloorInnerR,
+        vaseLiftZ,
+        floorZ + vaseLiftZ,
+        !isHollow,
+        p.drainage.hole_count,
+        p.drainage.hole_diameter_mm,
+        p.drainage.ring_radius_ratio,
+        0.0
+      );
+      if (Math.abs(vaseOffsetX) > 1e-5) {
+        for (let vi = vStart; vi < collector.vCount; vi++) {
+          collector.pos[3 * vi] += vaseOffsetX;
+        }
+      }
+      // Annular rim on Z=0 between minFloorInnerR and actual outer polygon/circle radii[0]
+      const botInnerRing = new Int32Array(nt);
+      const botOuterRing = new Int32Array(nt);
+      for (let j = 0; j < nt; j++) {
+        botInnerRing[j] = collector.addVertex(minFloorInnerR * cosT[j] + vaseOffsetX, minFloorInnerR * sinT[j], vaseLiftZ, 0, 0, -1, 0, 0.0, 0.0);
+        botOuterRing[j] = collector.addVertex(radii[0][j] * cosT[j] + vaseOffsetX, radii[0][j] * sinT[j], vaseLiftZ, 0, 0, -1, 0, 0.0, 0.0);
+      }
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        collector.addTri(botInnerRing[j], botOuterRing[jn], botOuterRing[j]);
+        collector.addTri(botInnerRing[j], botInnerRing[jn], botOuterRing[jn]);
+      }
+      // Annular rim on Z=floorZ between minFloorInnerR and actual rInFloor[j]
+      const flrInnerRing = new Int32Array(nt);
+      const flrOuterRing = new Int32Array(nt);
+      for (let j = 0; j < nt; j++) {
+        flrInnerRing[j] = collector.addVertex(minFloorInnerR * cosT[j] + vaseOffsetX, minFloorInnerR * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
+        flrOuterRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
+      }
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        collector.addTri(flrInnerRing[j], flrOuterRing[j], flrOuterRing[jn]);
+        collector.addTri(flrInnerRing[j], flrOuterRing[jn], flrInnerRing[jn]);
+      }
+    } else {
+      const botCenter = collector.addVertex(vaseOffsetX, 0, vaseLiftZ, 0, 0, -1, 0, 0.0, 0.0);
+      const flrCenter = collector.addVertex(vaseOffsetX, 0, floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
+      const botRing = new Int32Array(nt);
+      const flrRing = new Int32Array(nt);
+      for (let j = 0; j < nt; j++) {
+        botRing[j] = collector.addVertex(radii[0][j] * cosT[j] + vaseOffsetX, radii[0][j] * sinT[j], vaseLiftZ, 0, 0, -1, 0, 0.0, 0.0);
+        flrRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
+      }
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        collector.addTri(botCenter, botRing[jn], botRing[j]);
+        collector.addTri(flrCenter, flrRing[j], flrRing[jn]);
+      }
+    }
+
+    // 3B. Honest Spiral Mode Holographic Top-Cap Disk Indicator at Z = height_mm!
+    const spiralCapCollector = createChunkCollector();
+    if (!isHollow) {
+      const capZ = heightMm + vaseLiftZ + 0.04;
+      const capCenter = spiralCapCollector.addVertex(vaseOffsetX, 0, capZ, 0, 0, 1, 0, 0.0, 2.0);
+      const capRing = new Int32Array(nt);
+      for (let j = 0; j < nt; j++) {
+        const rCap = innerGrid[nz - 1][j];
+        capRing[j] = spiralCapCollector.addVertex(rCap * cosT[j] + vaseOffsetX, rCap * sinT[j], capZ, 0, 0, 1, 0, 0.0, 2.0);
+      }
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        spiralCapCollector.addTri(capCenter, capRing[j], capRing[jn]);
+      }
+    }
+
+    // 4. Optional Matching 3D Saucer Mesh
+    let totalSpanX = maxX - minX;
+    let totalSpanY = maxY - minY;
+
+    if (state.includeSaucer) {
+      const s = p.saucer;
+      const baseMaxR = Math.max.apply(null, radii[0]);
+      const rSaucerInner = baseMaxR + s.clearance_mm;
+      const flareTan = Math.tan(12.0 * DEG2RAD);
+      const sNz = 18;
+      const sNt = Math.min(nt, 120);
+      const saucerOffsetX = state.saucerLayout === "side"
+        ? (vaseOffsetX + (maxX - minX) * 0.5 + rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan + 12.0)
+        : 0.0;
+
+      const sOuterRings = [];
+      const sInnerRings = [];
+      const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
+
+      for (let i = 0; i < sNz; i++) {
+        const t = i / (sNz - 1);
+        const zOut = t * s.rim_height_mm;
+        const zIn = s.floor_thickness_mm + t * (s.rim_height_mm - s.floor_thickness_mm);
+        const rIn = rSaucerInner + zOut * flareTan;
+        const rOutBase = rIn + s.wall_thickness_mm;
+
+        const oRing = new Int32Array(sNt);
+        const iRing = new Int32Array(sNt);
+        const texEnv = Math.sin(Math.PI * t);
+
+        for (let j = 0; j < sNt; j++) {
+          const th = (TWO_PI * j) / sNt;
+          const c = Math.cos(th);
+          const sn = Math.sin(th);
+          let texDr = 0.0;
+          if (s.match_vase_texture && texEnv > 1e-4) {
+            texDr = 0.45 * texEnv * computeTextureDisplacementScalar(zOut, t, th, th + globalTwistRad * t, p.textures, globalTwistRad);
+          }
+          const rOut = Math.max(rIn + 1.0, rOutBase + texDr);
+          oRing[j] = collector.addVertex(rOut * c + saucerOffsetX, rOut * sn, zOut, c, sn, -flareTan * 0.6, 12.0, 1.0, 0.0);
+          iRing[j] = collector.addVertex(rIn * c + saucerOffsetX, rIn * sn, zIn, -c, -sn, flareTan * 0.6, 0.0, 1.0, 1.0);
+        }
+        sOuterRings.push(oRing);
+        sInnerRings.push(iRing);
+      }
+
+      for (let i = 0; i < sNz - 1; i++) {
+        for (let j = 0; j < sNt; j++) {
+          const jn = (j + 1) % sNt;
+          collector.addTri(sOuterRings[i][j], sOuterRings[i][jn], sOuterRings[i + 1][jn]);
+          collector.addTri(sOuterRings[i][j], sOuterRings[i + 1][jn], sOuterRings[i + 1][j]);
+          collector.addTri(sInnerRings[i][j], sInnerRings[i + 1][jn], sInnerRings[i][jn]);
+          collector.addTri(sInnerRings[i][j], sInnerRings[i + 1][j], sInnerRings[i + 1][jn]);
+        }
+      }
+
+      const sBotCenter = collector.addVertex(saucerOffsetX, 0, 0, 0, 0, -1, 0, 1.0, 0.0);
+      const sFlrCenter = collector.addVertex(saucerOffsetX, 0, s.floor_thickness_mm, 0, 0, 1, 0, 1.0, 1.0);
+      const sFlrMidRing = new Int32Array(sNt);
+      for (let j = 0; j < sNt; j++) {
+        const th = (TWO_PI * j) / sNt;
+        const ribWave = s.inner_ribs_height_mm * Math.pow(0.5 * (1.0 + Math.cos(8.0 * th)), 2.0);
+        const rMid = 0.62 * rSaucerInner;
+        sFlrMidRing[j] = collector.addVertex(rMid * Math.cos(th) + saucerOffsetX, rMid * Math.sin(th), s.floor_thickness_mm + ribWave, 0, 0, 1, 0, 1.0, 1.0);
+      }
+
+      for (let j = 0; j < sNt; j++) {
+        const jn = (j + 1) % sNt;
+        collector.addTri(sOuterRings[sNz - 1][j], sOuterRings[sNz - 1][jn], sInnerRings[sNz - 1][jn]);
+        collector.addTri(sOuterRings[sNz - 1][j], sInnerRings[sNz - 1][jn], sInnerRings[sNz - 1][j]);
+        collector.addTri(sBotCenter, sOuterRings[0][jn], sOuterRings[0][j]);
+        collector.addTri(sFlrCenter, sFlrMidRing[j], sFlrMidRing[jn]);
+        collector.addTri(sFlrMidRing[j], sInnerRings[0][j], sInnerRings[0][jn]);
+        collector.addTri(sFlrMidRing[j], sInnerRings[0][jn], sFlrMidRing[jn]);
+      }
+
+      const saucerOuterMax = rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan;
+      if (state.saucerLayout === "side") {
+        totalSpanX = (saucerOffsetX + saucerOuterMax) - (vaseOffsetX + minX);
+        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
+      } else {
+        totalSpanX = Math.max(totalSpanX, 2.0 * saucerOuterMax);
+        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
+      }
+    }
+
+    // Mouth & wall thickness metrics across cavity height
+    let sumMouthOutR = 0.0;
+    let sumMouthInR = 0.0;
+    for (let j = 0; j < nt; j++) {
+      sumMouthOutR += radii[nz - 1][j];
+      sumMouthInR += innerGrid[nz - 1][j];
+    }
+    const mouthOuterDiam = 2.0 * (sumMouthOutR / nt);
+    const mouthInnerDiam = 2.0 * (sumMouthInR / nt);
+
+    let wallMinMm = Infinity;
+    let wallMaxMm = 0.0;
+    for (let i = floorIdxStart; i < nz; i++) {
+      for (let j = 0; j < nt; j++) {
+        const wSpan = radii[i][j] - innerGrid[i][j];
+        if (wSpan < wallMinMm) wallMinMm = wSpan;
+        if (wSpan > wallMaxMm) wallMaxMm = wSpan;
+      }
+    }
+    if (!Number.isFinite(wallMinMm)) {
+      wallMinMm = visWallMm;
+      wallMaxMm = visWallMm;
+    }
+
+    const hasActiveTexture = checkAnyTextureActive(p);
+
+    // Client-side printability metrics
+    const dx = maxX - minX;
+    const dy = maxY - minY;
+    const dz = heightMm;
+    const baseAreaMm2 = Math.PI * minBaseOuterR * minBaseOuterR;
+    const shellVolCm3 = (approxAreaMm2 * visWallMm + baseAreaMm2 * floorZ) / 1000.0;
+    const estWeightG = shellVolCm3 * 1.24;
+    const fullResolutionTris = (isHollow ? 4 : 2) * p.resolution_angular * p.resolution_vertical;
+
+    const isCircBed = String(state.printer.bed_shape || "").toLowerCase() === "circular";
+    const bedLimitXY = Math.min(Number(state.printer.bed_x) || 220, Number(state.printer.bed_y) || 220);
+    const fitsBed = isCircBed
+      ? (Math.max(totalSpanX, totalSpanY) <= bedLimitXY + 1e-3)
+      : (totalSpanX <= (Number(state.printer.bed_x) || 220) + 1e-3 && totalSpanY <= (Number(state.printer.bed_y) || 220) + 1e-3);
+    const fitsHeight = dz <= (Number(state.printer.max_z) || 250) + 1e-3;
+
+    state.clientMetrics = {
+      dims: [dx, dy, dz],
+      maxOverhang: maxOverhang,
+      warnPct: totalOuterSamples > 0 ? (100.0 * warnCount / totalOuterSamples) : 0,
+      critPct: totalOuterSamples > 0 ? (100.0 * critCount / totalOuterSamples) : 0,
+      tris: fullResolutionTris,
+      weightG: estWeightG,
+      fitsBed: fitsBed,
+      fitsHeight: fitsHeight,
+      wallMm: visWallMm,
+      floorMm: floorZ,
+      wallMinMm: wallMinMm,
+      wallMaxMm: wallMaxMm,
+      mouthOuterDiam: mouthOuterDiam,
+      mouthInnerDiam: mouthInnerDiam,
+      hasActiveTexture: hasActiveTexture
+    };
+
+    state.lastGeoData = {
+      zVals: zVals,
+      thVals: thVals,
+      cosT: cosT,
+      sinT: sinT,
+      radii: radii,
+      innerGrid: innerGrid,
+      rInFloor: rInFloor,
+      floorZ: floorZ,
+      heightMm: heightMm,
+      visWallMm: visWallMm,
+      vaseOffsetX: vaseOffsetX,
+      vaseLiftZ: vaseLiftZ,
+      isHollow: isHollow,
+      hasActiveTexture: hasActiveTexture
+    };
+
+    return {
+      positions: new Float32Array(collector.pos),
+      normals: new Float32Array(collector.nrm),
+      overhangs: new Float32Array(collector.ovh),
+      parts: new Float32Array(collector.part),
+      roles: new Float32Array(collector.role),
+      indices: new Uint32Array(collector.idx),
+      wirePositions: new Float32Array(collector.wire),
+      spiralCapPositions: new Float32Array(spiralCapCollector.pos),
+      spiralCapNormals: new Float32Array(spiralCapCollector.nrm),
+      spiralCapOverhangs: new Float32Array(spiralCapCollector.ovh),
+      spiralCapParts: new Float32Array(spiralCapCollector.part),
+      spiralCapRoles: new Float32Array(spiralCapCollector.role),
+      spiralCapIndices: new Uint32Array(spiralCapCollector.idx),
+      grid: grid
+    };
+  }
+
+  function buildFullStudioGeometry(rawParams, fastInteractive) {
+    const p=normalizeParams(rawParams),g=p.textures.geometric;
+    const cup=buildCupStudioGeometry(p,fastInteractive);
+    if (!(g.enabled && g.pattern==='folded_petals')) {
+      state.lastRibbonGeometry=null;
+      return cup;
+    }
+    const plan=ribbonPlan(p,fastInteractive);
+    if (ribbonPlan(p,false).triangles>3000000) throw Error('Ribbon mesh is too large. Reduce ribbon count or choose a lower ribbon quality.');
+    const radii=evaluateRadiusGrid(p,plan.nz+1,3).radii.map(row=>row[0]);
+    if(Math.min(...radii)-p.wall_thickness_mm<=2) throw Error('The cup is too narrow for its wall. Increase the profile diameter or reduce wall thickness.');
+    const ribbons=buildRibbonMesh(p,radii,fastInteractive),offset=cup.positions.length/3;
+    const baseDims=state.clientMetrics.dims.slice();
+    const localMin=[-baseDims[0]/2,-baseDims[1]/2,0],localMax=[baseDims[0]/2,baseDims[1]/2,p.height_mm];
+    const placement=state.lastGeoData;
+    for(let i=0;i<ribbons.positions.length;i+=3) {
+      for(let j=0;j<3;j++) {localMin[j]=Math.min(localMin[j],ribbons.positions[i+j]);localMax[j]=Math.max(localMax[j],ribbons.positions[i+j]);}
+      ribbons.positions[i]+=placement.vaseOffsetX;
+      ribbons.positions[i+2]+=placement.vaseLiftZ;
+    }
+    state.lastRibbonGeometry=ribbons;
+    const join=(a,b,Type)=>{const out=new Type(a.length+b.length);out.set(a);out.set(b,a.length);return out;};
+    for(const key of ['positions','normals','overhangs','parts','roles']) cup[key]=join(cup[key],ribbons[key],Float32Array);
+    const shifted=new Uint32Array(ribbons.indices.length);
+    for(let i=0;i<shifted.length;i++) shifted[i]=ribbons.indices[i]+offset;
+    cup.indices=join(cup.indices,shifted,Uint32Array);
+    if (state.wireframe) {
+      const lines=plan.count*2*((plan.nz+1)*plan.nu+plan.nz*(plan.nu+1));
+      const wire=new Float32Array(lines*6);
+      let w=0;
+      const perSide=(plan.nz+1)*(plan.nu+1);
+      const line=(a,b)=>{for(let j=0;j<3;j++) wire[w++]=ribbons.positions[a*3+j];for(let j=0;j<3;j++) wire[w++]=ribbons.positions[b*3+j];};
+      for(let strip=0;strip<plan.count;strip++) for(let side=0;side<2;side++) for(let iz=0;iz<=plan.nz;iz++) for(let iu=0;iu<=plan.nu;iu++) {
+        const a=(strip*2+side)*perSide+iz*(plan.nu+1)+iu;
+        if(iu<plan.nu) line(a,a+1);
+        if(iz<plan.nz) line(a,a+plan.nu+1);
+      }
+      cup.wirePositions=join(cup.wirePositions,wire,Float32Array);
+    }
+    const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
+    for(let i=0;i<cup.positions.length;i+=3) for(let j=0;j<3;j++) {min[j]=Math.min(min[j],cup.positions[i+j]);max[j]=Math.max(max[j],cup.positions[i+j]);}
+    state.clientMetrics.dims=localMax.map((v,j)=>v-localMin[j]);
+    state.clientMetrics.tris+=ribbonPlan(p,false).triangles;
+    state.clientMetrics.weightG+=ribbons.volumeCm3*1.24;
+    const bx=Number(state.printer.bed_x)||220,by=Number(state.printer.bed_y)||220;
+    let maxRadius=0;
+    for(let i=0;i<cup.positions.length;i+=3) maxRadius=Math.max(maxRadius,Math.hypot(cup.positions[i],cup.positions[i+1]));
+    const fit=String(state.printer.bed_shape||'').toLowerCase()==='circular'?2*maxRadius<=Math.min(bx,by):(max[0]-min[0]<=bx&&max[1]-min[1]<=by);
+    state.clientMetrics.fitsBed=state.clientMetrics.fitsBed&&fit;
+    for(let i=0;i<ribbons.overhangs.length;i++) state.clientMetrics.maxOverhang=Math.max(state.clientMetrics.maxOverhang,ribbons.overhangs[i]);
+    return cup;
+  }
+
+  function sampleGeoAtHeight(zLocalMm) {
+    const gd = state.lastGeoData;
+    if (!gd) return null;
+    const nt = gd.thVals.length;
+    const zClamped = Math.max(0.0, Math.min(gd.heightMm, zLocalMm));
+    const rOutArr = new Float64Array(nt);
+    const rInArr = new Float64Array(nt);
+    let sumOut = 0.0;
+    let sumIn = 0.0;
+    let wMin = Infinity;
+    let wMax = 0.0;
+    const inSolidFloor = zClamped < gd.floorZ - 1e-4;
+
+    for (let j = 0; j < nt; j++) {
+      const ro = interpColumnAtZ(gd.zVals, gd.radii, j, zClamped);
+      const ri = inSolidFloor ? 0.0 : interpColumnAtZ(gd.zVals, gd.innerGrid, j, zClamped);
+      rOutArr[j] = ro;
+      rInArr[j] = ri;
+      sumOut += ro;
+      sumIn += ri;
+      const w = ro - ri;
+      if (w < wMin) wMin = w;
+      if (w > wMax) wMax = w;
+    }
+
+    return {
+      zLocal: zClamped,
+      zWorld: zClamped + gd.vaseLiftZ,
+      inSolidFloor: inSolidFloor,
+      rOut: rOutArr,
+      rIn: rInArr,
+      dOutMean: 2.0 * (sumOut / nt),
+      dInMean: inSolidFloor ? 0.0 : 2.0 * (sumIn / nt),
+      wMean: (sumOut - sumIn) / nt,
+      wMin: wMin,
+      wMax: wMax
+    };
+  }
+
+  function buildHorizontalZSliceCap() {
+    const gd = state.lastGeoData;
+    if (!gd || state.cutAxis !== "z" || state.zSlicePct >= 100) return null;
+    const zLocal = gd.heightMm * (state.zSlicePct / 100.0);
+    const sl = sampleGeoAtHeight(zLocal);
+    if (!sl) return null;
+
+    const nt = gd.thVals.length;
+    const col = createChunkCollector();
+    const zCap = sl.zWorld;
+
+    if (sl.inSolidFloor) {
+      const cIdx = col.addVertex(gd.vaseOffsetX, 0.0, zCap, 0, 0, 1, 0, 0.0, 2.0);
+      const oRing = new Int32Array(nt);
+      for (let j = 0; j < nt; j++) {
+        oRing[j] = col.addVertex(
+          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * gd.sinT[j],
+          zCap, 0, 0, 1, 0, 0.0, 2.0
+        );
+      }
+      for (let j = 0; j < nt; j++) {
+        col.addTri(cIdx, oRing[j], oRing[(j + 1) % nt]);
+      }
+    } else {
+      const oRing = new Int32Array(nt);
+      const iRing = new Int32Array(nt);
+      for (let j = 0; j < nt; j++) {
+        oRing[j] = col.addVertex(
+          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * gd.sinT[j],
+          zCap, 0, 0, 1, 0, 0.0, 2.0
+        );
+        iRing[j] = col.addVertex(
+          sl.rIn[j] * gd.cosT[j] + gd.vaseOffsetX,
+          sl.rIn[j] * gd.sinT[j],
+          zCap, 0, 0, 1, 0, 0.0, 2.0
+        );
+      }
+      for (let j = 0; j < nt; j++) {
+        const jn = (j + 1) % nt;
+        col.addTri(iRing[j], oRing[j], oRing[jn]);
+        col.addTri(iRing[j], oRing[jn], iRing[jn]);
+      }
+    }
+
+    return {
+      positions: new Float32Array(col.pos),
+      normals: new Float32Array(col.nrm),
+      overhangs: new Float32Array(col.ovh),
+      parts: new Float32Array(col.part),
+      roles: new Float32Array(col.role),
+      indices: new Uint32Array(col.idx)
+    };
+  }
+
+  // ==========================================================================
+  // 7. WebGL2 3D Viewport Engine (X-Ray Two-Pass + Dual Section + Calipers)
+  // ==========================================================================
+  let gl = null;
+  let isWebGL2 = false;
+  let meshProg = null;
+  let lineProg = null;
+  let meshBuffers = null;
+  let spiralCapBuffers = null;
+  let spiralCapIndexCount = 0;
+  let spiralCapIndexType = 0;
+  let sectionCapBuffers = null;
+  let sectionCapIndexCount = 0;
+  let sectionCapIndexType = 0;
+  let wireBuffer = null;
+  let wireVertCount = 0;
+  let bedBuffer = null;
+  let bedVertCount = 0;
+  let indexCount = 0;
+  let indexType = 0;
+
+  const camera = {
+    yaw: -0.68,
+    pitch: 0.36,
+    distance: 330.0,
+    target: [0.0, 0.0, 80.0]
+  };
+
+  function mat4Identity() {
+    const m = new Float32Array(16);
+    m[0] = 1; m[5] = 1; m[10] = 1; m[15] = 1;
+    return m;
+  }
+
+  function mat4Multiply(a, b) {
+    const out = new Float32Array(16);
+    for (let col = 0; col < 4; col++) {
+      const b0 = b[col * 4], b1 = b[col * 4 + 1], b2 = b[col * 4 + 2], b3 = b[col * 4 + 3];
+      out[col * 4]     = a[0] * b0 + a[4] * b1 + a[8]  * b2 + a[12] * b3;
+      out[col * 4 + 1] = a[1] * b0 + a[5] * b1 + a[9]  * b2 + a[13] * b3;
+      out[col * 4 + 2] = a[2] * b0 + a[6] * b1 + a[10] * b2 + a[14] * b3;
+      out[col * 4 + 3] = a[3] * b0 + a[7] * b1 + a[11] * b2 + a[15] * b3;
+    }
+    return out;
+  }
+
+  function mat4Perspective(fovyRad, aspect, near, far) {
+    const f = 1.0 / Math.tan(0.5 * fovyRad);
+    const nf = 1.0 / (near - far);
+    const out = new Float32Array(16);
+    out[0] = f / Math.max(aspect, 0.05);
+    out[5] = f;
+    out[10] = (far + near) * nf;
+    out[11] = -1.0;
+    out[14] = (2.0 * far * near) * nf;
+    return out;
+  }
+
+  function mat4LookAtZUp(eye, center) {
+    let fx = center[0] - eye[0];
+    let fy = center[1] - eye[1];
+    let fz = center[2] - eye[2];
+    const fl = Math.hypot(fx, fy, fz) || 1.0;
+    fx /= fl; fy /= fl; fz /= fl;
+
+    let upX = 0.0, upY = 0.0, upZ = 1.0;
+    if (Math.abs(fz) > 0.999) {
+      upY = 1.0; upZ = 0.0;
+    }
+
+    let sx = fy * upZ - fz * upY;
+    let sy = fz * upX - fx * upZ;
+    let sz = fx * upY - fy * upX;
+    const sl = Math.hypot(sx, sy, sz) || 1.0;
+    sx /= sl; sy /= sl; sz /= sl;
+
+    const ux = sy * fz - sz * fy;
+    const uy = sz * fx - sx * fz;
+    const uz = sx * fy - sy * fx;
+
+    const out = mat4Identity();
+    out[0] = sx;  out[4] = sy;  out[8]  = sz;  out[12] = -(sx * eye[0] + sy * eye[1] + sz * eye[2]);
+    out[1] = ux;  out[5] = uy;  out[9]  = uz;  out[13] = -(ux * eye[0] + uy * eye[1] + uz * eye[2]);
+    out[2] = -fx; out[6] = -fy; out[10] = -fz; out[14] = (fx * eye[0] + fy * eye[1] + fz * eye[2]);
+    out[3] = 0;   out[7] = 0;   out[11] = 0;   out[15] = 1;
+    return out;
+  }
+
+  function compileProgram(glCtx, vsSrc, fsSrc) {
+    const vs = glCtx.createShader(glCtx.VERTEX_SHADER);
+    glCtx.shaderSource(vs, vsSrc);
+    glCtx.compileShader(vs);
+    if (!glCtx.getShaderParameter(vs, glCtx.COMPILE_STATUS)) {
+      console.error("VS error:", glCtx.getShaderInfoLog(vs));
+      return null;
+    }
+    const fs = glCtx.createShader(glCtx.FRAGMENT_SHADER);
+    glCtx.shaderSource(fs, fsSrc);
+    glCtx.compileShader(fs);
+    if (!glCtx.getShaderParameter(fs, glCtx.COMPILE_STATUS)) {
+      console.error("FS error:", glCtx.getShaderInfoLog(fs));
+      return null;
+    }
+    const prog = glCtx.createProgram();
+    glCtx.attachShader(prog, vs);
+    glCtx.attachShader(prog, fs);
+    glCtx.linkProgram(prog);
+    if (!glCtx.getProgramParameter(prog, glCtx.LINK_STATUS)) {
+      console.error("Link error:", glCtx.getProgramInfoLog(prog));
+      return null;
+    }
+    return prog;
+  }
+
+  function createMeshBufferSet(glCtx) {
+    return {
+      pos: glCtx.createBuffer(),
+      nrm: glCtx.createBuffer(),
+      ovh: glCtx.createBuffer(),
+      part: glCtx.createBuffer(),
+      role: glCtx.createBuffer(),
+      idx: glCtx.createBuffer()
+    };
+  }
+
+  function initWebGLViewport() {
+    const canvas = document.getElementById("gl-canvas");
+    if (!canvas || !canvas.getContext) return;
+
+    gl = canvas.getContext("webgl2", { antialias: true, alpha: false, depth: true });
+    if (gl) {
+      isWebGL2 = true;
+    } else {
+      gl = canvas.getContext("webgl", { antialias: true, alpha: false, depth: true });
+      isWebGL2 = false;
+      if (gl) gl.getExtension("OES_element_index_uint");
+    }
+    if (!gl) return;
+
+    const vsMesh300 = `#version 300 es
+      precision highp float;
+      in vec3 a_pos;
+      in vec3 a_nrm;
+      in float a_ovh;
+      in float a_part;
+      in float a_role;
+      uniform mat4 u_mvp;
+      out vec3 v_pos;
+      out vec3 v_nrm;
+      out float v_ovh;
+      out float v_part;
+      out float v_surfaceRole;
+      void main() {
+        v_pos = a_pos;
+        v_nrm = a_nrm;
+        v_ovh = a_ovh;
+        v_part = a_part;
+        v_surfaceRole = a_role;
+        gl_Position = u_mvp * vec4(a_pos, 1.0);
+      }
+    `;
+
+    const fsMesh300 = `#version 300 es
+      precision highp float;
+      in vec3 v_pos;
+      in vec3 v_nrm;
+      in float v_ovh;
+      in float v_part;
+      in float v_surfaceRole;
+      uniform vec3 u_eye;
+      uniform vec3 u_baseColor;
+      uniform vec3 u_saucerColor;
+      uniform float u_roughness;
+      uniform float u_metallic;
+      uniform float u_heatmap;
+      uniform float u_xrayMode;
+      uniform float u_clipMode;
+      uniform float u_clipVal;
+      uniform float u_passMode;
+      uniform float u_lightTheme;
+      out vec4 outColor;
+
+      vec3 heatmapColor(float deg) {
+        vec3 safeA = vec3(0.02, 0.76, 0.45);
+        vec3 safeB = vec3(0.18, 0.85, 0.42);
+        vec3 warn  = vec3(1.00, 0.68, 0.02);
+        vec3 crit  = vec3(0.98, 0.20, 0.16);
+        if (deg <= 42.0) return mix(safeA, safeB, clamp(deg / 42.0, 0.0, 1.0));
+        if (deg <= 46.0) return mix(safeB, warn, (deg - 42.0) / 4.0);
+        if (deg <= 55.0) return mix(warn, crit, (deg - 46.0) / 9.0);
+        return crit;
+      }
+
+      void main() {
+        float clipRim = 0.0;
+        if (u_clipMode > 0.5 && u_passMode < 0.5) {
+          float dist = (u_clipMode < 1.5) ? (v_pos.y - u_clipVal) : (u_clipVal - v_pos.z);
+          if (dist < 0.0) {
+            discard;
+          }
+          if (dist < 1.45) {
+            clipRim = 1.0 - (dist / 1.45);
+          }
+        } else if (u_clipMode > 0.5 && u_clipMode < 1.5 && u_passMode > 1.5) {
+          if (v_pos.y < u_clipVal) discard;
+        }
+
+        // Special Pass 1: Solid Horizontal Z-Slice CAD Cross-Section Cap
+        if (u_passMode > 0.5 && u_passMode < 1.5) {
+          float hatch = sin((v_pos.x + v_pos.y) * 2.35);
+          vec3 capA = vec3(1.00, 0.76, 0.20);
+          vec3 capB = vec3(0.08, 0.92, 0.80);
+          vec3 cCol = mix(capA, capB, hatch > 0.25 ? 0.65 : 0.12);
+          outColor = vec4(cCol, u_xrayMode > 0.5 ? 0.90 : 1.0);
+          return;
+        }
+
+        // Special Pass 2: Holographic Spiral Mode Top-Cap Indicator Disk
+        if (u_passMode > 1.5) {
+          float r = length(v_pos.xy);
+          float rings = 0.5 + 0.5 * sin(r * 1.45);
+          float diag = step(0.35, fract((v_pos.x - v_pos.y) * 0.14));
+          vec3 holoCol = mix(vec3(1.00, 0.68, 0.18), vec3(0.10, 0.92, 0.82), rings * 0.65);
+          float alpha = 0.18 + 0.20 * diag * rings;
+          outColor = vec4(holoCol, alpha);
+          return;
+        }
+
+        vec3 N = normalize(v_nrm);
+        bool backFace = !gl_FrontFacing;
+        if (backFace) N = -N;
+
+        vec3 V = normalize(u_eye - v_pos);
+        vec3 L1 = normalize(vec3(-0.52, -0.64, 0.56));
+        vec3 L2 = normalize(vec3(0.68, -0.25, 0.42));
+        vec3 L3 = normalize(vec3(0.05, 0.82, 0.35));
+        float diff1 = max(dot(N, L1), 0.0);
+        float diff2 = max(dot(N, L2), 0.0);
+        float diff3 = max(dot(N, L3), 0.0);
+
+        // Two-Pass Translucent X-Ray / Wall Caliper Shader
+        if (u_xrayMode > 0.5) {
+          float ndv = abs(dot(N, V));
+          float fresnel = pow(1.0 - clamp(ndv, 0.0, 1.0), 2.15);
+          vec3 Hx = normalize(L1 + V);
+          float specX = pow(max(dot(N, Hx), 0.0), 54.0) * 0.45;
+
+          vec3 xCol;
+          float xAlpha;
+          if (v_surfaceRole > 0.5 && v_surfaceRole < 1.5) {
+            // Inner cavity wall, inner floor, and drainage holes -> warm glowing amber/coral!
+            bool isFloorPlane = abs(N.z) > 0.68;
+            vec3 innerBase = isFloorPlane ? vec3(1.00, 0.43, 0.18) : vec3(1.00, 0.58, 0.22);
+            if (u_lightTheme > 0.5) innerBase *= 0.88;
+            xCol = innerBase * (0.48 + 0.55 * diff1 + 0.25 * diff2)
+                 + vec3(1.00, 0.84, 0.46) * (fresnel * 0.65 + specX * 0.5);
+            xAlpha = isFloorPlane ? (0.52 + 0.28 * fresnel) : (0.35 + 0.42 * fresnel);
+          } else if (v_surfaceRole >= 1.5) {
+            // Top mouth lip / rim -> crisp luminous cyan-gold ring
+            xCol = vec3(0.28, 0.96, 0.86) * (0.58 + 0.42 * diff1) + vec3(0.85) * specX;
+            xAlpha = 0.62 + 0.28 * fresnel;
+          } else {
+            // Outer wall -> smoky emerald/cyan glass with Fresnel rim glow
+            vec3 glassBase = (u_lightTheme > 0.5) ? vec3(0.00, 0.56, 0.52) : vec3(0.05, 0.82, 0.74);
+            if (v_part > 0.5) glassBase = (u_lightTheme > 0.5) ? vec3(0.22, 0.42, 0.46) : vec3(0.18, 0.55, 0.58);
+            xCol = glassBase * (0.40 + 0.52 * diff1 + 0.22 * diff2)
+                 + vec3(0.46, 0.98, 0.92) * (fresnel * 0.78)
+                 + vec3(1.0) * specX;
+            xAlpha = 0.15 + 0.48 * fresnel + specX * 0.28;
+          }
+
+          if (backFace) xAlpha *= 0.76;
+          if (clipRim > 0.01) {
+            xCol = mix(xCol, vec3(1.00, 0.82, 0.24), clipRim * 0.88);
+            xAlpha = max(xAlpha, 0.94 * clipRim);
+          }
+          outColor = vec4(clamp(xCol, 0.0, 1.0), clamp(xAlpha, 0.08, 0.95));
+          return;
+        }
+
+        // Standard Opaque PBR-Lite Studio Shading
+        vec3 albedo = v_part > 0.5 ? u_saucerColor : u_baseColor;
+        if (u_heatmap > 0.5) {
+          albedo = heatmapColor(v_ovh);
+        } else if (u_clipMode > 0.5 && v_surfaceRole > 0.5 && v_surfaceRole < 1.5) {
+          albedo = mix(albedo, vec3(0.98, 0.58, 0.24), 0.42);
+        } else if (backFace && u_clipMode > 0.5) {
+          albedo = mix(albedo, vec3(1.0, 0.72, 0.28), 0.45);
+        }
+
+        float layerWave = 0.985 + 0.015 * sin(v_pos.z * 31.4159);
+        albedo *= layerWave;
+
+        vec3 H1 = normalize(L1 + V);
+        float shininess = mix(96.0, 14.0, u_roughness);
+        float spec1 = pow(max(dot(N, H1), 0.0), shininess) * mix(0.28, 0.85, 1.0 - u_roughness);
+
+        float hemi = 0.5 + 0.5 * N.z;
+        vec3 ambient = mix(vec3(0.14, 0.16, 0.20), vec3(0.34, 0.37, 0.42), hemi);
+        float rim = pow(1.0 - max(dot(N, V), 0.0), 3.2) * 0.22;
+
+        vec3 specTint = mix(vec3(1.0), albedo, u_metallic);
+        vec3 color = albedo * (ambient + 0.78 * diff1 + 0.32 * diff2 + 0.22 * diff3)
+                   + specTint * spec1
+                   + vec3(0.55, 0.85, 0.80) * rim;
+
+        if (clipRim > 0.01) {
+          color = mix(color, vec3(1.00, 0.80, 0.22), clipRim * 0.85);
+        }
+
+        color = pow(clamp(color, 0.0, 1.0), vec3(0.92));
+        outColor = vec4(color, 1.0);
+      }
+    `;
+
+    const vsLine300 = `#version 300 es
+      precision highp float;
+      in vec3 a_pos;
+      uniform mat4 u_mvp;
+      void main() {
+        gl_Position = u_mvp * vec4(a_pos, 1.0);
+      }
+    `;
+
+    const fsLine300 = `#version 300 es
+      precision highp float;
+      uniform vec4 u_color;
+      out vec4 outColor;
+      void main() {
+        outColor = u_color;
+      }
+    `;
+
+    const vsMesh100 = `
+      precision highp float;
+      attribute vec3 a_pos;
+      attribute vec3 a_nrm;
+      attribute float a_ovh;
+      attribute float a_part;
+      attribute float a_role;
+      uniform mat4 u_mvp;
+      varying vec3 v_pos;
+      varying vec3 v_nrm;
+      varying float v_ovh;
+      varying float v_part;
+      varying float v_surfaceRole;
+      void main() {
+        v_pos = a_pos;
+        v_nrm = a_nrm;
+        v_ovh = a_ovh;
+        v_part = a_part;
+        v_surfaceRole = a_role;
+        gl_Position = u_mvp * vec4(a_pos, 1.0);
+      }
+    `;
+
+    const fsMesh100 = `
+      precision highp float;
+      varying vec3 v_pos;
+      varying vec3 v_nrm;
+      varying float v_ovh;
+      varying float v_part;
+      varying float v_surfaceRole;
+      uniform vec3 u_eye;
+      uniform vec3 u_baseColor;
+      uniform vec3 u_saucerColor;
+      uniform float u_roughness;
+      uniform float u_metallic;
+      uniform float u_heatmap;
+      uniform float u_xrayMode;
+      uniform float u_clipMode;
+      uniform float u_clipVal;
+      uniform float u_passMode;
+      uniform float u_lightTheme;
+      vec3 heatmapColor(float deg) {
+        if (deg <= 45.0) return vec3(0.08, 0.80, 0.44);
+        if (deg <= 55.0) return vec3(1.00, 0.68, 0.02);
+        return vec3(0.98, 0.20, 0.16);
+      }
+      void main() {
+        float clipRim = 0.0;
+        if (u_clipMode > 0.5 && u_passMode < 0.5) {
+          float dist = (u_clipMode < 1.5) ? (v_pos.y - u_clipVal) : (u_clipVal - v_pos.z);
+          if (dist < 0.0) discard;
+          if (dist < 1.45) clipRim = 1.0 - (dist / 1.45);
+        }
+        if (u_passMode > 0.5 && u_passMode < 1.5) {
+          gl_FragColor = vec4(0.98, 0.78, 0.24, 0.92);
+          return;
+        }
+        if (u_passMode > 1.5) {
+          gl_FragColor = vec4(0.20, 0.88, 0.78, 0.28);
+          return;
+        }
+        vec3 N = normalize(v_nrm);
+        if (!gl_FrontFacing) N = -N;
+        vec3 V = normalize(u_eye - v_pos);
+        if (u_xrayMode > 0.5) {
+          float fresnel = pow(1.0 - clamp(abs(dot(N, V)), 0.0, 1.0), 2.0);
+          vec3 col = (v_surfaceRole > 0.5 && v_surfaceRole < 1.5)
+            ? vec3(1.0, 0.55, 0.20)
+            : vec3(0.06, 0.82, 0.74);
+          float a = (v_surfaceRole > 0.5 && v_surfaceRole < 1.5) ? (0.42 + 0.35 * fresnel) : (0.18 + 0.45 * fresnel);
+          if (clipRim > 0.01) { col = vec3(1.0, 0.82, 0.24); a = max(a, 0.92 * clipRim); }
+          gl_FragColor = vec4(col, a);
+          return;
+        }
+        vec3 albedo = u_heatmap > 0.5 ? heatmapColor(v_ovh) : (v_part > 0.5 ? u_saucerColor : u_baseColor);
+        vec3 L1 = normalize(vec3(-0.52, -0.64, 0.56));
+        float diff = max(dot(N, L1), 0.0);
+        vec3 H = normalize(L1 + V);
+        float spec = pow(max(dot(N, H), 0.0), 42.0) * 0.35;
+        vec3 outC = albedo * (0.32 + 0.75 * diff) + vec3(spec);
+        if (clipRim > 0.01) outC = mix(outC, vec3(1.0, 0.80, 0.22), clipRim * 0.85);
+        gl_FragColor = vec4(outC, 1.0);
+      }
+    `;
+
+    const vsLine100 = `
+      precision highp float;
+      attribute vec3 a_pos;
+      uniform mat4 u_mvp;
+      void main() { gl_Position = u_mvp * vec4(a_pos, 1.0); }
+    `;
+
+    const fsLine100 = `
+      precision highp float;
+      uniform vec4 u_color;
+      void main() { gl_FragColor = u_color; }
+    `;
+
+    meshProg = compileProgram(gl, isWebGL2 ? vsMesh300 : vsMesh100, isWebGL2 ? fsMesh300 : fsMesh100);
+    lineProg = compileProgram(gl, isWebGL2 ? vsLine300 : vsLine100, isWebGL2 ? fsLine300 : fsLine100);
+
+    meshBuffers = createMeshBufferSet(gl);
+    spiralCapBuffers = createMeshBufferSet(gl);
+    sectionCapBuffers = createMeshBufferSet(gl);
+    wireBuffer = gl.createBuffer();
+    bedBuffer = gl.createBuffer();
+
+    rebuildBedGeometry();
+    bindViewportEvents(canvas);
+  }
+
+  function rebuildBedGeometry() {
+    if (!gl || !bedBuffer) return;
+    const bx = Math.max(80, Number(state.printer.bed_x) || 220);
+    const by = Math.max(80, Number(state.printer.bed_y) || 220);
+    const hx = 0.5 * bx;
+    const hy = 0.5 * by;
+    const isCircular = String(state.printer.bed_shape || "").toLowerCase() === "circular";
+    const verts = [];
+
+    const step = bx > 320 || by > 320 ? 30 : 20;
+    if (isCircular) {
+      const rBed = Math.min(hx, hy);
+      const rSq = rBed * rBed;
+      for (let x = -Math.floor(rBed / step) * step; x <= rBed + 0.01; x += step) {
+        const spanY = Math.sqrt(Math.max(0.0, rSq - x * x));
+        if (spanY > 1.0) verts.push(x, -spanY, -0.08, x, spanY, -0.08);
+      }
+      for (let y = -Math.floor(rBed / step) * step; y <= rBed + 0.01; y += step) {
+        const spanX = Math.sqrt(Math.max(0.0, rSq - y * y));
+        if (spanX > 1.0) verts.push(-spanX, y, -0.08, spanX, y, -0.08);
+      }
+      const ringSegs = 72;
+      for (let s = 0; s < ringSegs; s++) {
+        const a0 = (TWO_PI * s) / ringSegs;
+        const a1 = (TWO_PI * (s + 1)) / ringSegs;
+        verts.push(
+          rBed * Math.cos(a0), rBed * Math.sin(a0), 0.02,
+          rBed * Math.cos(a1), rBed * Math.sin(a1), 0.02
+        );
+      }
+      verts.push(-16, -rBed - 4, 0.02, 16, -rBed - 4, 0.02);
+    } else {
+      for (let x = -Math.floor(hx / step) * step; x <= hx + 0.01; x += step) {
+        verts.push(x, -hy, -0.08, x, hy, -0.08);
+      }
+      for (let y = -Math.floor(hy / step) * step; y <= hy + 0.01; y += step) {
+        verts.push(-hx, y, -0.08, hx, y, -0.08);
+      }
+      verts.push(
+        -hx, -hy, 0.02, hx, -hy, 0.02,
+        hx, -hy, 0.02, hx, hy, 0.02,
+        hx, hy, 0.02, -hx, hy, 0.02,
+        -hx, hy, 0.02, -hx, -hy, 0.02
+      );
+      verts.push(-18, -hy - 4, 0.02, 18, -hy - 4, 0.02);
+    }
+
+    const arr = new Float32Array(verts);
+    bedVertCount = arr.length / 3;
+    gl.bindBuffer(gl.ARRAY_BUFFER, bedBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, arr, gl.STATIC_DRAW);
+  }
+
+  function uploadBufferSet(bufSet, positions, normals, overhangs, parts, roles, indices, drawUsage) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.pos);
+    gl.bufferData(gl.ARRAY_BUFFER, positions, drawUsage);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.nrm);
+    gl.bufferData(gl.ARRAY_BUFFER, normals, drawUsage);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.ovh);
+    gl.bufferData(gl.ARRAY_BUFFER, overhangs, drawUsage);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.part);
+    gl.bufferData(gl.ARRAY_BUFFER, parts, drawUsage);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.role);
+    gl.bufferData(gl.ARRAY_BUFFER, roles, drawUsage);
+
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufSet.idx);
+    let idxType;
+    if (isWebGL2 || positions.length / 3 > 65530) {
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, indices, drawUsage);
+      idxType = gl.UNSIGNED_INT;
+    } else {
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(indices), drawUsage);
+      idxType = gl.UNSIGNED_SHORT;
+    }
+    return { count: indices.length, type: idxType };
+  }
+
+  function updateSectionCapGPU() {
+    if (!gl || !sectionCapBuffers) return;
+    const capGeo = buildHorizontalZSliceCap();
+    if (!capGeo || capGeo.indices.length === 0) {
+      sectionCapIndexCount = 0;
+      return;
+    }
+    const meta = uploadBufferSet(
+      sectionCapBuffers,
+      capGeo.positions,
+      capGeo.normals,
+      capGeo.overhangs,
+      capGeo.parts,
+      capGeo.roles,
+      capGeo.indices,
+      gl.DYNAMIC_DRAW
+    );
+    sectionCapIndexCount = meta.count;
+    sectionCapIndexType = meta.type;
+  }
+
+  function uploadMeshToGPU(geo) {
+    if (!gl || !meshBuffers) return;
+    const drawUsage = state.isInteracting ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW;
+
+    const mainMeta = uploadBufferSet(
+      meshBuffers,
+      geo.positions,
+      geo.normals,
+      geo.overhangs,
+      geo.parts,
+      geo.roles,
+      geo.indices,
+      drawUsage
+    );
+    indexCount = mainMeta.count;
+    indexType = mainMeta.type;
+
+    if (geo.spiralCapIndices && geo.spiralCapIndices.length > 0 && spiralCapBuffers) {
+      const spMeta = uploadBufferSet(
+        spiralCapBuffers,
+        geo.spiralCapPositions,
+        geo.spiralCapNormals,
+        geo.spiralCapOverhangs,
+        geo.spiralCapParts,
+        geo.spiralCapRoles,
+        geo.spiralCapIndices,
+        drawUsage
+      );
+      spiralCapIndexCount = spMeta.count;
+      spiralCapIndexType = spMeta.type;
+    } else {
+      spiralCapIndexCount = 0;
+    }
+
+    updateSectionCapGPU();
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, wireBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, geo.wirePositions, drawUsage);
+    wireVertCount = geo.wirePositions.length / 3;
+  }
+
+  function bindMeshBufferAttribs(bufSet) {
+    const locPos = gl.getAttribLocation(meshProg, "a_pos");
+    const locNrm = gl.getAttribLocation(meshProg, "a_nrm");
+    const locOvh = gl.getAttribLocation(meshProg, "a_ovh");
+    const locPart = gl.getAttribLocation(meshProg, "a_part");
+    const locRole = gl.getAttribLocation(meshProg, "a_role");
+
+    if (locPos >= 0) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.pos);
+      gl.enableVertexAttribArray(locPos);
+      gl.vertexAttribPointer(locPos, 3, gl.FLOAT, false, 0, 0);
+    }
+    if (locNrm >= 0) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.nrm);
+      gl.enableVertexAttribArray(locNrm);
+      gl.vertexAttribPointer(locNrm, 3, gl.FLOAT, false, 0, 0);
+    }
+    if (locOvh >= 0) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.ovh);
+      gl.enableVertexAttribArray(locOvh);
+      gl.vertexAttribPointer(locOvh, 1, gl.FLOAT, false, 0, 0);
+    }
+    if (locPart >= 0) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.part);
+      gl.enableVertexAttribArray(locPart);
+      gl.vertexAttribPointer(locPart, 1, gl.FLOAT, false, 0, 0);
+    }
+    if (locRole >= 0) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, bufSet.role);
+      gl.enableVertexAttribArray(locRole);
+      gl.vertexAttribPointer(locRole, 1, gl.FLOAT, false, 0, 0);
+    }
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, bufSet.idx);
+  }
+
+  const MATERIAL_PRESETS = {
+    emerald_silk:  { base: [0.02, 0.72, 0.63], saucer: [0.14, 0.24, 0.25], rough: 0.22, metal: 0.30 },
+    terracotta:    { base: [0.79, 0.40, 0.28], saucer: [0.68, 0.34, 0.24], rough: 0.78, metal: 0.02 },
+    matte_ceramic: { base: [0.91, 0.90, 0.87], saucer: [0.80, 0.78, 0.74], rough: 0.66, metal: 0.02 },
+    copper_bronze: { base: [0.76, 0.48, 0.31], saucer: [0.36, 0.25, 0.20], rough: 0.26, metal: 0.72 },
+    xray:          { base: [0.04, 0.80, 0.72], saucer: [0.16, 0.48, 0.52], rough: 0.18, metal: 0.15 },
+    heatmap:       { base: [0.05, 0.76, 0.45], saucer: [0.05, 0.76, 0.45], rough: 0.55, metal: 0.05 }
+  };
+
+  function getActiveClipUniforms() {
+    if (state.cutAxis === "z") {
+      if (state.zSlicePct >= 100) return { mode: 0.0, val: 0.0 };
+      const liftZ = state.lastGeoData ? state.lastGeoData.vaseLiftZ : 0.0;
+      const zVal = state.params.height_mm * (state.zSlicePct / 100.0) + liftZ;
+      return { mode: 2.0, val: zVal };
+    }
+    if (state.crossCutPct <= 0) return { mode: 0.0, val: 0.0 };
+    const maxRad = Math.max(state.params.belly_diameter_mm, state.params.base_diameter_mm, state.params.neck_diameter_mm) * 0.60 + 18.0;
+    const clipY = maxRad * (1.0 - 2.0 * (state.crossCutPct / 100.0));
+    return { mode: 1.0, val: clipY };
+  }
+
+  function renderWebGLFrame() {
+    if (!gl || !meshProg || !lineProg) return;
+    const canvas = gl.canvas;
+    const cssW = Math.max(1, canvas.clientWidth || 640);
+    const cssH = Math.max(1, canvas.clientHeight || 480);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = Math.max(1, Math.floor(cssW * dpr));
+    const h = Math.max(1, Math.floor(cssH * dpr));
+    if (canvas.width !== w || canvas.height !== h) {
+      canvas.width = w;
+      canvas.height = h;
+    }
+
+    gl.viewport(0, 0, w, h);
+    gl.depthMask(true);
+    gl.enable(gl.DEPTH_TEST);
+    gl.disable(gl.CULL_FACE);
+    gl.disable(gl.BLEND);
+
+    if (state.theme === "light") {
+      gl.clearColor(0.84, 0.88, 0.92, 1.0);
+    } else {
+      gl.clearColor(0.095, 0.11, 0.138, 1.0);
+    }
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const cosP = Math.cos(camera.pitch);
+    const eye = [
+      camera.target[0] + camera.distance * cosP * Math.cos(camera.yaw),
+      camera.target[1] + camera.distance * cosP * Math.sin(camera.yaw),
+      camera.target[2] + camera.distance * Math.sin(camera.pitch)
+    ];
+
+    const proj = mat4Perspective(38.0 * DEG2RAD, w / h, 4.0, 4200.0);
+    const view = mat4LookAtZUp(eye, camera.target);
+    const mvp = mat4Multiply(proj, view);
+
+    const clipInfo = getActiveClipUniforms();
+    state.lastFrameCamera = { mvp: mvp, eye: eye, cssW: cssW, cssH: cssH, clipInfo: clipInfo };
+
+    // 1. Draw Opaque/Alpha Printer Bed Grid First (writes depth before X-Ray pass!)
+    if (bedVertCount > 0) {
+      gl.useProgram(lineProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "u_mvp"), false, mvp);
+      const outOfBounds = !(state.clientMetrics.fitsBed && state.clientMetrics.fitsHeight);
+      if (outOfBounds) {
+        gl.uniform4f(gl.getUniformLocation(lineProg, "u_color"), 0.98, 0.25, 0.25, 0.85);
+      } else if (state.theme === "light") {
+        gl.uniform4f(gl.getUniformLocation(lineProg, "u_color"), 0.35, 0.45, 0.52, 0.45);
+      } else {
+        gl.uniform4f(gl.getUniformLocation(lineProg, "u_color"), 0.0, 0.72, 0.62, 0.34);
+      }
+      const locLinePos = gl.getAttribLocation(lineProg, "a_pos");
+      gl.bindBuffer(gl.ARRAY_BUFFER, bedBuffer);
+      gl.enableVertexAttribArray(locLinePos);
+      gl.vertexAttribPointer(locLinePos, 3, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.LINES, 0, bedVertCount);
+    }
+
+    // 2. Draw 3D Vase (+ Saucer) Mesh
+    if (indexCount > 0) {
+      gl.useProgram(meshProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(meshProg, "u_mvp"), false, mvp);
+      gl.uniform3fv(gl.getUniformLocation(meshProg, "u_eye"), eye);
+
+      const matKey = state.xrayMode ? "xray" : state.material;
+      const mat = MATERIAL_PRESETS[matKey] || MATERIAL_PRESETS.emerald_silk;
+      gl.uniform3fv(gl.getUniformLocation(meshProg, "u_baseColor"), mat.base);
+      gl.uniform3fv(gl.getUniformLocation(meshProg, "u_saucerColor"), mat.saucer);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_roughness"), mat.rough);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_metallic"), mat.metal);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_heatmap"), (!state.xrayMode && state.material === "heatmap") ? 1.0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_xrayMode"), state.xrayMode ? 1.0 : 0.0);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_clipMode"), clipInfo.mode);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_clipVal"), clipInfo.val);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_passMode"), 0.0);
+      gl.uniform1f(gl.getUniformLocation(meshProg, "u_lightTheme"), state.theme === "light" ? 1.0 : 0.0);
+
+      bindMeshBufferAttribs(meshBuffers);
+
+      if (state.xrayMode) {
+        // Two-pass alpha-blended X-Ray mode (back faces then front faces, depthMask=false)
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.depthMask(false);
+        gl.enable(gl.CULL_FACE);
+
+        gl.cullFace(gl.FRONT);
+        gl.drawElements(gl.TRIANGLES, indexCount, indexType, 0);
+
+        gl.cullFace(gl.BACK);
+        gl.drawElements(gl.TRIANGLES, indexCount, indexType, 0);
+
+        gl.disable(gl.CULL_FACE);
+
+        if (sectionCapIndexCount > 0 && state.cutAxis === "z" && state.zSlicePct < 100) {
+          gl.uniform1f(gl.getUniformLocation(meshProg, "u_passMode"), 1.0);
+          bindMeshBufferAttribs(sectionCapBuffers);
+          gl.drawElements(gl.TRIANGLES, sectionCapIndexCount, sectionCapIndexType, 0);
+        }
+
+        gl.depthMask(true);
+        gl.disable(gl.BLEND);
+      } else {
+        // Standard Opaque Mode
+        gl.disable(gl.BLEND);
+        gl.depthMask(true);
+        gl.disable(gl.CULL_FACE);
+        gl.drawElements(gl.TRIANGLES, indexCount, indexType, 0);
+
+        // Solid CAD Hatched Horizontal Z-Slice Cap Ring
+        if (sectionCapIndexCount > 0 && state.cutAxis === "z" && state.zSlicePct < 100) {
+          gl.uniform1f(gl.getUniformLocation(meshProg, "u_passMode"), 1.0);
+          bindMeshBufferAttribs(sectionCapBuffers);
+          gl.drawElements(gl.TRIANGLES, sectionCapIndexCount, sectionCapIndexType, 0);
+        }
+
+        // Honest Spiral Mode Semi-Transparent Holographic Top-Cap Disk Indicator
+        if (
+          state.params.print_mode === "spiral_vase" &&
+          spiralCapIndexCount > 0 &&
+          !(state.cutAxis === "z" && state.zSlicePct < 100)
+        ) {
+          gl.enable(gl.BLEND);
+          gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+          gl.depthMask(false);
+          gl.uniform1f(gl.getUniformLocation(meshProg, "u_passMode"), 2.0);
+          bindMeshBufferAttribs(spiralCapBuffers);
+          gl.drawElements(gl.TRIANGLES, spiralCapIndexCount, spiralCapIndexType, 0);
+          gl.depthMask(true);
+          gl.disable(gl.BLEND);
+        }
+      }
+    }
+
+    // 3. Optional Wireframe Overlay
+    if (state.wireframe && wireVertCount > 0 && !isSectionCutActive()) {
+      gl.useProgram(lineProg);
+      gl.uniformMatrix4fv(gl.getUniformLocation(lineProg, "u_mvp"), false, mvp);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.uniform4f(
+        gl.getUniformLocation(lineProg, "u_color"),
+        state.xrayMode ? 0.35 : 0.0,
+        state.xrayMode ? 0.98 : 0.0,
+        state.xrayMode ? 0.90 : 0.0,
+        state.xrayMode ? 0.22 : 0.32
+      );
+      const locLinePos = gl.getAttribLocation(lineProg, "a_pos");
+      gl.bindBuffer(gl.ARRAY_BUFFER, wireBuffer);
+      gl.enableVertexAttribArray(locLinePos);
+      gl.vertexAttribPointer(locLinePos, 3, gl.FLOAT, false, 0, 0);
+      gl.drawArrays(gl.LINES, 0, wireVertCount);
+      gl.disable(gl.BLEND);
+    }
+
+    // 4. Live 3D -> 2D CAD Caliper Overlay (#vp-caliper-canvas)
+    renderCaliperOverlay();
+  }
+
+  // ==========================================================================
+  // 7B. Live 3D -> 2D CAD Caliper `mm` Overlay (`#vp-caliper-canvas`)
+  // ==========================================================================
+  function projectWorldToScreen(wx, wy, wz, mvp, cssW, cssH) {
+    const cx = mvp[0] * wx + mvp[4] * wy + mvp[8]  * wz + mvp[12];
+    const cy = mvp[1] * wx + mvp[5] * wy + mvp[9]  * wz + mvp[13];
+    const cz = mvp[2] * wx + mvp[6] * wy + mvp[10] * wz + mvp[14];
+    const cw = mvp[3] * wx + mvp[7] * wy + mvp[11] * wz + mvp[15];
+    if (cw <= 0.1) return null;
+    const ndcX = cx / cw;
+    const ndcY = cy / cw;
+    return {
+      x: (ndcX * 0.5 + 0.5) * cssW,
+      y: (0.5 - ndcY * 0.5) * cssH,
+      ndcZ: cz / cw
+    };
+  }
+
+  function drawCadArrowHead(ctx, tipX, tipY, dirX, dirY, len) {
+    const nx = -dirY;
+    const ny = dirX;
+    const w = len * 0.44;
+    ctx.beginPath();
+    ctx.moveTo(tipX, tipY);
+    ctx.lineTo(tipX - dirX * len + nx * w, tipY - dirY * len + ny * w);
+    ctx.lineTo(tipX - dirX * len - nx * w, tipY - dirY * len - ny * w);
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  function drawCadDoubleArrow(ctx, x1, y1, x2, y2, color, dashed) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const dist = Math.hypot(dx, dy);
+    if (dist < 4.0) return;
+    const ux = dx / dist;
+    const uy = dy / dist;
+    const arrowLen = Math.min(7.5, dist * 0.28);
+
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 1.65;
+    if (dashed) ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(x1, y1);
+    ctx.lineTo(x2, y2);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    drawCadArrowHead(ctx, x1, y1, -ux, -uy, arrowLen);
+    drawCadArrowHead(ctx, x2, y2, ux, uy, arrowLen);
+    ctx.restore();
+  }
+
+  function drawCadPill(ctx, cx, cy, text, borderColor, cssW, cssH, placedBoxes) {
+    ctx.save();
+    ctx.font = "700 10.8px 'Cascadia Code', Consolas, 'Segoe UI', monospace";
+    const padX = 7;
+    const boxH = 20;
+    const tw = ctx.measureText(text).width;
+    const boxW = tw + padX * 2;
+
+    let x = Math.max(10, Math.min(cssW - boxW - 10, cx - boxW * 0.5));
+    let y = Math.max(44, Math.min(cssH - boxH - 46, cy - boxH * 0.5));
+
+    // Gentle vertical collision avoidance so pills never overlap each other
+    if (Array.isArray(placedBoxes)) {
+      for (let pass = 0; pass < 4; pass++) {
+        let hit = false;
+        for (let k = 0; k < placedBoxes.length; k++) {
+          const b = placedBoxes[k];
+          const overlapX = x < b.x + b.w + 4 && x + boxW + 4 > b.x;
+          const overlapY = y < b.y + b.h + 3 && y + boxH + 3 > b.y;
+          if (overlapX && overlapY) {
+            y = (y >= b.y) ? Math.min(cssH - boxH - 46, b.y + b.h + 4) : Math.max(44, b.y - boxH - 4);
+            hit = true;
+          }
+        }
+        if (!hit) break;
+      }
+      placedBoxes.push({ x: x, y: y, w: boxW, h: boxH });
+    }
+
+    const r = 5;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(x, y, boxW, boxH, r);
+    } else {
+      ctx.rect(x, y, boxW, boxH);
+    }
+    ctx.fillStyle = state.theme === "light" ? "rgba(250, 252, 255, 0.94)" : "rgba(15, 18, 24, 0.90)";
+    ctx.fill();
+    ctx.lineWidth = 1.4;
+    ctx.strokeStyle = borderColor;
+    ctx.stroke();
+
+    ctx.fillStyle = state.theme === "light" ? "#141a22" : "#f3f7fb";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, x + padX, y + boxH * 0.5 + 0.5);
+    ctx.restore();
+    return { cx: x + boxW * 0.5, cy: y + boxH * 0.5 };
+  }
+
+  function renderCaliperOverlay() {
+    const calCanvas = document.getElementById("vp-caliper-canvas");
+    if (!calCanvas || !calCanvas.getContext) return;
+    const ctx = calCanvas.getContext("2d");
+    if (!ctx) return;
+
+    const camFrame = state.lastFrameCamera;
+    const cssW = camFrame ? camFrame.cssW : (calCanvas.clientWidth || 640);
+    const cssH = camFrame ? camFrame.cssH : (calCanvas.clientHeight || 480);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.max(1, Math.floor(cssW * dpr));
+    const ph = Math.max(1, Math.floor(cssH * dpr));
+    if (calCanvas.width !== pw || calCanvas.height !== ph) {
+      calCanvas.width = pw;
+      calCanvas.height = ph;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, cssW, cssH);
+
+    if (!isCalipersActive() || !state.lastGeoData || !camFrame) {
+      ctx.restore();
+      return;
+    }
+
+    const gd = state.lastGeoData;
+    const mvp = camFrame.mvp;
+    const nt = gd.thVals.length;
+    const placedBoxes = [];
+
+    const isZSlice = state.cutAxis === "z" && state.zSlicePct < 100;
+    const zInspect = isZSlice ? (gd.heightMm * (state.zSlicePct / 100.0)) : gd.heightMm;
+    const sl = sampleGeoAtHeight(zInspect);
+    if (!sl) {
+      ctx.restore();
+      return;
+    }
+
+    // Choose measurement axis perpendicular to camera view ray (or on cut plane when Vertical Y cut is active!)
+    let measureAng = camera.yaw + Math.PI * 0.5;
+    if (state.cutAxis === "y" && state.crossCutPct > 0) {
+      measureAng = 0.0; // X-axis lies right along the Y cross-section plane!
+    }
+    const angRight = posMod(measureAng, TWO_PI);
+    const angLeft = posMod(measureAng + Math.PI, TWO_PI);
+    const jRight = Math.round((angRight / TWO_PI) * nt) % nt;
+    const jLeft = Math.round((angLeft / TWO_PI) * nt) % nt;
+
+    let yPlaneShift = 0.0;
+    if (state.cutAxis === "y" && state.crossCutPct > 0 && camFrame.clipInfo && camFrame.clipInfo.mode === 1.0) {
+      yPlaneShift = Math.max(0.0, Math.min(sl.rOut[jRight] * 0.65, camFrame.clipInfo.val));
+    }
+
+    const pOutL = projectWorldToScreen(
+      sl.rOut[jLeft] * Math.cos(angLeft) + gd.vaseOffsetX,
+      sl.rOut[jLeft] * Math.sin(angLeft) + yPlaneShift,
+      sl.zWorld, mvp, cssW, cssH
+    );
+    const pOutR = projectWorldToScreen(
+      sl.rOut[jRight] * Math.cos(angRight) + gd.vaseOffsetX,
+      sl.rOut[jRight] * Math.sin(angRight) + yPlaneShift,
+      sl.zWorld, mvp, cssW, cssH
+    );
+
+    const colExt = state.theme === "light" ? "#00796b" : "#1de9b6";
+    const colHole = state.theme === "light" ? "#d96b00" : "#ffab40";
+    const colWall = state.theme === "light" ? "#00838f" : "#64ffda";
+    const colFloor = state.theme === "light" ? "#c63f17" : "#ff7043";
+
+    // Optional Z-Slice header pill when inspecting horizontal tomography slice
+    if (isZSlice) {
+      const zTxt = tr("cal_z_slice")
+        .replace("{z}", zInspect.toFixed(1))
+        .replace("{pct}", String(state.zSlicePct));
+      drawCadPill(ctx, cssW * 0.5, 56, zTxt, colExt, cssW, cssH, placedBoxes);
+    }
+
+    // 1. Outer Diameter Caliper (extension lines above mouth / active Z slice)
+    if (pOutL && pOutR) {
+      const liftPx = 28;
+      const yExtL = pOutL.y - liftPx;
+      const yExtR = pOutR.y - liftPx;
+      ctx.save();
+      ctx.strokeStyle = colExt;
+      ctx.globalAlpha = 0.65;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([3, 3]);
+      ctx.beginPath();
+      ctx.moveTo(pOutL.x, pOutL.y); ctx.lineTo(pOutL.x, yExtL - 4);
+      ctx.moveTo(pOutR.x, pOutR.y); ctx.lineTo(pOutR.x, yExtR - 4);
+      ctx.stroke();
+      ctx.restore();
+
+      drawCadDoubleArrow(ctx, pOutL.x, yExtL, pOutR.x, yExtR, colExt, false);
+      const extLabel = tr("cal_ext").replace("{v}", sl.dOutMean.toFixed(1));
+      drawCadPill(ctx, 0.5 * (pOutL.x + pOutR.x), 0.5 * (yExtL + yExtR) - 13, extLabel, colExt, cssW, cssH, placedBoxes);
+    }
+
+    // 2. Inner Bore / Hole Diameter Caliper & 3. Wall Thickness Caliper
+    if (!sl.inSolidFloor) {
+      const pInL = projectWorldToScreen(
+        sl.rIn[jLeft] * Math.cos(angLeft) + gd.vaseOffsetX,
+        sl.rIn[jLeft] * Math.sin(angLeft) + yPlaneShift,
+        sl.zWorld, mvp, cssW, cssH
+      );
+      const pInR = projectWorldToScreen(
+        sl.rIn[jRight] * Math.cos(angRight) + gd.vaseOffsetX,
+        sl.rIn[jRight] * Math.sin(angRight) + yPlaneShift,
+        sl.zWorld, mvp, cssW, cssH
+      );
+
+      if (pInL && pInR) {
+        drawCadDoubleArrow(ctx, pInL.x, pInL.y, pInR.x, pInR.y, colHole, true);
+        const holeLabel = tr("cal_hole").replace("{v}", sl.dInMean.toFixed(1));
+        drawCadPill(ctx, 0.5 * (pInL.x + pInR.x), 0.5 * (pInL.y + pInR.y) + 14, holeLabel, colHole, cssW, cssH, placedBoxes);
+      }
+
+      if (pInR && pOutR) {
+        ctx.save();
+        ctx.strokeStyle = colWall;
+        ctx.fillStyle = colWall;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(pInR.x, pInR.y);
+        ctx.lineTo(pOutR.x, pOutR.y);
+        ctx.stroke();
+
+        // Crisp perpendicular end ticks on inner & outer wall surfaces
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(pInR.x, pInR.y - 6); ctx.lineTo(pInR.x, pInR.y + 6);
+        ctx.moveTo(pOutR.x, pOutR.y - 6); ctx.lineTo(pOutR.x, pOutR.y + 6);
+        ctx.stroke();
+
+        const leadX = pOutR.x + 26;
+        const leadY = pOutR.y + 18;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(0.5 * (pInR.x + pOutR.x), 0.5 * (pInR.y + pOutR.y));
+        ctx.lineTo(leadX, leadY);
+        ctx.stroke();
+        ctx.restore();
+
+        const cm = state.clientMetrics;
+        const wMinDisp = isZSlice ? sl.wMin : cm.wallMinMm;
+        const wMaxDisp = isZSlice ? sl.wMax : cm.wallMaxMm;
+        const nomW = gd.visWallMm;
+        let wallLabel;
+        if ((gd.hasActiveTexture || (wMaxDisp - wMinDisp) >= 0.22) && Math.abs(wMaxDisp - wMinDisp) >= 0.08) {
+          wallLabel = tr("cal_wall_range")
+            .replace("{v}", nomW.toFixed(1))
+            .replace("{min}", wMinDisp.toFixed(1))
+            .replace("{max}", wMaxDisp.toFixed(1));
+        } else {
+          wallLabel = tr("cal_wall").replace("{v}", nomW.toFixed(1));
+        }
+        drawCadPill(ctx, leadX + 54, leadY + 4, wallLabel, colWall, cssW, cssH, placedBoxes);
+      }
+    }
+
+    // 4. Bottom Floor Thickness Caliper (Z = 0 .. floorZ)
+    const rBaseL = gd.radii[0][jLeft] * 0.55;
+    const pFlrBot = projectWorldToScreen(
+      rBaseL * Math.cos(angLeft) + gd.vaseOffsetX,
+      rBaseL * Math.sin(angLeft) + yPlaneShift,
+      gd.vaseLiftZ, mvp, cssW, cssH
+    );
+    const pFlrTop = projectWorldToScreen(
+      rBaseL * Math.cos(angLeft) + gd.vaseOffsetX,
+      rBaseL * Math.sin(angLeft) + yPlaneShift,
+      gd.floorZ + gd.vaseLiftZ, mvp, cssW, cssH
+    );
+
+    if (pFlrBot && pFlrTop) {
+      ctx.save();
+      ctx.strokeStyle = colFloor;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(pFlrBot.x, pFlrBot.y);
+      ctx.lineTo(pFlrTop.x, pFlrTop.y);
+      ctx.stroke();
+
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(pFlrBot.x - 6, pFlrBot.y); ctx.lineTo(pFlrBot.x + 6, pFlrBot.y);
+      ctx.moveTo(pFlrTop.x - 6, pFlrTop.y); ctx.lineTo(pFlrTop.x + 6, pFlrTop.y);
+      ctx.stroke();
+
+      const flLeadX = pFlrBot.x - 28;
+      const flLeadY = 0.5 * (pFlrBot.y + pFlrTop.y) - 6;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0.5 * (pFlrBot.x + pFlrTop.x), 0.5 * (pFlrBot.y + pFlrTop.y));
+      ctx.lineTo(flLeadX, flLeadY);
+      ctx.stroke();
+      ctx.restore();
+
+      const floorLabel = tr("cal_floor").replace("{v}", gd.floorZ.toFixed(1));
+      drawCadPill(ctx, flLeadX - 42, flLeadY, floorLabel, colFloor, cssW, cssH, placedBoxes);
+    }
+
+    ctx.restore();
+  }
+
+  let rafPending = false;
+  function requestRender() {
+    if (rafPending) return;
+    rafPending = true;
+    requestAnimationFrame(function () {
+      rafPending = false;
+      if (state.autoSpin) {
+        camera.yaw += 0.008;
+        requestRender();
+      }
+      renderWebGLFrame();
+    });
+  }
+
+  function fitCameraToVase() {
+    const h = state.params.height_mm;
+    const dims = state.clientMetrics.dims;
+    const canvas = document.getElementById("gl-canvas");
+    const aspect = canvas && canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : 1;
+    const halfVertical = 19 * DEG2RAD;
+    const halfHorizontal = Math.atan(Math.tan(halfVertical) * Math.max(0.05, aspect));
+    const halfFov = Math.min(halfVertical, halfHorizontal);
+    // A bounding sphere fits every camera angle, including custom profiles and
+    // relief extending beyond the nominal silhouette. Leave space for the HUD.
+    const radius = Math.hypot(dims[0], dims[1], dims[2]) * 0.5;
+    camera.target = [0.0, 0.0, h * 0.5];
+    camera.distance = Math.max(170.0, radius / Math.sin(halfFov) * 1.15);
+    requestRender();
+  }
+
+  function bindViewportEvents(canvas) {
+    let dragging = false;
+    let panMode = false;
+    let lastX = 0;
+    let lastY = 0;
+
+    canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+
+    canvas.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      panMode = (e.button === 1 || e.button === 2 || e.shiftKey);
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture?.(e.pointerId);
+    });
+
+    canvas.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+
+      if (panMode) {
+        const panScale = camera.distance * 0.0014;
+        const rightX = -Math.sin(camera.yaw);
+        const rightY = Math.cos(camera.yaw);
+        camera.target[0] -= dx * rightX * panScale;
+        camera.target[1] -= dx * rightY * panScale;
+        camera.target[2] += dy * panScale;
+      } else {
+        camera.yaw -= dx * 0.0085;
+        camera.pitch = Math.max(-1.48, Math.min(1.48, camera.pitch + dy * 0.0075));
+      }
+      requestRender();
+    });
+
+    const endDrag = function (e) {
+      dragging = false;
+      canvas.releasePointerCapture?.(e.pointerId);
+    };
+    canvas.addEventListener("pointerup", endDrag);
+    canvas.addEventListener("pointercancel", endDrag);
+
+    canvas.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      const factor = Math.exp(e.deltaY * 0.0011);
+      camera.distance = Math.max(55.0, Math.min(1850.0, camera.distance * factor));
+      requestRender();
+    }, { passive: false });
+
+    canvas.addEventListener("dblclick", fitCameraToVase);
+
+    if (typeof ResizeObserver !== "undefined") {
+      const ro = new ResizeObserver(function () {
+        requestRender();
+        draw2DCurveEditor();
+      });
+      ro.observe(canvas);
+    }
+  }
+
+  // ==========================================================================
+  // 8. Interactive 2D Silhouette Curve Editor (`#curve-canvas`)
+  // ==========================================================================
+  let activeKnotIdx = -1;
+  let hoverKnotIdx = -1;
+
+  function get2DCurveMapping(canvas) {
+    const w = canvas.clientWidth || 300;
+    const h = canvas.clientHeight || 220;
+    const padL = 32, padR = 14, padT = 14, padB = 22;
+    const plotW = Math.max(40, w - padL - padR);
+    const plotH = Math.max(40, h - padT - padB);
+    const centerX = padL + plotW * 0.5;
+    const lim = getDynamicPrinterLimits();
+    const bedHalf = 0.5 * lim.minBedXY;
+    const maxR = Math.max(
+      95.0,
+      bedHalf * 1.06,
+      state.params.belly_diameter_mm * 0.62,
+      state.params.base_diameter_mm * 0.62,
+      state.params.neck_diameter_mm * 0.62,
+      115.0
+    );
+    const halfW = plotW * 0.46;
+
+    return {
+      w: w,
+      h: h,
+      padL: padL,
+      padR: padR,
+      padT: padT,
+      padB: padB,
+      plotW: plotW,
+      plotH: plotH,
+      centerX: centerX,
+      maxR: maxR,
+      rToXRight: function (r) { return centerX + (r / maxR) * halfW; },
+      rToXLeft: function (r) { return centerX - (r / maxR) * halfW; },
+      zNormToY: function (zn) { return padT + (1.0 - zn) * plotH; },
+      xToR: function (x) { return Math.max(8.0, Math.min(lim.maxCurveR, ((x - centerX) / halfW) * maxR)); },
+      yToZNorm: function (y) { return Math.max(0.0, Math.min(1.0, 1.0 - (y - padT) / plotH)); }
+    };
+  }
+
+  function getInteractiveHandles() {
+    const p = state.params;
+    if (p.use_custom_profile) {
+      return p.profile_points.map(function (pt, idx) {
+        return { idx: idx, zNorm: pt[0], r: pt[1], kind: "custom" };
+      });
+    }
+    const rNeck = 0.5 * p.neck_diameter_mm;
+    return [
+      { idx: 0, zNorm: 0.0, r: 0.5 * p.base_diameter_mm, kind: "base" },
+      { idx: 1, zNorm: p.belly_height_ratio, r: 0.5 * p.belly_diameter_mm, kind: "belly" },
+      { idx: 2, zNorm: p.waist_height_ratio, r: 0.5 * p.waist_diameter_mm, kind: "waist" },
+      { idx: 3, zNorm: 0.92, r: rNeck, kind: "neck" },
+      { idx: 4, zNorm: 1.0, r: Math.max(4.0, rNeck + p.lip_flare_mm), kind: "lip" }
+    ];
+  }
+
+  function draw2DMiniBadge(ctx, cx, cy, text, borderCol, isLight) {
+    ctx.save();
+    ctx.font = "600 9.4px 'Cascadia Code', Consolas, 'Segoe UI', sans-serif";
+    const tw = ctx.measureText(text).width;
+    const bw = tw + 10;
+    const bh = 15;
+    const bx = cx - bw * 0.5;
+    const by = cy - bh * 0.5;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === "function") {
+      ctx.roundRect(bx, by, bw, bh, 4);
+    } else {
+      ctx.rect(bx, by, bw, bh);
+    }
+    ctx.fillStyle = isLight ? "rgba(255, 255, 255, 0.92)" : "rgba(18, 21, 27, 0.88)";
+    ctx.fill();
+    ctx.lineWidth = 1.1;
+    ctx.strokeStyle = borderCol;
+    ctx.stroke();
+    ctx.fillStyle = isLight ? "#1a222c" : "#eef4fa";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text, bx + 5, cy + 0.5);
+    ctx.restore();
+  }
+
+  function draw2DCurveEditor() {
+    const canvas = document.getElementById("curve-canvas");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const map = get2DCurveMapping(canvas);
+    const cw = Math.max(1, Math.floor(map.w * dpr));
+    const ch = Math.max(1, Math.floor(map.h * dpr));
+    if (canvas.width !== cw || canvas.height !== ch) {
+      canvas.width = cw;
+      canvas.height = ch;
+    }
+
+    ctx.save();
+    ctx.scale(dpr, dpr);
+    ctx.clearRect(0, 0, map.w, map.h);
+
+    const isLight = state.theme === "light";
+    const gridCol = isLight ? "rgba(80, 100, 120, 0.16)" : "rgba(255, 255, 255, 0.07)";
+    const axisCol = isLight ? "rgba(0, 137, 123, 0.45)" : "rgba(0, 191, 165, 0.40)";
+    const strokeCol = isLight ? "#00897b" : "#00bfa5";
+    const innerStrokeCol = isLight ? "#c65314" : "#ff9e40";
+    const cavityFillCol = isLight ? "rgba(0, 137, 123, 0.06)" : "rgba(0, 191, 165, 0.06)";
+    const wallFillCol = isLight ? "rgba(0, 137, 123, 0.28)" : "rgba(0, 191, 165, 0.30)";
+    const floorFillCol = isLight ? "rgba(217, 107, 0, 0.25)" : "rgba(255, 140, 56, 0.28)";
+    const txtCol = isLight ? "#5a6677" : "#8691a2";
+
+    // Grid lines
+    ctx.strokeStyle = gridCol;
+    ctx.lineWidth = 1;
+    for (let i = 0; i <= 4; i++) {
+      const y = map.padT + (i / 4) * map.plotH;
+      ctx.beginPath();
+      ctx.moveTo(map.padL, y);
+      ctx.lineTo(map.w - map.padR, y);
+      ctx.stroke();
+
+      const zMm = Math.round(state.params.height_mm * (1 - i / 4));
+      ctx.fillStyle = txtCol;
+      ctx.font = "9.5px Segoe UI, sans-serif";
+      ctx.fillText(String(zMm), 4, y + 3);
+    }
+
+    // Center symmetry axis
+    ctx.save();
+    ctx.strokeStyle = axisCol;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(map.centerX, map.padT);
+    ctx.lineTo(map.centerX, map.h - map.padB);
+    ctx.stroke();
+    ctx.restore();
+
+    // Max bed radius guide line
+    const bedHalf = 0.5 * Math.min(state.printer.bed_x || 220, state.printer.bed_y || 220);
+    if (bedHalf <= map.maxR) {
+      const bxRight = map.rToXRight(bedHalf);
+      ctx.save();
+      ctx.strokeStyle = "rgba(255, 179, 0, 0.38)";
+      ctx.setLineDash([2, 3]);
+      ctx.beginPath();
+      ctx.moveTo(bxRight, map.padT);
+      ctx.lineTo(bxRight, map.h - map.padB);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Evaluate PCHIP silhouette & exact physical wall/floor band (ALWAYS shown!)
+    const p = state.params;
+    const isHollow = p.print_mode === "shelled_hollow";
+    const layerH = Math.max(0.08, Number(state.printer.layer_height_mm) || 0.2);
+    const visWall = isHollow ? p.wall_thickness_mm : p.spiral_line_width_mm;
+    const floorMm = isHollow
+      ? Math.max(1.0, Math.min(p.height_mm * 0.65, p.bottom_thickness_mm))
+      : Math.max(0.45, Math.min(p.height_mm * 0.34, p.spiral_bottom_layers * layerH + 0.30));
+    const floorZn = Math.min(0.68, floorMm / Math.max(1.0, p.height_mm));
+    const minBore = isHollow ? 3.0 : 2.5;
+    const minSkin = isHollow ? 0.55 : 0.40;
+
+    const knots = prepareSilhouetteKnots(p);
+    const spline = buildPchipSpline(knots.xs, knots.ys);
+    const samples = 80;
+
+    const evalInnerR = function (zn) {
+      const rO = evalPchipScalar(spline, zn);
+      const eps = 0.008;
+      const z0 = Math.max(0.0, zn - eps);
+      const z1 = Math.min(1.0, zn + eps);
+      const dr = evalPchipScalar(spline, z1) - evalPchipScalar(spline, z0);
+      const dz = Math.max(1e-4, (z1 - z0) * p.height_mm);
+      const slp = Math.max(-3.0, Math.min(3.0, dr / dz));
+      return Math.max(minBore, Math.min(rO - minSkin, rO - visWall * Math.sqrt(1.0 + slp * slp)));
+    };
+
+    // 1. Subtle recessed interior cavity fill
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++) {
+      const zn = floorZn + (1.0 - floorZn) * (i / samples);
+      const rIn = evalInnerR(zn);
+      const x = map.rToXRight(rIn);
+      const y = map.zNormToY(zn);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    for (let i = samples; i >= 0; i--) {
+      const zn = floorZn + (1.0 - floorZn) * (i / samples);
+      const rIn = evalInnerR(zn);
+      ctx.lineTo(map.rToXLeft(rIn), map.zNormToY(zn));
+    }
+    ctx.closePath();
+    ctx.fillStyle = cavityFillCol;
+    ctx.fill();
+
+    // 2. Shaded + 45-degree Hatched Solid Wall Band & Floor Slab
+    ctx.save();
+    ctx.beginPath();
+    // Right outer contour bottom -> top
+    for (let i = 0; i <= samples; i++) {
+      const zn = i / samples;
+      const r = evalPchipScalar(spline, zn);
+      const x = map.rToXRight(r);
+      const y = map.zNormToY(zn);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    // Right inner contour top -> floorZn
+    for (let i = samples; i >= 0; i--) {
+      const zn = floorZn + (1.0 - floorZn) * (i / samples);
+      ctx.lineTo(map.rToXRight(evalInnerR(zn)), map.zNormToY(zn));
+    }
+    // Across inner floor right -> left, then left inner contour floorZn -> top
+    for (let i = 0; i <= samples; i++) {
+      const zn = floorZn + (1.0 - floorZn) * (i / samples);
+      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+    }
+    // Left outer contour top -> bottom
+    for (let i = samples; i >= 0; i--) {
+      const zn = i / samples;
+      ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
+    }
+    ctx.closePath();
+    ctx.fillStyle = wallFillCol;
+    ctx.fill();
+
+    // Clip to solid wall + floor polygon to render CAD hatch lines + warm floor slab tint
+    ctx.clip();
+    const yFloorPx = map.zNormToY(floorZn);
+    const yBotPx = map.zNormToY(0.0);
+    ctx.fillStyle = floorFillCol;
+    ctx.fillRect(map.padL, yFloorPx, map.plotW, Math.max(2.0, yBotPx - yFloorPx));
+
+    ctx.strokeStyle = isLight ? "rgba(0, 110, 98, 0.36)" : "rgba(120, 255, 232, 0.30)";
+    ctx.lineWidth = 1.0;
+    ctx.beginPath();
+    for (let d = -map.h; d < map.w + map.h; d += 7) {
+      ctx.moveTo(map.padL + d, map.padT);
+      ctx.lineTo(map.padL + d - map.plotH, map.padT + map.plotH);
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Outer Silhouette Stroke
+    ctx.beginPath();
+    for (let i = 0; i <= samples; i++) {
+      const zn = i / samples;
+      const r = evalPchipScalar(spline, zn);
+      const x = map.rToXRight(r);
+      const y = map.zNormToY(zn);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.moveTo(map.rToXLeft(evalPchipScalar(spline, 0.0)), map.zNormToY(0.0));
+    for (let i = 1; i <= samples; i++) {
+      const zn = i / samples;
+      ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
+    }
+    ctx.moveTo(map.rToXLeft(evalPchipScalar(spline, 0.0)), map.zNormToY(0.0));
+    ctx.lineTo(map.rToXRight(evalPchipScalar(spline, 0.0)), map.zNormToY(0.0));
+    ctx.strokeStyle = strokeCol;
+    ctx.lineWidth = 2.0;
+    ctx.stroke();
+
+    // 4. Inner Cavity & Floor Top Contour Stroke
+    ctx.save();
+    ctx.strokeStyle = innerStrokeCol;
+    ctx.lineWidth = 1.35;
+    ctx.beginPath();
+    for (let i = samples; i >= 0; i--) {
+      const zn = floorZn + (1.0 - floorZn) * (i / samples);
+      const x = map.rToXRight(evalInnerR(zn));
+      const y = map.zNormToY(zn);
+      if (i === samples) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    for (let i = 0; i <= samples; i++) {
+      const zn = floorZn + (1.0 - floorZn) * (i / samples);
+      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+    }
+    ctx.stroke();
+    ctx.restore();
+
+    // Honest Spiral Mode dashed top-cap line on 2D silhouette
+    if (!isHollow) {
+      const rTopIn = evalInnerR(1.0);
+      const yTop = map.zNormToY(1.0);
+      ctx.save();
+      ctx.strokeStyle = "#ffb300";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(map.rToXLeft(rTopIn), yTop);
+      ctx.lineTo(map.rToXRight(rTopIn), yTop);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Active Horizontal Z-Slice indicator line on 2D curve
+    if (state.cutAxis === "z" && state.zSlicePct < 100) {
+      const ySlice = map.zNormToY(state.zSlicePct / 100.0);
+      ctx.save();
+      ctx.strokeStyle = "#ffca28";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath();
+      ctx.moveTo(map.padL + 2, ySlice);
+      ctx.lineTo(map.w - map.padR - 2, ySlice);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 5. Crisp `mm` Callouts: Ø Furo, Parede, Fundo
+    const rTopIn = evalInnerR(1.0);
+    const yMouthCall = map.zNormToY(0.93);
+    const xInL = map.rToXLeft(rTopIn);
+    const xInR = map.rToXRight(rTopIn);
+    if (xInR - xInL > 18) {
+      ctx.save();
+      ctx.strokeStyle = innerStrokeCol;
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([2, 2]);
+      ctx.beginPath();
+      ctx.moveTo(xInL, yMouthCall);
+      ctx.lineTo(xInR, yMouthCall);
+      ctx.stroke();
+      ctx.restore();
+    }
+    const holeDiamMm = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
+      ? state.clientMetrics.mouthInnerDiam
+      : (2.0 * rTopIn);
+    draw2DMiniBadge(
+      ctx,
+      map.centerX,
+      Math.max(map.padT + 10, yMouthCall),
+      tr("lbl_2d_hole").replace("{v}", holeDiamMm.toFixed(1)),
+      innerStrokeCol,
+      isLight
+    );
+
+    // Wall thickness callout on left side (zn = 0.50) so right-side handles stay clear
+    const znMid = Math.max(floorZn + 0.12, 0.50);
+    const xWallOutL = map.rToXLeft(evalPchipScalar(spline, znMid));
+    const xWallInL = map.rToXLeft(evalInnerR(znMid));
+    const yWallMid = map.zNormToY(znMid);
+    ctx.save();
+    ctx.strokeStyle = strokeCol;
+    ctx.lineWidth = 2.0;
+    ctx.beginPath();
+    ctx.moveTo(xWallOutL, yWallMid);
+    ctx.lineTo(xWallInL, yWallMid);
+    ctx.stroke();
+    ctx.restore();
+    draw2DMiniBadge(
+      ctx,
+      Math.max(map.padL + 44, 0.5 * (xWallOutL + xWallInL)),
+      yWallMid - 13,
+      tr("lbl_2d_wall").replace("{v}", visWall.toFixed(isHollow ? 1 : 2)),
+      strokeCol,
+      isLight
+    );
+
+    // Floor slab callout near bottom center
+    const yFlrTop = map.zNormToY(floorZn);
+    const yFlrBot = map.zNormToY(0.0);
+    draw2DMiniBadge(
+      ctx,
+      map.centerX,
+      Math.min(map.h - 10, 0.5 * (yFlrTop + yFlrBot) - 7),
+      tr("lbl_2d_floor").replace("{v}", floorMm.toFixed(1)),
+      innerStrokeCol,
+      isLight
+    );
+
+    // 6. Draw draggable handles on right-hand contour
+    const handles = getInteractiveHandles();
+    for (let i = 0; i < handles.length; i++) {
+      const hdl = handles[i];
+      const hx = map.rToXRight(hdl.r);
+      const hy = map.zNormToY(hdl.zNorm);
+      const isAct = (i === activeKnotIdx || i === hoverKnotIdx);
+
+      ctx.beginPath();
+      ctx.arc(hx, hy, isAct ? 6.2 : 4.8, 0, TWO_PI);
+      ctx.fillStyle = isAct ? "#ffb300" : strokeCol;
+      ctx.fill();
+      ctx.lineWidth = 1.8;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  function bind2DCurveEditor() {
+    const canvas = document.getElementById("curve-canvas");
+    if (!canvas) return;
+    const readout = document.getElementById("curve-coord-readout");
+
+    const eventCoords = function (e) {
+      const rect = canvas.getBoundingClientRect();
+      return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+    };
+
+    const hitTestHandle = function (x, y) {
+      const map = get2DCurveMapping(canvas);
+      const handles = getInteractiveHandles();
+      let best = -1;
+      let bestDist = 13.0;
+      for (let i = 0; i < handles.length; i++) {
+        const hx = map.rToXRight(handles[i].r);
+        const hy = map.zNormToY(handles[i].zNorm);
+        const d = Math.hypot(x - hx, y - hy);
+        if (d < bestDist) {
+          bestDist = d;
+          best = i;
+        }
+      }
+      return best;
+    };
+
+    canvas.addEventListener("contextmenu", function (e) {
+      e.preventDefault();
+      if (!state.params.use_custom_profile) return;
+      const pt = eventCoords(e);
+      const idx = hitTestHandle(pt.x, pt.y);
+      if (idx > 0 && idx < state.params.profile_points.length - 1 && state.params.profile_points.length > 2) {
+        pushUndoSnapshot(state.params);
+        state.params.profile_points.splice(idx, 1);
+        state.params = normalizeParams(state.params);
+        activeKnotIdx = -1;
+        hoverKnotIdx = -1;
+        rebuildScene(false);
+        scheduleHostAnalyze();
+      }
+    });
+
+    canvas.addEventListener("dblclick", function (e) {
+      if (!state.params.use_custom_profile) return;
+      const pt = eventCoords(e);
+      const idx = hitTestHandle(pt.x, pt.y);
+      if (idx > 0 && idx < state.params.profile_points.length - 1 && state.params.profile_points.length > 2) {
+        pushUndoSnapshot(state.params);
+        state.params.profile_points.splice(idx, 1);
+        state.params = normalizeParams(state.params);
+        activeKnotIdx = -1;
+        hoverKnotIdx = -1;
+        rebuildScene(false);
+        scheduleHostAnalyze();
+      }
+    });
+
+    canvas.addEventListener("pointerdown", function (e) {
+      if (e.button === 2) return;
+      const pt = eventCoords(e);
+      const map = get2DCurveMapping(canvas);
+      const hit = hitTestHandle(pt.x, pt.y);
+
+      if (hit >= 0) {
+        beginUndoGesture();
+        activeKnotIdx = hit;
+        state.isInteracting = true;
+        canvas.setPointerCapture?.(e.pointerId);
+        draw2DCurveEditor();
+        return;
+      }
+
+      // In Freeform Curve mode, clicking on the right half adds a new PCHIP knot!
+      if (state.params.use_custom_profile && pt.x >= map.centerX - 6 && state.params.profile_points.length < 18) {
+        beginUndoGesture();
+        const lim = getDynamicPrinterLimits();
+        const zn = clampFloat(map.yToZNorm(pt.y), 0.5, 0.02, 0.98);
+        const r = clampFloat(map.xToR(pt.x), 38.0, 8.0, lim.maxCurveR);
+        const pts = state.params.profile_points.slice();
+        pts.push([zn, r]);
+        pts.sort(function (a, b) { return a[0] - b[0]; });
+        state.params.profile_points = normalizeProfilePoints(pts);
+
+        // Locate newly inserted knot
+        let bestK = 1;
+        let minDz = 999;
+        for (let k = 1; k < state.params.profile_points.length - 1; k++) {
+          const dz = Math.abs(state.params.profile_points[k][0] - zn);
+          if (dz < minDz) { minDz = dz; bestK = k; }
+        }
+        activeKnotIdx = bestK;
+        state.isInteracting = true;
+        canvas.setPointerCapture?.(e.pointerId);
+        rebuildScene(true);
+      }
+    });
+
+    canvas.addEventListener("pointermove", function (e) {
+      const pt = eventCoords(e);
+      const map = get2DCurveMapping(canvas);
+      const rCur = map.xToR(Math.max(map.centerX + 4, pt.x));
+      const znCur = map.yToZNorm(pt.y);
+      if (readout) {
+        const zMm = (znCur * state.params.height_mm).toFixed(1);
+        const dMm = (2.0 * rCur).toFixed(1);
+        readout.textContent = "Z " + zMm + " · Ø " + dMm + " mm";
+      }
+
+      if (activeKnotIdx < 0) {
+        const hIdx = hitTestHandle(pt.x, pt.y);
+        if (hIdx !== hoverKnotIdx) {
+          hoverKnotIdx = hIdx;
+          draw2DCurveEditor();
+        }
+        return;
+      }
+
+      const lim = getDynamicPrinterLimits();
+      if (state.params.use_custom_profile) {
+        const pts = state.params.profile_points;
+        const lastIdx = pts.length - 1;
+        if (activeKnotIdx === 0) {
+          pts[0][0] = 0.0;
+          pts[0][1] = clampFloat(rCur, 38.0, 10.0, lim.maxCurveR);
+        } else if (activeKnotIdx === lastIdx) {
+          pts[lastIdx][0] = 1.0;
+          pts[lastIdx][1] = clampFloat(rCur, 42.0, 8.0, lim.maxCurveR);
+        } else if (activeKnotIdx > 0 && activeKnotIdx < lastIdx) {
+          const zLo = pts[activeKnotIdx - 1][0] + 0.025;
+          const zHi = pts[activeKnotIdx + 1][0] - 0.025;
+          pts[activeKnotIdx][0] = Math.max(zLo, Math.min(zHi, znCur));
+          pts[activeKnotIdx][1] = clampFloat(rCur, 40.0, 8.0, lim.maxCurveR);
+        }
+      } else {
+        // Parametric handle drag updates sliders live!
+        if (activeKnotIdx === 0) {
+          state.params.base_diameter_mm = clampFloat(2.0 * rCur, 76.0, 20.0, lim.maxDiam);
+        } else if (activeKnotIdx === 1) {
+          state.params.belly_diameter_mm = clampFloat(2.0 * rCur, 110.0, 20.0, lim.maxDiam);
+          state.params.belly_height_ratio = clampFloat(znCur, 0.34, 0.08, 0.85);
+        } else if (activeKnotIdx === 2) {
+          state.params.waist_diameter_mm = clampFloat(2.0 * rCur, 68.0, 16.0, lim.maxDiam);
+          state.params.waist_height_ratio = clampFloat(znCur, 0.68, 0.15, 0.92);
+        } else if (activeKnotIdx === 3) {
+          state.params.neck_diameter_mm = clampFloat(2.0 * rCur, 82.0, 16.0, lim.maxDiam);
+        } else if (activeKnotIdx === 4) {
+          const flare = rCur - 0.5 * state.params.neck_diameter_mm;
+          state.params.lip_flare_mm = clampFloat(flare, 4.0, -15.0, 25.0);
+        }
+        syncSlidersOnly();
+      }
+      rebuildScene(true);
+    });
+
+    const stopKnotDrag = function (e) {
+      if (activeKnotIdx >= 0) {
+        activeKnotIdx = -1;
+        state.isInteracting = false;
+        canvas.releasePointerCapture?.(e.pointerId);
+        commitUndoGesture();
+        rebuildScene(false);
+        scheduleHostAnalyze();
+      }
+    };
+    canvas.addEventListener("pointerup", stopKnotDrag);
+    canvas.addEventListener("pointercancel", stopKnotDrag);
+  }
+
+  // ==========================================================================
+  // 9. UI Controls Binding, Presets Gallery & Bilingual Updates
+  // ==========================================================================
+  const sliderRefs = {};
+
+  function buildSliderWidgets() {
+    for (let i = 0; i < SLIDER_SPECS.length; i++) {
+      const spec = SLIDER_SPECS[i];
+      const host = document.querySelector('[data-slider="' + spec.path + '"]');
+      if (!host) continue;
+
+      const decs = spec.step < 0.1 ? 2 : (spec.step < 1 ? 1 : 0);
+      const initVal = getByPath(state.params, spec.path);
+
+      host.className = "ctrl-row";
+      host.innerHTML =
+        '<div class="ctrl-top">' +
+          '<span class="ctrl-label" data-spec-label="' + spec.path + '"></span>' +
+          '<div class="ctrl-val-wrap">' +
+            '<input class="ctrl-num" type="number" min="' + spec.min + '" max="' + spec.max + '" step="' + spec.step + '" value="' + Number(initVal).toFixed(decs) + '" />' +
+            '<span class="ctrl-unit"></span>' +
+          '</div>' +
+        '</div>' +
+        '<input class="orca-slider" type="range" min="' + spec.min + '" max="' + spec.max + '" step="' + spec.step + '" value="' + initVal + '" />';
+
+      const rangeEl = host.querySelector('input[type="range"]');
+      const numEl = host.querySelector('input[type="number"]');
+      const labelEl = host.querySelector("[data-spec-label]");
+      if (labelEl) labelEl.textContent = sliderLabel(spec);
+      const unitEl = host.querySelector(".ctrl-unit");
+      if (unitEl) unitEl.textContent = sliderUnit(spec.unit);
+
+      sliderRefs[spec.path] = { spec: spec, rangeEl: rangeEl, numEl: numEl, labelEl: labelEl, unitEl:host.querySelector(".ctrl-unit"), decs: decs };
+
+      if (rangeEl) {
+        rangeEl.addEventListener("pointerdown", function () {
+          beginUndoGesture();
+          state.isInteracting = true;
+        });
+
+        rangeEl.addEventListener("input", function () {
+          let v = Number(rangeEl.value);
+          if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
+          setByPath(state.params, spec.path, v);
+          state.params = normalizeParams(state.params);
+          const normV = getByPath(state.params, spec.path);
+          if (numEl) numEl.value = Number(normV).toFixed(decs);
+          updateDerivedBadges();
+          rebuildScene(true);
+        });
+
+        const finishRange = function () {
+          if (!state.isInteracting) return;
+          state.isInteracting = false;
+          commitUndoGesture();
+          rebuildScene(false);
+          scheduleHostAnalyze();
+        };
+        rangeEl.addEventListener("pointerup", finishRange);
+        rangeEl.addEventListener("change", finishRange);
+      }
+
+      if (numEl) {
+        numEl.addEventListener("change", function () {
+          const before = deepClone(state.params);
+          let v = Number(numEl.value);
+          if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
+          setByPath(state.params, spec.path, v);
+          state.params = normalizeParams(state.params);
+          const normV = getByPath(state.params, spec.path);
+          numEl.value = Number(normV).toFixed(decs);
+          if (rangeEl) rangeEl.value = String(normV);
+          pushUndoSnapshot(before);
+          updateDerivedBadges();
+          rebuildScene(false);
+          scheduleHostAnalyze();
+        });
+      }
+    }
+  }
+
+  function syncDynamicPrinterBounds() {
+    const lim = getDynamicPrinterLimits();
+    const updateRefMax = function (path, newMax) {
+      const ref = sliderRefs[path];
+      if (!ref) return;
+      ref.spec.max = newMax;
+      if (ref.rangeEl) {
+        ref.rangeEl.max = String(newMax);
+        const curVal = getByPath(state.params, path);
+        if (curVal !== undefined) {
+          ref.rangeEl.value = String(Math.min(newMax, Number(curVal)));
+        }
+      }
+      if (ref.numEl) {
+        ref.numEl.max = String(newMax);
+      }
+    };
+
+    updateRefMax("height_mm", lim.maxHeight);
+    updateRefMax("base_diameter_mm", lim.maxDiam);
+    updateRefMax("belly_diameter_mm", lim.maxDiam);
+    updateRefMax("waist_diameter_mm", lim.maxDiam);
+    updateRefMax("neck_diameter_mm", lim.maxDiam);
+    return lim;
+  }
+
+  function fitParamsToActivePrinter() {
+    const lim = getDynamicPrinterLimits();
+    const before = deepClone(state.params);
+    state.params.height_mm = Math.min(state.params.height_mm, lim.maxHeight);
+
+    const curDx = state.clientMetrics && state.clientMetrics.dims ? state.clientMetrics.dims[0] : 0;
+    const curDy = state.clientMetrics && state.clientMetrics.dims ? state.clientMetrics.dims[1] : 0;
+    const maxActualSpan = Math.max(curDx, curDy, state.params.base_diameter_mm, state.params.belly_diameter_mm, state.params.neck_diameter_mm);
+    const safeTargetSpan = Math.max(36.0, lim.minBedXY - 6.0);
+
+    if (maxActualSpan > safeTargetSpan) {
+      const ratio = safeTargetSpan / maxActualSpan;
+      state.params.base_diameter_mm = Math.round(Math.max(20.0, Math.min(lim.maxDiam, state.params.base_diameter_mm * ratio)));
+      state.params.belly_diameter_mm = Math.round(Math.max(20.0, Math.min(lim.maxDiam, state.params.belly_diameter_mm * ratio)));
+      state.params.waist_diameter_mm = Math.round(Math.max(16.0, Math.min(lim.maxDiam, state.params.waist_diameter_mm * ratio)));
+      state.params.neck_diameter_mm = Math.round(Math.max(16.0, Math.min(lim.maxDiam, state.params.neck_diameter_mm * ratio)));
+      if (state.params.lip_flare_mm > 0) {
+        state.params.lip_flare_mm = Number((state.params.lip_flare_mm * ratio).toFixed(1));
+      }
+      if (Array.isArray(state.params.profile_points)) {
+        for (let i = 0; i < state.params.profile_points.length; i++) {
+          state.params.profile_points[i][1] = Number(
+            Math.max(8.0, Math.min(lim.maxCurveR, state.params.profile_points[i][1] * ratio)).toFixed(2)
+          );
+        }
+      }
+    } else {
+      state.params.base_diameter_mm = Math.min(state.params.base_diameter_mm, lim.maxDiam);
+      state.params.belly_diameter_mm = Math.min(state.params.belly_diameter_mm, lim.maxDiam);
+      state.params.waist_diameter_mm = Math.min(state.params.waist_diameter_mm, lim.maxDiam);
+      state.params.neck_diameter_mm = Math.min(state.params.neck_diameter_mm, lim.maxDiam);
+    }
+
+    state.params = normalizeParams(state.params);
+    pushUndoSnapshot(before);
+    syncControlsFromState();
+    rebuildScene(false);
+    fitCameraToVase();
+    scheduleHostAnalyze();
+    showToast(tr("toast_fitted_printer").replace("{name}", String(state.printer.name || "Printer")), false);
+  }
+
+  function syncSlidersOnly() {
+    const paths = Object.keys(sliderRefs);
+    for (let i = 0; i < paths.length; i++) {
+      const ref = sliderRefs[paths[i]];
+      const v = getByPath(state.params, paths[i]);
+      if (v === undefined) continue;
+      const maxAttr = ref.spec && typeof ref.spec.max === "number" ? ref.spec.max : Number(v);
+      if (ref.rangeEl) ref.rangeEl.value = String(Math.min(maxAttr, Number(v)));
+      if (ref.numEl) ref.numEl.value = Number(v).toFixed(ref.decs);
+    }
+  }
+
+  function syncSectionCutControls() {
+    const isZ = state.cutAxis === "z";
+    const btnY = document.getElementById("btn-cut-mode-y");
+    const btnZ = document.getElementById("btn-cut-mode-z");
+    const inp = document.getElementById("inp-cross-cut");
+    const lbl = document.getElementById("lbl-cross-cut");
+    if (btnY) btnY.classList.toggle("active", !isZ);
+    if (btnZ) btnZ.classList.toggle("active", isZ);
+    if (inp) {
+      inp.min = isZ ? "5" : "0";
+      inp.max = "100";
+      inp.value = String(isZ ? state.zSlicePct : state.crossCutPct);
+    }
+    if (lbl) {
+      if (isZ) {
+        if (state.zSlicePct >= 100) {
+          lbl.textContent = localizedText("Off");
+        } else {
+          const zMm = Math.round(state.params.height_mm * (state.zSlicePct / 100.0));
+          lbl.textContent = state.zSlicePct + "% (" + zMm + "mm)";
+        }
+      } else {
+        lbl.textContent = state.crossCutPct === 0 ? localizedText("Off") : (state.crossCutPct + "%");
+      }
+    }
+  }
+
+  function updateDerivedBadges() {
+    const polyBadge = document.getElementById("poly-badge");
+    if (polyBadge) {
+      const n = state.params.polygon_sides | 0;
+      polyBadge.textContent = n < 3 ? tr("poly_circle") : tr("poly_sides_fmt").replace("{n}", String(n));
+    }
+
+    const ribbonMode=state.params.textures.geometric.enabled && state.params.textures.geometric.pattern==='folded_petals';
+    const ribbonBox=document.getElementById('box-ribbon-opts');
+    if(ribbonBox) ribbonBox.style.display=ribbonMode?'flex':'none';
+    const reliefHint=document.getElementById('hint-geometric');
+    if(reliefHint) reliefHint.style.display=ribbonMode?'none':'block';
+    const ribbonQuality=document.getElementById('sel-ribbon-quality');
+    if(ribbonQuality) ribbonQuality.value=state.params.textures.geometric.ribbon_quality;
+    const depthControl=document.querySelector('[data-slider="textures.geometric.depth_mm"]');
+    if(depthControl) depthControl.style.display=ribbonMode?'none':'flex';
+    for(const name of ['ribbed','waves','origami','cellular']) {
+      const toggle=document.getElementById('chk-tex-'+name);
+      if(toggle) toggle.disabled=ribbonMode;
+    }
+    const spiralChoice=document.getElementById('btn-mode-spiral');
+    if(spiralChoice) spiralChoice.disabled=ribbonMode;
+    for(const [path,label] of [['cells_around','Ribbon Count'],['cells_vertical','Ribbon Loops'],['strength_bottom','Bottom Ribbon Strength'],['strength_middle','Middle Ribbon Strength'],['strength_top','Top Ribbon Strength']]) {
+      const ref=sliderRefs['textures.geometric.'+path];
+      if(ref?.labelEl) ref.labelEl.textContent=ribbonMode?localizedText(label):sliderLabel(ref.spec);
+    }
+    const activeTexBadge = document.getElementById("active-tex-badge");
+    if (activeTexBadge) {
+      let c = 0;
+      const t = state.params.textures;
+      if (t.ribbed.enabled) c++;
+      if (t.waves.enabled) c++;
+      if (t.origami.enabled) c++;
+      if (t.cellular.enabled) c++;
+      if (t.geometric.enabled) c++;
+      activeTexBadge.textContent = tr("active_tex_fmt").replace("{n}", String(c));
+    }
+
+    const texNames = ["ribbed", "waves", "origami", "cellular", "geometric"];
+    for (let i = 0; i < texNames.length; i++) {
+      const k = texNames[i];
+      const card = document.querySelector('[data-tex-card="' + k + '"]');
+      if (card) card.classList.toggle("enabled", Boolean(state.params.textures[k].enabled));
+    }
+
+    const isSpiral = state.params.print_mode === "spiral_vase";
+    const btnSpiral = document.getElementById("btn-mode-spiral");
+    const btnHollow = document.getElementById("btn-mode-hollow");
+    const boxSpiral = document.getElementById("box-spiral-opts");
+    const boxHollow = document.getElementById("box-hollow-opts");
+    if (btnSpiral) btnSpiral.classList.toggle("active", isSpiral);
+    if (btnHollow) btnHollow.classList.toggle("active", !isSpiral);
+    if (boxSpiral) boxSpiral.style.display = isSpiral ? "flex" : "none";
+    if (boxHollow) boxHollow.style.display = isSpiral ? "none" : "flex";
+
+    // Wall mode badge + 1-click preset chips + live nozzle perimeter hint
+    const wallBadge = document.getElementById("wall-mode-badge");
+    if (wallBadge) {
+      wallBadge.textContent = isSpiral
+        ? tr("wall_badge_spiral").replace("{w}", state.params.spiral_line_width_mm.toFixed(2))
+        : tr("wall_badge_hollow").replace("{w}", state.params.wall_thickness_mm.toFixed(1));
+    }
+
+    const wallChips = document.querySelectorAll("[data-wall-preset]");
+    for (let i = 0; i < wallChips.length; i++) {
+      const wVal = Number(wallChips[i].getAttribute("data-wall-preset"));
+      wallChips[i].classList.toggle("active", !isSpiral && Math.abs(state.params.wall_thickness_mm - wVal) < 0.05);
+    }
+
+    const perimHint = document.getElementById("wall-perim-hint");
+    if (perimHint) {
+      const lineW = Math.max(0.20, Number(state.printer.line_width_mm) || 0.42);
+      const loops = Math.max(1, Math.round(state.params.wall_thickness_mm / lineW));
+      const mouthIn = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
+        ? state.clientMetrics.mouthInnerDiam
+        : Math.max(6.0, state.params.neck_diameter_mm + 2.0 * state.params.lip_flare_mm - 2.0 * state.params.wall_thickness_mm);
+      perimHint.textContent = tr("perim_hint_fmt")
+        .replace("{n}", String(loops))
+        .replace("{lw}", lineW.toFixed(2))
+        .replace("{id}", mouthIn.toFixed(1));
+    }
+
+    const spFloorHint = document.getElementById("spiral-floor-hint");
+    if (spFloorHint) {
+      const lh = Math.max(0.08, Number(state.printer.layer_height_mm) || 0.20);
+      const noz = Math.max(0.15, Number(state.printer.nozzle_mm) || 0.40);
+      const spMm = (state.params.spiral_bottom_layers * lh).toFixed(1);
+      const wMinRec = Math.max(0.40, noz * 1.25).toFixed(2);
+      const wMaxRec = Math.min(1.20, Math.max(0.45, noz * 1.85)).toFixed(2);
+      spFloorHint.textContent = tr("spiral_floor_fmt")
+        .replace("{mm}", spMm)
+        .replace("{n}", String(state.params.spiral_bottom_layers))
+        .replace("{noz}", noz.toFixed(1))
+        .replace("{wmin}", wMinRec)
+        .replace("{wmax}", wMaxRec);
+    }
+
+    // Honest Spiral Mode Viewport Info Banner
+    const spiralBanner = document.getElementById("spiral-mode-banner");
+    const spiralBannerIcon = document.getElementById("spiral-banner-icon");
+    const spiralBannerText = document.getElementById("spiral-banner-text");
+    if (spiralBanner) {
+      spiralBanner.classList.toggle("visible", isSpiral);
+      const stlSafe = Boolean(state.params.stl_always_open_hollow);
+      spiralBanner.classList.toggle("warn", isSpiral && !stlSafe);
+      if (spiralBannerIcon) spiralBannerIcon.textContent = stlSafe ? "🌀" : "⚠";
+      if (spiralBannerText) {
+        spiralBannerText.textContent = stlSafe ? tr("banner_spiral_safe") : tr("banner_spiral_closed");
+      }
+    }
+
+    // Viewport X-Ray, Caliper, Material & Heatmap states
+    const xrayBtn = document.getElementById("btn-vp-xray");
+    const xrayLeg = document.getElementById("xray-legend");
+    const calBtn = document.getElementById("btn-vp-calipers");
+    const hmBtn = document.getElementById("btn-vp-heatmap");
+    const hmLeg = document.getElementById("heatmap-legend");
+    const selMat = document.getElementById("sel-material");
+    if (xrayBtn) xrayBtn.classList.toggle("active", Boolean(state.xrayMode));
+    if (xrayLeg) xrayLeg.classList.toggle("visible", Boolean(state.xrayMode));
+    if (calBtn) calBtn.classList.toggle("active", isCalipersActive());
+    if (hmBtn) hmBtn.classList.toggle("active", !state.xrayMode && state.material === "heatmap");
+    if (hmLeg) hmLeg.classList.toggle("visible", !state.xrayMode && state.material === "heatmap");
+    if (selMat) selMat.value = state.xrayMode ? "xray" : state.material;
+
+    syncSectionCutControls();
+
+    const isCustom = Boolean(state.params.use_custom_profile);
+    const btnProfSliders = document.getElementById("btn-prof-sliders");
+    const btnProfCurve = document.getElementById("btn-prof-curve");
+    const paramBox = document.getElementById("parametric-diameters-box");
+    const curveHint = document.getElementById("curve-hint");
+    if (btnProfSliders) btnProfSliders.classList.toggle("active", !isCustom);
+    if (btnProfCurve) btnProfCurve.classList.toggle("active", isCustom);
+    if (paramBox) paramBox.style.display = isCustom ? "none" : "flex";
+    if (curveHint) curveHint.textContent = isCustom ? tr("hint_curve_free") : tr("hint_curve_sliders");
+
+    const drnBox = document.getElementById("box-drainage-opts");
+    const drnNote = document.getElementById("drainage-mode-note");
+    if (drnBox) drnBox.style.display = state.params.drainage.enabled ? "flex" : "none";
+    if (drnNote) drnNote.textContent = isSpiral ? tr("note_drainage_spiral") : tr("note_drainage_hollow");
+
+    const sauBox = document.getElementById("box-saucer-opts");
+    const sauWarn = document.getElementById("saucer-spiral-warn");
+    const vpSaucer = document.getElementById("btn-vp-saucer");
+    const vpSaucerLayout = document.getElementById("btn-vp-saucer-layout");
+    if (sauBox) sauBox.style.display = state.includeSaucer ? "flex" : "none";
+    if (sauWarn) sauWarn.style.display = (state.includeSaucer && isSpiral) ? "block" : "none";
+    if (vpSaucer) vpSaucer.classList.toggle("active", state.includeSaucer);
+    if (vpSaucerLayout) {
+      vpSaucerLayout.style.display = state.includeSaucer ? "inline-flex" : "none";
+      vpSaucerLayout.textContent = state.saucerLayout === "nested" ? tr("vp_layout_nested") : tr("vp_layout_side");
+    }
+  }
+
+  function syncControlsFromState() {
+    const nameEl = document.getElementById("inp-vase-name");
+    if (nameEl) nameEl.value = state.params.name;
+
+    syncSlidersOnly();
+
+    const setChk = function (id, val) {
+      const el = document.getElementById(id);
+      if (el) el.checked = Boolean(val);
+    };
+    setChk("chk-tex-ribbed", state.params.textures.ribbed.enabled);
+    setChk("chk-tex-waves", state.params.textures.waves.enabled);
+    setChk("chk-tex-origami", state.params.textures.origami.enabled);
+    setChk("chk-tex-cellular", state.params.textures.cellular.enabled);
+    setChk("chk-tex-geometric", state.params.textures.geometric.enabled);
+    const geoSelect = document.getElementById("sel-geometric-pattern");
+    if (geoSelect) geoSelect.value = state.params.textures.geometric.pattern;
+    setChk("chk-cel-ridge", state.params.textures.cellular.ridge_mode);
+    setChk("chk-stl-open-hollow", state.params.stl_always_open_hollow);
+    setChk("chk-auto-slicer", state.params.auto_configure_slicer);
+    setChk("chk-spiral-smooth", state.params.spiral_smooth);
+    setChk("chk-clamp-overhang", state.params.auto_clamp_overhang);
+    setChk("chk-drainage", state.params.drainage.enabled);
+    setChk("chk-include-saucer", state.includeSaucer);
+    setChk("chk-saucer-tex", state.params.saucer.match_vase_texture);
+
+    updateDerivedBadges();
+  }
+
+  function makePresetMiniSvg(presetParams) {
+    const p = normalizeParams(presetParams);
+    const knots = prepareSilhouetteKnots(p);
+    const spline = buildPchipSpline(knots.xs, knots.ys);
+    const steps = 16;
+    let rightPts = "";
+    let leftPts = "";
+    const maxR = 72.0;
+    for (let i = 0; i <= steps; i++) {
+      const zn = i / steps;
+      const r = Math.min(maxR, evalPchipScalar(spline, zn));
+      const xOff = (r / maxR) * 12.0;
+      const y = (33.0 - zn * 30.0).toFixed(1);
+      rightPts += (i === 0 ? "M " : " L ") + (15.0 + xOff).toFixed(1) + " " + y;
+    }
+    for (let i = steps; i >= 0; i--) {
+      const zn = i / steps;
+      const r = Math.min(maxR, evalPchipScalar(spline, zn));
+      const xOff = (r / maxR) * 12.0;
+      const y = (33.0 - zn * 30.0).toFixed(1);
+      leftPts += " L " + (15.0 - xOff).toFixed(1) + " " + y;
+    }
+    return '<svg width="30" height="36" viewBox="0 0 30 36">' +
+      '<path d="' + rightPts + leftPts + ' Z" fill="rgba(0,191,165,0.22)" stroke="#00bfa5" stroke-width="1.4"/>' +
+      '</svg>';
+  }
+
+  function matchesPresetCategory(item, filterCat) {
+    if (filterCat === "all") return true;
+    const cat = String(item.category || "").toLowerCase();
+    if (filterCat === "user") return Boolean(item._isUser);
+    if (filterCat === "planter") return cat.includes("plant") || cat.includes("garden") || cat.includes("cachep") || Boolean(item.params && item.params.drainage && item.params.drainage.enabled);
+    if (filterCat === "geometric") return cat.includes("geom") || cat.includes("origami") || cat.includes("arch") || cat.includes("cryst") || Boolean(item.params && item.params.polygon_sides >= 3);
+    if (filterCat === "organic") return !cat.includes("geom") && !cat.includes("arch");
+    return true;
+  }
+
+  function renderPresetsGrid() {
+    const gridEl = document.getElementById("presets-grid");
+    if (!gridEl) return;
+    gridEl.innerHTML = "";
+
+    const combined = [];
+    for (let i = 0; i < state.userPresets.length; i++) {
+      combined.push(Object.assign({}, state.userPresets[i], { _isUser: true }));
+    }
+    for (let i = 0; i < state.builtinPresets.length; i++) {
+      combined.push(Object.assign({}, state.builtinPresets[i], { _isUser: false }));
+    }
+
+    for (let i = 0; i < combined.length; i++) {
+      const item = combined[i];
+      if (!matchesPresetCategory(item, state.presetFilter)) continue;
+
+      const card = document.createElement("div");
+      card.className = "preset-card" + (item.id === state.activePresetId ? " active" : "");
+
+      const title = item._isUser ? (item.name || item.title_pt || item.title_en || "Preset") : localizedText(item.title_en || item.title_pt || "Preset");
+      const desc = item._isUser ? (item.description_en || item.description_pt || "") : localizedText(item.description_en || item.description_pt || "");
+
+      card.innerHTML =
+        '<div class="preset-thumb">' + makePresetMiniSvg(item.params || {}) + '</div>' +
+        '<div class="preset-meta">' +
+          '<div class="preset-name"></div>' +
+          '<div class="preset-sub"></div>' +
+        '</div>';
+
+      const nmEl = card.querySelector(".preset-name");
+      const sbEl = card.querySelector(".preset-sub");
+      if (nmEl) nmEl.textContent = title;
+      if (sbEl) sbEl.textContent = desc;
+
+      if (item._isUser) {
+        const delBtn = document.createElement("button");
+        delBtn.className = "preset-del-btn";
+        delBtn.textContent = "×";
+        delBtn.title = localizedText("Delete");
+        delBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          if (!sendToHost({ type: "preset_delete", id: item.id })) {
+            state.userPresets = state.userPresets.filter(function (u) { return u.id !== item.id; });
+            renderPresetsGrid();
+          }
+        });
+        card.appendChild(delBtn);
+      }
+
+      card.addEventListener("click", function () {
+        pushUndoSnapshot(state.params);
+        state.activePresetId = item.id;
+        state.params = normalizeParams(item.params);
+        if (title) state.params.name = title;
+        // Auto-enable saucer preview if preset has drainage enabled (botanical planter preset!)
+        if (state.params.drainage.enabled) {
+          state.includeSaucer = true;
+        }
+        // Expand enabled texture cards automatically
+        const texKeys = ["ribbed", "waves", "origami", "cellular", "geometric"];
+        for (let t = 0; t < texKeys.length; t++) {
+          const tk = texKeys[t];
+          const tc = document.querySelector('[data-tex-card="' + tk + '"]');
+          if (tc && state.params.textures[tk].enabled) tc.classList.add("expanded");
+        }
+        renderPresetsGrid();
+        syncControlsFromState();
+        rebuildScene(false);
+        scheduleHostAnalyze();
+      });
+
+      gridEl.appendChild(card);
+    }
+  }
+
+  function updatePrintabilityHud() {
+    const rep = state.hostReport;
+    const cm = state.clientMetrics;
+
+    const dims = (!state.isInteracting && rep && Array.isArray(rep.dimensions_mm)) ? rep.dimensions_mm : cm.dims;
+    const maxOvh = (!state.isInteracting && rep && typeof rep.max_overhang_deg === "number") ? rep.max_overhang_deg : cm.maxOverhang;
+    const weightG = (!state.isInteracting && rep && typeof rep.estimated_weight_g === "number") ? rep.estimated_weight_g : cm.weightG;
+    const tris = (!state.isInteracting && rep && typeof rep.triangle_count === "number") ? rep.triangle_count : cm.tris;
+    const fitsBed = cm.fitsBed && (state.isInteracting || !rep || rep.fits_bed !== false);
+    const fitsHeight = cm.fitsHeight && (state.isInteracting || !rep || rep.fits_height !== false);
+
+    const wallFloorEl = document.getElementById("hud-wall-floor");
+    const mouthHoleEl = document.getElementById("hud-mouth-hole");
+    const dimsEl = document.getElementById("hud-dims");
+    const ovhEl = document.getElementById("hud-overhang");
+    const wgtEl = document.getElementById("hud-weight");
+    const triEl = document.getElementById("hud-tris");
+    const pillEl = document.getElementById("hud-status-pill");
+    const warnEl = document.getElementById("hud-warnings");
+    const bedBanner = document.getElementById("bed-alert-banner");
+    const bedText = document.getElementById("bed-alert-text");
+
+    const isSpiral = state.params.print_mode === "spiral_vase";
+    if (wallFloorEl) {
+      const wStr = Number(cm.wallMm || 2.4).toFixed(isSpiral ? 2 : 1);
+      const fStr = Number(cm.floorMm || 3.2).toFixed(1);
+      wallFloorEl.textContent = wStr + " / " + fStr + " mm";
+    }
+    if (mouthHoleEl) {
+      mouthHoleEl.textContent = "Ø " + Number(cm.mouthInnerDiam || 77.2).toFixed(1) + " mm";
+      mouthHoleEl.style.color = (isSpiral && !state.params.stl_always_open_hollow)
+        ? "var(--status-warn)"
+        : "var(--orca-accent-hover)";
+    }
+
+    if (dimsEl) dimsEl.textContent = Math.round(dims[0]) + "×" + Math.round(dims[1]) + "×" + Math.round(dims[2]);
+    if (ovhEl) {
+      ovhEl.textContent = maxOvh.toFixed(1) + "°";
+      ovhEl.style.color = maxOvh > 55 ? "var(--status-crit)" : (maxOvh > 45 ? "var(--status-warn)" : "var(--status-ok)");
+    }
+    if (wgtEl) wgtEl.textContent = "~" + Math.max(1, Math.round(weightG)) + " g";
+    if (triEl) triEl.textContent = tris >= 1000 ? (tris / 1000).toFixed(0) + "k" : String(tris);
+
+    const isCrit = !fitsBed || !fitsHeight || maxOvh > 55.0;
+    const isWarn = !isCrit && (maxOvh > 45.0 || Boolean(rep && rep.spiral_gap_risk));
+
+    if (pillEl) {
+      pillEl.className = "hud-status-pill " + (isCrit ? "crit" : (isWarn ? "warn" : "ok"));
+      pillEl.textContent = isCrit ? tr("status_crit") : (isWarn ? tr("status_warn") : tr("status_ok"));
+    }
+
+    if (bedBanner && bedText) {
+      const out = !fitsBed || !fitsHeight;
+      bedBanner.classList.toggle("visible", out);
+      if (out) {
+        bedText.textContent = tr("bed_exceeded")
+          .replace("{bx}", String(Math.round(state.printer.bed_x)))
+          .replace("{by}", String(Math.round(state.printer.bed_y)))
+          .replace("{bz}", String(Math.round(state.printer.max_z)));
+      }
+    }
+
+    if (warnEl) {
+      warnEl.innerHTML = "";
+      if (rep && Array.isArray(rep.warnings)) {
+        for (let i = 0; i < rep.warnings.length; i++) {
+          const w = rep.warnings[i];
+          const div = document.createElement("div");
+          const code = String(w.code || "").toLowerCase();
+          div.className = "hud-warn-item" + (code.includes("crit") || code.includes("bed") || code.includes("height") ? " crit" : "");
+          div.textContent = localizedWarning(w);
+          warnEl.appendChild(div);
+        }
+      }
+    }
+  }
+
+  function updatePrinterPillUI() {
+    const pr = state.printer;
+    const prName = String(pr.name || "Generic 3D Printer");
+    const isCirc = String(pr.bed_shape || "").toLowerCase() === "circular";
+    const dimsStr = isCirc
+      ? ("Ø" + Math.round(pr.bed_x || 220) + "×" + Math.round(pr.max_z || 250) + " mm")
+      : (Math.round(pr.bed_x || 220) + "×" + Math.round(pr.bed_y || 220) + "×" + Math.round(pr.max_z || 250) + " mm");
+    const nozVal = Number(pr.nozzle_mm || 0.4);
+    const nozDigits = Math.abs(nozVal * 10 - Math.round(nozVal * 10)) > 0.02 ? 2 : 1;
+    const nozzleStr = nozVal.toFixed(nozDigits) + "mm";
+
+    const pillEl = document.getElementById("printer-pill");
+    const nameEl = document.getElementById("printer-pill-name");
+    const specsEl = document.getElementById("printer-pill-specs");
+    const textEl = document.getElementById("printer-pill-text");
+
+    if (nameEl && specsEl) {
+      nameEl.textContent = prName;
+      specsEl.textContent = "· " + dimsStr + " · " + nozzleStr;
+    } else if (textEl) {
+      textEl.textContent = prName + " · " + dimsStr + " · " + nozzleStr;
+    }
+
+    if (pillEl) {
+      const detailParts = [prName + " · " + dimsStr + " · " + nozzleStr];
+      if (pr.process_name) detailParts.push(String(pr.process_name));
+      if (pr.filament_name) detailParts.push(String(pr.filament_name));
+      detailParts.push(
+        "LH " + Number(pr.layer_height_mm || 0.2).toFixed(2) + "mm / LW " + Number(pr.line_width_mm || 0.42).toFixed(2) + "mm"
+      );
+      pillEl.title = detailParts.join(" | ") + " — " + tr("printer_sync_tip");
+    }
+  }
+
+  initializeStaticTranslations();
+
+  function applyThemeAndLanguage() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    document.documentElement.setAttribute("lang", state.lang);
+    const languageMeta = LANGUAGE_METADATA.find(function(item) { return item.code === state.lang; });
+    document.documentElement.setAttribute("dir", languageMeta ? languageMeta.direction : "ltr");
+    if (document.body) {
+      document.body.setAttribute("data-mode", state.mode);
+    }
+
+    const langSelect = document.getElementById("lang-select");
+    if (langSelect) langSelect.value = state.lang;
+    translateStaticAttributes();
+
+    const themeBtn = document.getElementById("btn-theme");
+    if (themeBtn) themeBtn.textContent = state.theme === "dark" ? "☾" : "☀";
+
+    updatePrinterPillUI();
+
+    const nodes = document.querySelectorAll("[data-i18n]");
+    for (let i = 0; i < nodes.length; i++) {
+      const k = nodes[i].getAttribute("data-i18n");
+      if (k) nodes[i].textContent = tr(k);
+    }
+
+    const paths = Object.keys(sliderRefs);
+    for (let i = 0; i < paths.length; i++) {
+      const ref = sliderRefs[paths[i]];
+      if (ref.labelEl) {
+        ref.labelEl.textContent = sliderLabel(ref.spec);
+      }
+      if (ref.unitEl) ref.unitEl.textContent = sliderUnit(ref.spec.unit);
+    }
+
+    updateDerivedBadges();
+    renderPresetsGrid();
+    updatePrintabilityHud();
+    draw2DCurveEditor();
+    requestRender();
+  }
+
+  function rebuildScene(fastInteractive) {
+    state.params=normalizeParams(state.params);
+    state.params.textures.geometric.ribbon_nozzle_mm=clampFloat(state.printer.nozzle_mm,0.4,0.2,1.2);
+    syncControlsFromState();
+    let geo;
+    const wasInvalid=Boolean(state.geometryError);
+    const previousGeometry={data:state.lastGeoData,metrics:state.clientMetrics,ribbons:state.lastRibbonGeometry};
+    try {
+      geo = buildFullStudioGeometry(state.params, Boolean(fastInteractive));
+      state.geometryError=null;
+      if(wasInvalid) {
+        const banner=document.getElementById('toast-banner');
+        if(banner) banner.classList.remove('visible','error');
+        if(toastTimer) clearTimeout(toastTimer);
+      }
+    } catch(error) {
+      state.lastGeoData=previousGeometry.data;
+      state.clientMetrics=previousGeometry.metrics;
+      state.lastRibbonGeometry=previousGeometry.ribbons;
+      state.geometryError=String(error.message||error);
+      setActionButtonsBusy(false);
+      showToast(localizedText(state.geometryError),true);
+      return;
+    }
+    setActionButtonsBusy(state.busyAction);
+    uploadMeshToGPU(geo);
+    updateDerivedBadges();
+    draw2DCurveEditor();
+    updatePrintabilityHud();
+    requestRender();
+  }
+
+  function updateUndoButtons() {
+    const u = document.getElementById("btn-undo");
+    const r = document.getElementById("btn-redo");
+    if (u) u.disabled = state.undoStack.length === 0;
+    if (r) r.disabled = state.redoStack.length === 0;
+  }
+
+  function setActionButtonsBusy(busy) {
+    state.busyAction = busy;
+    const btns = document.querySelectorAll("[data-action]");
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].disabled = busy || Boolean(state.geometryError);
+    }
+  }
+
+  let toastTimer = null;
+  function showToast(text, isError) {
+    const el = document.getElementById("toast-banner");
+    if (!el) return;
+    el.textContent = text;
+    el.classList.toggle("error", Boolean(isError));
+    el.classList.add("visible");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      el.classList.remove("visible");
+    }, 3600);
+  }
+
+  function localPrintableRandomize(seedNum) {
+    let s = (seedNum || Date.now()) >>> 0;
+    const rand = function () {
+      s = (Math.imul(s ^ (s >>> 15), 2246822519) + 3266489917) >>> 0;
+      return (s >>> 0) / 4294967295.0;
+    };
+    const rr = function (lo, hi) { return lo + rand() * (hi - lo); };
+    const p = deepClone(state.params);
+    p.use_custom_profile = false;
+    p.print_mode = "shelled_hollow";
+    p.stl_always_open_hollow = true;
+    p.wall_thickness_mm = Number(rr(1.8, 4.0).toFixed(1));
+    p.bottom_thickness_mm = Number(rr(2.8, 4.4).toFixed(1));
+    p.height_mm = Math.round(rr(115, 215));
+    p.base_diameter_mm = Math.round(rr(62, 102));
+    p.belly_diameter_mm = Math.round(p.base_diameter_mm * rr(0.95, 1.48));
+    p.belly_height_ratio = Number(rr(0.24, 0.48).toFixed(2));
+    p.waist_diameter_mm = Math.round(p.belly_diameter_mm * rr(0.68, 0.92));
+    p.waist_height_ratio = Number(rr(0.58, 0.80).toFixed(2));
+    p.neck_diameter_mm = Math.round(p.waist_diameter_mm * rr(0.92, 1.24));
+    p.lip_flare_mm = Number(rr(0, 7.5).toFixed(1));
+    p.polygon_sides = rand() < 0.28 ? [5, 6, 7, 8, 10, 12][Math.floor(rand() * 6)] : 0;
+    p.global_twist_deg = Math.round(rr(-140, 140) / 5) * 5;
+
+    const pick = Math.floor(rand() * 4);
+    p.textures.ribbed.enabled = (pick === 0 || rand() < 0.25);
+    p.textures.waves.enabled = (pick === 1 || rand() < 0.25);
+    p.textures.origami.enabled = (pick === 2);
+    p.textures.cellular.enabled = (pick === 3);
+    p.textures.ribbed.count = Math.round(rr(16, 64));
+    p.textures.ribbed.depth_mm = Number(rr(1.6, 3.6).toFixed(1));
+    p.textures.waves.depth_mm = Number(rr(1.8, 3.8).toFixed(1));
+    p.textures.waves.angular_lobes = Math.round(rr(3, 12));
+    p.textures.cellular.seed = Math.floor(rr(1, 99990));
+    p.auto_clamp_overhang = true;
+    return normalizeParams(p);
+  }
+
+  function convertSlidersToCurve() {
+    const before = deepClone(state.params);
+    const knots = prepareSilhouetteKnots(Object.assign({}, state.params, { use_custom_profile: false }));
+    const pts = [];
+    for (let i = 0; i < knots.xs.length; i++) {
+      pts.push([Number(knots.xs[i].toFixed(3)), Number(knots.ys[i].toFixed(2))]);
+    }
+    state.params.profile_points = normalizeProfilePoints(pts);
+    state.params.use_custom_profile = true;
+    pushUndoSnapshot(before);
+    syncControlsFromState();
+    rebuildScene(false);
+    scheduleHostAnalyze();
+    showToast(tr("toast_converted_curve"), false);
+  }
+
+  function sanitizeExportStem(name) {
+    const clean = String(name || "vaso").replace(/[^\w\-. ]+/g, "").trim().replace(/\s+/g, "_");
+    return clean || "vaso";
+  }
+
+  // ==========================================================================
+  // 10. Event Wiring & Boot
+  // ==========================================================================
+  function bindUIControls() {
+    const on = function (id, evt, fn) {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener(evt, fn);
+    };
+
+    on("inp-vase-name", "change", function (e) {
+      state.params.name = String(e.target.value || "").trim().slice(0, 80) || "Vaso";
+    });
+
+    on("printer-pill", "click", function () {
+      if (!requestPrinterSync(true, 0)) {
+        updatePrinterPillUI();
+        const pr = state.printer;
+        const dimsLabel = Math.round(pr.bed_x || 220) + "×" + Math.round(pr.bed_y || 220) + "×" + Math.round(pr.max_z || 250) + " mm";
+        showToast(tr("toast_printer_synced").replace("{name}", String(pr.name || "Printer")).replace("{dims}", dimsLabel), false);
+      }
+    });
+
+    on("btn-fit-to-printer", "click", fitParamsToActivePrinter);
+
+    // Zero-permission automatic active printer sync whenever returning to the plugin tab!
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") {
+        requestPrinterSync(false, 250);
+      }
+    });
+
+    if (typeof window !== "undefined" && typeof window.addEventListener === "function") {
+      window.addEventListener("focus", function () {
+        requestPrinterSync(false, 250);
+      });
+    }
+
+    const shellRoot = document.querySelector(".studio-shell") || document.body;
+    if (shellRoot && typeof shellRoot.addEventListener === "function") {
+      shellRoot.addEventListener("pointerenter", function () {
+        requestPrinterSync(false, 1200);
+      });
+    }
+
+    if (typeof ResizeObserver !== "undefined" && shellRoot) {
+      let wasHiddenZero = false;
+      const tabRo = new ResizeObserver(function (entries) {
+        let w = shellRoot.clientWidth || 0;
+        let h = shellRoot.clientHeight || 0;
+        if (entries && entries.length && entries[0].contentRect) {
+          w = entries[0].contentRect.width;
+          h = entries[0].contentRect.height;
+        }
+        if (w <= 2 || h <= 2) {
+          wasHiddenZero = true;
+        } else if (wasHiddenZero) {
+          wasHiddenZero = false;
+          requestPrinterSync(false, 150);
+        }
+      });
+      tabRo.observe(shellRoot);
+    }
+
+    on("btn-undo", "click", performUndo);
+    on("btn-redo", "click", performRedo);
+
+    on("btn-randomize", "click", function () {
+      const seed = Math.floor(Math.random() * 99999) + 1;
+      if (!sendToHost({ type: "randomize", seed: seed, params: deepClone(state.params) })) {
+        pushUndoSnapshot(state.params);
+        state.params = localPrintableRandomize(seed);
+        syncControlsFromState();
+        rebuildScene(false);
+        showToast(tr("toast_randomized"), false);
+      }
+    });
+
+    on("btn-reset", "click", function () {
+      pushUndoSnapshot(state.params);
+      state.params = normalizeParams(JS_DEFAULT_PARAMS);
+      state.includeSaucer = false;
+      state.xrayMode = false;
+      state.caliperOverride = null;
+      state.cutAxis = "y";
+      state.crossCutPct = 0;
+      state.zSlicePct = 100;
+      syncControlsFromState();
+      rebuildScene(false);
+      fitCameraToVase();
+      scheduleHostAnalyze();
+    });
+
+    on("lang-select", "change", function () {
+      state.lang = normalizeLanguage(document.getElementById("lang-select").value);
+      state.manualLanguageSelected = true;
+      const requestId = ++state.nextLanguageRequest;
+      state.pendingLanguage = {id:requestId,lang:state.lang};
+      applyThemeAndLanguage();
+      if (!sendToHost({type:"set_language",lang:state.lang,mode:state.mode,request_id:requestId})) state.pendingLanguage = null;
+    });
+
+    on("btn-theme", "click", function () {
+      state.userOverrodeTheme = true;
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyThemeAndLanguage();
+    });
+
+    // Dock Mode Tabs
+    const tabBtns = document.querySelectorAll(".dock-tab-btn");
+    for (let i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].addEventListener("click", function () {
+        const tab = tabBtns[i].getAttribute("data-tab") || "shape";
+        if (document.body) document.body.setAttribute("data-dock-tab", tab);
+        for (let k = 0; k < tabBtns.length; k++) {
+          tabBtns[k].classList.toggle("active", tabBtns[k] === tabBtns[i]);
+        }
+        draw2DCurveEditor();
+        requestRender();
+      });
+    }
+
+    // Preset save & filter chips
+    on("btn-toggle-save-preset", "click", function () {
+      const bar = document.getElementById("save-preset-bar");
+      const inp = document.getElementById("inp-save-preset-name");
+      if (bar) {
+        const open = !bar.classList.contains("open");
+        bar.classList.toggle("open", open);
+        if (open && inp) {
+          inp.value = state.params.name || "Meu Vaso";
+          inp.focus?.();
+        }
+      }
+    });
+
+    on("btn-confirm-save-preset", "click", function () {
+      const inp = document.getElementById("inp-save-preset-name");
+      const bar = document.getElementById("save-preset-bar");
+      const name = String(inp && inp.value ? inp.value : state.params.name || "Meu Vaso").trim() || "Meu Vaso";
+      state.params.name = name;
+      const nmMain = document.getElementById("inp-vase-name");
+      if (nmMain) nmMain.value = name;
+      if (!sendToHost({ type: "preset_save", name: name, params: deepClone(state.params) })) {
+        state.userPresets.push({
+          id: "local_" + Date.now(),
+          name: name,
+          title_pt: name,
+          title_en: name,
+          category: "user",
+          params: deepClone(state.params)
+        });
+        renderPresetsGrid();
+      }
+      if (bar) bar.classList.remove("open");
+      showToast(tr("toast_preset_saved"), false);
+    });
+
+    const filterChips = document.querySelectorAll("#preset-filters .filter-chip");
+    for (let i = 0; i < filterChips.length; i++) {
+      filterChips[i].addEventListener("click", function () {
+        state.presetFilter = filterChips[i].getAttribute("data-cat") || "all";
+        for (let k = 0; k < filterChips.length; k++) {
+          filterChips[k].classList.toggle("active", filterChips[k] === filterChips[i]);
+        }
+        renderPresetsGrid();
+      });
+    }
+
+    // Silhouette Mode Switch
+    on("btn-prof-sliders", "click", function () {
+      if (!state.params.use_custom_profile) return;
+      pushUndoSnapshot(state.params);
+      state.params.use_custom_profile = false;
+      syncControlsFromState();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    on("btn-prof-curve", "click", function () {
+      if (state.params.use_custom_profile) return;
+      pushUndoSnapshot(state.params);
+      state.params.use_custom_profile = true;
+      syncControlsFromState();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    on("btn-sliders-to-curve", "click", convertSlidersToCurve);
+
+    // Viewport Toolbar (Material + X-Ray / Parede + CAD mm Calipers + Overhang Heatmap)
+    on("sel-material", "change", function (e) {
+      const m = e.target.value;
+      if (m === "xray") {
+        state.xrayMode = true;
+        if (state.caliperOverride === false) state.caliperOverride = null;
+      } else {
+        state.xrayMode = false;
+        state.material = m;
+        if (m !== "heatmap") state.prevSolidMaterial = m;
+      }
+      updateDerivedBadges();
+      requestRender();
+    });
+
+    on("btn-vp-xray", "click", function () {
+      state.xrayMode = !state.xrayMode;
+      if (state.xrayMode && state.caliperOverride === false) {
+        state.caliperOverride = null;
+      }
+      updateDerivedBadges();
+      requestRender();
+    });
+
+    on("btn-vp-calipers", "click", function () {
+      const cur = isCalipersActive();
+      state.caliperOverride = !cur;
+      updateDerivedBadges();
+      requestRender();
+    });
+
+    on("btn-vp-heatmap", "click", function () {
+      state.xrayMode = false;
+      const next = state.material === "heatmap" ? (state.prevSolidMaterial || "emerald_silk") : "heatmap";
+      state.material = next;
+      updateDerivedBadges();
+      requestRender();
+    });
+
+    on("btn-vp-wire", "click", function () {
+      state.wireframe = !state.wireframe;
+      const b = document.getElementById("btn-vp-wire");
+      if (b) b.classList.toggle("active", state.wireframe);
+      rebuildScene(false);
+    });
+
+    on("btn-vp-saucer", "click", function () {
+      state.includeSaucer = !state.includeSaucer;
+      syncControlsFromState();
+      rebuildScene(false);
+    });
+
+    on("btn-vp-saucer-layout", "click", function () {
+      state.saucerLayout = state.saucerLayout === "nested" ? "side" : "nested";
+      updateDerivedBadges();
+      rebuildScene(false);
+    });
+
+    on("btn-vp-spin", "click", function () {
+      state.autoSpin = !state.autoSpin;
+      const b = document.getElementById("btn-vp-spin");
+      if (b) b.classList.toggle("active", state.autoSpin);
+      if (state.autoSpin) requestRender();
+    });
+
+    // Camera Presets
+    const camBtns = document.querySelectorAll("[data-cam]");
+    for (let i = 0; i < camBtns.length; i++) {
+      camBtns[i].addEventListener("click", function () {
+        const kind = camBtns[i].getAttribute("data-cam");
+        if (kind === "iso") { camera.yaw = -0.68; camera.pitch = 0.36; fitCameraToVase(); }
+        else if (kind === "front") { camera.yaw = -Math.PI * 0.5; camera.pitch = 0.06; fitCameraToVase(); }
+        else if (kind === "top") { camera.yaw = -Math.PI * 0.5; camera.pitch = 1.44; fitCameraToVase(); }
+        else if (kind === "bottom") { camera.yaw = -Math.PI * 0.5; camera.pitch = -1.42; fitCameraToVase(); }
+        else if (kind === "fit") { fitCameraToVase(); }
+      });
+    }
+
+    // Dual Section Cut Inspector (Vertical Profile Y + Horizontal Plan Slice Z)
+    on("btn-cut-mode-y", "click", function () {
+      if (state.cutAxis === "y") return;
+      state.cutAxis = "y";
+      if (state.crossCutPct === 0 && state.zSlicePct < 100) {
+        state.crossCutPct = 50;
+      }
+      updateSectionCapGPU();
+      updateDerivedBadges();
+      draw2DCurveEditor();
+      requestRender();
+    });
+
+    on("btn-cut-mode-z", "click", function () {
+      if (state.cutAxis === "z") return;
+      state.cutAxis = "z";
+      if (state.zSlicePct >= 100) {
+        state.zSlicePct = state.crossCutPct > 0 ? clampInt(100 - state.crossCutPct, 50, 15, 85) : 60;
+      }
+      updateSectionCapGPU();
+      updateDerivedBadges();
+      draw2DCurveEditor();
+      requestRender();
+    });
+
+    on("inp-cross-cut", "input", function (e) {
+      if (state.cutAxis === "z") {
+        state.zSlicePct = clampInt(e.target.value, 100, 5, 100);
+        updateSectionCapGPU();
+        draw2DCurveEditor();
+      } else {
+        state.crossCutPct = clampInt(e.target.value, 0, 0, 100);
+      }
+      updateDerivedBadges();
+      requestRender();
+    });
+
+    on("btn-cut-half", "click", function () {
+      if (state.cutAxis === "z") {
+        state.zSlicePct = state.zSlicePct === 50 ? 100 : 50;
+        updateSectionCapGPU();
+        draw2DCurveEditor();
+      } else {
+        state.crossCutPct = state.crossCutPct === 50 ? 0 : 50;
+      }
+      updateDerivedBadges();
+      requestRender();
+    });
+
+    on("btn-cut-off", "click", function () {
+      state.crossCutPct = 0;
+      state.zSlicePct = 100;
+      updateSectionCapGPU();
+      updateDerivedBadges();
+      draw2DCurveEditor();
+      requestRender();
+    });
+
+    // Texture Accordions & Enable Switches
+    const expandHeads = document.querySelectorAll("[data-tex-toggle-expand]");
+    for (let i = 0; i < expandHeads.length; i++) {
+      expandHeads[i].addEventListener("click", function () {
+        const key = expandHeads[i].getAttribute("data-tex-toggle-expand");
+        const card = document.querySelector('[data-tex-card="' + key + '"]');
+        if (card) card.classList.toggle("expanded");
+      });
+    }
+
+    const bindTexChk = function (id, key) {
+      on(id, "change", function (e) {
+        pushUndoSnapshot(state.params);
+        state.params.textures[key].enabled = Boolean(e.target.checked);
+        const card = document.querySelector('[data-tex-card="' + key + '"]');
+        if (card && e.target.checked) card.classList.add("expanded");
+        updateDerivedBadges();
+        rebuildScene(false);
+        scheduleHostAnalyze();
+      });
+    };
+    bindTexChk("chk-tex-ribbed", "ribbed");
+    bindTexChk("chk-tex-waves", "waves");
+    bindTexChk("chk-tex-origami", "origami");
+    bindTexChk("chk-tex-cellular", "cellular");
+    bindTexChk("chk-tex-geometric", "geometric");
+    on("sel-geometric-pattern", "change", function (e) {
+      pushUndoSnapshot(state.params);
+      state.params.textures.geometric.pattern = e.target.value;
+      state.params.textures.geometric.enabled = true;
+      if(e.target.value==='folded_petals') {
+        state.params.textures.geometric.cells_around=8;
+        state.params.textures.geometric.cells_vertical=4;
+      }
+      state.params=normalizeParams(state.params);
+      syncControlsFromState();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+    on("sel-ribbon-quality", "change", function(e) {
+      pushUndoSnapshot(state.params);
+      state.params.textures.geometric.ribbon_quality=e.target.value;
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    on("chk-cel-ridge", "change", function (e) {
+      pushUndoSnapshot(state.params);
+      state.params.textures.cellular.ridge_mode = Boolean(e.target.checked);
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    on("btn-reseed", "click", function () {
+      pushUndoSnapshot(state.params);
+      state.params.textures.cellular.seed = Math.floor(Math.random() * 99990) + 1;
+      syncSlidersOnly();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    // Print Mode, 1-Click Wall Presets, STL Open-Mouth Safety & Gardening Switches
+    on("btn-mode-spiral", "click", function () {
+      if (state.params.print_mode === "spiral_vase") return;
+      pushUndoSnapshot(state.params);
+      state.params.print_mode = "spiral_vase";
+      updateDerivedBadges();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    on("btn-mode-hollow", "click", function () {
+      if (state.params.print_mode === "shelled_hollow") return;
+      pushUndoSnapshot(state.params);
+      state.params.print_mode = "shelled_hollow";
+      updateDerivedBadges();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    const wallPresetBtns = document.querySelectorAll("[data-wall-preset]");
+    for (let i = 0; i < wallPresetBtns.length; i++) {
+      wallPresetBtns[i].addEventListener("click", function () {
+        const wVal = clampFloat(wallPresetBtns[i].getAttribute("data-wall-preset"), 2.4, 0.8, 25.0);
+        pushUndoSnapshot(state.params);
+        state.params.print_mode = "shelled_hollow";
+        state.params.wall_thickness_mm = wVal;
+        syncControlsFromState();
+        rebuildScene(false);
+        scheduleHostAnalyze();
+      });
+    }
+
+    on("chk-stl-open-hollow", "change", function (e) {
+      pushUndoSnapshot(state.params);
+      state.params.stl_always_open_hollow = Boolean(e.target.checked);
+      updateDerivedBadges();
+      updatePrintabilityHud();
+      requestRender();
+    });
+
+    on("chk-auto-slicer", "change", function (e) {
+      state.params.auto_configure_slicer = Boolean(e.target.checked);
+    });
+
+    on("chk-spiral-smooth", "change", function (e) {
+      state.params.spiral_smooth = Boolean(e.target.checked);
+    });
+
+    on("chk-clamp-overhang", "change", function (e) {
+      pushUndoSnapshot(state.params);
+      state.params.auto_clamp_overhang = Boolean(e.target.checked);
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    on("chk-drainage", "change", function (e) {
+      pushUndoSnapshot(state.params);
+      state.params.drainage.enabled = Boolean(e.target.checked);
+      updateDerivedBadges();
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
+
+    on("chk-include-saucer", "change", function (e) {
+      state.includeSaucer = Boolean(e.target.checked);
+      updateDerivedBadges();
+      rebuildScene(false);
+    });
+
+    on("chk-saucer-tex", "change", function (e) {
+      pushUndoSnapshot(state.params);
+      state.params.saucer.match_vase_texture = Boolean(e.target.checked);
+      rebuildScene(false);
+    });
+
+    // Primary Action & Export Buttons (Section 6 Bridge Protocol)
+    const actionBtns = document.querySelectorAll("[data-action]");
+    for (let i = 0; i < actionBtns.length; i++) {
+      actionBtns[i].addEventListener("click", function () {
+        const act = actionBtns[i].getAttribute("data-action");
+        if (act === "send_to_plater") {
+          setActionButtonsBusy(true);
+          if (!sendToHost({
+            type: "send_to_plater",
+            params: deepClone(state.params),
+            include_saucer: Boolean(state.includeSaucer)
+          })) {
+            setActionButtonsBusy(false);
+            showToast(localizedText("OrcaSlicer host bridge not connected (Standalone Preview)."), true);
+          }
+        } else if (act === "export_3mf" || act === "export_stl") {
+          const fmt = act === "export_3mf" ? "3mf" : "stl";
+          const fname = sanitizeExportStem(state.params.name) + "." + fmt;
+          setActionButtonsBusy(true);
+          if (!sendToHost({
+            type: "export_file",
+            format: fmt,
+            params: deepClone(state.params),
+            include_saucer: Boolean(state.includeSaucer),
+            filename: fname
+          })) {
+            setActionButtonsBusy(false);
+            showToast(localizedText("OrcaSlicer host bridge not connected (Standalone Preview)."), true);
+          }
+        } else if (act === "open_folder") {
+          sendToHost({ type: "open_exports_folder" });
+        }
+      });
+    }
+
+    // Global Keyboard Shortcuts: Ctrl+Z / Ctrl+Y / Ctrl+Shift+Z
+    document.addEventListener("keydown", function (e) {
+      const tag = (e.target && e.target.tagName) ? String(e.target.tagName).toUpperCase() : "";
+      if (tag === "INPUT" || tag === "TEXTAREA") return;
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) performRedo();
+        else performUndo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        performRedo();
+      }
+    });
+  }
+
+  Object.assign(globalThis.VaseStudioMath, {
+    buildFullStudioGeometry: buildFullStudioGeometry,
+    sampleGeoAtHeight: sampleGeoAtHeight,
+    buildHorizontalZSliceCap: buildHorizontalZSliceCap,
+    projectWorldToScreen: projectWorldToScreen,
+    getDynamicPrinterLimits: getDynamicPrinterLimits,
+    syncDynamicPrinterBounds: syncDynamicPrinterBounds,
+    applyIncomingPrinter: applyIncomingPrinter,
+    requestPrinterSync: requestPrinterSync,
+    fitParamsToActivePrinter: fitParamsToActivePrinter,
+    detectInjectedOrcaTheme: detectInjectedOrcaTheme,
+    handleHostMessage: handleHostMessage,
+    sliderRefs: sliderRefs,
+    state: state
+  });
+
+  function bootStudioUI() {
+    if (typeof document === "undefined" || !document.getElementById) return;
+    const hostCssTheme = detectInjectedOrcaTheme();
+    if (hostCssTheme === "light" || hostCssTheme === "dark") {
+      state.theme = hostCssTheme;
+    }
+    buildSliderWidgets();
+    syncDynamicPrinterBounds();
+    initWebGLViewport();
+    bind2DCurveEditor();
+    bindUIControls();
+    applyThemeAndLanguage();
+    syncControlsFromState();
+    rebuildScene(false);
+    fitCameraToVase();
+    connectOrcaBridge();
+  }
+
+  bootStudioUI();
+})();
+</script>
+</body>
+</html>
+"""
 
 
 def get_studio_html(mode: str = "page", initial_context: dict[str, Any] | None = None) -> str:
@@ -4128,6 +11317,7 @@ import math
 import os
 import re
 import sys
+import tempfile
 import threading
 import time
 import types
@@ -5119,6 +12309,7 @@ class VaseStudioController:
 
     def __init__(self) -> None:
         self._lock = threading.RLock()
+        self._export_fallback_dir: Path | None = None
         self._current_params: dict[str, Any] = normalize_params(DEFAULT_PARAMS)
         self._listeners: dict[str, Callable[[dict[str, Any]], None]] = {}
         self._manual_language: str | None = None
@@ -5169,12 +12360,14 @@ class VaseStudioController:
             target.mkdir(parents=True, exist_ok=True)
             return target
         except Exception:
-            fallback = Path.home() / "Documents" / "OrcaVaseStudio"
-            try:
-                fallback.mkdir(parents=True, exist_ok=True)
+            # Use a separate folder so a blocked exports directory cannot redirect
+            # writes onto pre-existing files in the storage root.
+            with self._lock:
+                fallback = self._export_fallback_dir
+                if fallback is None or fallback.parent != base or not fallback.is_dir():
+                    fallback = Path(tempfile.mkdtemp(prefix="exports-", dir=base))
+                    self._export_fallback_dir = fallback
                 return fallback
-            except Exception:
-                return base
 
     def read_host_context(self) -> dict[str, Any]:
         """Defensively inspect `orca.host.app_info()`, `orca.host.app_language()`, and `orca.host.preset_bundle()`."""
@@ -6004,10 +13197,12 @@ class VaseStudioController:
             if msg_type == "open_exports_folder":
                 export_dir = self.get_export_dir()
                 lang = self.read_host_context()["lang"]
+                opened = False
                 startfile_fn = getattr(os, "startfile", None)
                 if callable(startfile_fn) and (_is_native_orca_host() or _is_mock_callable(startfile_fn)):
                     try:
                         startfile_fn(str(export_dir))
+                        opened = True
                     except Exception:
                         pass
                 elif sys.platform != "win32" and _is_native_orca_host():
@@ -6020,6 +13215,7 @@ class VaseStudioController:
                             stdout=subprocess.DEVNULL,
                             stderr=subprocess.DEVNULL,
                         )
+                        opened = True
                     except Exception:
                         pass
 
@@ -6027,7 +13223,7 @@ class VaseStudioController:
                 send_fn(
                     {
                         "type": "action_result",
-                        "ok": True,
+                        "ok": opened,
                         "action": "open_exports_folder",
                         "path": str(export_dir),
                         "paths": [str(export_dir)],
@@ -6191,8 +13387,6 @@ class VaseStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
             write_targets.append(Path(__file__).resolve().parent / "icon.svg")
         except Exception:
             pass
-        write_targets.append(Path.home() / "Documents" / "OrcaVaseStudio" / "icon.svg")
-
         seen_dirs: set[str] = set()
         for target in write_targets:
             key = str(target)
@@ -6439,42 +13633,12 @@ class OrcaVaseStudioPlugin(orca.base):
         super().__init__()
 
     def register_capabilities(self) -> None:
-        plugin_dir = _default_installed_plugin_dir()
-        plugin_data_dir = _default_plugin_data_dir()
-        docs_dir = Path.home() / "Documents" / "OrcaVaseStudio"
-
-        candidate_dirs: list[Path] = [
-            plugin_dir,
-            plugin_data_dir,
-            docs_dir,
-        ]
-        for extra_fn in (
-            lambda: Path(__file__).resolve().parent,
-            lambda: _resolve_storage_dir(in_callback=False),
-        ):
-            try:
-                extra_dir = extra_fn()
-                if str(extra_dir).strip():
-                    candidate_dirs.append(extra_dir)
-            except Exception:
-                continue
-
-        fs_targets: list[str] = []
-        for d in candidate_dirs:
-            d_str = str(d).strip()
-            if not d_str:
-                continue
-            cand = f"{d_str}/*"
-            if cand not in fs_targets:
-                fs_targets.append(cand)
-
+        # OrcaSlicer's data_dir(), including callback-only plugin.storage(), is
+        # already allowed for reads/writes. Explicit filesystem declarations
+        # produce redundant prompts, and wildcard targets do not grant subtrees.
         req_fn = getattr(orca, "request_permissions", None)
         if callable(req_fn):
-            req_fn(
-                fs_read=list(fs_targets),
-                fs_readwrite=list(fs_targets),
-                threading=True,
-            )
+            req_fn(threading=True)
 
         orca.register_capability(VaseStudioPageCapability)
         orca.register_capability(VaseStudioDockCapability)

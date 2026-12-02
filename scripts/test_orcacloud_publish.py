@@ -12,8 +12,32 @@ from unittest.mock import patch
 import orcacloud_publish as publisher
 from orcacloud_publish import ci_approved, metadata, multipart, receipt_matches, verify_asset
 
+CLOUD_ID = "12345678-1234-4234-8234-123456789abc"
+
 
 class PublisherTests(unittest.TestCase):
+    def test_missing_or_invalid_cloud_uuid_fails_before_any_service_access(self):
+        base = {"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": "release",
+                "GITHUB_REPOSITORY": "owner/repo", "RELEASE_TAG": "v1.4.1",
+                "PLUGIN_FILE": "test_any.py", "PLUGIN_ID": "test-plugin"}
+        invalid_values = (None, "", "cloud-id", "12345678123442348234123456789abc",
+                          CLOUD_ID + "/releases", CLOUD_ID + "?override=other",
+                          CLOUD_ID + "\n", " " + CLOUD_ID)
+        for value in invalid_values:
+            with self.subTest(value=value):
+                env = dict(base)
+                if value is not None:
+                    env["CLOUD_PLUGIN_ID"] = value
+                with patch.dict(publisher.os.environ, env, clear=True), \
+                        patch.object(publisher, "gh") as cli, \
+                        patch.object(publisher, "request_json") as oidc, \
+                        patch.object(publisher, "upload") as upload:
+                    with self.assertRaisesRegex(ValueError, 'CLOUD_PLUGIN_ID'):
+                        publisher.main()
+                    cli.assert_not_called()
+                    oidc.assert_not_called()
+                    upload.assert_not_called()
+
     def test_unicode_and_curl_form_metacharacters_survive_the_real_multipart_parser(self):
         body = 'Português 日本語; type=text/plain; filename=x; @file, "aspas"\n' * 150
         meta = metadata("v1.4.1", body)
@@ -56,11 +80,11 @@ class PublisherTests(unittest.TestCase):
                     verify_asset(bad_asset, path, meta, identity)
 
     def test_receipt_never_skips_another_plugin_version_or_package(self):
-        receipt = {"repository": "owner/repo", "version": "1.4.1", "sha256": "sha256:abc", "plugin_id": "cloud-id"}
-        self.assertTrue(receipt_matches(receipt, "owner/repo", metadata("v1.4.1", ""), "sha256:abc", "cloud-id"))
+        receipt = {"repository": "owner/repo", "version": "1.4.1", "sha256": "sha256:abc", "plugin_id": CLOUD_ID}
+        self.assertTrue(receipt_matches(receipt, "owner/repo", metadata("v1.4.1", ""), "sha256:abc", CLOUD_ID))
         for key in receipt:
             with self.subTest(key=key):
-                self.assertFalse(receipt_matches({**receipt, key: "other"}, "owner/repo", metadata("v1.4.1", ""), "sha256:abc", "cloud-id"))
+                self.assertFalse(receipt_matches({**receipt, key: "other"}, "owner/repo", metadata("v1.4.1", ""), "sha256:abc", CLOUD_ID))
 
     def test_legacy_name_only_manifest_requires_the_explicit_expected_name(self):
         content = b'# /// script\n# [tool.orcaslicer.plugin]\n# version = "1.4.1"\n# name = "Orca Gear Studio"\n# ///\n'
@@ -75,7 +99,7 @@ class PublisherTests(unittest.TestCase):
 
     def test_incomplete_ci_never_requests_credentials_or_downloads_a_package(self):
         env = {"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": "release", "CI_WAIT_SECONDS": "0", "GITHUB_REPOSITORY": "owner/repo", "RELEASE_TAG": "v1.4.1",
-               "PLUGIN_FILE": "test_any.py", "PLUGIN_ID": "test-plugin", "CLOUD_PLUGIN_ID": "cloud-id"}
+               "PLUGIN_FILE": "test_any.py", "PLUGIN_ID": "test-plugin", "CLOUD_PLUGIN_ID": CLOUD_ID}
         replies = [json.dumps({"tagName": "v1.4.1", "isDraft": False, "body": "notes", "assets": []}),
                    json.dumps({"sha": "abc"}), json.dumps({"workflow_runs": []})]
         with patch.dict(publisher.os.environ, env, clear=True), patch.object(publisher, "gh", side_effect=replies) as cli, \
@@ -87,7 +111,7 @@ class PublisherTests(unittest.TestCase):
 
     def test_confirmed_upload_writes_a_receipt_and_a_replay_never_uploads_again(self):
         env = {"GITHUB_ACTIONS": "true", "GITHUB_EVENT_NAME": "release", "GITHUB_REPOSITORY": "owner/repo", "RELEASE_TAG": "v1.4.1",
-               "PLUGIN_FILE": "test_any.py", "PLUGIN_ID": "test-plugin", "CLOUD_PLUGIN_ID": "cloud-id",
+               "PLUGIN_FILE": "test_any.py", "PLUGIN_ID": "test-plugin", "CLOUD_PLUGIN_ID": CLOUD_ID,
                "ACTIONS_ID_TOKEN_REQUEST_URL": "https://example.invalid/?request=1",
                "ACTIONS_ID_TOKEN_REQUEST_TOKEN": "test-placeholder", "GITHUB_RUN_ID": "123"}
         content = b'# /// script\n# [tool.orcaslicer.plugin]\n# version = "1.4.1"\n# id = "test-plugin"\n# ///\n'
@@ -118,11 +142,12 @@ class PublisherTests(unittest.TestCase):
 
         with patch.dict(publisher.os.environ, env, clear=True), patch.object(publisher, "gh", side_effect=cli), \
              patch.object(publisher, "request_json", return_value={"value": "test-placeholder"}) as network, \
-             patch.object(publisher, "upload", return_value={"id": "cloud-id", "version": "1.4.1"}) as remote_upload, \
+             patch.object(publisher, "upload", return_value={"id": CLOUD_ID, "version": "1.4.1"}) as remote_upload, \
              patch.object(publisher, "announce"):
             publisher.main()
             self.assertEqual(network.call_count, 1)
             self.assertEqual(remote_upload.call_count, 1)
+            self.assertEqual(remote_upload.call_args.args[-1], CLOUD_ID)
             self.assertEqual(receipt["sha256"], digest)
             release["assets"].append({"name": publisher.RECEIPT})
             network.reset_mock()
@@ -140,7 +165,7 @@ class PublisherTests(unittest.TestCase):
             self.assertNotIn("test-placeholder", str(caught.exception))
 
     def test_publication_requires_http_created_not_merely_a_json_response(self):
-        response = io.BytesIO(b'{"id":"cloud-id","version":"1.4.1"}')
+        response = io.BytesIO(json.dumps({"id": CLOUD_ID, "version": "1.4.1"}).encode())
         response.status = 200
         with patch.object(publisher.urllib.request, "urlopen", return_value=response):
             with self.assertRaisesRegex(RuntimeError, 'Expected HTTP 201'):
@@ -153,15 +178,18 @@ class PublisherTests(unittest.TestCase):
             package.write_bytes(b"# public package")
 
             def curl(command, **options):
+                self.assertEqual(command[-1],
+                                 "https://api.orcaslicer.com/api/v1/plugin-publish/plugins/"
+                                 + CLOUD_ID + "/releases")
                 self.assertNotIn("test-placeholder", " ".join(command))
                 self.assertIn('Authorization: Bearer test-placeholder', options["input"])
                 self.assertEqual(command[command.index("--config") + 1], "-")
                 self.assertNotIn(b"test-placeholder", (folder / "multipart.bin").read_bytes())
-                (folder / "response.json").write_text('{"id":"cloud-id","version":"1.4.1"}', encoding="utf8")
+                (folder / "response.json").write_text(json.dumps({"id": CLOUD_ID, "version": "1.4.1"}), encoding="utf8")
                 return publisher.subprocess.CompletedProcess(command, 0, "201", "")
 
             with patch.object(publisher.subprocess, "run", side_effect=curl):
-                result = publisher.upload(metadata("v1.4.1", "日本語; filename=x"), package, "test-placeholder", folder)
+                result = publisher.upload(metadata("v1.4.1", "日本語; filename=x"), package, "test-placeholder", folder, CLOUD_ID)
                 self.assertEqual(result["version"], "1.4.1")
 
     def test_release_context_is_required_before_accessing_services(self):

@@ -64,7 +64,7 @@ BUILD_SCRIPT = REPO_ROOT / "scripts" / "build_and_install.py"
 SRC_ICON_SVG = REPO_ROOT / "src" / "vase_studio" / "icon.svg"
 DIST_BUNDLE = REPO_ROOT / "dist" / "orca_vase_generator.py"
 DIST_ANY_BUNDLE = REPO_ROOT / "dist" / "orca_vase_generator_any.py"
-DIST_WHEEL = REPO_ROOT / "dist" / "orca_vase_generator-1.3.4-py3-none-any.whl"
+DIST_WHEEL = REPO_ROOT / "dist" / "orca_vase_generator-1.3.5-py3-none-any.whl"
 # Repository tests never inspect or replace the user's installed plugin.
 # An explicit isolated install directory can be provided for installer verification.
 INSTALLED_DIR = Path(os.environ.get("ORCA_VASE_TEST_INSTALL_DIR") or (REPO_ROOT / "test-output" / "isolated-install"))
@@ -861,8 +861,8 @@ class TestPluginBundleAndBridge(unittest.TestCase):
         self.assertNotIn(";", plugin_meta["name"])
         self.assertEqual(
             plugin_meta.get("version"),
-            "1.3.4",
-            f"Expected [tool.orcaslicer.plugin].version == '1.3.4', got {plugin_meta.get('version')!r}",
+            "1.3.5",
+            f"Expected [tool.orcaslicer.plugin].version == '1.3.5', got {plugin_meta.get('version')!r}",
         )
         self.assertTrue(bool(plugin_meta.get("description")), "Missing [tool.orcaslicer.plugin].description")
         self.assertTrue(bool(plugin_meta.get("author")), "Missing [tool.orcaslicer.plugin].author")
@@ -871,13 +871,13 @@ class TestPluginBundleAndBridge(unittest.TestCase):
             pyproj = tomllib.loads(PYPROJECT_TOML.read_text(encoding="utf-8"))
             self.assertEqual(
                 pyproj.get("project", {}).get("version"),
-                "1.3.4",
-                "pyproject.toml [project].version must be '1.3.4'",
+                "1.3.5",
+                "pyproject.toml [project].version must be '1.3.5'",
             )
             self.assertEqual(
                 pyproj.get("tool", {}).get("orcaslicer", {}).get("plugin", {}).get("version"),
-                "1.3.4",
-                "pyproject.toml [tool.orcaslicer.plugin].version must be '1.3.4'",
+                "1.3.5",
+                "pyproject.toml [tool.orcaslicer.plugin].version must be '1.3.5'",
             )
 
     def test_02_plugin_registration_permissions_and_capabilities(self) -> None:
@@ -912,15 +912,10 @@ class TestPluginBundleAndBridge(unittest.TestCase):
             f"Phase 2 must NOT request `process` permission (WM_COPYDATA is in-process): {merged_perms}",
         )
 
-        fs_rw = [str(p).replace("\\", "/").lower() for p in merged_perms.get("fs_readwrite", [])]
-        fs_r = [str(p).replace("\\", "/").lower() for p in merged_perms.get("fs_read", [])]
-        self.assertTrue(
-            any("plugin_data/orca_vase_generator" in p for p in fs_rw),
-            f"fs_readwrite must include plugin_data\\orca_vase_generator: {merged_perms.get('fs_readwrite')}",
-        )
-        self.assertTrue(
-            any("plugin_data/orca_vase_generator" in p for p in fs_r),
-            f"fs_read must include plugin_data\\orca_vase_generator: {merged_perms.get('fs_read')}",
+        self.assertEqual(
+            merged_perms,
+            {"threading": True},
+            "Host-provided plugin storage needs no filesystem permission declarations",
         )
 
         # Verify both Pages and Script capabilities registered
@@ -2090,7 +2085,7 @@ console.log(JSON.stringify({ ok: true, evaluator: evaluator.name + ' [' + evalua
         self.assertEqual(decoded_wstr, formatted)
 
     def test_08_live_printer_sync_line_width_pct_circular_beds_and_zero_sovol(self) -> None:
-        """Verify v1.3.4 community readiness: zero 'Sovol' strings, %/0 line-width parsing,
+        """Verify v1.3.5 community readiness: zero 'Sovol' strings, %/0 line-width parsing,
         circular/large/small printable_area sync, C++ PresetCollection.edited_preset properties,
         sync_printer -> printer_updated + analysis_result, on_lifecycle_event, and JS dynamic slider max.
         """
@@ -2571,8 +2566,8 @@ console.log(JSON.stringify({
             top_txt = zf.read(f"{di}/top_level.txt").decode("utf-8").strip()
             rec_txt = zf.read(f"{di}/RECORD").decode("utf-8")
 
-            self.assertIn("Name: Orca Vase Studio", meta_txt)
-            self.assertIn("Version: 1.3.4", meta_txt)
+            self.assertIn("Name: orca-vase-generator", meta_txt)
+            self.assertIn("Version: 1.3.5", meta_txt)
             self.assertIn("Author: Orca Vase Studio", meta_txt)
             self.assertIn("Requires-Dist: numpy>=1.26", meta_txt)
             self.assertIn("Import-Name: vase_studio", meta_txt)

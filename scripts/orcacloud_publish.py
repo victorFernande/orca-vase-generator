@@ -18,9 +18,20 @@ import urllib.error
 import urllib.request
 import uuid
 
-API = "https://api.orcaslicer.com/api/v1/plugin-publish/releases"
+API = "https://api.orcaslicer.com/api/v1/plugin-publish/plugins"
 RECEIPT = "orcacloud-publish.json"
 SEMVER = re.compile(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?\Z")
+
+
+def release_api(cloud_id: str) -> str:
+    """Bind publication to one canonical Cloud plugin before accessing services."""
+    try:
+        canonical = str(uuid.UUID(cloud_id))
+    except (ValueError, TypeError, AttributeError):
+        raise ValueError("CLOUD_PLUGIN_ID must be a canonical lowercase UUID") from None
+    if canonical != cloud_id:
+        raise ValueError("CLOUD_PLUGIN_ID must be a canonical lowercase UUID")
+    return f"{API}/{canonical}/releases"
 
 
 def gh(*args: str):
@@ -113,8 +124,9 @@ def announce(message: str):
             stream.write(message + "\n")
 
 
-def upload(meta: dict, package: Path, token: str, folder: Path) -> dict:
+def upload(meta: dict, package: Path, token: str, folder: Path, cloud_id: str) -> dict:
     """Use the documented curl client, with credentials on stdin, not argv/disk."""
+    endpoint = release_api(cloud_id)
     if not re.fullmatch(r"[A-Za-z0-9_.-]+", token):
         raise ValueError("Invalid OIDC credential encoding")
     boundary, payload = multipart(meta, package.name, package.read_bytes())
@@ -124,7 +136,7 @@ def upload(meta: dict, package: Path, token: str, folder: Path) -> dict:
         "curl", "--silent", "--show-error", "--request", "POST",
         "--header", "Content-Type: multipart/form-data; boundary=" + boundary,
         "--data-binary", "@" + str(body), "--output", str(response),
-        "--write-out", "%{http_code}", "--config", "-", API],
+        "--write-out", "%{http_code}", "--config", "-", endpoint],
         input=f'header = "Authorization: Bearer {token}"\n',
         text=True, capture_output=True, check=True)
     text = response.read_text(encoding="utf8")
@@ -138,8 +150,10 @@ def main():
         raise RuntimeError("Publication must run inside GitHub Actions")
     if os.environ.get("GITHUB_EVENT_NAME") != "release":
         raise RuntimeError("OrcaCloud requires a release-triggered workflow; rerun its release publication job")
+    cloud_id = os.environ.get("CLOUD_PLUGIN_ID", "")
+    release_api(cloud_id)  # Reject a missing/invalid destination before gh or OIDC.
     repo, tag = os.environ["GITHUB_REPOSITORY"], os.environ["RELEASE_TAG"]
-    filename, plugin_id, cloud_id = (os.environ[k] for k in ("PLUGIN_FILE", "PLUGIN_ID", "CLOUD_PLUGIN_ID"))
+    filename, plugin_id = (os.environ[k] for k in ("PLUGIN_FILE", "PLUGIN_ID"))
     if Path(filename).name != filename or not filename.endswith("_any.py"):
         raise ValueError("Invalid publisher asset filename")
     metadata(tag, "")  # Validate before using the tag in a command or API path.
@@ -174,7 +188,7 @@ def main():
         oidc_url = os.environ["ACTIONS_ID_TOKEN_REQUEST_URL"] + "&audience=orcacloud"
         token = request_json(urllib.request.Request(oidc_url, headers={
             "Authorization": "Bearer " + os.environ["ACTIONS_ID_TOKEN_REQUEST_TOKEN"]}))["value"]
-        result = upload(meta, package, token, folder)
+        result = upload(meta, package, token, folder, cloud_id)
         if result.get("id") != cloud_id or result.get("version") != meta["version"]:
             raise ValueError("OrcaCloud did not confirm the expected plugin and version")
         receipt = {"repository": repo, "version": meta["version"], "sha256": digest,
