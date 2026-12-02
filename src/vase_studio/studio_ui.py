@@ -1530,6 +1530,17 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
               <div data-slider="lip_flare_mm"></div>
             </div>
             <div data-slider="lip_bevel_mm"></div>
+            <label for="sel-cross-section" class="ctrl-label" data-i18n="lbl_cross_section">Cross section</label>
+            <select id="sel-cross-section" class="vp-select">
+              <option value="circle" data-i18n="section_circle">Circular</option>
+              <option value="3" data-i18n="section_triangle">Triangular</option>
+              <option value="4" data-i18n="section_square">Square</option>
+              <option value="5" data-i18n="section_pentagon">Pentagonal</option>
+              <option value="6" data-i18n="section_hexagon">Hexagonal</option>
+              <option value="advanced" data-i18n="section_advanced">Advanced polygon</option>
+            </select>
+            <div id="section-size-note" class="helper-note" data-i18n="section_reference">Profile diameters are reference sizes. See Dimensions for outer width and depth.</div>
+            <div data-slider="section_corner_mm"></div>
             <div data-slider="polygon_sides"></div>
             <div data-slider="polygon_roundness"></div>
           </div>
@@ -1985,6 +1996,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     neck_diameter_mm: 82.0,
     lip_flare_mm: 4.0,
     lip_bevel_mm: 1.0,
+    object_mode: "vase", cross_section: "legacy", section_sides: 4, section_corner_mm: 5,
     polygon_sides: 0,
     polygon_roundness: 0.35,
     use_custom_profile: false,
@@ -2168,6 +2180,10 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       neck_diameter_mm: clampFloat(src.neck_diameter_mm, 82.0, 16.0, 450.0),
       lip_flare_mm: clampFloat(src.lip_flare_mm, 4.0, -15.0, 25.0),
       lip_bevel_mm: clampFloat(src.lip_bevel_mm, 1.0, 0.0, 4.0),
+      object_mode: src.object_mode === "lamp" ? "lamp" : "vase",
+      cross_section: src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
+      section_sides: clampInt(src.section_sides, 4, 3, 6),
+      section_corner_mm: clampFloat(src.section_corner_mm, 5, 0, Infinity),
       polygon_sides: polySides,
       polygon_roundness: clampFloat(src.polygon_roundness, 0.35, 0.0, 1.0),
       use_custom_profile: toBool(src.use_custom_profile, false),
@@ -2260,7 +2276,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         match_vase_texture: toBool(sauSrc.match_vase_texture, true)
       }
     };
-    if(normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
+    if(normalized.cross_section==='legacy' && normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
       normalized.print_mode='shelled_hollow';
       normalized.polygon_sides=0;
       for(const name of ['ribbed','waves','origami','cellular']) normalized.textures[name].enabled=false;
@@ -2549,7 +2565,59 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     return dr;
   }
 
-  function evaluateRadiusGrid(rawParams, nZ, nTheta) {
+  // One face and half its corner arc. phase maps true contour length to 0..2π.
+  function roundedPolygonSection(theta, a, sides, cornerMm) {
+    const half = Math.PI / sides;
+    const local = posMod(theta + half, 2 * half) - half;
+    const u = Math.abs(local);
+    const r = Math.min(a, Math.max(0, cornerMm));
+    const straight = (a - r) * Math.tan(half);
+    let length = a * Math.tan(u);
+    let radius = a / Math.cos(u);
+    if (r > 0 && length > straight) {
+      const center = (a - r) / Math.cos(half);
+      const distance = center * Math.sin(half - u);
+      radius = center * Math.cos(half - u) + Math.sqrt(Math.max(0, (r - distance) * (r + distance)));
+      const arc = Math.atan2(radius * Math.sin(u) - straight, radius * Math.cos(u) - (a - r));
+      length = straight + r * arc;
+    }
+    return {radius, phase: theta - local + Math.sign(local) * half * length / (straight + half * r)};
+  }
+
+  function polygonRingCount(requested, sides) {
+    return 2 * sides * Math.ceil(requested / (2 * sides));
+  }
+
+  function insetPolygonRing(radii, thickness, minBore) {
+    const count = radii.length, step = TWO_PI / count;
+    const minDistance = Math.min(...radii) * Math.cos(step / 2);
+    const reach = Math.ceil(Math.asin(Math.min(1, thickness / minDistance)) / step) + 1;
+    const directions = Array.from({length:2*reach+1}, (_, k) => {
+      const angle = (k-reach) * step;
+      return [Math.cos(angle), Math.sin(angle)];
+    });
+    return radii.map((_, j) => {
+      let best = Infinity, prevX, prevY;
+      for (let k=0; k<directions.length; k++) {
+        const radius = radii[(j + k - reach + count) % count];
+        const x = radius * directions[k][0], y = radius * directions[k][1];
+        if (Math.abs(y) <= thickness) {
+          const root = Math.sqrt(Math.max(0, thickness*thickness - y*y));
+          if (x + root >= 0) best = Math.min(best, x - root);
+        }
+        if (k > 0) {
+          const dx = x - prevX, dy = y - prevY, length = Math.hypot(dx, dy);
+          const hit = Math.abs(dy) > 1e-12 ? -(prevY + thickness * dx/length) / dy : -1;
+          if (hit >= 0 && hit <= 1) best = Math.min(best, prevX - thickness * dy/length + hit*dx);
+        }
+        prevX = x;
+        prevY = y;
+      }
+      return Math.max(minBore, best);
+    });
+  }
+
+  function evaluateRadiusGrid(rawParams, nZ, nTheta, rotatingFrame=false) {
     const p = normalizeParams(rawParams);
     const nz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
     const nt = (nTheta !== undefined && nTheta !== null) ? Math.max(3, nTheta | 0) : (p.resolution_angular | 0);
@@ -2606,10 +2674,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
       for (let j = 0; j < nt; j++) {
         const theta = thetaVals[j];
-        const thetaG = theta + globalTwistRad * zn;
+        let thetaG = rotatingFrame ? theta : theta + globalTwistRad * zn;
+        let textureTheta = theta;
 
         let rProf = rBase;
-        if (hasPoly) {
+        if (p.cross_section === "rounded_polygon") {
+          const section = roundedPolygonSection(thetaG, rBase, p.section_sides, p.section_corner_mm);
+          rProf = section.radius;
+          textureTheta = thetaG = section.phase;
+        } else if (hasPoly) {
           const sector = posMod(thetaG, twoAlpha) - alpha;
           const polyScale = Math.cos(alpha) / Math.cos(sector);
           rProf = rBase * ((1.0 - roundness) * polyScale + roundness);
@@ -2617,7 +2690,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         let dr = 0.0;
         if (env > 1e-9) {
-          dr = computeTextureDisplacementScalar(z, zn, theta, thetaG, p.textures, globalTwistRad);
+          dr = computeTextureDisplacementScalar(z, zn, textureTheta, thetaG, p.textures, globalTwistRad);
         }
         row[j] = Math.max(6.0, rProf + env * dr);
       }
@@ -2672,11 +2745,16 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const rBase = evalPchipScalar(spline, zn);
 
     const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
-    const thetaG = theta + globalTwistRad * zn;
+    let thetaG = theta + globalTwistRad * zn;
+    let textureTheta = theta;
 
     let rProf = rBase;
     const nSides = p.polygon_sides | 0;
-    if (nSides >= 3) {
+    if (p.cross_section === "rounded_polygon") {
+      const section = roundedPolygonSection(thetaG, rBase, p.section_sides, p.section_corner_mm);
+      rProf = section.radius;
+      textureTheta = thetaG = section.phase;
+    } else if (nSides >= 3) {
       const alpha = Math.PI / nSides;
       const sector = posMod(thetaG, 2.0 * alpha) - alpha;
       const polyScale = Math.cos(alpha) / Math.cos(sector);
@@ -2689,7 +2767,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const eTop = tfade <= 0.01 ? 1.0 : smoothstepScalar(0.0, tfade, heightMm - zClamped);
     const env = eBot * eTop;
 
-    const dr = env > 1e-9 ? computeTextureDisplacementScalar(zClamped, zn, theta, thetaG, p.textures, globalTwistRad) : 0.0;
+    const dr = env > 1e-9 ? computeTextureDisplacementScalar(zClamped, zn, textureTheta, thetaG, p.textures, globalTwistRad) : 0.0;
     return Math.max(6.0, rProf + env * dr);
   }
 
@@ -2697,6 +2775,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   globalThis.evaluateSurfaceRadius = evaluateSurfaceRadius;
   globalThis.normalizeParams = normalizeParams;
   globalThis.VaseStudioMath = {
+    roundedPolygonSection,
     ribbonPlan: ribbonPlan,
     buildRibbonMesh: buildRibbonMesh,
     normalizeParams: normalizeParams,
@@ -2789,6 +2868,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     { path: "lip_flare_mm", min: -15, max: 25, step: 0.5, unit: "mm", en: "Top Lip Flare" },
     { path: "lip_bevel_mm", min: 0, max: 4, step: 0.2, unit: "mm", en: "Top Rim Bevel" },
     { path: "polygon_sides", min: 0, max: 24, step: 1, unit: "n", en: "Polygon Sides (0=Circle)" },
+    { path: "section_corner_mm", min: 0, max: 225, step: 0.1, unit: "mm", en: "Corner radius" },
     { path: "polygon_roundness", min: 0, max: 1, step: 0.02, unit: "", en: "Polygon Roundness" },
     { path: "resolution_angular", min: 64, max: 360, step: 8, unit: "seg", en: "Angular Resolution" },
     { path: "resolution_vertical", min: 60, max: 400, step: 10, unit: "cam", en: "Vertical Resolution" },
@@ -3504,7 +3584,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const targetNz = fastInteractive ? Math.min(p.resolution_vertical, 128) : Math.min(p.resolution_vertical, 220);
     const targetNt = fastInteractive ? Math.min(p.resolution_angular, 144) : Math.min(p.resolution_angular, 240);
 
-    const grid = evaluateRadiusGrid(p, targetNz, targetNt);
+    const polygon = p.cross_section === "rounded_polygon";
+    const rotateRings = polygon && !p.auto_clamp_overhang;
+    const grid = evaluateRadiusGrid(p, targetNz, polygon ? polygonRingCount(targetNt, p.section_sides) : targetNt, rotateRings);
     const zVals = grid.z_vals;
     const thVals = grid.theta_vals;
     const radii = grid.radii;
@@ -3531,6 +3613,18 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       sinT[j] = Math.sin(thVals[j]);
     }
 
+    const twistPerMm = rotateRings ? p.global_twist_deg * DEG2RAD / heightMm : 0;
+    const bases = new Map();
+    function basis(z) {
+      if (!twistPerMm) return [cosT, sinT];
+      if (!bases.has(z)) {
+        const angles = thVals.map(t => t - twistPerMm * z);
+        bases.set(z, [angles.map(Math.cos), angles.map(Math.sin)]);
+      }
+      return bases.get(z);
+    }
+    const polygonRelief = polygon && (p.auto_clamp_overhang || Object.values(p.textures).some(t => t.enabled && t.depth_mm !== 0));
+
     // Precompute exact inner cavity radius grid matching mesh_generator.py (up to 25.0 mm walls!)
     const minBoreR = isHollow ? 3.0 : 2.5;
     const minSkinMm = isHollow ? 0.55 : 0.40;
@@ -3552,7 +3646,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         inRow[j] = rIn;
         slRow[j] = slopeZ;
       }
-      innerGrid[i] = inRow;
+      if (polygon && polygonRelief) {
+        innerGrid[i] = insetPolygonRing(radii[i], visWallMm, minBoreR);
+      } else if (polygon) {
+        const a = grid.r_base[i], r = Math.min(a, p.section_corner_mm);
+        innerGrid[i] = thVals.map(t => roundedPolygonSection(t, Math.max(minBoreR, a-visWallMm),
+          p.section_sides, Math.max(0, r-visWallMm)).radius);
+      } else {
+        innerGrid[i] = inRow;
+      }
       slopeGrid[i] = slRow;
     }
 
@@ -3570,6 +3672,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     for (let i = 0; i < nz; i++) {
       const rowIds = new Int32Array(nt);
       const z = zVals[i];
+      const [cosT, sinT] = basis(z);
       const iPrev = Math.max(0, i - 1);
       const iNext = Math.min(nz - 1, i + 1);
       const dzSpan = Math.max(1e-5, zVals[iNext] - zVals[iPrev]);
@@ -3584,7 +3687,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         let nx = r * cosT[j] + drDth * sinT[j];
         let ny = r * sinT[j] - drDth * cosT[j];
-        let nzVal = -r * drDz;
+        let nzVal = -r * (drDz + twistPerMm * drDth);
         const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
         nx /= nLen;
         ny /= nLen;
@@ -3633,6 +3736,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const wireStepJ = Math.max(1, Math.floor(nt / 32));
     for (let i = 0; i < nz; i += wireStepI) {
       const z = zVals[i] + vaseLiftZ;
+      const [cosT, sinT] = basis(zVals[i]);
       for (let j = 0; j < nt; j++) {
         const jn = (j + 1) % nt;
         collector.addWireSeg(
@@ -3644,9 +3748,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     for (let j = 0; j < nt; j += wireStepJ) {
       for (let i = 0; i < nz - 1; i += 2) {
         const i2 = Math.min(nz - 1, i + 2);
+        const [cosT, sinT] = basis(zVals[i]);
+        const [cosNext, sinNext] = basis(zVals[i2]);
         collector.addWireSeg(
           radii[i][j] * cosT[j] + vaseOffsetX, radii[i][j] * sinT[j], zVals[i] + vaseLiftZ,
-          radii[i2][j] * cosT[j] + vaseOffsetX, radii[i2][j] * sinT[j], zVals[i2] + vaseLiftZ
+          radii[i2][j] * cosNext[j] + vaseOffsetX, radii[i2][j] * sinNext[j], zVals[i2] + vaseLiftZ
         );
       }
     }
@@ -3664,6 +3770,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     // Exact floor ring at Z = floorZ
     const floorWallRing = new Int32Array(nt);
     for (let j = 0; j < nt; j++) {
+      const [cosT, sinT] = basis(floorZ);
       const sl0 = slopeGrid[Math.min(nz - 1, floorIdxStart)][j];
       let nx = -cosT[j], ny = -sinT[j], nzVal = sl0;
       const nl = Math.hypot(nx, ny, nzVal) || 1.0;
@@ -3679,6 +3786,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     for (let i = floorIdxStart; i < nz; i++) {
       const z = zVals[i];
+      const [cosT, sinT] = basis(z);
       const ring = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         const rIn = innerGrid[i][j];
@@ -3686,6 +3794,12 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         let nx = -cosT[j];
         let ny = -sinT[j];
         let nzVal = slopeZ;
+        if (polygon) {
+          const slopeAngle = (innerGrid[i][(j+1)%nt] - innerGrid[i][(j+nt-1)%nt]) / (2*dTheta);
+          nx -= slopeAngle/rIn * sinT[j];
+          ny += slopeAngle/rIn * cosT[j];
+          nzVal += twistPerMm * slopeAngle;
+        }
         const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
         nx /= nLen;
         ny /= nLen;
@@ -3731,6 +3845,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       : 0.05;
     const midTopRim = new Int32Array(nt);
     for (let j = 0; j < nt; j++) {
+      const [cosT, sinT] = basis(heightMm);
       const rOut = radii[nz - 1][j];
       const rIn = innerGrid[nz - 1][j];
       const rMid = 0.5 * (rOut + rIn);
@@ -3784,6 +3899,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const flrInnerRing = new Int32Array(nt);
       const flrOuterRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
+        const [cosT, sinT] = basis(floorZ);
         flrInnerRing[j] = collector.addVertex(minFloorInnerR * cosT[j] + vaseOffsetX, minFloorInnerR * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
         flrOuterRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
       }
@@ -3799,7 +3915,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const flrRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         botRing[j] = collector.addVertex(radii[0][j] * cosT[j] + vaseOffsetX, radii[0][j] * sinT[j], vaseLiftZ, 0, 0, -1, 0, 0.0, 0.0);
-        flrRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
+        flrRing[j] = collector.addVertex(rInFloor[j] * basis(floorZ)[0][j] + vaseOffsetX, rInFloor[j] * basis(floorZ)[1][j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
       }
       for (let j = 0; j < nt; j++) {
         const jn = (j + 1) % nt;
@@ -3815,6 +3931,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const capCenter = spiralCapCollector.addVertex(vaseOffsetX, 0, capZ, 0, 0, 1, 0, 0.0, 2.0);
       const capRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
+        const [cosT, sinT] = basis(heightMm);
         const rCap = innerGrid[nz - 1][j];
         capRing[j] = spiralCapCollector.addVertex(rCap * cosT[j] + vaseOffsetX, rCap * sinT[j], capZ, 0, 0, 1, 0, 0.0, 2.0);
       }
@@ -3831,12 +3948,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     if (state.includeSaucer) {
       const s = p.saucer;
       const baseMaxR = Math.max.apply(null, radii[0]);
-      const rSaucerInner = baseMaxR + s.clearance_mm;
+      const foot = polygon ? grid.r_base[0] : baseMaxR;
+      const rSaucerInner = foot + s.clearance_mm;
+      const footCorner = Math.min(foot, p.section_corner_mm);
+      function traySection(th, a) {
+        return roundedPolygonSection(th, a, p.section_sides, footCorner + a - foot);
+      }
       const flareTan = Math.tan(12.0 * DEG2RAD);
       const sNz = 18;
-      const sNt = Math.min(nt, 120);
+      const sNt = polygon ? polygonRingCount(Math.min(nt, 120), p.section_sides) : Math.min(nt, 120);
+      const rimApothem = rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan;
+      const rimBound = polygon ? traySection(Math.PI / p.section_sides, rimApothem).radius : rimApothem;
       const saucerOffsetX = state.saucerLayout === "side"
-        ? (vaseOffsetX + (maxX - minX) * 0.5 + rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan + 12.0)
+        ? (vaseOffsetX + (polygon ? maxX : (maxX - minX) * 0.5) + rimBound + 12.0)
         : 0.0;
 
       const sOuterRings = [];
@@ -3859,12 +3983,28 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
           const c = Math.cos(th);
           const sn = Math.sin(th);
           let texDr = 0.0;
-          if (s.match_vase_texture && texEnv > 1e-4) {
+          if (!polygon && s.match_vase_texture && texEnv > 1e-4) {
             texDr = 0.45 * texEnv * computeTextureDisplacementScalar(zOut, t, th, th + globalTwistRad * t, p.textures, globalTwistRad);
           }
-          const rOut = Math.max(rIn + 1.0, rOutBase + texDr);
-          oRing[j] = collector.addVertex(rOut * c + saucerOffsetX, rOut * sn, zOut, c, sn, -flareTan * 0.6, 12.0, 1.0, 0.0);
-          iRing[j] = collector.addVertex(rIn * c + saucerOffsetX, rIn * sn, zIn, -c, -sn, flareTan * 0.6, 0.0, 1.0, 1.0);
+          let inner = rIn, rOut = Math.max(rIn + 1.0, rOutBase + texDr);
+          let nx = c, ny = sn;
+          if (polygon) {
+            inner = traySection(th, rSaucerInner + (zIn-s.floor_thickness_mm)*flareTan).radius;
+            const outside = traySection(th, rOutBase);
+            const twist = globalTwistRad * 0.25;
+            const relief = s.match_vase_texture ? computeTextureDisplacementScalar(zOut, t, outside.phase,
+              outside.phase + twist*t, p.textures, twist) : 0;
+            const fade = smoothstepScalar(0, Math.min(3.5, 0.25*s.rim_height_mm), zOut)
+              * smoothstepScalar(0, Math.min(3, 0.22*s.rim_height_mm), s.rim_height_mm-zOut);
+            const lim = 0.45 * s.wall_thickness_mm;
+            rOut = outside.radius + fade * Math.max(-lim, Math.min(lim, 0.40*relief));
+            const d = (traySection(th+0.001, rOutBase).radius - traySection(th-0.001, rOutBase).radius) / 0.002;
+            const norm = Math.hypot(outside.radius, d);
+            nx = (outside.radius*c + d*sn) / norm;
+            ny = (outside.radius*sn - d*c) / norm;
+          }
+          oRing[j] = collector.addVertex(rOut * c + saucerOffsetX, rOut * sn, zOut, nx, ny, -flareTan * 0.6, 12.0, 1.0, 0.0);
+          iRing[j] = collector.addVertex(inner * c + saucerOffsetX, inner * sn, zIn, -nx, -ny, flareTan * 0.6, 0.0, 1.0, 1.0);
         }
         sOuterRings.push(oRing);
         sInnerRings.push(iRing);
@@ -3886,7 +4026,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       for (let j = 0; j < sNt; j++) {
         const th = (TWO_PI * j) / sNt;
         const ribWave = s.inner_ribs_height_mm * Math.pow(0.5 * (1.0 + Math.cos(8.0 * th)), 2.0);
-        const rMid = 0.62 * rSaucerInner;
+        const rMid = 0.62 * (polygon ? traySection(th, rSaucerInner).radius : rSaucerInner);
         sFlrMidRing[j] = collector.addVertex(rMid * Math.cos(th) + saucerOffsetX, rMid * Math.sin(th), s.floor_thickness_mm + ribWave, 0, 0, 1, 0, 1.0, 1.0);
       }
 
@@ -3900,7 +4040,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         collector.addTri(sFlrMidRing[j], sInnerRings[0][jn], sFlrMidRing[jn]);
       }
 
-      const saucerOuterMax = rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan;
+      const saucerOuterMax = rimBound;
       if (state.saucerLayout === "side") {
         totalSpanX = (saucerOffsetX + saucerOuterMax) - (vaseOffsetX + minX);
         totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
@@ -3972,7 +4112,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     state.lastGeoData = {
       zVals: zVals,
-      thVals: thVals,
+      thVals: thVals, basis, twistPerMm,
       cosT: cosT,
       sinT: sinT,
       radii: radii,
@@ -4007,6 +4147,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
   function buildFullStudioGeometry(rawParams, fastInteractive) {
     const p=normalizeParams(rawParams),g=p.textures.geometric;
+    if (p.cross_section === "rounded_polygon" && g.enabled && g.pattern === "folded_petals")
+      throw Error("Folded petals require a circular vase. Choose Circular or disable folded petals.");
     const cup=buildCupStudioGeometry(p,fastInteractive);
     if (!(g.enabled && g.pattern==='folded_petals')) {
       state.lastRibbonGeometry=null;
@@ -4107,14 +4249,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const nt = gd.thVals.length;
     const col = createChunkCollector();
     const zCap = sl.zWorld;
+    const [cosT, sinT] = gd.basis(zLocal);
 
     if (sl.inSolidFloor) {
       const cIdx = col.addVertex(gd.vaseOffsetX, 0.0, zCap, 0, 0, 1, 0, 0.0, 2.0);
       const oRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         oRing[j] = col.addVertex(
-          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rOut[j] * gd.sinT[j],
+          sl.rOut[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
       }
@@ -4126,13 +4269,13 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const iRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         oRing[j] = col.addVertex(
-          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rOut[j] * gd.sinT[j],
+          sl.rOut[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
         iRing[j] = col.addVertex(
-          sl.rIn[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rIn[j] * gd.sinT[j],
+          sl.rIn[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rIn[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
       }
@@ -5106,8 +5249,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     }
     const angRight = posMod(measureAng, TWO_PI);
     const angLeft = posMod(measureAng + Math.PI, TWO_PI);
-    const jRight = Math.round((angRight / TWO_PI) * nt) % nt;
-    const jLeft = Math.round((angLeft / TWO_PI) * nt) % nt;
+    const jRight = Math.round((posMod(angRight + gd.twistPerMm * zInspect, TWO_PI) / TWO_PI) * nt) % nt;
+    const jLeft = Math.round((posMod(angLeft + gd.twistPerMm * zInspect, TWO_PI) / TWO_PI) * nt) % nt;
 
     let yPlaneShift = 0.0;
     if (state.cutAxis === "y" && state.crossCutPct > 0 && camFrame.clipInfo && camFrame.clipInfo.mode === 1.0) {
@@ -6115,9 +6258,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function updateDerivedBadges() {
+    const section = document.getElementById("sel-cross-section");
+    const metricSection = state.params.cross_section === "rounded_polygon";
+    const advanced = !metricSection && state.params.polygon_sides >= 3;
+    if (section) section.value = metricSection ? String(state.params.section_sides) : advanced ? "advanced" : "circle";
+    for (const [field, visible] of [["section_corner_mm", metricSection], ["polygon_sides", advanced], ["polygon_roundness", advanced]]) {
+      const row = document.querySelector('[data-slider="' + field + '"]');
+      if (row) row.style.display = visible ? "flex" : "none";
+    }
+    const sizeNote = document.getElementById("section-size-note");
+    if (sizeNote) sizeNote.style.display = metricSection ? "block" : "none";
     const polyBadge = document.getElementById("poly-badge");
     if (polyBadge) {
-      const n = state.params.polygon_sides | 0;
+      const n = metricSection ? state.params.section_sides : state.params.polygon_sides | 0;
       polyBadge.textContent = n < 3 ? tr("poly_circle") : tr("poly_sides_fmt").replace("{n}", String(n));
     }
 
@@ -7034,6 +7187,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     bindTexChk("chk-tex-origami", "origami");
     bindTexChk("chk-tex-cellular", "cellular");
     bindTexChk("chk-tex-geometric", "geometric");
+    on("sel-cross-section", "change", function(e) {
+      pushUndoSnapshot(state.params);
+      const choice = e.target.value;
+      if (choice === "circle" || choice === "advanced") {
+        state.params.cross_section = "legacy";
+        state.params.polygon_sides = choice === "circle" ? 0 : Math.max(3, state.params.polygon_sides || 4);
+      } else {
+        state.params.cross_section = "rounded_polygon";
+        state.params.section_sides = Number(choice);
+      }
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
     on("sel-geometric-pattern", "change", function (e) {
       pushUndoSnapshot(state.params);
       state.params.textures.geometric.pattern = e.target.value;

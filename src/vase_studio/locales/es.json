@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "Intensidad de las cintas en la parte superior",
     "Ribbon Flattening": "Aplanamiento de las cintas",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "Acerca los pliegues al vaso sin adelgazar las cintas. Pueden quedar voladizos pronunciados; revisa la vista previa del laminado.",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "El aplanamiento comprime demasiado un pliegue. Reduce el aplanamiento o el grosor, o aumenta el ancho de la cinta."
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "El aplanamiento comprime demasiado un pliegue. Reduce el aplanamiento o el grosor, o aumenta el ancho de la cinta.",
+    "Cross section": "Sección transversal",
+    "Circular": "Circular",
+    "Triangular": "Triangular",
+    "Square": "Cuadrada",
+    "Pentagonal": "Pentagonal",
+    "Hexagonal": "Hexagonal",
+    "Advanced polygon": "Polígono avanzado",
+    "Corner radius": "Radio de esquina",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "Los diámetros del perfil son medidas de referencia. Consulta las dimensiones para ver el ancho y la profundidad exteriores.",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "Los pétalos plegados requieren un jarrón circular. Elige Circular o desactiva los pétalos plegados.",
+    "Soft Square": "Cuadrado suave",
+    "Four smooth faces joined by rounded corners.": "Cuatro caras lisas unidas por esquinas redondeadas.",
+    "Fluted Hexagon": "Hexágono acanalado",
+    "Vertical flutes around six faces.": "Acanaladuras verticales en seis caras."
   }
 }

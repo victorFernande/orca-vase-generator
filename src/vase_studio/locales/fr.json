@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "Intensité des rubans en haut",
     "Ribbon Flattening": "Aplatissement des rubans",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "Rapproche les plis du vase sans amincir les rubans. Des surplombs importants peuvent subsister ; vérifiez l’aperçu après découpage.",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "L’aplatissement comprime trop un pli. Réduisez l’aplatissement ou l’épaisseur, ou augmentez la largeur du ruban."
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "L’aplatissement comprime trop un pli. Réduisez l’aplatissement ou l’épaisseur, ou augmentez la largeur du ruban.",
+    "Cross section": "Section transversale",
+    "Circular": "Circulaire",
+    "Triangular": "Triangulaire",
+    "Square": "Carrée",
+    "Pentagonal": "Pentagonale",
+    "Hexagonal": "Hexagonale",
+    "Advanced polygon": "Polygone avancé",
+    "Corner radius": "Rayon des angles",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "Les diamètres du profil sont des cotes de référence. Consultez les dimensions pour la largeur et la profondeur extérieures.",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "Les pétales pliés nécessitent un vase circulaire. Choisissez Circulaire ou désactivez les pétales pliés.",
+    "Soft Square": "Carré adouci",
+    "Four smooth faces joined by rounded corners.": "Quatre faces lisses reliées par des angles arrondis.",
+    "Fluted Hexagon": "Hexagone cannelé",
+    "Vertical flutes around six faces.": "Des cannelures verticales sur six faces."
   }
 }

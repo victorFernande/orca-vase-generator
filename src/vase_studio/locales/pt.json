@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "Intensidade das fitas no topo",
     "Ribbon Flattening": "Achatamento das fitas",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "Aproxima as dobras do vaso sem afinar as fitas. Ainda pode haver overhangs acentuados; confira a prévia fatiada.",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "O achatamento comprime demais uma dobra da fita. Reduza o achatamento ou a espessura, ou aumente a largura da fita."
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "O achatamento comprime demais uma dobra da fita. Reduza o achatamento ou a espessura, ou aumente a largura da fita.",
+    "Cross section": "Seção transversal",
+    "Circular": "Circular",
+    "Triangular": "Triangular",
+    "Square": "Quadrada",
+    "Pentagonal": "Pentagonal",
+    "Hexagonal": "Hexagonal",
+    "Advanced polygon": "Polígono avançado",
+    "Corner radius": "Raio dos cantos",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "Os diâmetros do perfil são medidas de referência. Consulte as dimensões para ver a largura e a profundidade externas.",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "Pétalas dobradas exigem um vaso circular. Escolha Circular ou desative as pétalas dobradas.",
+    "Soft Square": "Quadrado suave",
+    "Four smooth faces joined by rounded corners.": "Quatro faces lisas com cantos arredondados.",
+    "Fluted Hexagon": "Hexágono canelado",
+    "Vertical flutes around six faces.": "Frisos verticais ao redor de seis faces."
   }
 }

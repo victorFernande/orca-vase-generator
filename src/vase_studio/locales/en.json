@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "Top Ribbon Strength",
     "Ribbon Flattening": "Ribbon Flattening",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width."
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.",
+    "Cross section": "Cross section",
+    "Circular": "Circular",
+    "Triangular": "Triangular",
+    "Square": "Square",
+    "Pentagonal": "Pentagonal",
+    "Hexagonal": "Hexagonal",
+    "Advanced polygon": "Advanced polygon",
+    "Corner radius": "Corner radius",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "Profile diameters are reference sizes. See Dimensions for outer width and depth.",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "Folded petals require a circular vase. Choose Circular or disable folded petals.",
+    "Soft Square": "Soft Square",
+    "Four smooth faces joined by rounded corners.": "Four smooth faces joined by rounded corners.",
+    "Fluted Hexagon": "Fluted Hexagon",
+    "Vertical flutes around six faces.": "Vertical flutes around six faces."
   }
 }

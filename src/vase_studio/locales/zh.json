@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "顶部带状纹理强度",
     "Ribbon Flattening": "带状压平",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "在不减薄带状结构的情况下，让褶皱更贴近瓶身。仍可能存在较大的悬垂，请检查切片预览。",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "压平操作会挤压带状褶皱。请减小压平程度或厚度，或增加带宽。"
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "压平操作会挤压带状褶皱。请减小压平程度或厚度，或增加带宽。",
+    "Cross section": "横截面",
+    "Circular": "圆形",
+    "Triangular": "三角形",
+    "Square": "正方形",
+    "Pentagonal": "五边形",
+    "Hexagonal": "六边形",
+    "Advanced polygon": "高级多边形",
+    "Corner radius": "圆角半径",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "轮廓直径为参考尺寸。外部宽度和深度请查看尺寸。",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "折叠花瓣需要圆形花瓶。请选择圆形或关闭折叠花瓣。",
+    "Soft Square": "圆角方形",
+    "Four smooth faces joined by rounded corners.": "四个光滑的面通过圆角相连。",
+    "Fluted Hexagon": "凹槽六边形",
+    "Vertical flutes around six faces.": "六个面上分布着竖向凹槽。"
   }
 }

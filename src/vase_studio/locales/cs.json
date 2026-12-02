@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "Intenzita pásků nahoře",
     "Ribbon Flattening": "Zploštění pásků",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "Přitáhne záhyby blíže k tělu bez ztenčení pásků. Strmé převisy mohou zůstat; zkontrolujte náhled vrstev.",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "Zploštění svírá záhyb pásku. Snižte zploštění nebo tloušťku, případně zvětšete šířku pásku."
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "Zploštění svírá záhyb pásku. Snižte zploštění nebo tloušťku, případně zvětšete šířku pásku.",
+    "Cross section": "Průřez",
+    "Circular": "Kruhový",
+    "Triangular": "Trojúhelníkový",
+    "Square": "Čtvercový",
+    "Pentagonal": "Pětiúhelníkový",
+    "Hexagonal": "Šestiúhelníkový",
+    "Advanced polygon": "Pokročilý mnohoúhelník",
+    "Corner radius": "Poloměr zaoblení",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "Průměry profilu jsou referenční rozměry. Vnější šířku a hloubku najdete v rozměrech.",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "Skládané lístky vyžadují kruhovou vázu. Zvolte kruhový průřez nebo skládané lístky vypněte.",
+    "Soft Square": "Zaoblený čtverec",
+    "Four smooth faces joined by rounded corners.": "Čtyři hladké stěny spojené zaoblenými rohy.",
+    "Fluted Hexagon": "Žlábkovaný šestiúhelník",
+    "Vertical flutes around six faces.": "Svislé žlábky na šesti stěnách."
   }
 }

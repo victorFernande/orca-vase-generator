@@ -809,6 +809,21 @@ BUILTIN_PRESETS: list[dict[str, Any]] = [
             }
         ),
     },
+    {
+        "id": "rounded_square", "title_pt": "Quadrado suave", "title_en": "Soft Square",
+        "category": "geometric", "description_pt": "Quatro faces lisas com cantos arredondados.",
+        "description_en": "Four smooth faces joined by rounded corners.",
+        "params": _make_preset_params({"name": "Soft Square", "cross_section": "rounded_polygon",
+                                       "section_sides": 4, "section_corner_mm": 8}),
+    },
+    {
+        "id": "fluted_hexagon", "title_pt": "Hexágono canelado", "title_en": "Fluted Hexagon",
+        "category": "geometric", "description_pt": "Frisos verticais ao redor de seis faces.",
+        "description_en": "Vertical flutes around six faces.",
+        "params": _make_preset_params({"name": "Fluted Hexagon", "cross_section": "rounded_polygon",
+                                       "section_sides": 6, "section_corner_mm": 5,
+                                       "textures": {"ribbed": {"enabled": True, "count": 36, "twist_deg": 0}}}),
+    },
 ]
 
 

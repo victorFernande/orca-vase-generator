@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "上部のリボン強度",
     "Ribbon Flattening": "リボンの平坦化",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "リボンの厚さを保ったまま折り目を花瓶に近づけます。急なオーバーハングが残る場合があるため、スライス後のプレビューを確認してください。",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "平坦化により折り目がつぶれます。平坦化または厚さを減らすか、リボンの幅を広げてください。"
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "平坦化により折り目がつぶれます。平坦化または厚さを減らすか、リボンの幅を広げてください。",
+    "Cross section": "断面",
+    "Circular": "円形",
+    "Triangular": "三角形",
+    "Square": "正方形",
+    "Pentagonal": "五角形",
+    "Hexagonal": "六角形",
+    "Advanced polygon": "多角形の詳細設定",
+    "Corner radius": "角の半径",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "プロファイルの直径は基準寸法です。外側の幅と奥行きは「寸法」で確認できます。",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "折り畳み花びらには円形の花瓶が必要です。円形を選ぶか、折り畳み花びらを無効にしてください。",
+    "Soft Square": "丸みのある正方形",
+    "Four smooth faces joined by rounded corners.": "丸い角で滑らかにつながる四つの面。",
+    "Fluted Hexagon": "縦溝の六角形",
+    "Vertical flutes around six faces.": "六つの面に沿って縦溝が並びます。"
   }
 }

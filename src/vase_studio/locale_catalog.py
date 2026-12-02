@@ -7,6 +7,14 @@ from __future__ import annotations
 from .language_packs import load_language_packs, resolve_language, language_pack_payload
 
 UI_MESSAGES = {'support_project': 'Support this project',
+ 'lbl_cross_section': 'Cross section',
+ 'section_circle': 'Circular',
+ 'section_triangle': 'Triangular',
+ 'section_square': 'Square',
+ 'section_pentagon': 'Pentagonal',
+ 'section_hexagon': 'Hexagonal',
+ 'section_advanced': 'Advanced polygon',
+ 'section_reference': 'Profile diameters are reference sizes. See Dimensions for outer width and depth.',
  'btn_surprise': 'Surprise Me',
  'tab_shape': 'Shape',
  'tab_textures': 'Textures',

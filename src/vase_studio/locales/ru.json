@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "Интенсивность лент сверху",
     "Ribbon Flattening": "Сплющивание лент",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "Приближает складки к чаше, не уменьшая толщину лент. Крутые нависания могут сохраниться; проверьте предпросмотр слоёв.",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "Сплющивание сжимает складку ленты. Уменьшите сплющивание или толщину либо увеличьте ширину ленты."
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "Сплющивание сжимает складку ленты. Уменьшите сплющивание или толщину либо увеличьте ширину ленты.",
+    "Cross section": "Поперечное сечение",
+    "Circular": "Круг",
+    "Triangular": "Треугольник",
+    "Square": "Квадрат",
+    "Pentagonal": "Пятиугольник",
+    "Hexagonal": "Шестиугольник",
+    "Advanced polygon": "Настраиваемый многоугольник",
+    "Corner radius": "Радиус скругления",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "Диаметры профиля служат ориентирами. Наружную ширину и глубину смотрите в габаритах.",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "Для складчатых лепестков нужна круглая ваза. Выберите круг или отключите складчатые лепестки.",
+    "Soft Square": "Скруглённый квадрат",
+    "Four smooth faces joined by rounded corners.": "Четыре гладкие грани со скруглёнными углами.",
+    "Fluted Hexagon": "Рифлёный шестиугольник",
+    "Vertical flutes around six faces.": "Вертикальные желобки на шести гранях."
   }
 }

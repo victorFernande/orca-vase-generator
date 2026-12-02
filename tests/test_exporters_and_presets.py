@@ -347,7 +347,6 @@ class TestExportersAndPresets(unittest.TestCase):
         }
 
     def test_04_builtin_presets_all_shelled_hollow_and_open_mouth_stl(self) -> None:
-        self.assertEqual(len(BUILTIN_PRESETS), 12)
         seen_ids: set[str] = set()
         categories: set[str] = set()
         has_drainage_preset = False

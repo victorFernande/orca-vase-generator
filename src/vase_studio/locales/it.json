@@ -260,6 +260,20 @@
     "Top Ribbon Strength": "Intensità dei nastri in alto",
     "Ribbon Flattening": "Appiattimento dei nastri",
     "Brings folds closer to the cup without thinning the ribbons. Steep overhangs may remain; check the sliced preview.": "Avvicina le pieghe al vaso senza assottigliare i nastri. Possono rimanere forti sporgenze; controlla l’anteprima di slicing.",
-    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "L’appiattimento comprime troppo una piega. Riduci l’appiattimento o lo spessore, oppure aumenta la larghezza del nastro."
+    "Flattening pinches a ribbon fold. Reduce flattening or thickness, or increase ribbon width.": "L’appiattimento comprime troppo una piega. Riduci l’appiattimento o lo spessore, oppure aumenta la larghezza del nastro.",
+    "Cross section": "Sezione trasversale",
+    "Circular": "Circolare",
+    "Triangular": "Triangolare",
+    "Square": "Quadrata",
+    "Pentagonal": "Pentagonale",
+    "Hexagonal": "Esagonale",
+    "Advanced polygon": "Poligono avanzato",
+    "Corner radius": "Raggio degli angoli",
+    "Profile diameters are reference sizes. See Dimensions for outer width and depth.": "I diametri del profilo sono misure di riferimento. Consulta le dimensioni per la larghezza e la profondità esterne.",
+    "Folded petals require a circular vase. Choose Circular or disable folded petals.": "I petali piegati richiedono un vaso circolare. Scegli Circolare o disattiva i petali piegati.",
+    "Soft Square": "Quadrato morbido",
+    "Four smooth faces joined by rounded corners.": "Quattro facce lisce raccordate da angoli arrotondati.",
+    "Fluted Hexagon": "Esagono scanalato",
+    "Vertical flutes around six faces.": "Scanalature verticali su sei facce."
   }
 }
