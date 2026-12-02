@@ -2234,6 +2234,30 @@ def generate_vase_mesh(params: dict[str, Any], layer_height_mm: float = 0.2) -> 
     return builder.build()
 
 
+def _polygon_tray_allowance(p, foot, corner, seated_depth):
+    """Parallel offset of the foot which encloses all rings passing through the tray.
+
+    The last ring above the rim bounds triangles crossing it. The opening is convex,
+    so enclosing their projected vertices encloses the full vertical insertion sweep.
+    """
+    sides = p["section_sides"]
+    rotating = not p["auto_clamp_overhang"]
+    count = polygon_ring_count(p["resolution_angular"], sides)
+    z, theta, radii = _evaluate_radius_grid(p, None, count, rotating_frame=rotating)
+    stop = min(len(z), np.searchsorted(z, seated_depth, side="left") + 1)
+    angles = theta[None, :]
+    if rotating:
+        angles = angles - math.radians(p["global_twist_deg"]) * z[:stop, None] / p["height_mm"]
+    half = math.pi / sides
+    u = np.abs((angles + half) % (2 * half) - half)
+    # The rounded foot is the core polygon dilated by a disk of radius corner.
+    # In this folded sector the nearest core feature is the face or its end.
+    core = foot - corner
+    dx = np.maximum(0, radii[:stop] * np.cos(u) - core)
+    dy = np.maximum(0, radii[:stop] * np.sin(u) - core * math.tan(half))
+    return max(0.0, float(np.hypot(dx, dy).max()) - corner)
+
+
 def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     """Generate a watertight 2-manifold matching plant saucer tray centered at (0, 0), min(Z) == 0.0."""
     p = normalize_params(params)
@@ -2246,11 +2270,11 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     theta_vals = np.linspace(0.0, 2.0 * math.pi, nt, endpoint=False, dtype=np.float64)
 
     # Account for custom profile or polygonal vase base radius so the vase always fits comfortably
-    _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
-    vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
-
     if polygon:
         vase_foot_radius = float(_prepare_knots(p)[1][0])
+    else:
+        _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
+        vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
     base_corner = min(vase_foot_radius, p["section_corner_mm"])
 
     def tray_radius(apothem):
@@ -2264,6 +2288,8 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     wall_t = float(sc["wall_thickness_mm"])
     floor_t = min(float(sc["floor_thickness_mm"]), rim_h - 3.0)
     floor_t = max(1.2, floor_t)
+    if polygon:
+        r_saucer_inner += _polygon_tray_allowance(p, vase_foot_radius, base_corner, rim_h - floor_t)
     ribs_h = min(float(sc["inner_ribs_height_mm"]), 0.45 * (rim_h - floor_t))
     ribs_h = max(0.0, ribs_h)
 
@@ -7781,6 +7807,29 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     );
   }
 
+  function polygonTrayAllowance(p, preview, foot, corner, seatedDepth) {
+    const count = polygonRingCount(p.resolution_angular, p.section_sides);
+    const rotating = !p.auto_clamp_overhang;
+    // Size the printable tray from production resolution even while the viewport
+    // is rendering a smaller grid. Reuse the displayed grid when it matches.
+    const grid = preview.theta_vals.length === count && preview.z_vals.length === p.resolution_vertical
+      ? preview : evaluateRadiusGrid(p, p.resolution_vertical, count, rotating);
+    const half = Math.PI / p.section_sides, core = foot - corner, end = core * Math.tan(half);
+    let maxDistance = corner;
+    for (let i=0; i<grid.z_vals.length; i++) {
+      const shift = rotating ? p.global_twist_deg * DEG2RAD * grid.z_vals[i] / p.height_mm : 0;
+      for (let j=0; j<count; j++) {
+        const u = Math.abs(posMod(grid.theta_vals[j] - shift + half, 2*half) - half);
+        const r = grid.radii[i][j];
+        const dx = Math.max(0, r*Math.cos(u) - core);
+        const dy = Math.max(0, r*Math.sin(u) - end);
+        maxDistance = Math.max(maxDistance, Math.hypot(dx, dy));
+      }
+      if (grid.z_vals[i] >= seatedDepth) break;
+    }
+    return maxDistance - corner;
+  }
+
   function buildCupStudioGeometry(p, fastInteractive) {
     const collector = createChunkCollector();
     const targetNz = fastInteractive ? Math.min(p.resolution_vertical, 128) : Math.min(p.resolution_vertical, 220);
@@ -8144,35 +8193,36 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     }
 
     // 4. Optional Matching 3D Saucer Mesh
-    let totalSpanX = maxX - minX;
-    let totalSpanY = maxY - minY;
+
 
     if (state.includeSaucer) {
       const s = p.saucer;
       const baseMaxR = Math.max.apply(null, radii[0]);
       const foot = polygon ? grid.r_base[0] : baseMaxR;
-      const rSaucerInner = foot + s.clearance_mm;
       const footCorner = Math.min(foot, p.section_corner_mm);
+      const allowance = polygon ? polygonTrayAllowance(p, grid, foot, footCorner,
+        s.rim_height_mm - s.floor_thickness_mm) : 0;
+      const rSaucerInner = foot + allowance + s.clearance_mm;
       function traySection(th, a) {
         return roundedPolygonSection(th, a, p.section_sides, footCorner + a - foot);
       }
       const flareTan = Math.tan(12.0 * DEG2RAD);
       const sNz = 18;
       const sNt = polygon ? polygonRingCount(Math.min(nt, 120), p.section_sides) : Math.min(nt, 120);
-      const rimApothem = rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan;
-      const rimBound = polygon ? traySection(Math.PI / p.section_sides, rimApothem).radius : rimApothem;
-      const saucerOffsetX = state.saucerLayout === "side"
-        ? (vaseOffsetX + (polygon ? maxX : (maxX - minX) * 0.5) + rimBound + 12.0)
-        : 0.0;
+      const saucerOffsetX = !polygon && state.saucerLayout === "side"
+        ? vaseOffsetX + (maxX-minX)*0.5 + rSaucerInner + s.wall_thickness_mm + s.rim_height_mm*flareTan + 12
+        : 0;
 
+      const trayStart = collector.vCount;
+      const archZ = polygon ? Math.max(s.floor_thickness_mm+1, s.rim_height_mm-0.5*s.wall_thickness_mm) : s.rim_height_mm;
       const sOuterRings = [];
       const sInnerRings = [];
       const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
 
       for (let i = 0; i < sNz; i++) {
         const t = i / (sNz - 1);
-        const zOut = t * s.rim_height_mm;
-        const zIn = s.floor_thickness_mm + t * (s.rim_height_mm - s.floor_thickness_mm);
+        const zOut = t * archZ;
+        const zIn = s.floor_thickness_mm + t * (archZ - s.floor_thickness_mm);
         const rIn = rSaucerInner + zOut * flareTan;
         const rOutBase = rIn + s.wall_thickness_mm;
 
@@ -8194,8 +8244,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
             inner = traySection(th, rSaucerInner + (zIn-s.floor_thickness_mm)*flareTan).radius;
             const outside = traySection(th, rOutBase);
             const twist = globalTwistRad * 0.25;
-            const relief = s.match_vase_texture ? computeTextureDisplacementScalar(zOut, t, outside.phase,
-              outside.phase + twist*t, p.textures, twist) : 0;
+            const zNorm = zOut/s.rim_height_mm;
+            const relief = s.match_vase_texture ? computeTextureDisplacementScalar(zOut, zNorm, outside.phase,
+              outside.phase + twist*zNorm, p.textures, twist) : 0;
             const fade = smoothstepScalar(0, Math.min(3.5, 0.25*s.rim_height_mm), zOut)
               * smoothstepScalar(0, Math.min(3, 0.22*s.rim_height_mm), s.rim_height_mm-zOut);
             const lim = 0.45 * s.wall_thickness_mm;
@@ -8232,23 +8283,43 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         sFlrMidRing[j] = collector.addVertex(rMid * Math.cos(th) + saucerOffsetX, rMid * Math.sin(th), s.floor_thickness_mm + ribWave, 0, 0, 1, 0, 1.0, 1.0);
       }
 
+      let lipRing = sOuterRings[sNz-1];
+      if (polygon) {
+        for (const angle of [Math.PI/4, Math.PI/2, 3*Math.PI/4]) {
+          const ring = new Int32Array(sNt);
+          const mix = (1-Math.cos(angle))/2;
+          const z = archZ + (s.rim_height_mm-archZ)*Math.sin(angle);
+          for (let j=0; j<sNt; j++) {
+            const out = 3*sOuterRings[sNz-1][j], inside = 3*sInnerRings[sNz-1][j];
+            const x = collector.pos[out]*(1-mix) + collector.pos[inside]*mix;
+            const y = collector.pos[out+1]*(1-mix) + collector.pos[inside+1]*mix;
+            ring[j] = collector.addVertex(x, y, z, collector.nrm[out]*Math.cos(angle),
+              collector.nrm[out+1]*Math.cos(angle), Math.sin(angle), 0, 1, 2);
+          }
+          for (let j=0; j<sNt; j++) {
+            const next=(j+1)%sNt;
+            collector.addTri(lipRing[j], lipRing[next], ring[next]);
+            collector.addTri(lipRing[j], ring[next], ring[j]);
+          }
+          lipRing = ring;
+        }
+      }
       for (let j = 0; j < sNt; j++) {
         const jn = (j + 1) % sNt;
-        collector.addTri(sOuterRings[sNz - 1][j], sOuterRings[sNz - 1][jn], sInnerRings[sNz - 1][jn]);
-        collector.addTri(sOuterRings[sNz - 1][j], sInnerRings[sNz - 1][jn], sInnerRings[sNz - 1][j]);
+        collector.addTri(lipRing[j], lipRing[jn], sInnerRings[sNz - 1][jn]);
+        collector.addTri(lipRing[j], sInnerRings[sNz - 1][jn], sInnerRings[sNz - 1][j]);
         collector.addTri(sBotCenter, sOuterRings[0][jn], sOuterRings[0][j]);
         collector.addTri(sFlrCenter, sFlrMidRing[j], sFlrMidRing[jn]);
         collector.addTri(sFlrMidRing[j], sInnerRings[0][j], sInnerRings[0][jn]);
         collector.addTri(sFlrMidRing[j], sInnerRings[0][jn], sFlrMidRing[jn]);
       }
 
-      const saucerOuterMax = rimBound;
-      if (state.saucerLayout === "side") {
-        totalSpanX = (saucerOffsetX + saucerOuterMax) - (vaseOffsetX + minX);
-        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
-      } else {
-        totalSpanX = Math.max(totalSpanX, 2.0 * saucerOuterMax);
-        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
+      if (polygon && state.saucerLayout === "side") {
+        // Position the measured leftmost tray vertex 12 mm beyond the vase.
+        let left = Infinity;
+        for (let i=trayStart; i<collector.vCount; i++) left = Math.min(left, collector.pos[3*i]);
+        const shift = vaseOffsetX + maxX + 12 - left;
+        for (let i=trayStart; i<collector.vCount; i++) collector.pos[3*i] += shift;
       }
     }
 
@@ -8289,8 +8360,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     const isCircBed = String(state.printer.bed_shape || "").toLowerCase() === "circular";
     const bedLimitXY = Math.min(Number(state.printer.bed_x) || 220, Number(state.printer.bed_y) || 220);
+    let occupiedMinX = Infinity, occupiedMaxX = -Infinity, occupiedMinY = Infinity, occupiedMaxY = -Infinity;
+    let radialSquared = 0;
+    for (let i=0; i<collector.pos.length; i+=3) {
+      const x = collector.pos[i], y = collector.pos[i+1];
+      occupiedMinX = Math.min(occupiedMinX, x);
+      occupiedMaxX = Math.max(occupiedMaxX, x);
+      occupiedMinY = Math.min(occupiedMinY, y);
+      occupiedMaxY = Math.max(occupiedMaxY, y);
+      radialSquared = Math.max(radialSquared, x*x + y*y);
+    }
+    const totalSpanX = occupiedMaxX-occupiedMinX, totalSpanY = occupiedMaxY-occupiedMinY;
     const fitsBed = isCircBed
-      ? (Math.max(totalSpanX, totalSpanY) <= bedLimitXY + 1e-3)
+      ? (2*Math.sqrt(radialSquared) <= bedLimitXY + 1e-3)
       : (totalSpanX <= (Number(state.printer.bed_x) || 220) + 1e-3 && totalSpanY <= (Number(state.printer.bed_y) || 220) + 1e-3);
     const fitsHeight = dz <= (Number(state.printer.max_z) || 250) + 1e-3;
 

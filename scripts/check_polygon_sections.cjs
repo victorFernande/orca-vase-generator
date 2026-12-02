@@ -54,6 +54,52 @@ print(json.dumps({mode:get_studio_html(mode, {"params":p, "lang":"en"}) for mode
       assert(!(await corner.isVisible()));
       assert(!(await oldRoundness.isVisible()));
       assert.deepEqual(errors, []);
+      const fit = await page.evaluate(() => {
+        const api = window.VaseStudioMath, state = api.state;
+        const params = api.normalizeParams({...state.params, height_mm:60, resolution_vertical:61,
+          cross_section:'rounded_polygon', section_sides:4, section_corner_mm:0, lip_bevel_mm:0,
+          saucer:{clearance_mm:3, rim_height_mm:15, wall_thickness_mm:2.4, floor_thickness_mm:2,
+            inner_ribs_height_mm:0, match_vase_texture:false}});
+        state.includeSaucer = true;
+        state.saucerLayout = 'nested';
+        Object.assign(state.printer,{bed_shape:'rectangular',bed_x:110,bed_y:110});
+        const plain = api.buildFullStudioGeometry(params,false);
+        let left=Infinity, right=-Infinity;
+        for (let i=0; i<plain.parts.length; i++) {
+          if (plain.parts[i] === 1) {
+            left = Math.min(left, plain.positions[3*i]);
+            right = Math.max(right, plain.positions[3*i]);
+          }
+        }
+        const measuredWidth = Math.abs((right-left)-96.6666) < 0.01;
+        const rectangular = state.clientMetrics.fitsBed;
+        Object.assign(state.printer,{bed_x:97,bed_y:97});
+        api.buildFullStudioGeometry(params,false);
+        const closeRectangular = state.clientMetrics.fitsBed;
+        state.includeSaucer = false;
+        Object.assign(state.printer,{bed_shape:'circular',bed_x:100,bed_y:100});
+        api.buildFullStudioGeometry(params,false);
+        const circular = state.clientMetrics.fitsBed;
+        state.includeSaucer = true;
+        params.global_twist_deg = 180;
+        const mesh = api.buildFullStudioGeometry(params,false);
+        const lipZ = 15 - 2.4/2, inner = [], passing = [];
+        for (let i=0; i<mesh.parts.length; i++) {
+          const x=mesh.positions[3*i], y=mesh.positions[3*i+1], z=mesh.positions[3*i+2];
+          if (mesh.parts[i] === 1 && mesh.roles[i] === 1 && Math.abs(z-lipZ) < 1e-4) inner.push([x,y]);
+          if (mesh.parts[i] === 0 && mesh.roles[i] === 0 && z <= lipZ) passing.push([x,y]);
+        }
+        let clearance = Infinity;
+        for (let j=0; j<inner.length; j++) {
+          const [x,y] = inner[j], [nextX,nextY] = inner[(j+1)%inner.length];
+          const dx=nextX-x, dy=nextY-y, length=Math.hypot(dx,dy);
+          for (const [vx,vy] of passing) clearance = Math.min(clearance, ((x-vx)*dy-(y-vy)*dx)/length);
+        }
+        const inserted = inner.length > 0 && passing.some(([x]) => x > 54.64) && clearance >= 3-1e-4;
+        return {rectangular, closeRectangular, measuredWidth, circular, inserted};
+      });
+      assert.deepEqual(fit, {rectangular:true, closeRectangular:true, measuredWidth:true, circular:false, inserted:true},
+        'Rectangular tray footprint, circular vase footprint and twisting insertion in ' + mode);
       await page.close();
       console.log(mode + ' polygon selection, geometry and legacy roundness OK');
     }

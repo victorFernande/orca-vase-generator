@@ -86,6 +86,26 @@ class TestPolygonSections(unittest.TestCase):
                 bbox_x = 0 if sides % 2 == 0 else (35 - center_distance) / 2
                 check.assert_strict_2_manifold(mesh, str((sides, z)), expected_genus=0, expected_bbox_center_x=bbox_x)
 
+    def test_twisted_vase_clears_tray_during_vertical_insertion(self):
+        p = straight(4, 0, global_twist_deg=180, saucer={"clearance_mm": 3, "rim_height_mm": 15,
+                     "floor_thickness_mm": 2, "inner_ribs_height_mm": 0, "match_vase_texture": False})
+        vase = generate_vase_mesh(p)
+        tray = generate_saucer_mesh(p)
+        floor = p["saucer"]["floor_thickness_mm"]
+        # The inner ring just below the rounded lip is the second ring at this height.
+        z = 15 - p["saucer"]["wall_thickness_mm"] / 2
+        rings = tray.vertices[np.isclose(tray.vertices[:, 2], z), :2].astype(float)
+        outer, inner = np.split(rings, 2)
+        self.assertGreater(outer[:, 0].max(), inner[:, 0].max())
+        seated = vase.vertices[vase.vertices[:, 2] <= z-floor, :2].astype(float)
+        self.assertGreater(seated[:, 0].max(), 54.64)
+        # The convex opening must contain every lower slice with the selected clearance.
+        edges = np.roll(inner, -1, axis=0) - inner
+        normals = np.stack((edges[:, 1], -edges[:, 0]), axis=1)
+        normals /= np.linalg.norm(normals, axis=1)[:, None]
+        clearance = (inner * normals).sum(axis=1) - (seated @ normals.T).max(axis=0)
+        self.assertGreaterEqual(float(clearance.min()), 3 - 1e-4)
+
     def test_overhang_clamp_limits_world_space_slopes_on_twisted_corners(self):
         p = straight(3, 0, global_twist_deg=180, auto_clamp_overhang=True,
                      max_safe_overhang_deg=35, print_mode="spiral_vase")

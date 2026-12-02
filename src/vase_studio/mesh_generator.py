@@ -1075,6 +1075,30 @@ def generate_vase_mesh(params: dict[str, Any], layer_height_mm: float = 0.2) -> 
     return builder.build()
 
 
+def _polygon_tray_allowance(p, foot, corner, seated_depth):
+    """Parallel offset of the foot which encloses all rings passing through the tray.
+
+    The last ring above the rim bounds triangles crossing it. The opening is convex,
+    so enclosing their projected vertices encloses the full vertical insertion sweep.
+    """
+    sides = p["section_sides"]
+    rotating = not p["auto_clamp_overhang"]
+    count = polygon_ring_count(p["resolution_angular"], sides)
+    z, theta, radii = _evaluate_radius_grid(p, None, count, rotating_frame=rotating)
+    stop = min(len(z), np.searchsorted(z, seated_depth, side="left") + 1)
+    angles = theta[None, :]
+    if rotating:
+        angles = angles - math.radians(p["global_twist_deg"]) * z[:stop, None] / p["height_mm"]
+    half = math.pi / sides
+    u = np.abs((angles + half) % (2 * half) - half)
+    # The rounded foot is the core polygon dilated by a disk of radius corner.
+    # In this folded sector the nearest core feature is the face or its end.
+    core = foot - corner
+    dx = np.maximum(0, radii[:stop] * np.cos(u) - core)
+    dy = np.maximum(0, radii[:stop] * np.sin(u) - core * math.tan(half))
+    return max(0.0, float(np.hypot(dx, dy).max()) - corner)
+
+
 def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     """Generate a watertight 2-manifold matching plant saucer tray centered at (0, 0), min(Z) == 0.0."""
     p = normalize_params(params)
@@ -1087,11 +1111,11 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     theta_vals = np.linspace(0.0, 2.0 * math.pi, nt, endpoint=False, dtype=np.float64)
 
     # Account for custom profile or polygonal vase base radius so the vase always fits comfortably
-    _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
-    vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
-
     if polygon:
         vase_foot_radius = float(_prepare_knots(p)[1][0])
+    else:
+        _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
+        vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
     base_corner = min(vase_foot_radius, p["section_corner_mm"])
 
     def tray_radius(apothem):
@@ -1105,6 +1129,8 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     wall_t = float(sc["wall_thickness_mm"])
     floor_t = min(float(sc["floor_thickness_mm"]), rim_h - 3.0)
     floor_t = max(1.2, floor_t)
+    if polygon:
+        r_saucer_inner += _polygon_tray_allowance(p, vase_foot_radius, base_corner, rim_h - floor_t)
     ribs_h = min(float(sc["inner_ribs_height_mm"]), 0.45 * (rim_h - floor_t))
     ribs_h = max(0.0, ribs_h)
 
