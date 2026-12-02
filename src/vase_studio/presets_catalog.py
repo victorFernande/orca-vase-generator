@@ -23,6 +23,16 @@ _PRESETS_FALLBACK_DEFAULT_PARAMS: dict[str, Any] = {
     "neck_diameter_mm": 82.0,
     "lip_flare_mm": 4.0,
     "lip_bevel_mm": 1.0,
+    "object_mode": "vase",
+    "cross_section": "legacy",
+    "section_sides": 4,
+    "section_corner_mm": 5.0,
+    "lamp": {
+        "module_diameter_mm": None, "module_height_mm": None,
+        "outlet_width_mm": None, "outlet_height_mm": None, "outlet_length_mm": None,
+        "fit_clearance_mm": 0.25, "shade_wall_mm": 1.2, "base_floor_mm": 3.2,
+        "base_margin_mm": 5.0, "collar_height_mm": 5.0, "seat_thickness_mm": 2.0,
+    },
     "polygon_sides": 0,
     "polygon_roundness": 0.35,
     "use_custom_profile": False,
@@ -159,6 +169,25 @@ def _presets_fallback_normalize(raw: dict | None = None) -> dict[str, Any]:
     out["lip_bevel_mm"] = _presets_clamp_float(out.get("lip_bevel_mm"), 0.0, 4.0, 1.0)
 
     poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
+    out["object_mode"] = "lamp" if out["object_mode"] == "lamp" else "vase"
+    # Keep imported Lamp shapes identifiable until the user selects a supported one.
+    if out["object_mode"] == "vase":
+        out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
+    elif not isinstance(out["cross_section"], str):
+        out["cross_section"] = "unsupported"
+    out["section_sides"] = _presets_clamp_int(out["section_sides"], 3, 6, 4)
+    out["section_corner_mm"] = _presets_clamp_float(out["section_corner_mm"], 0, math.inf, 5)
+    # Keep incomplete or malformed measurements blank when saving an unfinished lamp.
+    lamp = out["lamp"] if isinstance(out["lamp"], dict) else {}
+    out["lamp"] = {}
+    for key in _PRESETS_FALLBACK_DEFAULT_PARAMS["lamp"]:
+        value = lamp.get(key)
+        try:
+            number = float(value) if not isinstance(value, bool) else math.nan
+        except (TypeError, ValueError, OverflowError):
+            number = math.nan
+        out["lamp"][key] = number if math.isfinite(number) else None
+
     out["polygon_sides"] = 0 if poly < 3 else poly
     out["polygon_roundness"] = _presets_clamp_float(out.get("polygon_roundness"), 0.0, 1.0, 0.35)
     out["use_custom_profile"] = bool(out.get("use_custom_profile", False))

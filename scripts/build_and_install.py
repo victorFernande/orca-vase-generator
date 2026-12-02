@@ -44,6 +44,7 @@ MODULE_ORDER: list[str] = [
     "cross_sections.py",
     "ribbon_geometry.py",
     "mesh_generator.py",
+    "lamp_geometry.py",
     "printability.py",
     "exporters.py",
     "presets_catalog.py",

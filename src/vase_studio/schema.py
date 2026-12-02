@@ -21,6 +21,12 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "lip_flare_mm": 4.0,             # [-15.0, 25.0] extra radius added smoothly over top 8% (z_norm 0.92..1.0)
     "lip_bevel_mm": 1.0,             # [0.0, 4.0] subtle top rim rounding/bevel
     "object_mode": "vase",
+    "lamp": {
+        "module_diameter_mm": None, "module_height_mm": None,
+        "outlet_width_mm": None, "outlet_height_mm": None, "outlet_length_mm": None,
+        "fit_clearance_mm": 0.25, "shade_wall_mm": 1.2, "base_floor_mm": 3.2,
+        "base_margin_mm": 5.0, "collar_height_mm": 5.0, "seat_thickness_mm": 2.0,
+    },
     "cross_section": "legacy",
     "section_sides": 4,
     "section_corner_mm": 5.0,
@@ -242,7 +248,22 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
     out["lip_bevel_mm"] = _to_float(out["lip_bevel_mm"], d["lip_bevel_mm"], 0.0, 4.0)
 
     out["object_mode"] = "lamp" if out["object_mode"] == "lamp" else "vase"
-    out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
+    # Keep incomplete or malformed measurements blank when saving an unfinished lamp.
+    lamp = out["lamp"] if isinstance(out["lamp"], dict) else {}
+    out["lamp"] = {}
+    for key in d["lamp"]:
+        value = lamp.get(key)
+        try:
+            number = float(value) if not isinstance(value, bool) else math.nan
+        except (TypeError, ValueError, OverflowError):
+            number = math.nan
+        out["lamp"][key] = number if math.isfinite(number) else None
+
+    # Keep imported Lamp shapes identifiable until the user selects a supported one.
+    if out["object_mode"] == "vase":
+        out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
+    elif not isinstance(out["cross_section"], str):
+        out["cross_section"] = "unsupported"
     out["section_sides"] = _to_int(out["section_sides"], 4, 3, 6)
     out["section_corner_mm"] = _to_float(out["section_corner_mm"], 5, 0, math.inf)
     poly_sides = _to_int(out["polygon_sides"], d["polygon_sides"], 0, 24)
@@ -334,7 +355,7 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
         geo[key] = _to_float(geo[key], GEOMETRIC_DEFAULTS[key], low, high)
     if geo["ribbon_quality"] not in ("draft", "normal", "fine", "adaptive"):
         geo["ribbon_quality"] = "fine"
-    if out["cross_section"] == "legacy" and geo["enabled"] and geo["pattern"] == "folded_petals":
+    if out["object_mode"] == "vase" and out["cross_section"] == "legacy" and geo["enabled"] and geo["pattern"] == "folded_petals":
         out["print_mode"] = "shelled_hollow"
         out["polygon_sides"] = 0
         for layer in ("ribbed", "waves", "origami", "cellular"):
