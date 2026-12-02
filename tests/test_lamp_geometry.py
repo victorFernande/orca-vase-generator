@@ -59,6 +59,18 @@ class TestLampGeometry(unittest.TestCase):
             self.assertEqual(normalized["lamp"]["module_height_mm"], 11.4)
             self.assertIsNone(normalized["lamp"]["outlet_width_mm"])
 
+    def test_rejects_mount_that_collapses_float32_diffuser_levels(self):
+        p = lamp_fixture(lip_flare_mm=0, lip_bevel_mm=0)
+        p["lamp"].update(collar_height_mm=5, seat_thickness_mm=74.999999)
+        for operation in (lamp_geometry.validate_lamp_params, lamp_geometry.generate_lamp_meshes):
+            with self.subTest(operation=operation.__name__), self.assertRaisesRegex(ValueError, "seat_thickness_mm"):
+                operation(p)
+
+        # A short but representable diffuser keeps every ring at its own Z.
+        p["lamp"]["seat_thickness_mm"] = 74.99
+        shade = lamp_geometry.generate_lamp_meshes(p).shade
+        self.assertEqual(len(np.unique(shade.vertices[:, 2])), 62)
+
     def test_invalid_inputs_report_the_field_without_substituting_a_kit(self):
 
         for key, values in {

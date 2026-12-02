@@ -2518,6 +2518,9 @@ def _lamp_prepare(params):
         raise ValueError("The module diameter, base margin and fit clearance exceed the shade footprint.")
     mount_height = lamp["collar_height_mm"] + lamp["seat_thickness_mm"]
     z = np.r_[0, lamp["collar_height_mm"], mount_height + z * ((p["height_mm"] - mount_height) / p["height_mm"])]
+    if np.any(np.diff(z.astype(np.float32)) <= 0):
+        raise ValueError("Reduce collar_height_mm or seat_thickness_mm, or increase height_mm "
+                         "to leave distinct diffuser levels at this vertical resolution.")
     outer = np.vstack((shape[0], shape[0], shape))
     inner = _lamp_wall_limit(z, theta, outer, lamp["shade_wall_mm"])
     if np.any(inner[:2] <= female_vertex + tolerance):
