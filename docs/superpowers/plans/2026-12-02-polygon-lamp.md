@@ -48,7 +48,7 @@
 - [ ] Write tests for analytic section values above, shape count3..6, zero/max fillet, wall/tray clearance, sharp-corner tessellation, texture/twist, preset normalization and legacy fixture bytes. Run and retain expected RED output.
 - [ ] Implement core section equations and bodies/trays. Acknowledge folded_petals incompatibility explicitly; never silently switch a saved cross_section to legacy.
 - [ ] Add equivalent JS helper and shape controls using existing theme/layout. Adapt new-section normals/UV/perimeter placement without changing old branch results.
-- [ ] Add modules to single-file bundle module order and wheel smoke if required. Do not change version yet. Restore historical wheels removed by build cleanup.
+- [ ] Add modules to single-file bundle module order and wheel smoke. Move the planned version bump here so source/HTML and regenerated packages can be tested coherently: set project/plugin/__init__/build/test metadata to1.4.0 and commit current generated .py/_any.py/new1.4.0 wheel. These are unpublished intermediate candidate artifacts. Preserve historical1.3.4/1.3.5 wheels byte-for-byte from official base d337f6a after build cleanup.
 - [ ] Run focused polygon tests, existing geometric/browser parity coverage and full unittest suite. Check no install. Commit only this task's files.
 - [ ] Write full report with RED/GREEN commands/results, exact exposed interfaces, commit and concerns to the task report path supplied by coordinator.
 
@@ -85,7 +85,7 @@
 - [ ] Persist additive new fields in host storage, including fallback preset normalizer and mode-specific working settings. Old presets default legacy Vase with no altered geometry; no permission changes.
 - [ ] Add default Lamp examples (round/square) as parameter templates that still require real kit measurements. Translate all new controls, errors, statuses, preset descriptions and credits using the ten existing offline catalogs. Keep discretionary support link footer in both views.
 - [ ] Add linked Roman_SET thanks for square idea to README PT/EN, changelog/release notes all10languages and prepared PT/EN Cloud description; preserve existing content/languages, support link LAST. Do not add an intrusive UI banner.
-- [ ] Bump project/plugin/package/test metadata consistently to1.4.0. Preserve prior wheels/releases; build readable .py/_any.py/wheel with --no-install. Run publisher tests, whole suite, multilingual page+dock and actual geometry/export browser checks. Expand those checks with Lamp/polygon cases, including render sanity, console errors, invalid measurement and shape compatibility behavior. No native installation.
+- [ ] Confirm metadata consistently remains1.4.0 and regenerate the final candidate from all features. Preserve prior1.3.4/1.3.5 wheels byte-for-byte from official base d337f6a; build readable .py/_any.py/wheel with --no-install. Run publisher tests, whole suite, multilingual page+dock and actual geometry/export browser checks. Expand those checks with Lamp/polygon cases, including render sanity, console errors, invalid measurement and shape compatibility behavior. No native installation.
 - [ ] Capture evidence and candidate SHA manifest. Commit tested complete implementation and write report. Coordinator will dispatch task review then whole-branch review before private homologation.
 
 ## Final validation and delivery
