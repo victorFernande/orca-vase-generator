@@ -10,7 +10,11 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 from zipfile import ZipFile
 
+import numpy as np
+
 from test_lamp_geometry import lamp_fixture
+from test_polygon_sections import straight
+from vase_studio import lamp_geometry, presets_catalog
 from vase_studio import plugin_main as plugin
 
 
@@ -22,6 +26,8 @@ class TestLampStudio(unittest.TestCase):
         self.messages = []
 
     def send(self, typ, **kwargs):
+        if typ in ("set_working", "switch_object"):
+            kwargs.setdefault("working_revision", self.controller.build_initial_context()["working_revision"])
         self.controller.handle_message({"type": typ, **kwargs}, self.messages.append, "page")
         return self.messages[-1] if self.messages else {}
 
@@ -92,7 +98,8 @@ class TestLampStudio(unittest.TestCase):
                              for v,params in views.items()}
                 # Change only height in the other, already-open view.
                 height = 148 if spiral else 153
-                self.controller.handle_message({"type":"set_working", "params":dict(views[editor], height_mm=height)},
+                self.controller.handle_message({"type":"set_working", "working_revision":self.controller.build_initial_context()["working_revision"],
+                                                "params":dict(views[editor], height_mm=height)},
                                                lambda m: receive(editor, m), editor)
                 restored = plugin.VaseStudioController().current_params
                 self.assertEqual((restored["height_mm"], restored["print_mode"], restored["auto_configure_slicer"],
@@ -248,3 +255,120 @@ class TestLampStudio(unittest.TestCase):
         for part in res["parts"]:
             self.assertGreater(len(part["triangles"]), 50)
             self.assertEqual(min(v[2] for v in part["vertices"]), 0)
+
+    def test_delayed_writes_and_passive_requests_preserve_authoritative_file(self):
+        for view, peer in (("dock", "page"), ("page", "dock")):
+            with self.subTest(view=view):
+                ctx = self.controller.build_initial_context(view)
+                old = ctx["params"]
+                rev = ctx.get("working_revision", 0)
+                changed = not old["auto_configure_slicer"]
+                cap = plugin.VaseStudioDockCapability(self.controller)
+                with patch.dict(plugin.orca._saved_configs):
+                    self.assertTrue(cap.save_config(json.dumps({"auto_configure_slicer": changed})))
+                replies = []
+                self.controller.handle_message(dict(type="switch_object", object_mode="lamp", params=old,
+                                                    working_revision=rev), replies.append, view)
+                self.assertTrue(replies[-1].get("conflict"), replies[-1].get("type"))
+                self.assertEqual(replies[-1]["params"]["auto_configure_slicer"], changed)
+                rev = replies[-1]["working_revision"]
+                updated = dict(replies[-1]["params"], height_mm=154 if view == "dock" else 153)
+                self.controller.handle_message(dict(type="set_working", params=updated,
+                                                    working_revision=rev), replies.append, peer)
+                self.controller.handle_message(dict(type="set_working", params=dict(old, height_mm=159),
+                                                    working_revision=rev), replies.append, view)
+                self.assertTrue(replies[-1]["conflict"])
+                path = self.storage / "working_models.json"
+                saved = path.read_bytes()
+                for typ in ("analyze", "sync_printer", "export_file", "preset_save", "randomize"):
+                    self.controller.handle_message(dict(type=typ, params=old, format="stl"), replies.append, view)
+                    self.assertEqual(path.read_bytes(), saved, typ)
+                self.assertEqual(plugin.VaseStudioController().current_params, updated)
+
+    def test_polygon_3mf_transformed_vertices_with_tray_and_printer_center(self):
+        for tray, bx, by, center, shape, fits in (
+            (False,125,145,(62.5,72.5),"rectangular",True),
+            (True,340,190,(17,-24),"rectangular",True),
+            (True,125,145,(62.5,72.5),"rectangular",False),
+            (False,161,161,(7,-6),"circular",True),
+            (False,145,145,(7,-6),"circular",False),
+        ):
+            ctx = dict(self.controller.read_host_context(), bed_x=bx, bed_y=by, bed_center=center, bed_shape=shape)
+            with self.subTest(tray=tray, shape=shape, bx=bx), patch.object(self.controller, "read_host_context", return_value=ctx):
+                res = self.send("export_file", format="3mf", params=straight(3,0), include_saucer=tray)
+                self.assertIs(res["ok"], fits, res.get("message"))
+                if not fits:
+                    continue
+                with ZipFile(res["path"]) as archive:
+                    model = ET.fromstring(archive.read("3D/3dmodel.model"))
+                boxes = []
+                for obj, item in zip(model.findall(".//{*}object"), model.findall(".//{*}item")):
+                    shift = np.array(item.get("transform").split()[-3:], dtype=float)
+                    vertices = np.array([[float(v.get(k)) for k in "xyz"] for v in obj.findall(".//{*}vertex")]) + shift
+                    lo, hi = vertices.min(axis=0), vertices.max(axis=0)
+                    self.assertEqual(lo[2], 0)
+                    self.assertTrue(np.all(lo[:2] >= np.array(center) - [bx/2,by/2]), lo)
+                    self.assertTrue(np.all(hi[:2] <= np.array(center) + [bx/2,by/2]), hi)
+                    if shape == "circular":
+                        self.assertLessEqual(np.linalg.norm(vertices[:,:2]-center,axis=1).max(), bx/2)
+                    boxes.append((lo, hi))
+                self.assertEqual(len(boxes), 2 if tray else 1)
+                if tray:
+                    self.assertLess(boxes[0][1][0], boxes[1][0][0])
+
+    def test_float32_shade_survives_both_archive_paths_and_spiral_project_defaults(self):
+        p = lamp_fixture(height_mm=30, lip_flare_mm=0, lip_bevel_mm=0)
+        p["lamp"].update(collar_height_mm=5, seat_thickness_mm=24.9998)
+        source = lamp_geometry.generate_lamp_meshes(p).shade.vertices
+        self.assertEqual(len(np.unique(source[:,2])), 62)
+        ctx = dict(self.controller.read_host_context(), active_spiral=False)
+        self.enterContext(patch.object(self.controller, "read_host_context", return_value=ctx))
+        snapshot = dict(spiral_mode="1", spiral_mode_smooth="1", wall_loops="1", top_shell_layers="0",
+                        sparse_infill_density="0%", layer_height="0.18", filament_settings_id=["Example PLA"])
+        self.enterContext(patch.object(self.controller, "read_full_host_config_snapshot",
+                                      return_value=dict(ctx, project_settings=snapshot)))
+        self.enterContext(patch.object(plugin, "_find_orca_mainframe_hwnd", return_value=1))
+        self.enterContext(patch.object(plugin, "_dispatch_copydata_to_hwnd", return_value=(True,"ok")))
+        for action in ("export_file", "send_to_plater"):
+            with self.subTest(action=action):
+                result = self.send(action, format="3mf", params=p, part="shade")
+                self.assertTrue(result["ok"], result.get("message"))
+                with ZipFile(result["path"]) as archive:
+                    model = ET.fromstring(archive.read("3D/3dmodel.model"))
+                    verts = np.array([[float(v.get(k)) for k in "xyz"] for v in model.findall(".//{*}vertex")])
+                    faces = np.array([[int(t.get(k)) for k in ("v1","v2","v3")] for t in model.findall(".//{*}triangle")])
+                    a,b,c = verts[faces].transpose(1,0,2)
+                    self.assertTrue(np.all(np.linalg.norm(np.cross(b-a,c-a),axis=1) > 0))
+                    np.testing.assert_array_equal(verts.astype(np.float32),source)
+                    if action == "export_file":
+                        settings = json.loads(archive.read("Metadata/project_settings.config"))
+                        self.assertEqual([settings[k] for k in ("spiral_mode","wall_loops","top_shell_layers","sparse_infill_density",
+                                                                 "layer_height","filament_settings_id")],
+                                         ["0","2","4","15%","0.18",["Example PLA"]])
+                    else:
+                        self.assertFalse(any(n.startswith("Metadata/") for n in archive.namelist()))
+
+    def test_malformed_imported_lamp_counts_refuse_manufacturing(self):
+        for section, field in (("legacy", "polygon_sides"), ("rounded_polygon", "section_sides")):
+            for value in (-1, "triangle", None, False, 4.25):
+                raw = lamp_fixture(cross_section=section, **{field:value})
+                for normalize in (plugin.normalize_params, presets_catalog._presets_fallback_normalize):
+                    with self.subTest(field=field, value=value, normalize=normalize.__name__):
+                        imported = normalize(raw)
+                        with self.assertRaises(ValueError):
+                            lamp_geometry.validate_lamp_params(imported)
+                        result = self.send("export_file", format="3mf", params=imported)
+                        self.assertFalse(result["ok"])
+                        self.assertEqual(result["paths"], [])
+
+    def test_failed_working_write_returns_recoverable_document(self):
+        self.send("set_working",params={"height_mm":145})
+        saved = self.controller.build_initial_context()
+        with patch.object(Path, "replace", side_effect=PermissionError("Disk is read-only")):
+            response = self.send("set_working",params={"height_mm":155},request_id="pending")
+        self.assertEqual(response.get("type"), "working_updated")
+        self.assertTrue(response["conflict"])
+        self.assertIn("read-only", response["error"])
+        self.assertEqual((response["working_revision"], response["request_id"]), (saved["working_revision"], "pending"))
+        self.assertEqual(response["params"], plugin.VaseStudioController().current_params)
+        self.assertEqual(response["params"]["height_mm"], 145)

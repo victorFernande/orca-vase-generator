@@ -54,8 +54,9 @@ def _lamp_prepare(params):
     p = normalize_params(params)
     if p["object_mode"] != "lamp":
         raise ValueError("Select lamp object mode.")
-    if not ((p["cross_section"] == "legacy" and p["polygon_sides"] == 0)
-            or (p["cross_section"] == "rounded_polygon" and p["section_sides"] == 4)):
+    round_shade = p["cross_section"] == "legacy" and p["polygon_sides"] == 0
+    square_shade = p["cross_section"] == "rounded_polygon" and p["section_sides"] == 4
+    if -1 in (p["polygon_sides"], p["section_sides"]) or not (round_shade or square_shade):
         raise ValueError("Lamp supports round and rounded square shades only.")
     relief = p["textures"]["geometric"]
     if relief["enabled"] and relief["pattern"] == "folded_petals":

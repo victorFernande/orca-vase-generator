@@ -19,7 +19,7 @@ from .locale_catalog import normalize_language, translate_text
 
 # Intra-package imports (stripped cleanly when bundled into single-file PEP 723 script)
 if "normalize_params" not in globals():
-    from .exporters import arrange_lamp_parts, write_binary_stl, write_orca_3mf
+    from .exporters import arrange_print_parts, write_binary_stl, write_orca_3mf
     from .lamp_geometry import generate_lamp_meshes
     from .mesh_generator import (
         MeshData,
@@ -1060,6 +1060,7 @@ class VaseStudioController:
         self._export_fallback_dir: Path | None = None
         self._current_params: dict[str, Any] = normalize_params(DEFAULT_PARAMS)
         self._working = {"vase": self._current_params, "lamp": normalize_params(next(p["params"] for p in BUILTIN_PRESETS if p["id"] == "lamp_round"))}
+        self._working_revision = 0
         self._working_loaded = False
         self._saved_working_modes = set()
         self._preview_jobs = {}
@@ -1093,6 +1094,7 @@ class VaseStudioController:
             self._working_loaded = True
             try:
                 saved = json.loads((_resolve_storage_dir() / "working_models.json").read_text(encoding="utf8"))
+                self._working_revision = int(saved.get("working_revision", 0))
                 for mode in self._working:
                     raw = saved.get(mode)
                     if isinstance(raw, dict):
@@ -1124,10 +1126,12 @@ class VaseStudioController:
         temporary = target.with_suffix(".tmp")
         target.parent.mkdir(parents=True, exist_ok=True)
         working = dict(self._working, **{mode: params})
-        temporary.write_text(json.dumps(dict(working, active=active)), encoding="utf8")
+        revision = self._working_revision + int(self._current_params != working[active])
+        temporary.write_text(json.dumps(dict(working, active=active, working_revision=revision)), encoding="utf8")
         temporary.replace(target)
         self._working = working
         self._current_params = working[active]
+        self._working_revision = revision
         self._saved_working_modes.update(working)
 
     def apply_vase_config(self, updates, *, seed_only):
@@ -1142,14 +1146,43 @@ class VaseStudioController:
             self._store_working(vase, active=active)
             if seed_only or active != "vase":
                 return
+            message = self._working_message()
             listeners = list(self._listeners.values())
-        # Editors submit their whole working document on the next geometry
-        # change. Refresh both snapshots after the config write succeeds.
+        self._notify_working(listeners, message)
+
+    def _working_message(self, **details):
+        return dict(type="working_updated", params=copy.deepcopy(self._current_params),
+                    working_revision=self._working_revision, **details)
+
+    @staticmethod
+    def _notify_working(listeners, message):
         for post in listeners:
             try:
-                post({"type": "working_updated", "params": copy.deepcopy(vase)})
+                post(copy.deepcopy(message))
             except Exception:
                 continue  # A view may have closed since registering its callback.
+
+    def _edit_working(self, msg, send_fn, view):
+        """Compare and commit the outgoing model and active mode in one disk write."""
+        self._load_working()
+        with self._lock:
+            active = self._current_params["object_mode"]
+            params = normalize_params(msg.get("params") or self._current_params)
+            target = msg.get("object_mode") if msg["type"] == "switch_object" else active
+            conflict = (msg.get("working_revision") != self._working_revision
+                        or params["object_mode"] != active or target not in self._working)
+            callbacks = {view: send_fn}
+            save_error = None
+            if not conflict:
+                try:
+                    self._store_working(params, active=target)
+                except OSError as exc:
+                    save_error = str(exc)
+                else:
+                    callbacks = dict(self._listeners, **callbacks)
+            message = self._working_message(conflict=conflict or save_error is not None,
+                                            error=save_error, request_id=msg.get("request_id"))
+        self._notify_working(callbacks.values(), message)
 
     def get_presets_dir(self) -> Path:
         base = _resolve_storage_dir()
@@ -1447,8 +1480,13 @@ class VaseStudioController:
         host_ctx = self.read_host_context()
         presets_dir = self.get_presets_dir()
         export_dir = self.get_export_dir()
-        params = self.current_params
+        self._load_working()
+        with self._lock:
+            params = copy.deepcopy(self._current_params)
+            working = copy.deepcopy(self._working)
+            revision = self._working_revision
         return {
+            "working_revision": revision,
             "mode": mode,
             "lang": host_ctx["lang"],
             "language_override": self._manual_language is not None,
@@ -1459,7 +1497,7 @@ class VaseStudioController:
             "builtin_presets": BUILTIN_PRESETS,
             "user_presets": load_user_presets(presets_dir),
             "params": params,
-            "working": copy.deepcopy(self._working),
+            "working": working,
             "export_dir": str(export_dir),
         }
 
@@ -1671,13 +1709,13 @@ class VaseStudioController:
                     parts = [(key, getattr(lamp, key)) for key in ("base", "shade")
                              if request.get("part", "both") in ("both", key)]
                     try:
-                        items = arrange_lamp_parts(parts, host_ctx)
+                        items = arrange_print_parts(parts, host_ctx)
                         fits = True
                     except ValueError:
                         # Show the unscaled parts on a virtual plate and flag the physical bed.
                         virtual = dict(host_ctx, bed_x=1e9, bed_y=1e9, bed_center=[0, 0],
                                        bed_shape="rectangular", max_z=1e9)
-                        items = arrange_lamp_parts(parts, virtual)
+                        items = arrange_print_parts(parts, virtual)
                         fits = False
                     center = host_ctx.get("bed_center", [host_ctx["bed_x"]/2, host_ctx["bed_y"]/2]) if fits else [0, 0]
                     response.update(ok=True, shade_z_mm=lamp.shade_z_mm, fits=fits, parts=[
@@ -1708,7 +1746,7 @@ class VaseStudioController:
             parts = [(key, getattr(lamp, key)) for key in ("base", "shade") if selected in ("both", key)]
             if not parts:
                 raise ValueError("Select a lamp part.")
-            items = arrange_lamp_parts(parts, ctx)
+            items = arrange_print_parts(parts, ctx)
         except ValueError as exc:
             raise ValueError(_lamp_message(str(exc), lang)) from exc
         output = self.get_export_dir()
@@ -1774,29 +1812,13 @@ class VaseStudioController:
                 return
 
             if msg_type in ("set_working", "switch_object"):
-                self._load_working()
-                if msg_type == "switch_object":
-                    if isinstance(msg.get("params"), dict):
-                        self.set_current_params(msg["params"])
-                    target = msg.get("object_mode")
-                    params = self.set_current_params(self._working[target])
-                else:
-                    if msg.get("params", {}).get("object_mode", "vase") != self.current_params["object_mode"]:
-                        return
-                    params = self.set_current_params(msg["params"])
-                callbacks = dict(self._listeners)
-                if msg_type == "switch_object":
-                    callbacks[default_mode] = send_fn
-                else:
-                    callbacks.pop(default_mode, None)
-                for callback in callbacks.values():
-                    callback({"type": "working_updated", "params": params})
+                self._edit_working(msg, send_fn, default_mode)
                 return
 
             if msg_type in ("export_file", "send_to_plater"):
                 raw = msg.get("params") or self.current_params
                 if raw.get("object_mode") == "lamp":
-                    self._lamp_output(msg, self.set_current_params(raw), self.read_host_context(), send_fn)
+                    self._lamp_output(msg, normalize_params(raw), self.read_host_context(), send_fn)
                     return
 
             if msg_type == "set_language":
@@ -1843,7 +1865,7 @@ class VaseStudioController:
                 report = analyze_printability(vase_mesh, params, host_context=host_ctx)
 
                 send_fn({"type": "init_state", **init_ctx})
-                send_fn({"type": "analysis_result", "report": report})
+                send_fn({"type": "analysis_result", "report": report, "params": params})
                 return
 
             if msg_type == "sync_printer":
@@ -1864,30 +1886,20 @@ class VaseStudioController:
                     return
                 if isinstance(raw_params, dict) and raw_params.get("object_mode", "vase") != "vase":
                     return
-                params = current
-                if isinstance(raw_params, dict):
-                    # Older clients supplied geometry on sync. Seed an empty session
-                    # once, but never persist a late view snapshot over saved work.
-                    with self._lock:
-                        if "vase" in self._saved_working_modes:
-                            params = normalize_params(raw_params)
-                            for key in ("print_mode", "auto_configure_slicer", "stl_always_open_hollow"):
-                                params[key] = current[key]
-                        else:
-                            params = self.set_current_params(raw_params)
+                params = normalize_params(raw_params) if isinstance(raw_params, dict) else current
                 vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
                 report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-                send_fn({"type": "analysis_result", "report": report})
+                send_fn({"type": "analysis_result", "report": report, "params": params})
                 return
 
             if msg_type == "analyze":
                 if self.current_params["object_mode"] != "vase" or (msg.get("params") or {}).get("object_mode") == "lamp":
                     return
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                params = normalize_params(msg.get("params") or self.current_params)
                 host_ctx = self.read_host_context()
                 vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
                 report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-                send_fn({"type": "analysis_result", "report": report})
+                send_fn({"type": "analysis_result", "report": report, "params": params})
                 return
 
             if msg_type == "randomize":
@@ -1900,18 +1912,18 @@ class VaseStudioController:
                         seed_val = None
                 base_params = normalize_params(msg.get("params") or self.current_params)
                 randomized = generate_random_printable_params(seed=seed_val, current_params=base_params)
-                params = self.set_current_params(randomized)
                 send_fn(
                     {
                         "type": "params_updated",
-                        "params": params,
+                        "params": randomized,
                         "source": "randomize",
+                        "request_id": msg.get("request_id"),
                     }
                 )
                 return
 
             if msg_type == "preset_save":
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                params = normalize_params(msg.get("params") or self.current_params)
                 preset_name = str(msg.get("name") or params.get("name") or "Meu Vaso").strip() or "Meu Vaso"
                 preset_id = msg.get("id") or msg.get("preset_id")
                 preset_id_str = str(preset_id).strip() if preset_id else None
@@ -1941,7 +1953,7 @@ class VaseStudioController:
                 return
 
             if msg_type == "export_file":
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                params = normalize_params(msg.get("params") or self.current_params)
                 fmt = str(msg.get("format") or "3mf").strip().lower().lstrip(".")
                 if fmt not in ("3mf", "stl"):
                     fmt = "3mf"
@@ -1972,30 +1984,15 @@ class VaseStudioController:
                 if fmt == "3mf":
                     target_3mf = export_dir / f"{base_stem}.3mf"
                     host_cfg = self.read_full_host_config_snapshot(host_ctx)
-                    cx = host_ctx["bed_x"] / 2.0
-                    cy = host_ctx["bed_y"] / 2.0
-
                     vase_label = str(params.get("name") or translate_text("Vase", lang))
-
+                    items = [(vase_label, vase_mesh)]
                     if include_saucer:
-                        saucer_mesh = generate_saucer_mesh(effective_params)
-                        vase_rx = float(vase_mesh.bounds_mm["size"][0]) / 2.0
-                        saucer_rx = float(saucer_mesh.bounds_mm["size"][0]) / 2.0
-                        gap_mm = 10.0
-                        total_w = 2.0 * vase_rx + gap_mm + 2.0 * saucer_rx
-                        vase_pos = (round(cx - total_w / 2.0 + vase_rx, 2), round(cy, 2), 0.0)
-                        saucer_pos = (round(cx + total_w / 2.0 - saucer_rx, 2), round(cy, 2), 0.0)
-                        saucer_label = translate_text("Saucer", lang)
-                        items = [
-                            (vase_label, vase_mesh, vase_pos),
-                            (saucer_label, saucer_mesh, saucer_pos),
-                        ]
-                    else:
-                        items = [(vase_label, vase_mesh, (round(cx, 2), round(cy, 2), 0.0))]
+                        items.append((translate_text("Saucer", lang), generate_saucer_mesh(effective_params)))
 
-                    written_3mf = Path(
-                        write_orca_3mf(target_3mf, items, effective_params, host_config=host_cfg)
-                    )
+                    try:
+                        written_3mf = Path(write_orca_3mf(target_3mf, items, effective_params, host_config=host_cfg))
+                    except ValueError as exc:
+                        raise ValueError(translate_text(str(exc), lang)) from exc
                     paths.append(str(written_3mf))
                 else:
                     vase_stl = self._write_stl_resilient(
@@ -2040,7 +2037,7 @@ class VaseStudioController:
                 return
 
             if msg_type == "send_to_plater":
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                params = normalize_params(msg.get("params") or self.current_params)
                 include_saucer = bool(msg.get("include_saucer", False))
                 auto_cfg = bool(params.get("auto_configure_slicer", True))
 
@@ -2415,7 +2412,7 @@ class VaseStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
                 return
             vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
             report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-            self.post_message({"type": "analysis_result", "report": report})
+            self.post_message({"type": "analysis_result", "report": report, "params": params})
         except Exception:
             pass
 
@@ -2523,7 +2520,7 @@ class VaseStudioDockCapability(orca.script.ScriptPluginCapabilityBase):
                 return
             vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
             report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-            self._post_to_panel({"type": "analysis_result", "report": report})
+            self._post_to_panel({"type": "analysis_result", "report": report, "params": params})
         except Exception:
             pass
 

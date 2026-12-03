@@ -2185,6 +2185,9 @@ console.log(JSON.stringify({ ok: true, evaluator: evaluator.name + ' [' + evalua
                 "resolution_vertical": 60,
             }
         )
+        # Establish the working document explicitly before passive printer refreshes.
+        page.on_message({"type":"set_working", "working_revision":page._controller.build_initial_context()["working_revision"],
+                         "params":tall_vase})
         idx0 = len(self.harness.posted_page_messages)
         page.on_message(json.dumps({"type": "sync_printer", "params": tall_vase}))
         batch_420 = self.harness.posted_page_messages[idx0:]

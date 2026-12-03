@@ -1425,6 +1425,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
 .lamp-only {display:none}
 body[data-object="lamp"] .lamp-only {display:block}
+body[data-object="lamp"] .dock-tab-btn[data-tab="print"] {display:none}
+body[data-object="lamp"] .preset-name {white-space:normal; overflow-wrap:anywhere}
+.preset-select {display:flex; align-items:center; gap:7px; width:100%; min-width:0; padding:0;
+  border:0; background:transparent; text-align:inherit; color:inherit; cursor:pointer; font:inherit}
+.preset-select:focus-visible {outline:2px solid var(--orca-accent)}
 body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#btn-randomize,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
 body[data-mode="dock"]:not([data-dock-tab="shape"]) #card-lamp {display:none}
 .lamp-fields {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center}
@@ -1578,6 +1583,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
             <div data-slider="lip_bevel_mm"></div>
             <label for="sel-cross-section" class="ctrl-label" data-i18n="lbl_cross_section">Cross section</label>
             <select id="sel-cross-section" class="vp-select">
+              <option value="unsupported" disabled hidden></option>
               <option value="circle" data-i18n="section_circle">Circular</option>
               <option value="3" data-i18n="section_triangle">Triangular</option>
               <option value="4" data-i18n="section_square">Square</option>
@@ -2210,7 +2216,13 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     const drnSrc = (src.drainage && typeof src.drainage === "object") ? src.drainage : {};
     const sauSrc = (src.saucer && typeof src.saucer === "object") ? src.saucer : {};
 
-    let polySides = clampInt(src.polygon_sides, 0, 0, 24);
+    function lampSideCount(key, fallback, maximum) {
+      if (!(key in src)) return fallback;
+      let value = src[key];
+      if (typeof value === "string" && /^[0-9]+$/.test(value.trim())) value = Number(value);
+      return Number.isInteger(value) && value >= 0 && value <= maximum ? value : -1;
+    }
+    let polySides = src.object_mode === "lamp" ? lampSideCount("polygon_sides", 0, 24) : clampInt(src.polygon_sides, 0, 0, 24);
     if (src.object_mode !== "lamp" && polySides > 0 && polySides < 3) polySides = 3;
     const lamp = {};
     for (const [key, fallback] of Object.entries(JS_DEFAULT_PARAMS.lamp)) {
@@ -2236,8 +2248,8 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       lip_bevel_mm: clampFloat(src.lip_bevel_mm, 1.0, 0.0, 4.0),
       object_mode: src.object_mode === "lamp" ? "lamp" : "vase",
       lamp: lamp,
-      cross_section: src.object_mode === "lamp" ? (src.cross_section ?? "legacy") : src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
-      section_sides: clampInt(src.section_sides, 4, 3, 6),
+      cross_section: src.object_mode === "lamp" ? (!("cross_section" in src) ? "legacy" : typeof src.cross_section === "string" ? src.cross_section : "unsupported") : src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
+      section_sides: src.object_mode === "lamp" ? lampSideCount("section_sides", 4, 6) : clampInt(src.section_sides, 4, 3, 6),
       section_corner_mm: clampFloat(src.section_corner_mm, 5, 0, Infinity),
       polygon_sides: polySides,
       polygon_roundness: clampFloat(src.polygon_roundness, 0.35, 0.0, 1.0),
@@ -3326,7 +3338,27 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       return;
     }
     if (msg.type === "working_updated" && msg.params) {
+      const revision = msg.working_revision;
+      if (!Number.isSafeInteger(revision) || revision < workingRevision) return;
+      const own = pendingWorking && pendingWorking.id === msg.request_id;
+      if (!own && revision === workingRevision) return;
+      const pending = pendingWorking;
       const received = normalizeParams(msg.params);
+      const localChanges = pending || JSON.stringify(state.params) !== lastWorking;
+      if (localChanges && (!own || msg.conflict || (pending.target && JSON.stringify(state.params) !== pending.sent))) {
+        showToast(msg.error || localizedText("The model changed in another edit. Your pending edit was declined. Review the current model and try again."), true);
+        nextWorkingMode = null;
+      }
+      pendingWorking = null;
+      if (!own || msg.conflict) pendingRandomize = null;
+      workingRevision = revision;
+      if (own && !msg.conflict && !pending.target &&
+          (JSON.stringify(state.params) !== pending.sent || nextWorkingMode)) {
+        flushWorking();
+        return;
+      }
+      document.getElementById("object-mode").disabled = false;
+      document.getElementById("object-mode").value = received.object_mode;
       if (JSON.stringify(received) === JSON.stringify(state.params)) return;
       if (received.object_mode !== state.params.object_mode) {
         state.working[state.params.object_mode] = deepClone(state.params);
@@ -3342,7 +3374,14 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       return;
     }
     if (msg.type === "init_state") {
-      if (msg.working) state.working = msg.working;
+      const revision = Number(msg.working_revision || 0);
+      const acceptDocument = revision > workingRevision || (!pendingWorking && revision === workingRevision);
+      if (revision > workingRevision && (pendingWorking || JSON.stringify(state.params) !== lastWorking)) {
+        showToast(localizedText("The model changed in another edit. Your pending edit was declined. Review the current model and try again."), true);
+        pendingWorking = nextWorkingMode = pendingRandomize = null;
+        document.getElementById("object-mode").disabled = false;
+      }
+      if (acceptDocument && msg.working) state.working = msg.working;
       if (msg.lang && !state.manualLanguageSelected) state.lang = normalizeLanguage(msg.lang);
       if (!state.userOverrodeTheme) {
         const cssTheme = msg.theme_explicit === false ? detectInjectedOrcaTheme() : null;
@@ -3361,8 +3400,10 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       if (Array.isArray(msg.user_presets)) {
         state.userPresets = msg.user_presets;
       }
-      if (msg.params && typeof msg.params === "object") {
+      if (acceptDocument && msg.params && typeof msg.params === "object") {
+        workingRevision = revision;
         state.params = normalizeParams(msg.params);
+        lastWorking = JSON.stringify(state.params);
       }
       lastPrinterSyncMs = Date.now();
       syncDynamicPrinterBounds();
@@ -3420,12 +3461,16 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     }
 
     if (msg.type === "analysis_result" && msg.report && state.params.object_mode === "vase") {
+      if (msg.params && JSON.stringify(normalizeParams(msg.params)) !== JSON.stringify(state.params)) return;
       state.hostReport = msg.report;
       updatePrintabilityHud();
       return;
     }
 
     if (msg.type === "params_updated" && msg.params) {
+      if (!pendingRandomize || msg.request_id !== pendingRandomize.id ||
+          pendingRandomize.params !== JSON.stringify(state.params)) return;
+      pendingRandomize = null;
       pushUndoSnapshot(state.params);
       state.params = normalizeParams(msg.params);
       syncControlsFromState();
@@ -6407,7 +6452,10 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     const section = document.getElementById("sel-cross-section");
     const metricSection = state.params.cross_section === "rounded_polygon";
     const advanced = !metricSection && state.params.polygon_sides >= 3;
-    if (section) section.value = metricSection ? String(state.params.section_sides) : advanced ? "advanced" : "circle";
+    const p = state.params;
+    const unsupported = p.object_mode === "lamp" && (p.section_sides < 0 || p.polygon_sides < 0 ||
+      !(p.cross_section === "legacy" && p.polygon_sides === 0 || metricSection && p.section_sides === 4));
+    if (section) section.value = unsupported ? "unsupported" : metricSection ? String(p.section_sides) : advanced ? "advanced" : "circle";
     for (const [field, visible] of [["section_corner_mm", metricSection], ["polygon_sides", advanced && state.params.object_mode === "vase"], ["polygon_roundness", advanced && state.params.object_mode === "vase"]]) {
       const row = document.querySelector('[data-slider="' + field + '"]');
       if (row) row.style.display = visible ? "flex" : "none";
@@ -6570,11 +6618,18 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
 
   function syncControlsFromState() {
     document.body.dataset.object = state.params.object_mode;
+    if (state.params.object_mode === "lamp" && document.body.dataset.dockTab === "print") {
+      document.querySelector('.dock-tab-btn[data-tab="shape"]').click();
+    }
     document.getElementById("object-mode").value = state.params.object_mode;
     document.querySelectorAll("[data-lamp-field]").forEach(input => {
       if (input !== document.activeElement) input.value = state.params.lamp[input.dataset.lampField] ?? "";
     });
     document.querySelectorAll("#sel-cross-section option").forEach(option => {
+      if (option.value === "unsupported") {
+        option.textContent = localizedText("Lamp supports round and rounded square shades only.");
+        return;
+      }
       option.disabled = state.params.object_mode === "lamp" && !["circle", "4"].includes(option.value);
       option.hidden = option.disabled;
     });
@@ -6666,7 +6721,11 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       const title = item._isUser ? (item.name || item.title_pt || item.title_en || "Preset") : localizedText(item.title_en || item.title_pt || "Preset");
       const desc = item._isUser ? (item.description_en || item.description_pt || "") : localizedText(item.description_en || item.description_pt || "");
 
-      card.innerHTML =
+      const select = document.createElement("button");
+      select.type = "button";
+      select.className = "preset-select";
+      card.appendChild(select);
+      select.innerHTML =
         '<div class="preset-thumb">' + makePresetMiniSvg(item.params || {}) + '</div>' +
         '<div class="preset-meta">' +
           '<div class="preset-name"></div>' +
@@ -6693,7 +6752,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
         card.appendChild(delBtn);
       }
 
-      card.addEventListener("click", function () {
+      select.addEventListener("click", function () {
         pushUndoSnapshot(state.params);
         state.activePresetId = item.id;
         state.params = normalizeParams(item.params);
@@ -6884,12 +6943,27 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     return state.builtinPresets.find(item => item.id === "lamp_round")?.params ||
       Object.assign({}, JS_DEFAULT_PARAMS, {object_mode:"lamp", name:"Round table lamp"});
   }
+  let workingRevision = Number(initCtx.working_revision || 0);
+  let pendingWorking = null, nextWorkingMode = null, pendingRandomize = null, workingSequence = 0;
+  const workingRequestId = () => lampSession + "-" + (++workingSequence);
+  function flushWorking() {
+    if (pendingWorking || !hasOrcaBridge()) return;
+    const id = workingRequestId(), target = nextWorkingMode;
+    nextWorkingMode = null;
+    pendingWorking = {id, target, sent:JSON.stringify(state.params)};
+    if (!sendToHost({type:target ? "switch_object" : "set_working", params:deepClone(state.params),
+                     object_mode:target, working_revision:workingRevision, request_id:id})) {
+      pendingWorking = null;
+      document.getElementById("object-mode").disabled = false;
+      showToast(localizedText("OrcaSlicer host bridge not connected (Standalone Preview)."), true);
+    }
+  }
   function syncWorking() {
     const serialized = JSON.stringify(state.params);
     if (serialized !== lastWorking) {
       lastWorking = serialized;
       state.working[state.params.object_mode] = deepClone(state.params);
-      sendToHost({type:"set_working", params:deepClone(state.params)});
+      flushWorking();
     }
   }
   function refreshLampStatus() {
@@ -7099,7 +7173,10 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       const next = e.target.value, previous = deepClone(state.params);
       state.working[previous.object_mode] = previous;
       clearTimeout(analyzeTimer);
-      if (sendToHost({type:"switch_object", object_mode:next, params:previous})) {
+      if (hasOrcaBridge()) {
+        nextWorkingMode = next;
+        document.getElementById("object-mode").disabled = true;
+        flushWorking();
         clearTimeout(lampTimer); lampRequestId = null;
         return;
       }
@@ -7174,7 +7251,8 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
 
     on("btn-randomize", "click", function () {
       const seed = Math.floor(Math.random() * 99999) + 1;
-      if (!sendToHost({ type: "randomize", seed: seed, params: deepClone(state.params) })) {
+      pendingRandomize = {id:workingRequestId(), params:JSON.stringify(state.params)};
+      if (!sendToHost({type:"randomize", seed, request_id:pendingRandomize.id, params:deepClone(state.params)})) {
         pushUndoSnapshot(state.params);
         state.params = localPrintableRandomize(seed);
         syncControlsFromState();
@@ -7186,7 +7264,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     on("btn-reset", "click", function () {
       pushUndoSnapshot(state.params);
       state.params = normalizeParams(state.params.object_mode === "lamp" ? newLampTemplate() : JS_DEFAULT_PARAMS);
-      state.includeSaucer = false;
+      if (state.params.object_mode === "vase") state.includeSaucer = false;
       state.xrayMode = false;
       state.caliperOverride = null;
       state.cutAxis = "y";
@@ -7460,6 +7538,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     on("sel-cross-section", "change", function(e) {
       pushUndoSnapshot(state.params);
       const choice = e.target.value;
+      if (state.params.object_mode === "lamp") {state.params.polygon_sides = 0; state.params.section_sides = 4;}
       if (choice === "circle" || choice === "advanced") {
         state.params.cross_section = "legacy";
         state.params.polygon_sides = choice === "circle" ? 0 : Math.max(3, state.params.polygon_sides || 4);

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import math
+import re
 from typing import Any
 from .geometric_patterns import GEOMETRIC_DEFAULTS, GEOMETRIC_PATTERNS
 
@@ -264,10 +265,20 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
         out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
     elif not isinstance(out["cross_section"], str):
         out["cross_section"] = "unsupported"
-    out["section_sides"] = _to_int(out["section_sides"], 4, 3, 6)
+    if out["object_mode"] == "lamp":
+        # -1 records explicitly malformed counts through import/save/reopen.
+        # Absent fields have already inherited their numeric schema defaults.
+        for field, maximum in (("polygon_sides", 24), ("section_sides", 6)):
+            value = out[field]
+            if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+                value = float(value)
+            valid = (type(value) in (int, float) and 0 <= value <= maximum and int(value) == value)
+            out[field] = int(value) if valid else -1
+    else:
+        out["section_sides"] = _to_int(out["section_sides"], 4, 3, 6)
+        poly_sides = _to_int(out["polygon_sides"], d["polygon_sides"], 0, 24)
+        out["polygon_sides"] = 0 if poly_sides < 3 else poly_sides
     out["section_corner_mm"] = _to_float(out["section_corner_mm"], 5, 0, math.inf)
-    poly_sides = _to_int(out["polygon_sides"], d["polygon_sides"], 0, 24)
-    out["polygon_sides"] = 0 if out["object_mode"] == "vase" and poly_sides < 3 else poly_sides
     out["polygon_roundness"] = _to_float(out["polygon_roundness"], d["polygon_roundness"], 0.0, 1.0)
 
     out["use_custom_profile"] = _to_bool(out["use_custom_profile"], d["use_custom_profile"])

@@ -5,6 +5,8 @@
   "direction": "ltr",
   "order": 9,
   "translations": {
+    "The model changed in another edit. Your pending edit was declined. Review the current model and try again.": "模型已被其他编辑操作更改，待处理的更改已被拒绝。请检查当前模型后重试。",
+    "Selected vase and tray do not fit the printer. Choose a larger plate or export separately.": "所选花瓶和托盘无法放入打印区域。请选择更大的打印板或分别导出。",
     "Support this project": "支持这个项目",
     "Surprise Me": "随机惊喜",
     "Shape": "形状",

@@ -168,14 +168,25 @@ def _presets_fallback_normalize(raw: dict | None = None) -> dict[str, Any]:
     out["lip_flare_mm"] = _presets_clamp_float(out.get("lip_flare_mm"), -15.0, 25.0, 4.0)
     out["lip_bevel_mm"] = _presets_clamp_float(out.get("lip_bevel_mm"), 0.0, 4.0, 1.0)
 
-    poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
     out["object_mode"] = "lamp" if out["object_mode"] == "lamp" else "vase"
     # Keep imported Lamp shapes identifiable until the user selects a supported one.
     if out["object_mode"] == "vase":
         out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
     elif not isinstance(out["cross_section"], str):
         out["cross_section"] = "unsupported"
-    out["section_sides"] = _presets_clamp_int(out["section_sides"], 3, 6, 4)
+    if out["object_mode"] == "lamp":
+        # -1 records explicitly malformed counts through import/save/reopen.
+        # Absent fields have already inherited their numeric schema defaults.
+        for field, maximum in (("polygon_sides", 24), ("section_sides", 6)):
+            value = out[field]
+            if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+                value = float(value)
+            valid = (type(value) in (int, float) and 0 <= value <= maximum and int(value) == value)
+            out[field] = int(value) if valid else -1
+    else:
+        out["section_sides"] = _presets_clamp_int(out["section_sides"], 3, 6, 4)
+        poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
+        out["polygon_sides"] = 0 if poly < 3 else poly
     out["section_corner_mm"] = _presets_clamp_float(out["section_corner_mm"], 0, math.inf, 5)
     # Keep incomplete or malformed measurements blank when saving an unfinished lamp.
     lamp = out["lamp"] if isinstance(out["lamp"], dict) else {}
@@ -188,7 +199,6 @@ def _presets_fallback_normalize(raw: dict | None = None) -> dict[str, Any]:
             number = math.nan
         out["lamp"][key] = number if math.isfinite(number) else None
 
-    out["polygon_sides"] = 0 if out["object_mode"] == "vase" and poly < 3 else poly
     out["polygon_roundness"] = _presets_clamp_float(out.get("polygon_roundness"), 0.0, 1.0, 0.35)
     out["use_custom_profile"] = bool(out.get("use_custom_profile", False))
 

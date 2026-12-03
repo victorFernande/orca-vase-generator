@@ -197,15 +197,26 @@ def _arrange_items_on_bed(
     return placed
 
 
-def arrange_lamp_parts(parts, host_config):
+def arrange_print_parts(parts, host_config, *, lamp=True):
     """Place selected mesh bounds on the active bed. Transforms act on the original vertices."""
     bx, by = float(host_config["bed_x"]), float(host_config["bed_y"])
     cx, cy = host_config.get("bed_center", (bx / 2, by / 2))
     bounds = [(mesh.vertices.min(axis=0), mesh.vertices.max(axis=0)) for _, mesh in parts]
     error = "Selected lamp parts do not fit the printer. Select one part or a larger printer."
-    if not parts or any(float(hi[2] - lo[2]) > host_config["max_z"] for lo, hi in bounds):
+    if not lamp:
+        error = "Selected vase and tray do not fit the printer. Choose a larger plate or export separately."
+    if not parts or any(float(hi[2] - lo[2]) > host_config.get("max_z", math.inf) for lo, hi in bounds):
         raise ValueError(error)
     centered = [-(lo[:2].astype(float) + hi[:2]) / 2 for lo, hi in bounds]
+    if len(parts) == 1 and host_config.get("bed_shape") == "circular":
+        name, mesh = parts[0]
+        # A regular odd-sided polygon has its circumcenter at the model origin,
+        # which need not coincide with the center of its axis-aligned bounds.
+        radius = min(bx, by) / 2
+        for shift in (centered[0], np.zeros(2)):
+            if np.all(np.linalg.norm(mesh.vertices[:, :2] + shift, axis=1) <= radius):
+                return [(name, mesh, (float(cx + shift[0]), float(cy + shift[1]), -float(bounds[0][0][2])))]
+        raise ValueError(error)
     directions = [0]
     if len(parts) == 2:
         directions.extend((90, 45, -45, 30, -30, 60, -60))
@@ -253,6 +264,23 @@ def _build_project_settings_dict(params: dict | None, host_config: dict | None) 
 
     p = params if isinstance(params, dict) else {}
     if p.get("object_mode") == "lamp":
+        # Reuse ordinary structural settings when converting a captured spiral
+        # process. Keep positive choices and unrelated printer/filament settings.
+        spiral = merged.get("spiral_mode", (host_config or {}).get("active_spiral"))
+        if isinstance(spiral, (list, tuple)) and len(spiral) == 1:
+            spiral = spiral[0]
+        if str(spiral).strip().lower() in ("1", "true"):
+            for key, default, minimum in (("wall_loops", "2", 2), ("top_shell_layers", "4", 1),
+                                          ("sparse_infill_density", "15%", 0)):
+                value = merged.get(key)
+                if isinstance(value, (list, tuple)) and len(value) == 1:
+                    value = value[0]
+                try:
+                    numeric = float(str(value).strip().rstrip("%"))
+                except (TypeError, ValueError):
+                    numeric = 0
+                if not math.isfinite(numeric) or numeric <= 0 or numeric < minimum:
+                    merged[key] = default
         merged.update(spiral_mode="0", spiral_mode_smooth="0")
         return merged
     print_mode = str(p.get("print_mode", "spiral_vase")).strip().lower()
@@ -323,7 +351,7 @@ def write_binary_stl(path: str | Path, mesh: Any, header_name: str = "OrcaVaseSt
 
 def write_orca_3mf(
     path: str | Path,
-    items: list[tuple[str, Any, tuple[float, float, float]]],
+    items: list[tuple[str, Any] | tuple[str, Any, tuple[float, float, float]]],
     params: dict,
     host_config: dict | None = None,
     *, geometry_only: bool = False,
@@ -337,8 +365,6 @@ def write_orca_3mf(
         out_path.parent.mkdir(parents=True, exist_ok=True)
 
     bed_x, bed_y = _resolve_bed_dimensions(host_config)
-    cx, cy = bed_x * 0.5, bed_y * 0.5
-
     parsed_items: list[tuple[str, np.ndarray, np.ndarray, tuple[float, float]]] = []
     raw_positions: list[tuple[float, float, float] | None] = []
     z_offsets: list[float] = []
@@ -366,11 +392,13 @@ def write_orca_3mf(
             z_offsets.append(pz)
 
     extents_list = [it[3] for it in parsed_items]
-    if any(pos is None for pos in raw_positions):
-        if len(parsed_items) == 1:
-            final_positions = [(cx, cy, z_offsets[0])]
-        else:
-            final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
+    if len(items) in (1, 2) and all(pos is None for pos in raw_positions):
+        bed = {"bed_x": bed_x, "bed_y": bed_y, **(host_config or {})}
+        parts = [(entry[0], entry[1]) for entry in items]
+        placed = arrange_print_parts(parts, bed, lamp=False)
+        final_positions = [pos for _, _, pos in placed]
+    elif any(pos is None for pos in raw_positions):
+        final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
     else:
         concrete_positions = [pos for pos in raw_positions if pos is not None]
         if (params or {}).get("object_mode") != "lamp" and len(concrete_positions) >= 2 and _positions_overlap(concrete_positions, extents_list, min_clearance_mm=3.0):
@@ -401,7 +429,7 @@ def write_orca_3mf(
         tris_py = triangles.tolist()
 
         vertex_lines = "\n".join(
-            f'     <vertex x="{vx:.5f}" y="{vy:.5f}" z="{vz:.5f}"/>'
+            f'     <vertex x="{vx:.9g}" y="{vy:.9g}" z="{vz:.9g}"/>'
             for vx, vy, vz in verts_py
         )
         triangle_lines = "\n".join(
@@ -422,7 +450,7 @@ def write_orca_3mf(
             f"  </object>"
         )
 
-        transform_3x4 = f"1 0 0 0 1 0 0 0 1 {tx:.4f} {ty:.4f} {tz:.4f}"
+        transform_3x4 = f"1 0 0 0 1 0 0 0 1 {tx:.17g} {ty:.17g} {tz:.17g}"
         build_items_xml.append(
             f'  <item objectid="{obj_id}" p:UUID="{item_uuid}" transform="{transform_3x4}" printable="1"/>'
         )

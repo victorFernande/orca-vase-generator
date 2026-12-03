@@ -48,11 +48,107 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
   return JSON.parse(res.stdout);
 }
 
+async function checkGallery(browser, view, storage) {
+  const page=await browser.newPage({viewport:{width:view==='dock'?360:1400,height:930}});
+  try {
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('pt');
+    await page.locator('#chk-include-saucer').evaluate(el=>el.click());
+    if(view==='dock') await page.locator('[data-tab="print"]').click();
+    await page.locator('#object-mode').selectOption('lamp');
+    if(view==='dock') {
+      assert(await page.locator('[data-tab="print"]').isHidden(),'Empty Lamp print tab');
+      assert.equal(await page.locator('body').getAttribute('data-dock-tab'),'shape');
+      await page.locator('[data-tab="presets"]').click();
+    }
+    const names=page.locator('.preset-name');
+    assert.equal(await names.count(),2);
+    assert(await names.evaluateAll(nodes=>nodes.every(n=>n.scrollWidth<=n.clientWidth)), 'PT Lamp names are clipped');
+    const choices=page.locator('#presets-grid').getByRole('button');
+    assert.equal(await choices.count(),2,'Both Lamp presets must support keyboard selection');
+    for(const [index,key,section] of [[1,'Enter','rounded_polygon'],[0,'Space','legacy']]) {
+      await choices.nth(index).focus();
+      await choices.nth(index).press(key);
+      assert.equal(await page.evaluate(()=>VaseStudioMath.state.params.cross_section),section);
+    }
+    await page.locator('#btn-reset').click();
+    await page.locator('#object-mode').selectOption('vase');
+    assert(await page.locator('#chk-include-saucer').isChecked(),'Lamp reset cleared Vase tray selection');
+  } finally {await page.close();}
+}
+
+async function checkReorderedEditors(browser) {
+  const storage=fs.mkdtempSync(path.join(output,'orders-'));
+  const views={};
+  const post=(view,msg)=>views[view].evaluate(m=>deliver(m),msg);
+  const last=(view,type)=>views[view].evaluate(t=>requests.filter(m=>m.type===t).at(-1),type);
+  const deliverRequest=(view,msg)=>backend('message',storage,{...msg,mode:view})[0];
+  try {
+    for(const view of ['page','dock']) {
+      const page=views[view]=await browser.newPage({viewport:{width:view==='dock'?440:1500,height:950}});
+      await page.evaluate(()=>{
+        window.requests=[]; window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};
+      });
+      await page.setContent(backend('html',storage,{view}));
+    }
+    for(const [sender,peer,height] of [['page','dock',154],['dock','page',156]]) {
+      const config={default_print_mode:sender==='page'?'spiral_vase':'shelled_hollow',auto_configure_slicer:sender!=='page'};
+      const [staleInit,staleReport]=backend('message',storage,{type:'ready',mode:sender});
+      const sendPage=views[sender], peerPage=views[peer];
+      await peerPage.locator('#object-mode').selectOption('lamp');
+      const staleSwitch=await last(peer,'switch_object');
+      const [change]=backend('config',storage,{view:sender,config});
+      await post(sender,change);
+      const field=sendPage.locator('[data-slider="height_mm"] input[type="number"]');
+      await field.fill(String(height)); await field.press('Tab');
+      await field.fill(String(height+1)); await field.press('Tab');
+      const first=deliverRequest(sender,await last(sender,'set_working'));
+      await post(sender,first);
+      const second=deliverRequest(sender,await last(sender,'set_working'));
+      await post(sender,second);
+      const refused=deliverRequest(peer,staleSwitch);
+      assert.equal(refused.conflict,true);
+      await post(peer,refused);
+      for(const view of [sender,peer]) {
+        const reportBefore=await views[view].evaluate(()=>VaseStudioMath.state.hostReport);
+        for(const late of [change,first,staleInit,staleReport]) await post(view,late);
+        assert.deepEqual(await views[view].evaluate(()=>VaseStudioMath.state.hostReport),reportBefore);
+        assert.deepEqual(await views[view].evaluate(()=>[VaseStudioMath.state.params.height_mm,
+          VaseStudioMath.state.params.print_mode,document.querySelector('#object-mode').value]),
+          [height+1,config.default_print_mode,'vase']);
+      }
+      const saved=backend('reopen',storage,{});
+      assert.deepEqual([saved.height_mm,saved.print_mode,saved.auto_configure_slicer],
+        [height+1,config.default_print_mode,config.auto_configure_slicer]);
+      // An independent commit can reach the view before its earlier ACK. A
+      // coalesced second height must never be sent with newly received flags.
+      await field.fill(String(height+2)); await field.press('Tab');
+      const heldAck=deliverRequest(sender,await last(sender,'set_working'));
+      await field.fill(String(height+3)); await field.press('Tab');
+      const count=await sendPage.evaluate(()=>requests.filter(m=>m.type==='set_working').length);
+      const [configWins]=backend('config',storage,{view:peer,config:{stl_always_open_hollow:sender!=='page'}});
+      await post(sender,configWins);
+      await post(sender,heldAck);
+      await post(peer,configWins);
+      assert(await sendPage.locator('#toast-banner.error').isVisible(),'Pending edit must be explicitly declined');
+      assert.equal(await sendPage.evaluate(()=>requests.filter(m=>m.type==='set_working').length),count);
+      const restored=backend('reopen',storage,{});
+      assert.deepEqual([restored.height_mm,restored.stl_always_open_hollow],[height+2,sender!=='page']);
+      assert.equal(await field.inputValue(),String(height+2));
+    }
+  } finally {
+    for(const page of Object.values(views)) await page.close();
+    fs.rmSync(storage,{recursive:true,force:true});
+  }
+}
+
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.ORCA_CHROMIUM_EXECUTABLE || undefined});
   const errors = [];
   const storage = fs.mkdtempSync(path.join(output,'session-'));
   try {
+    await checkReorderedEditors(browser);
+    for (const view of ['page','dock']) await checkGallery(browser,view,storage);
     for (const view of ['page','dock']) {
       const page = await browser.newPage({viewport:view==='page'?{width:1560,height:950}:{width:440,height:950}});
       page.on('pageerror', e=>errors.push(String(e)));
@@ -63,7 +159,19 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
       });
       await page.setContent(backend('html',storage,{view}));
       const state = () => page.evaluate(()=>VaseStudioMath.state.params);
+      let deliveredWorking = 0;
+      const drainWorking = async () => {
+        for (;;) {
+          const msg = await page.evaluate(index=>requests.filter(m=>m.type==='set_working')[index],deliveredWorking);
+          if (!msg) return;
+          deliveredWorking++;
+          const replies=backend('message',storage,{...msg,mode:view});
+          for (const reply of replies) await page.evaluate(m=>deliver(m),reply);
+        }
+      };
       const dispatch = async (type) => {
+        await drainWorking();
+        if (type==='set_working') return;
         const msg = await page.evaluate(t=>window.requests.filter(m=>m.type===t).at(-1),type);
         assert(msg,'Missing bridge message '+type);
         const responses=backend('message',storage,{...msg,mode:view});
@@ -148,19 +256,37 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
         Object.assign(fitted,{cross_section:"legacy",polygon_sides:0,height_mm:80,use_custom_profile:true,
           profile_points:[[0,40],[1,40]],resolution_angular:240,resolution_vertical:60});
         fitted.lamp.module_diameter_mm=66.55;
-        await page.evaluate(params=>deliver({type:'working_updated',params}),fitted);
+        const fittedReply=backend('message',storage,{type:'set_working',params:fitted,
+          working_revision:backend('message',storage,{type:'ready',mode:view})[0].working_revision})[0];
+        await page.evaluate(msg=>deliver(msg),fittedReply);
         await page.waitForFunction(id=>requests.filter(m=>m.type==='lamp_preview').at(-1).request_id!==id,valid.request_id);
         const fine=await dispatch('lamp_preview');
         assert(fine.ok,'Valid selected-resolution collar should enable export');
         assert(await page.locator('[data-action="export_stl"]:visible').first().isEnabled());
-        const bad=await state();
-        bad.cross_section='rounded_polygon'; bad.section_sides=3;
-        await page.evaluate(params=>deliver({type:'working_updated',params}),bad);
-        await page.waitForFunction(id=>requests.filter(m=>m.type==='lamp_preview').at(-1).request_id!==id,fine.request_id);
-        const invalid=await dispatch('lamp_preview');
-        assert.equal(invalid.ok,false);
-        assert.equal((await state()).section_sides,3);
-        assert(await page.locator('[data-action="export_stl"]:visible').first().isDisabled());
+        await page.locator('[data-tab="presets"]').click();
+        // Import raw user JSON as an older/external gallery would supply it.
+        for (const [section,field,value] of [['rounded_polygon','section_sides',-1],['rounded_polygon','section_sides','triangle'],
+                                               ['legacy','polygon_sides',-1],['legacy','polygon_sides','octagon']]) {
+          const name='Imported '+field+' '+value;
+          const bad={...fitted,cross_section:section,[field]:value};
+          const entry={id:'import',name,params:bad};
+          fs.writeFileSync(path.join(storage,'presets','user_presets.json'),JSON.stringify([entry]));
+          const [context]=backend('message',storage,{type:'ready',mode:view});
+          assert.equal(context.user_presets[0].params[field],-1,'Imported file retains an unsupported count');
+          // Exercise the canonical file import and the UI normalizer for raw
+          // legacy/external entries. Both routes use the visible gallery.
+          const user_presets=value===-1 ? context.user_presets : [entry];
+          await page.evaluate(presets=>deliver({type:'presets_updated',user_presets:presets}),user_presets);
+          await page.locator('.preset-select').filter({hasText:name}).click();
+          assert.equal(await page.locator('#sel-cross-section').inputValue(),'unsupported');
+          await page.waitForFunction(n=>requests.filter(m=>m.type==='lamp_preview').at(-1)?.params.name===n,name);
+          const invalid=await dispatch('lamp_preview');
+          assert.equal(invalid.ok,false);
+          assert(await page.locator('[data-action="export_stl"]:visible').first().isDisabled());
+          const exported=backend('message',storage,{type:'export_file',format:'3mf',params:await state()})[0];
+          assert.equal(exported.ok,false);
+          assert.deepEqual(exported.paths,[]);
+        }
       }
       await page.close();
     }

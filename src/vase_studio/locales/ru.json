@@ -5,6 +5,8 @@
   "direction": "ltr",
   "order": 7,
   "translations": {
+    "The model changed in another edit. Your pending edit was declined. Review the current model and try again.": "Модель уже изменена. Ожидающее изменение отклонено. Проверьте текущую модель и повторите попытку.",
+    "Selected vase and tray do not fit the printer. Choose a larger plate or export separately.": "Выбранные ваза и поддон не помещаются на столе принтера. Выберите больший стол или экспортируйте детали отдельно.",
     "Support this project": "Поддержать проект",
     "Surprise Me": "Удиви меня",
     "Shape": "Форма",

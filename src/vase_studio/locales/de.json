@@ -5,6 +5,8 @@
   "direction": "ltr",
   "order": 5,
   "translations": {
+    "The model changed in another edit. Your pending edit was declined. Review the current model and try again.": "Das Modell wurde zwischenzeitlich geändert. Ihre ausstehende Änderung wurde abgelehnt. Prüfen Sie das aktuelle Modell und versuchen Sie es erneut.",
+    "Selected vase and tray do not fit the printer. Choose a larger plate or export separately.": "Die Auswahl aus Vase und Untersetzer passt nicht auf das Druckbett. Wählen Sie eine größere Platte oder exportieren Sie die Teile einzeln.",
     "Support this project": "Dieses Projekt unterstützen",
     "Surprise Me": "Überraschen",
     "Shape": "Form",
