@@ -3162,7 +3162,16 @@ def arrange_lamp_parts(parts, host_config):
     if not parts or any(float(hi[2] - lo[2]) > host_config["max_z"] for lo, hi in bounds):
         raise ValueError(error)
     centered = [-(lo[:2].astype(float) + hi[:2]) / 2 for lo, hi in bounds]
-    directions = (0, 90, 45, -45, 30, -30, 60, -60) if len(parts) == 2 else (0,)
+    directions = [0]
+    if len(parts) == 2:
+        directions.extend((90, 45, -45, 30, -30, 60, -60))
+        # When the bounds touch opposite corners, the free center-to-center
+        # travel depends on both part extents and the individual bed axes.
+        half_sizes = sum((hi[:2].astype(float) - lo[:2]) / 2 for lo, hi in bounds)
+        travel_x, travel_y = np.array([bx, by]) - half_sizes
+        if travel_x > 0 and travel_y > 0:
+            diagonal = math.degrees(math.atan2(travel_y, travel_x))
+            directions.extend((diagonal, -diagonal, 180 - diagonal, 180 + diagonal))
     for degrees in directions:
         shifts = [v.copy() for v in centered]
         if len(parts) == 2:
@@ -7836,10 +7845,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
         }, 420);
       }
     }
-    return sendToHost({
-      type: "sync_printer",
-      params: deepClone(state.params)
-    });
+    return sendToHost({type:"sync_printer"});
   }
 
   function scheduleHostAnalyze() {
@@ -13390,6 +13396,7 @@ class VaseStudioController:
         self._current_params: dict[str, Any] = normalize_params(DEFAULT_PARAMS)
         self._working = {"vase": self._current_params, "lamp": normalize_params(next(p["params"] for p in BUILTIN_PRESETS if p["id"] == "lamp_round"))}
         self._working_loaded = False
+        self._saved_working_modes = set()
         self._preview_jobs = {}
         self._preview_workers = set()
         self._listeners: dict[str, Callable[[dict[str, Any]], None]] = {}
@@ -13425,6 +13432,7 @@ class VaseStudioController:
                     raw = saved.get(mode)
                     if isinstance(raw, dict):
                         self._working[mode] = normalize_params(dict(raw, object_mode=mode))
+                        self._saved_working_modes.add(mode)
                 self._current_params = self._working.get(saved.get("active"), self._working["vase"])
             except (OSError, ValueError, TypeError, AttributeError):
                 pass
@@ -13439,18 +13447,31 @@ class VaseStudioController:
         norm = normalize_params(raw)
         self._load_working()
         with self._lock:
-            if norm == self._current_params:
-                return copy.deepcopy(norm)
-            mode = norm["object_mode"]
-            target = _resolve_storage_dir() / "working_models.json"
-            temporary = target.with_suffix(".tmp")
-            target.parent.mkdir(parents=True, exist_ok=True)
-            working = dict(self._working, **{mode: norm})
-            temporary.write_text(json.dumps(dict(working, active=mode)), encoding="utf8")
-            temporary.replace(target)
-            self._working = working
-            self._current_params = norm
+            self._store_working(norm, active=norm["object_mode"])
             return copy.deepcopy(norm)
+
+    def _store_working(self, params, *, active):
+        """Write a normalized document and active mode together while holding the session lock."""
+        mode = params["object_mode"]
+        if self._working[mode] == params and active == self._current_params["object_mode"]:
+            return
+        target = _resolve_storage_dir() / "working_models.json"
+        temporary = target.with_suffix(".tmp")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        working = dict(self._working, **{mode: params})
+        temporary.write_text(json.dumps(dict(working, active=active)), encoding="utf8")
+        temporary.replace(target)
+        self._working = working
+        self._current_params = working[active]
+        self._saved_working_modes.update(working)
+
+    def apply_vase_config(self, updates, *, seed_only):
+        self._load_working()
+        with self._lock:
+            if seed_only and "vase" in self._saved_working_modes:
+                return
+            vase = normalize_params(dict(self._working["vase"], **updates))
+            self._store_working(vase, active=self._current_params["object_mode"])
 
     def get_presets_dir(self) -> Path:
         base = _resolve_storage_dir()
@@ -13955,18 +13976,20 @@ class VaseStudioController:
                     if request.get("part", "both") not in ("both", "base", "shade"):
                         raise ValueError("Select a lamp part.")
                     full = normalize_params(request["params"])
-                    params = dict(full, resolution_angular=64, resolution_vertical=60)
-                    while True:
+                    # A reduced grid can reject a valid fitting surface. Try full
+                    # angular precision first and retain the low vertical budget
+                    # where possible. Only manufacturing resolution is authoritative
+                    # when all display-resolution attempts fail.
+                    resolutions = dict.fromkeys(((64, 60), (full["resolution_angular"], 60),
+                                                 (full["resolution_angular"], full["resolution_vertical"])))
+                    for angular, vertical in resolutions:
+                        params = dict(full, resolution_angular=angular, resolution_vertical=vertical)
                         try:
                             lamp = generate_lamp_meshes(params, host_ctx["layer_height_mm"])
                             break
-                        except ValueError as exc:
-                            # A coarse faceted circle can consume the collar stock of
-                            # a valid fine-resolution design. Retain the fewest safe facets.
-                            current = params["resolution_angular"]
-                            if "angular resolution" not in str(exc) or current >= full["resolution_angular"]:
+                        except ValueError:
+                            if (angular, vertical) == (full["resolution_angular"], full["resolution_vertical"]):
                                 raise
-                            params["resolution_angular"] = min(2 * current, full["resolution_angular"])
                     parts = [(key, getattr(lamp, key)) for key in ("base", "shade")
                              if request.get("part", "both") in ("both", key)]
                     try:
@@ -14157,12 +14180,26 @@ class VaseStudioController:
                         "theme_explicit": bool(host_ctx.get("theme_explicit", False)),
                     }
                 )
+                current = self.current_params
                 raw_params = msg.get("params")
-                if isinstance(raw_params, dict) and self.current_params["object_mode"] == raw_params.get("object_mode", "vase") == "vase":
-                    params = self.set_current_params(raw_params)
-                    vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
-                    report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-                    send_fn({"type": "analysis_result", "report": report})
+                if current["object_mode"] != "vase":
+                    return
+                if isinstance(raw_params, dict) and raw_params.get("object_mode", "vase") != "vase":
+                    return
+                params = current
+                if isinstance(raw_params, dict):
+                    # Older clients supplied geometry on sync. Seed an empty session
+                    # once, but never persist a late view snapshot over saved work.
+                    with self._lock:
+                        if "vase" in self._saved_working_modes:
+                            params = normalize_params(raw_params)
+                            for key in ("print_mode", "auto_configure_slicer", "stl_always_open_hollow"):
+                                params[key] = current[key]
+                        else:
+                            params = self.set_current_params(raw_params)
+                vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
+                report = analyze_printability(vase_mesh, params, host_context=host_ctx)
+                send_fn({"type": "analysis_result", "report": report})
                 return
 
             if msg_type == "analyze":
@@ -14561,8 +14598,9 @@ def _read_capability_config(cap: Any) -> dict[str, Any]:
 def _apply_capability_config_to_controller(
     controller: VaseStudioController,
     cfg: dict[str, Any],
+    *, seed_only: bool = True,
 ) -> None:
-    """Apply user-saved capability configuration overrides onto controller parameters."""
+    """Seed missing Vase settings at load, or apply explicitly saved fields."""
     if not cfg:
         return
     updates: dict[str, Any] = {}
@@ -14574,9 +14612,7 @@ def _apply_capability_config_to_controller(
     if isinstance(cfg.get("stl_always_open_hollow"), bool):
         updates["stl_always_open_hollow"] = cfg["stl_always_open_hollow"]
     if updates:
-        cur = controller.current_params
-        cur.update(updates)
-        controller.set_current_params(cur)
+        controller.apply_vase_config(updates, seed_only=seed_only)
 
 
 # ---------------------------------------------------------------------------
@@ -14600,6 +14636,12 @@ class VaseStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
             "auto_configure_slicer": True,
             "stl_always_open_hollow": True,
         }
+
+    def save_config(self, config: str) -> bool:
+        saved = super().save_config(config)
+        if saved:
+            _apply_capability_config_to_controller(self._controller, json.loads(config), seed_only=False)
+        return saved
 
     def on_load(self) -> None:
         _apply_capability_config_to_controller(
@@ -14721,6 +14763,12 @@ class VaseStudioDockCapability(orca.script.ScriptPluginCapabilityBase):
             "auto_configure_slicer": True,
             "stl_always_open_hollow": True,
         }
+
+    def save_config(self, config: str) -> bool:
+        saved = super().save_config(config)
+        if saved:
+            _apply_capability_config_to_controller(self._controller, json.loads(config), seed_only=False)
+        return saved
 
     def on_load(self) -> None:
         _apply_capability_config_to_controller(

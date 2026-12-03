@@ -42,6 +42,51 @@ class TestLampStudio(unittest.TestCase):
         self.assertEqual(fresh.current_params["height_mm"], 143)
         self.assertEqual(fresh.current_params["section_sides"], 5)
 
+    def test_capability_load_and_dock_open_preserve_saved_vase_process(self):
+        chosen = {"print_mode":"spiral_vase", "stl_always_open_hollow":False, "auto_configure_slicer":False}
+        self.controller.set_current_params(chosen)
+        fresh = plugin.VaseStudioController()
+        page = plugin.VaseStudioPageCapability(fresh)
+        dock = plugin.VaseStudioDockCapability(fresh)
+        self.addCleanup(dock.on_unload)
+        for cap in (page, dock):
+            with patch.object(cap, "get_config", return_value=json.dumps(cap.get_default_config())):
+                cap.on_load()
+                if cap is dock:
+                    dock.execute()
+                self.assertEqual({k:fresh.current_params[k] for k in chosen}, chosen)
+                cap.on_lifecycle_event(plugin.orca.LifecycleEvent.PresetSelected)
+                cap.on_message({"type":"set_language", "lang":"pt"})
+                # A passive focus/printer request can arrive from a view still
+                # holding the capability defaults while reopening the document.
+                cap.on_message({"type":"sync_printer", "params":dict(plugin.DEFAULT_PARAMS, height_mm=143)})
+                self.assertEqual({k:fresh.current_params[k] for k in chosen}, chosen)
+        restored = plugin.VaseStudioController().current_params
+        self.assertEqual({k:restored[k] for k in chosen}, chosen)
+        self.assertEqual(restored["height_mm"], self.controller.current_params["height_mm"])
+        self.controller = fresh
+        self.send("switch_object", object_mode="lamp")
+        self.send("set_working", params=lamp_fixture(cross_section="rounded_polygon"))
+        before = (self.storage / "working_models.json").read_bytes()
+        page.on_message({"type":"sync_printer", "params":plugin.DEFAULT_PARAMS})
+        self.assertEqual((self.storage / "working_models.json").read_bytes(), before)
+        self.assertEqual(fresh.current_params["object_mode"], "lamp")
+
+    def test_legacy_config_seeds_missing_vase_then_explicit_save_updates_only_supplied_keys(self):
+        page = plugin.VaseStudioPageCapability(self.controller)
+        saved = {"default_print_mode":"spiral_vase", "auto_configure_slicer":False}
+        with patch.object(page, "get_config", return_value=json.dumps(saved)):
+            page.on_load()
+        self.assertEqual(self.controller.current_params["print_mode"], "spiral_vase")
+        self.assertFalse(self.controller.current_params["auto_configure_slicer"])
+        self.send("switch_object", object_mode="lamp")
+        with patch.dict(plugin.orca._saved_configs):
+            self.assertTrue(page.save_config(json.dumps({"auto_configure_slicer":True})))
+        self.assertEqual(self.controller.current_params["object_mode"], "lamp")
+        self.send("switch_object", object_mode="vase")
+        self.assertTrue(self.controller.current_params["auto_configure_slicer"])
+        self.assertEqual(self.controller.current_params["print_mode"], "spiral_vase")
+
     def test_export_actual_named_objects_and_selected_stls(self):
         ctx = dict(self.controller.read_host_context(), max_z=81, bed_x=200, bed_y=100, bed_center=[0, 0])
         self.enterContext(patch.object(self.controller, "read_host_context", return_value=ctx))
@@ -91,6 +136,28 @@ class TestLampStudio(unittest.TestCase):
             dx,dy = (poses[1][i] - poses[0][i] for i in range(2))
             self.assertGreater(dx * dx + dy * dy, 80 ** 2)
 
+    def test_diagonal_placement_uses_available_bed_travel(self):
+        ctx = dict(self.controller.read_host_context(), bed_x=137, bed_y=145, bed_center=[68.5,72.5])
+        self.enterContext(patch.object(self.controller, "read_host_context", return_value=ctx))
+        result = self.send("export_file", format="3mf", params=lamp_fixture())
+        self.assertTrue(result["ok"], result.get("message"))
+        with ZipFile(result["path"]) as archive:
+            model = ET.fromstring(archive.read("3D/3dmodel.model"))
+            clouds = []
+            centers = []
+            for obj, item in zip(model.findall(".//{*}object"), model.findall(".//{*}item")):
+                x,y,z = map(float, item.get("transform").split()[-3:])
+                centers.append((x,y))
+                vertices = [(float(v.get("x"))+x, float(v.get("y"))+y, float(v.get("z"))+z)
+                            for v in obj.findall(".//{*}vertex")]
+                self.assertTrue(all(0 <= vx <= 137 and 0 <= vy <= 145 for vx,vy,_ in vertices))
+                self.assertEqual(min(vz for _,_,vz in vertices), 0)
+                clouds.append(vertices)
+            dx,dy = (centers[1][i]-centers[0][i] for i in (0,1))
+            norm = (dx*dx + dy*dy)**.5
+            projected = [[(x*dx+y*dy)/norm for x,y,_ in vs] for vs in clouds]
+            self.assertGreaterEqual(min(projected[1])-max(projected[0]), 4.9998)
+
     def test_native_process_guard_and_geometry_only_send(self):
         value = {"spiral_mode": None}
         process = SimpleNamespace(name="Active process", config_value=value.get,
@@ -120,9 +187,11 @@ class TestLampStudio(unittest.TestCase):
 
     def test_preview_keeps_valid_fine_collar_and_rejects_unknown_selection(self):
         params = lamp_fixture(resolution_angular=240)
-        params["lamp"]["base_margin_mm"] = .04
-        for part, expected in (("both", True), ("other", False)):
-            with self.subTest(part=part):
+        for part, field, value, expected in (("both", "base_margin_mm", .04, True),
+                                              ("both", "module_diameter_mm", 66.55, True),
+                                              ("other", "module_diameter_mm", 60, False)):
+            params["lamp"] = dict(lamp_fixture()["lamp"], **{field:value})
+            with self.subTest(part=part, field=field):
                 received = []
                 done = threading.Event()
                 def post(message):

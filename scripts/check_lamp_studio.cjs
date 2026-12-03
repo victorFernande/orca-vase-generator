@@ -126,10 +126,19 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
         const valid=await dispatch('lamp_preview');
         assert(valid.ok);
         await page.screenshot({path:path.join(output,view+'.png')});
+        const fitted=await state();
+        Object.assign(fitted,{cross_section:"legacy",polygon_sides:0,height_mm:80,use_custom_profile:true,
+          profile_points:[[0,40],[1,40]],resolution_angular:240,resolution_vertical:60});
+        fitted.lamp.module_diameter_mm=66.55;
+        await page.evaluate(params=>deliver({type:'working_updated',params}),fitted);
+        await page.waitForFunction(id=>requests.filter(m=>m.type==='lamp_preview').at(-1).request_id!==id,valid.request_id);
+        const fine=await dispatch('lamp_preview');
+        assert(fine.ok,'Valid selected-resolution collar should enable export');
+        assert(await page.locator('[data-action="export_stl"]:visible').first().isEnabled());
         const bad=await state();
         bad.cross_section='rounded_polygon'; bad.section_sides=3;
         await page.evaluate(params=>deliver({type:'working_updated',params}),bad);
-        await page.waitForFunction(id=>requests.filter(m=>m.type==='lamp_preview').at(-1).request_id!==id,valid.request_id);
+        await page.waitForFunction(id=>requests.filter(m=>m.type==='lamp_preview').at(-1).request_id!==id,fine.request_id);
         const invalid=await dispatch('lamp_preview');
         assert.equal(invalid.ok,false);
         assert.equal((await state()).section_sides,3);

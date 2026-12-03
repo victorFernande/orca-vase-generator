@@ -206,7 +206,16 @@ def arrange_lamp_parts(parts, host_config):
     if not parts or any(float(hi[2] - lo[2]) > host_config["max_z"] for lo, hi in bounds):
         raise ValueError(error)
     centered = [-(lo[:2].astype(float) + hi[:2]) / 2 for lo, hi in bounds]
-    directions = (0, 90, 45, -45, 30, -30, 60, -60) if len(parts) == 2 else (0,)
+    directions = [0]
+    if len(parts) == 2:
+        directions.extend((90, 45, -45, 30, -30, 60, -60))
+        # When the bounds touch opposite corners, the free center-to-center
+        # travel depends on both part extents and the individual bed axes.
+        half_sizes = sum((hi[:2].astype(float) - lo[:2]) / 2 for lo, hi in bounds)
+        travel_x, travel_y = np.array([bx, by]) - half_sizes
+        if travel_x > 0 and travel_y > 0:
+            diagonal = math.degrees(math.atan2(travel_y, travel_x))
+            directions.extend((diagonal, -diagonal, 180 - diagonal, 180 + diagonal))
     for degrees in directions:
         shifts = [v.copy() for v in centered]
         if len(parts) == 2:

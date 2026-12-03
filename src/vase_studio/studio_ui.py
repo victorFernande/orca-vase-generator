@@ -3221,10 +3221,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
         }, 420);
       }
     }
-    return sendToHost({
-      type: "sync_printer",
-      params: deepClone(state.params)
-    });
+    return sendToHost({type:"sync_printer"});
   }
 
   function scheduleHostAnalyze() {
