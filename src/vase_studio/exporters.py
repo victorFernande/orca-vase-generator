@@ -197,28 +197,27 @@ def _arrange_items_on_bed(
     return placed
 
 
-def arrange_print_parts(parts, host_config, *, lamp=True):
+def _print_positions(vertex_clouds, host_config, *, lamp):
     """Place selected mesh bounds on the active bed. Transforms act on the original vertices."""
     bx, by = float(host_config["bed_x"]), float(host_config["bed_y"])
     cx, cy = host_config.get("bed_center", (bx / 2, by / 2))
-    bounds = [(mesh.vertices.min(axis=0), mesh.vertices.max(axis=0)) for _, mesh in parts]
+    bounds = [(points.min(axis=0), points.max(axis=0)) for points in vertex_clouds]
     error = "Selected lamp parts do not fit the printer. Select one part or a larger printer."
     if not lamp:
         error = "Selected vase and tray do not fit the printer. Choose a larger plate or export separately."
-    if not parts or any(float(hi[2] - lo[2]) > host_config.get("max_z", math.inf) for lo, hi in bounds):
+    if not vertex_clouds or any(float(hi[2] - lo[2]) > host_config.get("max_z", math.inf) for lo, hi in bounds):
         raise ValueError(error)
     centered = [-(lo[:2].astype(float) + hi[:2]) / 2 for lo, hi in bounds]
-    if len(parts) == 1 and host_config.get("bed_shape") == "circular":
-        name, mesh = parts[0]
+    if len(vertex_clouds) == 1 and host_config.get("bed_shape") == "circular":
         # A regular odd-sided polygon has its circumcenter at the model origin,
         # which need not coincide with the center of its axis-aligned bounds.
         radius = min(bx, by) / 2
         for shift in (centered[0], np.zeros(2)):
-            if np.all(np.linalg.norm(mesh.vertices[:, :2] + shift, axis=1) <= radius):
-                return [(name, mesh, (float(cx + shift[0]), float(cy + shift[1]), -float(bounds[0][0][2])))]
+            if np.all(np.linalg.norm(vertex_clouds[0][:, :2] + shift, axis=1) <= radius):
+                return [(float(cx + shift[0]), float(cy + shift[1]), -float(bounds[0][0][2]))]
         raise ValueError(error)
     directions = [0]
-    if len(parts) == 2:
+    if len(vertex_clouds) == 2:
         directions.extend((90, 45, -45, 30, -30, 60, -60))
         # When the bounds touch opposite corners, the free center-to-center
         # travel depends on both part extents and the individual bed axes.
@@ -229,12 +228,12 @@ def arrange_print_parts(parts, host_config, *, lamp=True):
             directions.extend((diagonal, -diagonal, 180 - diagonal, 180 + diagonal))
     for degrees in directions:
         shifts = [v.copy() for v in centered]
-        if len(parts) == 2:
+        if len(vertex_clouds) == 2:
             angle = math.radians(degrees)
             direction = np.array([math.cos(angle), math.sin(angle)])
             # Disjoint projection intervals guarantee clearance even for diagonal placement.
-            first = (parts[0][1].vertices[:, :2] + shifts[0]) @ direction
-            second = (parts[1][1].vertices[:, :2] + shifts[1]) @ direction
+            first = (vertex_clouds[0][:, :2] + shifts[0]) @ direction
+            second = (vertex_clouds[1][:, :2] + shifts[1]) @ direction
             shifts[1] += direction * (float(first.max() - second.min()) + 5.0)
         left = np.min([lo[:2] + xy for (lo, _), xy in zip(bounds, shifts)], axis=0)
         right = np.max([hi[:2] + xy for (_, hi), xy in zip(bounds, shifts)], axis=0)
@@ -242,16 +241,35 @@ def arrange_print_parts(parts, host_config, *, lamp=True):
             continue
         center = (left + right) / 2
         placed = []
-        for (name, mesh), (lo, _), shift in zip(parts, bounds, shifts):
+        for vertices, (lo, _), shift in zip(vertex_clouds, bounds, shifts):
             xy = shift - center
             if host_config.get("bed_shape") == "circular":
-                points = mesh.vertices[:, :2] + xy
+                points = vertices[:, :2] + xy
                 if np.any(np.sum(points * points, axis=1) > (min(bx, by) / 2) ** 2):
                     break
-            placed.append((name, mesh, (float(cx + xy[0]), float(cy + xy[1]), -float(lo[2]))))
-        if len(placed) == len(parts):
+            placed.append((float(cx + xy[0]), float(cy + xy[1]), -float(lo[2])))
+        if len(placed) == len(vertex_clouds):
             return placed
     raise ValueError(error)
+
+
+def arrange_print_parts(parts, host_config, *, lamp=True):
+    positions = _print_positions([mesh.vertices for _, mesh in parts], host_config, lamp=lamp)
+    return [(name, mesh, pos) for (name, mesh), pos in zip(parts, positions)]
+
+
+def parse_active_spiral(raw):
+    if isinstance(raw, (list, tuple)):
+        raw = raw[0] if len(raw) == 1 else None
+    if isinstance(raw, (bool, int, float)) and raw in (0, 1):
+        return bool(raw)
+    if isinstance(raw, str):
+        value = raw.strip().lower()
+        if value in ("0", "false", "off", "no"):
+            return False
+        if value in ("1", "true", "on", "yes"):
+            return True
+    return None
 
 
 def _build_project_settings_dict(params: dict | None, host_config: dict | None) -> dict[str, Any]:
@@ -267,9 +285,7 @@ def _build_project_settings_dict(params: dict | None, host_config: dict | None) 
         # Reuse ordinary structural settings when converting a captured spiral
         # process. Keep positive choices and unrelated printer/filament settings.
         spiral = merged.get("spiral_mode", (host_config or {}).get("active_spiral"))
-        if isinstance(spiral, (list, tuple)) and len(spiral) == 1:
-            spiral = spiral[0]
-        if str(spiral).strip().lower() in ("1", "true"):
+        if parse_active_spiral(spiral) is True:
             for key, default, minimum in (("wall_loops", "2", 2), ("top_shell_layers", "4", 1),
                                           ("sparse_infill_density", "15%", 0)):
                 value = merged.get(key)
@@ -393,10 +409,8 @@ def write_orca_3mf(
 
     extents_list = [it[3] for it in parsed_items]
     if len(items) in (1, 2) and all(pos is None for pos in raw_positions):
-        bed = {"bed_x": bed_x, "bed_y": bed_y, **(host_config or {})}
-        parts = [(entry[0], entry[1]) for entry in items]
-        placed = arrange_print_parts(parts, bed, lamp=False)
-        final_positions = [pos for _, _, pos in placed]
+        bed = {**(host_config or {}), "bed_x": bed_x, "bed_y": bed_y}
+        final_positions = _print_positions([vertices for _, vertices, _, _ in parsed_items], bed, lamp=False)
     elif any(pos is None for pos in raw_positions):
         final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
     else:

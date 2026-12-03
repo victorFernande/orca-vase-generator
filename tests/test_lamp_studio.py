@@ -372,3 +372,21 @@ class TestLampStudio(unittest.TestCase):
         self.assertEqual((response["working_revision"], response["request_id"]), (saved["working_revision"], "pending"))
         self.assertEqual(response["params"], plugin.VaseStudioController().current_params)
         self.assertEqual(response["params"]["height_mm"], 145)
+
+    def test_spiral_host_aliases_and_positive_shells_in_standalone_lamp_archives(self):
+        ctx = self.controller.read_host_context()
+        for spiral, top, infill, expected in (("on","0","0%",("4","15%")),
+                                               (["yes"],"0","0%",("4","15%")),
+                                               (1.0,"0","0%",("4","15%")),
+                                               (["on"],"7","28%",("7","28%"))):
+            with self.subTest(spiral=spiral):
+                config = dict(spiral_mode=spiral, top_shell_layers=top, sparse_infill_density=infill,
+                              layer_height="0.16",filament_settings_id=["QA"])
+                with patch.object(self.controller, "read_full_host_config_snapshot", return_value=dict(ctx, project_settings=config)):
+                    result = self.send("export_file", format="3mf", params=lamp_fixture())
+                self.assertTrue(result["ok"], result["message"])
+                with ZipFile(result["path"]) as archive:
+                    settings = json.loads(archive.read("Metadata/project_settings.config"))
+                self.assertEqual((settings["top_shell_layers"],settings["sparse_infill_density"]),expected)
+                self.assertEqual((settings["spiral_mode"],settings["layer_height"],settings["filament_settings_id"]),
+                                 ("0","0.16",["QA"]))

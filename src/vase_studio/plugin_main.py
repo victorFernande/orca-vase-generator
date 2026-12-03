@@ -19,7 +19,7 @@ from .locale_catalog import normalize_language, translate_text
 
 # Intra-package imports (stripped cleanly when bundled into single-file PEP 723 script)
 if "normalize_params" not in globals():
-    from .exporters import arrange_print_parts, write_binary_stl, write_orca_3mf
+    from .exporters import arrange_print_parts, parse_active_spiral, write_binary_stl, write_orca_3mf
     from .lamp_geometry import generate_lamp_meshes
     from .mesh_generator import (
         MeshData,
@@ -1008,20 +1008,6 @@ def _make_execution_result_success(message: str) -> Any:
 # ---------------------------------------------------------------------------
 
 
-def _parse_active_spiral(raw):
-    if isinstance(raw, (list, tuple)):
-        raw = raw[0] if len(raw) == 1 else None
-    if isinstance(raw, (bool, int, float)) and raw in (0, 1):
-        return bool(raw)
-    if isinstance(raw, str):
-        value = raw.strip().lower()
-        if value in ("0", "false", "off", "no"):
-            return False
-        if value in ("1", "true", "on", "yes"):
-            return True
-    return None
-
-
 _LAMP_FIELDS = {
     "module_diameter_mm": "Module diameter", "module_height_mm": "Module height",
     "outlet_width_mm": "Outlet width", "outlet_height_mm": "Outlet height",
@@ -1735,7 +1721,7 @@ class VaseStudioController:
         sending = msg["type"] == "send_to_plater"
         lang = ctx["lang"]
         if sending:
-            spiral = _parse_active_spiral(ctx.get("active_spiral"))
+            spiral = parse_active_spiral(ctx.get("active_spiral"))
             if spiral is not False:
                 reason = ("Disable spiral mode in the active process or export a non-spiral 3MF."
                           if spiral else "Cannot verify spiral mode. Check the active process or export a non-spiral 3MF.")

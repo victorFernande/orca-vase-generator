@@ -3375,8 +3375,9 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     }
     if (msg.type === "init_state") {
       const revision = Number(msg.working_revision || 0);
-      const acceptDocument = revision > workingRevision || (!pendingWorking && revision === workingRevision);
-      if (revision > workingRevision && (pendingWorking || JSON.stringify(state.params) !== lastWorking)) {
+      const localChanges = pendingWorking || JSON.stringify(state.params) !== lastWorking;
+      const acceptDocument = revision > workingRevision || (!localChanges && revision === workingRevision);
+      if (revision > workingRevision && localChanges) {
         showToast(localizedText("The model changed in another edit. Your pending edit was declined. Review the current model and try again."), true);
         pendingWorking = nextWorkingMode = pendingRandomize = null;
         document.getElementById("object-mode").disabled = false;
@@ -3411,7 +3412,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       renderPresetsGrid();
       syncControlsFromState();
       rebuildBedGeometry();
-      rebuildScene(false);
+      rebuildScene(state.isInteracting);
       fitCameraToVase();
       return;
     }
@@ -6623,7 +6624,9 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     }
     document.getElementById("object-mode").value = state.params.object_mode;
     document.querySelectorAll("[data-lamp-field]").forEach(input => {
-      if (input !== document.activeElement) input.value = state.params.lamp[input.dataset.lampField] ?? "";
+      const value = state.params.lamp[input.dataset.lampField];
+      const displayed = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      if (input !== document.activeElement || displayed !== value) input.value = value ?? "";
     });
     document.querySelectorAll("#sel-cross-section option").forEach(option => {
       if (option.value === "unsupported") {

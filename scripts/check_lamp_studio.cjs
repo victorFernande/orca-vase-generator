@@ -77,6 +77,48 @@ async function checkGallery(browser, view, storage) {
   } finally {await page.close();}
 }
 
+async function checkActiveEditorControls(browser, view) {
+  const storage=fs.mkdtempSync(path.join(output,'active-control-'));
+  const page=await browser.newPage({viewport:{width:view==='dock'?440:1500,height:950}});
+  const deliver=message=>page.evaluate(m=>window.deliver(m),message);
+  const process=msg=>backend('message',storage,{...msg,mode:view})[0];
+  const last=type=>page.evaluate(t=>requests.filter(m=>m.type===t).at(-1),type);
+  try {
+    await page.evaluate(()=>{
+      window.requests=[]; window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};
+    });
+    await page.setContent(backend('html',storage,{view}));
+    const initial=process({type:'ready'});
+    const range=page.locator('[data-slider="height_mm"] input[type="range"]');
+    await range.dispatchEvent('pointerdown');
+    await range.evaluate(el=>{el.value='154';el.dispatchEvent(new Event('input',{bubbles:true}));});
+    const draft=await page.evaluate(()=>VaseStudioMath.state.params.height_mm);
+    await deliver(initial);
+    const beforeRelease=await page.evaluate(()=>requests.filter(m=>m.type==='set_working').length);
+    await range.dispatchEvent('pointerup');
+    const write=await last('set_working');
+    if(write) await deliver(process(write));
+    const height=backend('reopen',storage,{}).height_mm;
+    await page.locator('#object-mode').selectOption('lamp');
+    await deliver(process(await last('switch_object')));
+    const field=page.locator('[data-lamp-field="module_diameter_mm"]');
+    await field.fill('39');
+    const local=await last('set_working');
+    const remote=JSON.parse(JSON.stringify(local));
+    remote.params.lamp.module_diameter_mm=47;
+    const accepted=process({...remote,request_id:'other-view'});
+    assert.equal(accepted.params.lamp.module_diameter_mm,47);
+    const refused=process(local);
+    assert(refused.conflict);
+    await deliver(refused);
+    const focused=await field.evaluate(el=>[el===document.activeElement,el.value,VaseStudioMath.state.params.lamp.module_diameter_mm]);
+    await field.press('Tab');
+    const blurred=await field.inputValue();
+    assert.deepEqual({draft,beforeRelease,height,focused,blurred},
+      {draft:154,beforeRelease:0,height:154,focused:[true,'47',47],blurred:'47'},view+' active editor controls');
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
 async function checkReorderedEditors(browser) {
   const storage=fs.mkdtempSync(path.join(output,'orders-'));
   const views={};
@@ -147,6 +189,7 @@ async function checkReorderedEditors(browser) {
   const errors = [];
   const storage = fs.mkdtempSync(path.join(output,'session-'));
   try {
+    for (const view of ['page','dock']) await checkActiveEditorControls(browser,view);
     await checkReorderedEditors(browser);
     for (const view of ['page','dock']) await checkGallery(browser,view,storage);
     for (const view of ['page','dock']) {

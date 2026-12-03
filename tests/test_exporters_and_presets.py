@@ -17,6 +17,7 @@ import zipfile
 import os
 from collections import Counter
 from pathlib import Path
+from types import SimpleNamespace
 
 
 def _resolve_orca_site_packages() -> Path:
@@ -66,6 +67,22 @@ class TestExportersAndPresets(unittest.TestCase):
 
     def tearDown(self) -> None:
         self._tmpdir.cleanup()
+
+    def test_implicit_3mf_placement_uses_normalized_bed_and_duck_typed_vertices(self):
+        vertices = [[4, 5, 3], [12, 5, 3], [4, 15, 3], [4, 5, 7]]
+        faces = [[0,2,1], [0,1,3], [1,2,3], [2,0,3]]
+        for name, points, bed in (("fallback", np.array(vertices), {"bed_x":None}),
+                                  ("lists", vertices, {})):
+            with self.subTest(name=name):
+                archive = self.tmp_path / f"{name}.3mf"
+                write_orca_3mf(archive, [(name, SimpleNamespace(vertices=points, triangles=faces))], {}, bed)
+                with zipfile.ZipFile(archive) as zipped:
+                    model = ET.fromstring(zipped.read("3D/3dmodel.model"))
+                parsed = np.array([[float(v.get(key)) for key in "xyz"] for v in model.findall(".//{*}vertex")])
+                shift = np.array(model.find(".//{*}item").get("transform").split()[-3:], dtype=float)
+                actual = parsed + shift
+                np.testing.assert_array_equal(actual.min(axis=0), [106,105,0])
+                np.testing.assert_array_equal(actual.max(axis=0), [114,115,4])
 
     def test_01_write_binary_stl_header_count_and_exact_byte_size(self) -> None:
         for mode in ("spiral_vase", "shelled_hollow"):
