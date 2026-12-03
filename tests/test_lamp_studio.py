@@ -72,6 +72,33 @@ class TestLampStudio(unittest.TestCase):
         self.assertEqual((self.storage / "working_models.json").read_bytes(), before)
         self.assertEqual(fresh.current_params["object_mode"], "lamp")
 
+    def test_explicit_config_refreshes_both_open_vase_views_before_height_edit(self):
+        views = {}
+        def receive(view, message):
+            if message["type"] in ("init_state", "working_updated"):
+                views[view] = dict(message["params"])
+        for view in ("page", "dock"):
+            self.controller.handle_message({"type":"ready", "mode":view},
+                                           lambda message, v=view: receive(v, message), view)
+        for cap, editor, spiral in ((plugin.VaseStudioPageCapability, "dock", True),
+                                    (plugin.VaseStudioDockCapability, "page", False)):
+            with self.subTest(editor=editor):
+                mode = "spiral_vase" if spiral else "shelled_hollow"
+                config = {"default_print_mode":mode, "auto_configure_slicer":not spiral,
+                          "stl_always_open_hollow":not spiral}
+                with patch.dict(plugin.orca._saved_configs):
+                    self.assertTrue(cap(self.controller).save_config(json.dumps(config)))
+                delivered = {v:(params["print_mode"], params["auto_configure_slicer"], params["stl_always_open_hollow"])
+                             for v,params in views.items()}
+                # Change only height in the other, already-open view.
+                height = 148 if spiral else 153
+                self.controller.handle_message({"type":"set_working", "params":dict(views[editor], height_mm=height)},
+                                               lambda m: receive(editor, m), editor)
+                restored = plugin.VaseStudioController().current_params
+                self.assertEqual((restored["height_mm"], restored["print_mode"], restored["auto_configure_slicer"],
+                                  restored["stl_always_open_hollow"]), (height, mode, not spiral, not spiral))
+                self.assertEqual(delivered, {view:(mode, not spiral, not spiral) for view in ("page","dock")})
+
     def test_legacy_config_seeds_missing_vase_then_explicit_save_updates_only_supplied_keys(self):
         page = plugin.VaseStudioPageCapability(self.controller)
         saved = {"default_print_mode":"spiral_vase", "auto_configure_slicer":False}
@@ -80,8 +107,11 @@ class TestLampStudio(unittest.TestCase):
         self.assertEqual(self.controller.current_params["print_mode"], "spiral_vase")
         self.assertFalse(self.controller.current_params["auto_configure_slicer"])
         self.send("switch_object", object_mode="lamp")
+        self.send("ready", mode="page")
+        self.messages.clear()
         with patch.dict(plugin.orca._saved_configs):
             self.assertTrue(page.save_config(json.dumps({"auto_configure_slicer":True})))
+        self.assertFalse(any(message["type"] == "working_updated" for message in self.messages))
         self.assertEqual(self.controller.current_params["object_mode"], "lamp")
         self.send("switch_object", object_mode="vase")
         self.assertTrue(self.controller.current_params["auto_configure_slicer"])

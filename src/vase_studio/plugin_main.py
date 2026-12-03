@@ -1136,7 +1136,20 @@ class VaseStudioController:
             if seed_only and "vase" in self._saved_working_modes:
                 return
             vase = normalize_params(dict(self._working["vase"], **updates))
-            self._store_working(vase, active=self._current_params["object_mode"])
+            active = self._current_params["object_mode"]
+            if vase == self._working["vase"]:
+                return
+            self._store_working(vase, active=active)
+            if seed_only or active != "vase":
+                return
+            listeners = list(self._listeners.values())
+        # Editors submit their whole working document on the next geometry
+        # change. Refresh both snapshots after the config write succeeds.
+        for post in listeners:
+            try:
+                post({"type": "working_updated", "params": copy.deepcopy(vase)})
+            except Exception:
+                continue  # A view may have closed since registering its callback.
 
     def get_presets_dir(self) -> Path:
         base = _resolve_storage_dir()

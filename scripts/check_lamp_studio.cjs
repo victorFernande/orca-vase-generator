@@ -22,6 +22,15 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
  c=p.VaseStudioController()
  if sys.argv[1]=='html':
   print(json.dumps(p.get_studio_html(request['view'],c.build_initial_context(request['view']))))
+ elif sys.argv[1]=='config':
+  messages=[]
+  view=request['view']
+  c.handle_message({'type':'ready','mode':view},messages.append,view)
+  capability=p.VaseStudioDockCapability(c)
+  assert capability.save_config(json.dumps(request['config']))
+  print(json.dumps([m for m in messages if m['type']=='working_updated']))
+ elif sys.argv[1]=='reopen':
+  print(json.dumps(c.current_params))
  else:
   results=[]
   done=threading.Event()
@@ -63,6 +72,15 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
       };
       assert.equal(await page.locator('#object-mode').count(),1,'Object mode control');
       if(view==='page') {
+        const changes=backend('config',storage,{view,config:{default_print_mode:'spiral_vase',
+          auto_configure_slicer:false,stl_always_open_hollow:false}});
+        for(const m of changes) await page.evaluate(update=>deliver(update),m);
+        const height=page.locator('[data-slider="height_mm"] input[type="number"]');
+        await height.fill('148');await height.press('Tab');
+        await dispatch('set_working');
+        const reopened=backend('reopen',storage,{});
+        assert.deepEqual([reopened.height_mm,reopened.print_mode,reopened.auto_configure_slicer,reopened.stl_always_open_hollow],
+          [148,'spiral_vase',false,false],'A height edit in an open view must preserve a native configuration save');
         await page.locator('#sel-cross-section').selectOption('5');
         await page.locator('#object-mode').selectOption('lamp');
         await dispatch('switch_object');
