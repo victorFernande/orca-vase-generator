@@ -63,7 +63,7 @@ PEP723_HEADER = f"""\
 # [tool.orcaslicer.plugin]
 # id = "orca-vase-studio"
 # name = "Orca Vase Studio"
-# description = "Parametric 3D Vase & Planter Studio with X-Ray Wall Calipers & 1-Click Plater | Estudio 3D de Vasos e Cachepos"
+# description = "Offline parametric vases, planters and modular table lamps for OrcaSlicer"
 # author = "Orca Vase Studio"
 # version = "{PLUGIN_VERSION}"
 # ///
@@ -400,9 +400,6 @@ def build_wheel() -> Path:
         raise FileNotFoundError(f"Missing package file(s) in {SRC_PKG_DIR} for wheel build: {missing}")
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    for stale_whl in DIST_DIR.glob("*.whl"):
-        if stale_whl != whl_path:
-            stale_whl.unlink()
 
     entries: list[tuple[str, bytes]] = []
     for rel_name in pkg_files:

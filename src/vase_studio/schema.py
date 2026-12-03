@@ -267,7 +267,7 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
     out["section_sides"] = _to_int(out["section_sides"], 4, 3, 6)
     out["section_corner_mm"] = _to_float(out["section_corner_mm"], 5, 0, math.inf)
     poly_sides = _to_int(out["polygon_sides"], d["polygon_sides"], 0, 24)
-    out["polygon_sides"] = 0 if poly_sides < 3 else poly_sides
+    out["polygon_sides"] = 0 if out["object_mode"] == "vase" and poly_sides < 3 else poly_sides
     out["polygon_roundness"] = _to_float(out["polygon_roundness"], d["polygon_roundness"], 0.0, 1.0)
 
     out["use_custom_profile"] = _to_bool(out["use_custom_profile"], d["use_custom_profile"])

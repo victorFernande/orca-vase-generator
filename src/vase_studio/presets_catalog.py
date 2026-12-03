@@ -188,7 +188,7 @@ def _presets_fallback_normalize(raw: dict | None = None) -> dict[str, Any]:
             number = math.nan
         out["lamp"][key] = number if math.isfinite(number) else None
 
-    out["polygon_sides"] = 0 if poly < 3 else poly
+    out["polygon_sides"] = 0 if out["object_mode"] == "vase" and poly < 3 else poly
     out["polygon_roundness"] = _presets_clamp_float(out.get("polygon_roundness"), 0.0, 1.0, 0.35)
     out["use_custom_profile"] = bool(out.get("use_custom_profile", False))
 
@@ -840,8 +840,8 @@ BUILTIN_PRESETS: list[dict[str, Any]] = [
     },
     {
         "id": "rounded_square", "title_pt": "Quadrado suave", "title_en": "Soft Square",
-        "category": "geometric", "description_pt": "Quatro faces lisas com cantos arredondados.",
-        "description_en": "Four smooth faces joined by rounded corners.",
+        "category": "geometric", "description_pt": "Quatro faces lisas com cantos arredondados. Ideia do vaso quadrado sugerida por @Roman_SET.",
+        "description_en": "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.",
         "params": _make_preset_params({"name": "Soft Square", "cross_section": "rounded_polygon",
                                        "section_sides": 4, "section_corner_mm": 8}),
     },
@@ -854,6 +854,19 @@ BUILTIN_PRESETS: list[dict[str, Any]] = [
                                        "textures": {"ribbed": {"enabled": True, "count": 36, "twist_deg": 0}}}),
     },
 ]
+
+for lamp_id, title, title_pt, section in (
+    ("lamp_round", "Round table lamp", "Luminária de mesa redonda", "legacy"),
+    ("lamp_square", "Square table lamp", "Luminária de mesa quadrada", "rounded_polygon"),
+):
+    BUILTIN_PRESETS.append({
+        "id": lamp_id, "title_en": title, "title_pt": title_pt, "category": "lamp",
+        "description_en": "Open diffuser. Enter your LED module and cable outlet measurements.",
+        "description_pt": "Cúpula aberta. Informe as medidas do módulo LED e da saída do cabo.",
+        "params": _make_preset_params({"object_mode": "lamp", "name": title, "cross_section": section,
+                                       "section_sides": 4, "section_corner_mm": 7,
+                                       "textures": {"waves": {"enabled": False}}}),
+    })
 
 
 def _slugify(value: str) -> str:

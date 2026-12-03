@@ -1422,6 +1422,20 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 .project-support a{display:inline-block;padding:3px 6px;color:var(--text-muted,var(--muted,#b0bac5));font-size:11px;font-weight:400;text-decoration:none;background:none;border:0}
 .project-support a:hover{text-decoration:underline}
 .project-support a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+
+.lamp-only {display:none}
+body[data-object="lamp"] .lamp-only {display:block}
+body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#btn-randomize,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
+body[data-mode="dock"]:not([data-dock-tab="shape"]) #card-lamp {display:none}
+.lamp-fields {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center}
+.lamp-fields input {width:100%}
+.lamp-fields label,.lamp-subtitle {font-size:12px}
+.lamp-subtitle {margin:10px 0 4px;font-weight:600}
+#lamp-status {min-height:1.2em;margin:5px 0}
+#object-mode {width:auto;max-width:170px}
+.lamp-fields:has(#lamp-layout) {grid-template-columns:minmax(0,1fr) minmax(105px,46%)}
+.lamp-fields select {width:100%}
+body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not([data-cat="user"]) {display:none}
 </style>
 </head>
 <body data-mode="__INITIAL_MODE__" data-dock-tab="shape">
@@ -1452,6 +1466,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     </div>
 
     <div class="header-actions">
+      <select id="object-mode" class="vp-select" aria-label="Model">
+        <option value="vase" data-local="Vase">Vase</option><option value="lamp" data-local="Table lamp">Table lamp</option>
+      </select>
       <button id="btn-undo" class="btn btn-icon" title="Undo (Ctrl+Z)" disabled>↶</button>
       <button id="btn-redo" class="btn btn-icon" title="Redo (Ctrl+Y)" disabled>↷</button>
       <button id="btn-randomize" class="btn btn-soft">
@@ -1478,6 +1495,35 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     <section class="col-panel col-left">
       <div class="col-scroll">
         <!-- Presets Gallery Card -->
+        <div id="card-lamp" class="studio-card lamp-only">
+          <div class="card-title" data-local="Model">Model</div>
+          <div class="lamp-fields">
+            <label for="lamp-layout" data-local="Preview">Preview</label>
+            <select id="lamp-layout" class="vp-select"><option value="assembled" data-local="Assembled">Assembled</option><option value="print" data-local="Print parts">Print parts</option></select>
+            <label for="lamp-part" data-local="Parts">Parts</label>
+            <select id="lamp-part" class="vp-select"><option value="both" data-local="Both parts">Both parts</option><option value="base" data-local="Base">Base</option><option value="shade" data-local="Shade">Shade</option></select>
+              <label for="lamp-fit_clearance_mm" data-local="Radial fit clearance">Radial fit clearance</label><input class="ctrl-num" id="lamp-fit_clearance_mm" data-lamp-field="fit_clearance_mm" type="number" step="any" min="0" />
+              <label for="lamp-shade_wall_mm" data-local="Diffuser wall">Diffuser wall</label><input class="ctrl-num" id="lamp-shade_wall_mm" data-lamp-field="shade_wall_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="lamp-subtitle" data-local="Base">Base</div>
+          <div class="lamp-fields">
+              <label for="lamp-base_floor_mm" data-local="Base floor">Base floor</label><input class="ctrl-num" id="lamp-base_floor_mm" data-lamp-field="base_floor_mm" type="number" step="any" min="0" />
+              <label for="lamp-base_margin_mm" data-local="Collar stock">Collar stock</label><input class="ctrl-num" id="lamp-base_margin_mm" data-lamp-field="base_margin_mm" type="number" step="any" min="0" />
+              <label for="lamp-collar_height_mm" data-local="Collar height">Collar height</label><input class="ctrl-num" id="lamp-collar_height_mm" data-lamp-field="collar_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-seat_thickness_mm" data-local="Seat thickness">Seat thickness</label><input class="ctrl-num" id="lamp-seat_thickness_mm" data-lamp-field="seat_thickness_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="lamp-subtitle" data-local="LED module (mm)">LED module (mm)</div>
+          <div class="lamp-fields">
+              <label for="lamp-module_diameter_mm" data-local="Module diameter">Module diameter</label><input class="ctrl-num" id="lamp-module_diameter_mm" data-lamp-field="module_diameter_mm" type="number" step="any" min="0" />
+              <label for="lamp-module_height_mm" data-local="Module height">Module height</label><input class="ctrl-num" id="lamp-module_height_mm" data-lamp-field="module_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_width_mm" data-local="Outlet width">Outlet width</label><input class="ctrl-num" id="lamp-outlet_width_mm" data-lamp-field="outlet_width_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_height_mm" data-local="Outlet height">Outlet height</label><input class="ctrl-num" id="lamp-outlet_height_mm" data-lamp-field="outlet_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_length_mm" data-local="Outlet projection">Outlet projection</label><input class="ctrl-num" id="lamp-outlet_length_mm" data-lamp-field="outlet_length_mm" type="number" step="any" min="0" />
+          </div>
+          <p class="helper-note" data-local="Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.">Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.</p>
+          <p class="helper-note" data-local="The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.">The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.</p>
+          <p id="lamp-status" class="helper-note" role="status"></p>
+        </div>
         <div id="card-presets" class="studio-card">
           <div class="card-head">
             <span class="card-title" data-i18n="sec_presets">Galeria de Modelos</span>
@@ -1996,6 +2042,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     neck_diameter_mm: 82.0,
     lip_flare_mm: 4.0,
     lip_bevel_mm: 1.0,
+    lamp: {module_diameter_mm:null, module_height_mm:null, outlet_width_mm:null, outlet_height_mm:null,
+           outlet_length_mm:null, fit_clearance_mm:0.25, shade_wall_mm:1.2, base_floor_mm:3.2,
+           base_margin_mm:5, collar_height_mm:5, seat_thickness_mm:2},
     object_mode: "vase", cross_section: "legacy", section_sides: 4, section_corner_mm: 5,
     polygon_sides: 0,
     polygon_roundness: 0.35,
@@ -2162,7 +2211,12 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const sauSrc = (src.saucer && typeof src.saucer === "object") ? src.saucer : {};
 
     let polySides = clampInt(src.polygon_sides, 0, 0, 24);
-    if (polySides > 0 && polySides < 3) polySides = 3;
+    if (src.object_mode !== "lamp" && polySides > 0 && polySides < 3) polySides = 3;
+    const lamp = {};
+    for (const [key, fallback] of Object.entries(JS_DEFAULT_PARAMS.lamp)) {
+      const val = src.lamp && key in src.lamp ? src.lamp[key] : fallback;
+      lamp[key] = val == null || val === "" || typeof val === "boolean" || !Number.isFinite(Number(val)) ? null : Number(val);
+    }
 
     const pmRaw = String(src.print_mode !== undefined ? src.print_mode : "shelled_hollow").trim().toLowerCase();
     const printMode = pmRaw === "spiral_vase" ? "spiral_vase" : "shelled_hollow";
@@ -2181,7 +2235,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       lip_flare_mm: clampFloat(src.lip_flare_mm, 4.0, -15.0, 25.0),
       lip_bevel_mm: clampFloat(src.lip_bevel_mm, 1.0, 0.0, 4.0),
       object_mode: src.object_mode === "lamp" ? "lamp" : "vase",
-      cross_section: src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
+      lamp: lamp,
+      cross_section: src.object_mode === "lamp" ? (src.cross_section ?? "legacy") : src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
       section_sides: clampInt(src.section_sides, 4, 3, 6),
       section_corner_mm: clampFloat(src.section_corner_mm, 5, 0, Infinity),
       polygon_sides: polySides,
@@ -2276,7 +2331,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         match_vase_texture: toBool(sauSrc.match_vase_texture, true)
       }
     };
-    if(normalized.cross_section==='legacy' && normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
+    if(normalized.object_mode==='vase' && normalized.cross_section==='legacy' && normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
       normalized.print_mode='shelled_hollow';
       normalized.polygon_sides=0;
       for(const name of ['ribbed','waves','origami','cellular']) normalized.textures[name].enabled=false;
@@ -2617,17 +2672,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     });
   }
 
-  function evaluateRadiusGrid(rawParams, nZ, nTheta, rotatingFrame=false) {
+  function evaluateRadiusGrid(rawParams, nZ, nTheta, rotatingFrame=false, throughZ=Infinity) {
     const p = normalizeParams(rawParams);
-    const nz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
+    const fullNz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
     const nt = (nTheta !== undefined && nTheta !== null) ? Math.max(3, nTheta | 0) : (p.resolution_angular | 0);
 
     const heightMm = Number(p.height_mm);
+    const zStep = heightMm / (fullNz - 1);
+    // The overhang clamp has a backward pass and must see every level.
+    const nz = p.auto_clamp_overhang ? fullNz : Math.min(fullNz, Math.ceil(throughZ / zStep) + 1);
     const zVals = new Array(nz);
     const zNorms = new Array(nz);
-    const zStep = nz > 1 ? (heightMm / (nz - 1)) : 0.0;
     for (let i = 0; i < nz; i++) {
-      const zv = (nz > 1 && i === nz - 1) ? heightMm : (i * zStep);
+      const zv = (i === fullNz - 1) ? heightMm : (i * zStep);
       zVals[i] = zv;
       zNorms[i] = heightMm > 1e-9 ? (zv / heightMm) : 0.0;
     }
@@ -2969,6 +3026,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     presetFilter: "all",
     activePresetId: "ondas_organicas",
     params: normalizeParams(initCtx.params || BOOT_PAYLOAD.fallback_params || JS_DEFAULT_PARAMS),
+    working: Object.assign({}, initCtx.working),
+    lampLayout: "assembled",
+    lampPart: "both",
     includeSaucer: false,
     saucerLayout: "nested", // "nested" | "side"
     material: "emerald_silk",
@@ -3169,6 +3229,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
   function scheduleHostAnalyze() {
     if (analyzeTimer) clearTimeout(analyzeTimer);
+    if (state.params.object_mode === "lamp") return;
     analyzeTimer = setTimeout(function () {
       sendToHost({
         type: "analyze",
@@ -3257,7 +3318,34 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return;
     }
 
+    if (msg.type === "lamp_preview") {
+      if (state.params.object_mode !== "lamp" || msg.request_id !== lampRequestId) return;
+      if (!msg.ok) {
+        clearLampPreview(msg.message_key || msg.message);
+      } else {
+        lampPreview = msg;
+        renderLampPreview();
+      }
+      return;
+    }
+    if (msg.type === "working_updated" && msg.params) {
+      const received = normalizeParams(msg.params);
+      if (JSON.stringify(received) === JSON.stringify(state.params)) return;
+      if (received.object_mode !== state.params.object_mode) {
+        state.working[state.params.object_mode] = deepClone(state.params);
+        state.presetFilter = "all";
+        state.undoStack = [];
+        state.redoStack = [];
+        state.hostReport = null;
+      }
+      state.params = received;
+      lastWorking = JSON.stringify(received);
+      renderPresetsGrid();
+      rebuildScene(false);
+      return;
+    }
     if (msg.type === "init_state") {
+      if (msg.working) state.working = msg.working;
       if (msg.lang && !state.manualLanguageSelected) state.lang = normalizeLanguage(msg.lang);
       if (!state.userOverrodeTheme) {
         const cssTheme = msg.theme_explicit === false ? detectInjectedOrcaTheme() : null;
@@ -3334,7 +3422,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return;
     }
 
-    if (msg.type === "analysis_result" && msg.report) {
+    if (msg.type === "analysis_result" && msg.report && state.params.object_mode === "vase") {
       state.hostReport = msg.report;
       updatePrintabilityHud();
       return;
@@ -3585,7 +3673,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     // Size the printable tray from production resolution even while the viewport
     // is rendering a smaller grid. Reuse the displayed grid when it matches.
     const grid = preview.theta_vals.length === count && preview.z_vals.length === p.resolution_vertical
-      ? preview : evaluateRadiusGrid(p, p.resolution_vertical, count, rotating);
+      ? preview : evaluateRadiusGrid(p, p.resolution_vertical, count, rotating, seatedDepth);
     const half = Math.PI / p.section_sides, core = foot - corner, end = core * Math.tan(half);
     let maxDistance = corner;
     for (let i=0; i<grid.z_vals.length; i++) {
@@ -4984,6 +5072,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   };
 
   function getActiveClipUniforms() {
+    if (state.params.object_mode === "lamp") return {mode:0, val:0};
     if (state.cutAxis === "z") {
       if (state.zSlicePct >= 100) return { mode: 0.0, val: 0.0 };
       const liftZ = state.lastGeoData ? state.lastGeoData.vaseLiftZ : 0.0;
@@ -5479,8 +5568,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function fitCameraToVase() {
-    const h = state.params.height_mm;
     const dims = state.clientMetrics.dims;
+    const h = state.params.object_mode === "lamp" ? dims[2] : state.params.height_mm;
     const canvas = document.getElementById("gl-canvas");
     const aspect = canvas && canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : 1;
     const halfVertical = 19 * DEG2RAD;
@@ -5738,73 +5827,75 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return Math.max(minBore, Math.min(rO - minSkin, rO - visWall * Math.sqrt(1.0 + slp * slp)));
     };
 
-    // 1. Subtle recessed interior cavity fill
-    ctx.beginPath();
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const rIn = evalInnerR(zn);
-      const x = map.rToXRight(rIn);
-      const y = map.zNormToY(zn);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const rIn = evalInnerR(zn);
-      ctx.lineTo(map.rToXLeft(rIn), map.zNormToY(zn));
-    }
-    ctx.closePath();
-    ctx.fillStyle = cavityFillCol;
-    ctx.fill();
+    if (p.object_mode === "vase") {
+      // 1. Subtle recessed interior cavity fill
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const rIn = evalInnerR(zn);
+        const x = map.rToXRight(rIn);
+        const y = map.zNormToY(zn);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const rIn = evalInnerR(zn);
+        ctx.lineTo(map.rToXLeft(rIn), map.zNormToY(zn));
+      }
+      ctx.closePath();
+      ctx.fillStyle = cavityFillCol;
+      ctx.fill();
 
-    // 2. Shaded + 45-degree Hatched Solid Wall Band & Floor Slab
-    ctx.save();
-    ctx.beginPath();
-    // Right outer contour bottom -> top
-    for (let i = 0; i <= samples; i++) {
-      const zn = i / samples;
-      const r = evalPchipScalar(spline, zn);
-      const x = map.rToXRight(r);
-      const y = map.zNormToY(zn);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    // Right inner contour top -> floorZn
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXRight(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    // Across inner floor right -> left, then left inner contour floorZn -> top
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    // Left outer contour top -> bottom
-    for (let i = samples; i >= 0; i--) {
-      const zn = i / samples;
-      ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
-    }
-    ctx.closePath();
-    ctx.fillStyle = wallFillCol;
-    ctx.fill();
+      // 2. Shaded + 45-degree Hatched Solid Wall Band & Floor Slab
+      ctx.save();
+      ctx.beginPath();
+      // Right outer contour bottom -> top
+      for (let i = 0; i <= samples; i++) {
+        const zn = i / samples;
+        const r = evalPchipScalar(spline, zn);
+        const x = map.rToXRight(r);
+        const y = map.zNormToY(zn);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      // Right inner contour top -> floorZn
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXRight(evalInnerR(zn)), map.zNormToY(zn));
+      }
+      // Across inner floor right -> left, then left inner contour floorZn -> top
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+      }
+      // Left outer contour top -> bottom
+      for (let i = samples; i >= 0; i--) {
+        const zn = i / samples;
+        ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
+      }
+      ctx.closePath();
+      ctx.fillStyle = wallFillCol;
+      ctx.fill();
 
-    // Clip to solid wall + floor polygon to render CAD hatch lines + warm floor slab tint
-    ctx.clip();
-    const yFloorPx = map.zNormToY(floorZn);
-    const yBotPx = map.zNormToY(0.0);
-    ctx.fillStyle = floorFillCol;
-    ctx.fillRect(map.padL, yFloorPx, map.plotW, Math.max(2.0, yBotPx - yFloorPx));
+      // Clip to solid wall + floor polygon to render CAD hatch lines + warm floor slab tint
+      ctx.clip();
+      const yFloorPx = map.zNormToY(floorZn);
+      const yBotPx = map.zNormToY(0.0);
+      ctx.fillStyle = floorFillCol;
+      ctx.fillRect(map.padL, yFloorPx, map.plotW, Math.max(2.0, yBotPx - yFloorPx));
 
-    ctx.strokeStyle = isLight ? "rgba(0, 110, 98, 0.36)" : "rgba(120, 255, 232, 0.30)";
-    ctx.lineWidth = 1.0;
-    ctx.beginPath();
-    for (let d = -map.h; d < map.w + map.h; d += 7) {
-      ctx.moveTo(map.padL + d, map.padT);
-      ctx.lineTo(map.padL + d - map.plotH, map.padT + map.plotH);
+      ctx.strokeStyle = isLight ? "rgba(0, 110, 98, 0.36)" : "rgba(120, 255, 232, 0.30)";
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      for (let d = -map.h; d < map.w + map.h; d += 7) {
+        ctx.moveTo(map.padL + d, map.padT);
+        ctx.lineTo(map.padL + d - map.plotH, map.padT + map.plotH);
+      }
+      ctx.stroke();
+      ctx.restore();
+
     }
-    ctx.stroke();
-    ctx.restore();
-
     // 3. Outer Silhouette Stroke
     ctx.beginPath();
     for (let i = 0; i <= samples; i++) {
@@ -5826,116 +5917,118 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     ctx.lineWidth = 2.0;
     ctx.stroke();
 
-    // 4. Inner Cavity & Floor Top Contour Stroke
-    ctx.save();
-    ctx.strokeStyle = innerStrokeCol;
-    ctx.lineWidth = 1.35;
-    ctx.beginPath();
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const x = map.rToXRight(evalInnerR(zn));
-      const y = map.zNormToY(zn);
-      if (i === samples) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // Honest Spiral Mode dashed top-cap line on 2D silhouette
-    if (!isHollow) {
-      const rTopIn = evalInnerR(1.0);
-      const yTop = map.zNormToY(1.0);
-      ctx.save();
-      ctx.strokeStyle = "#ffb300";
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(map.rToXLeft(rTopIn), yTop);
-      ctx.lineTo(map.rToXRight(rTopIn), yTop);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Active Horizontal Z-Slice indicator line on 2D curve
-    if (state.cutAxis === "z" && state.zSlicePct < 100) {
-      const ySlice = map.zNormToY(state.zSlicePct / 100.0);
-      ctx.save();
-      ctx.strokeStyle = "#ffca28";
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([5, 3]);
-      ctx.beginPath();
-      ctx.moveTo(map.padL + 2, ySlice);
-      ctx.lineTo(map.w - map.padR - 2, ySlice);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // 5. Crisp `mm` Callouts: Ø Furo, Parede, Fundo
-    const rTopIn = evalInnerR(1.0);
-    const yMouthCall = map.zNormToY(0.93);
-    const xInL = map.rToXLeft(rTopIn);
-    const xInR = map.rToXRight(rTopIn);
-    if (xInR - xInL > 18) {
+    if (p.object_mode === "vase") {
+      // 4. Inner Cavity & Floor Top Contour Stroke
       ctx.save();
       ctx.strokeStyle = innerStrokeCol;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([2, 2]);
+      ctx.lineWidth = 1.35;
       ctx.beginPath();
-      ctx.moveTo(xInL, yMouthCall);
-      ctx.lineTo(xInR, yMouthCall);
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const x = map.rToXRight(evalInnerR(zn));
+        const y = map.zNormToY(zn);
+        if (i === samples) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+      }
       ctx.stroke();
       ctx.restore();
+
+      // Honest Spiral Mode dashed top-cap line on 2D silhouette
+      if (!isHollow) {
+        const rTopIn = evalInnerR(1.0);
+        const yTop = map.zNormToY(1.0);
+        ctx.save();
+        ctx.strokeStyle = "#ffb300";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(map.rToXLeft(rTopIn), yTop);
+        ctx.lineTo(map.rToXRight(rTopIn), yTop);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Active Horizontal Z-Slice indicator line on 2D curve
+      if (state.cutAxis === "z" && state.zSlicePct < 100) {
+        const ySlice = map.zNormToY(state.zSlicePct / 100.0);
+        ctx.save();
+        ctx.strokeStyle = "#ffca28";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(map.padL + 2, ySlice);
+        ctx.lineTo(map.w - map.padR - 2, ySlice);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Crisp `mm` Callouts: Ø Furo, Parede, Fundo
+      const rTopIn = evalInnerR(1.0);
+      const yMouthCall = map.zNormToY(0.93);
+      const xInL = map.rToXLeft(rTopIn);
+      const xInR = map.rToXRight(rTopIn);
+      if (xInR - xInL > 18) {
+        ctx.save();
+        ctx.strokeStyle = innerStrokeCol;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(xInL, yMouthCall);
+        ctx.lineTo(xInR, yMouthCall);
+        ctx.stroke();
+        ctx.restore();
+      }
+      const holeDiamMm = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
+        ? state.clientMetrics.mouthInnerDiam
+        : (2.0 * rTopIn);
+      draw2DMiniBadge(
+        ctx,
+        map.centerX,
+        Math.max(map.padT + 10, yMouthCall),
+        tr("lbl_2d_hole").replace("{v}", holeDiamMm.toFixed(1)),
+        innerStrokeCol,
+        isLight
+      );
+
+      // Wall thickness callout on left side (zn = 0.50) so right-side handles stay clear
+      const znMid = Math.max(floorZn + 0.12, 0.50);
+      const xWallOutL = map.rToXLeft(evalPchipScalar(spline, znMid));
+      const xWallInL = map.rToXLeft(evalInnerR(znMid));
+      const yWallMid = map.zNormToY(znMid);
+      ctx.save();
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(xWallOutL, yWallMid);
+      ctx.lineTo(xWallInL, yWallMid);
+      ctx.stroke();
+      ctx.restore();
+      draw2DMiniBadge(
+        ctx,
+        Math.max(map.padL + 44, 0.5 * (xWallOutL + xWallInL)),
+        yWallMid - 13,
+        tr("lbl_2d_wall").replace("{v}", visWall.toFixed(isHollow ? 1 : 2)),
+        strokeCol,
+        isLight
+      );
+
+      // Floor slab callout near bottom center
+      const yFlrTop = map.zNormToY(floorZn);
+      const yFlrBot = map.zNormToY(0.0);
+      draw2DMiniBadge(
+        ctx,
+        map.centerX,
+        Math.min(map.h - 10, 0.5 * (yFlrTop + yFlrBot) - 7),
+        tr("lbl_2d_floor").replace("{v}", floorMm.toFixed(1)),
+        innerStrokeCol,
+        isLight
+      );
+
     }
-    const holeDiamMm = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
-      ? state.clientMetrics.mouthInnerDiam
-      : (2.0 * rTopIn);
-    draw2DMiniBadge(
-      ctx,
-      map.centerX,
-      Math.max(map.padT + 10, yMouthCall),
-      tr("lbl_2d_hole").replace("{v}", holeDiamMm.toFixed(1)),
-      innerStrokeCol,
-      isLight
-    );
-
-    // Wall thickness callout on left side (zn = 0.50) so right-side handles stay clear
-    const znMid = Math.max(floorZn + 0.12, 0.50);
-    const xWallOutL = map.rToXLeft(evalPchipScalar(spline, znMid));
-    const xWallInL = map.rToXLeft(evalInnerR(znMid));
-    const yWallMid = map.zNormToY(znMid);
-    ctx.save();
-    ctx.strokeStyle = strokeCol;
-    ctx.lineWidth = 2.0;
-    ctx.beginPath();
-    ctx.moveTo(xWallOutL, yWallMid);
-    ctx.lineTo(xWallInL, yWallMid);
-    ctx.stroke();
-    ctx.restore();
-    draw2DMiniBadge(
-      ctx,
-      Math.max(map.padL + 44, 0.5 * (xWallOutL + xWallInL)),
-      yWallMid - 13,
-      tr("lbl_2d_wall").replace("{v}", visWall.toFixed(isHollow ? 1 : 2)),
-      strokeCol,
-      isLight
-    );
-
-    // Floor slab callout near bottom center
-    const yFlrTop = map.zNormToY(floorZn);
-    const yFlrBot = map.zNormToY(0.0);
-    draw2DMiniBadge(
-      ctx,
-      map.centerX,
-      Math.min(map.h - 10, 0.5 * (yFlrTop + yFlrBot) - 7),
-      tr("lbl_2d_floor").replace("{v}", floorMm.toFixed(1)),
-      innerStrokeCol,
-      isLight
-    );
-
     // 6. Draw draggable handles on right-hand contour
     const handles = getInteractiveHandles();
     for (let i = 0; i < handles.length; i++) {
@@ -6318,7 +6411,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const metricSection = state.params.cross_section === "rounded_polygon";
     const advanced = !metricSection && state.params.polygon_sides >= 3;
     if (section) section.value = metricSection ? String(state.params.section_sides) : advanced ? "advanced" : "circle";
-    for (const [field, visible] of [["section_corner_mm", metricSection], ["polygon_sides", advanced], ["polygon_roundness", advanced]]) {
+    for (const [field, visible] of [["section_corner_mm", metricSection], ["polygon_sides", advanced && state.params.object_mode === "vase"], ["polygon_roundness", advanced && state.params.object_mode === "vase"]]) {
       const row = document.querySelector('[data-slider="' + field + '"]');
       if (row) row.style.display = visible ? "flex" : "none";
     }
@@ -6479,6 +6572,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function syncControlsFromState() {
+    document.body.dataset.object = state.params.object_mode;
+    document.getElementById("object-mode").value = state.params.object_mode;
+    document.querySelectorAll("[data-lamp-field]").forEach(input => {
+      if (input !== document.activeElement) input.value = state.params.lamp[input.dataset.lampField] ?? "";
+    });
+    document.querySelectorAll("#sel-cross-section option").forEach(option => {
+      option.disabled = state.params.object_mode === "lamp" && !["circle", "4"].includes(option.value);
+      option.hidden = option.disabled;
+    });
     const nameEl = document.getElementById("inp-vase-name");
     if (nameEl) nameEl.value = state.params.name;
 
@@ -6559,7 +6661,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     for (let i = 0; i < combined.length; i++) {
       const item = combined[i];
-      if (!matchesPresetCategory(item, state.presetFilter)) continue;
+      if ((item.params?.object_mode || "vase") !== state.params.object_mode || !matchesPresetCategory(item, state.presetFilter)) continue;
 
       const card = document.createElement("div");
       card.className = "preset-card" + (item.id === state.activePresetId ? " active" : "");
@@ -6745,6 +6847,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const langSelect = document.getElementById("lang-select");
     if (langSelect) langSelect.value = state.lang;
     translateStaticAttributes();
+    document.querySelectorAll("[data-local]").forEach(node => node.textContent = localizedText(node.dataset.local));
+    if (state.params.object_mode === "lamp") refreshLampStatus();
 
     const themeBtn = document.getElementById("btn-theme");
     if (themeBtn) themeBtn.textContent = state.theme === "dark" ? "☾" : "☀";
@@ -6773,10 +6877,103 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     requestRender();
   }
 
+  let lastWorking = JSON.stringify(state.params);
+  let lampTimer = null, lampRequestId = null, lampKey = null, lampPreview = null;
+  let lampStatus = "", lampStatusField = "";
+  const lampSession = Math.random().toString(36).slice(2);
+  let lampSequence = 0;
+
+  function newLampTemplate() {
+    return state.builtinPresets.find(item => item.id === "lamp_round")?.params ||
+      Object.assign({}, JS_DEFAULT_PARAMS, {object_mode:"lamp", name:"Round table lamp"});
+  }
+  function syncWorking() {
+    const serialized = JSON.stringify(state.params);
+    if (serialized !== lastWorking) {
+      lastWorking = serialized;
+      state.working[state.params.object_mode] = deepClone(state.params);
+      sendToHost({type:"set_working", params:deepClone(state.params)});
+    }
+  }
+  function refreshLampStatus() {
+    const status = document.getElementById("lamp-status");
+    if (status) status.textContent = localizedText(lampStatus).replace("{field}", localizedText(lampStatusField));
+  }
+  function clearLampPreview(message, field) {
+    lampPreview = null;
+    indexCount = wireVertCount = spiralCapIndexCount = sectionCapIndexCount = 0;
+    state.lastGeoData = null; state.lastRibbonGeometry = null;
+    state.geometryError = message;
+    lampStatus = message; lampStatusField = field || "";
+    refreshLampStatus(); setActionButtonsBusy(state.busyAction); requestRender();
+  }
+  function queueLampPreview() {
+    const key = JSON.stringify([state.params, state.lampPart, getPrinterSignature(state.printer)]);
+    if (key === lampKey) {
+      if (lampPreview) renderLampPreview();
+      return;
+    }
+    lampKey = key;
+    clearTimeout(lampTimer);
+    lampRequestId = lampSession + "-" + (++lampSequence);
+    for (const [field, value] of Object.entries(state.params.lamp)) {
+      if (value == null || value < 0 || (value === 0 && field !== "outlet_length_mm")) {
+        const label = document.querySelector('label[for="lamp-' + field + '"]');
+        clearLampPreview("Check the measurement in mm: {field}.", label.dataset.local);
+        return;
+      }
+    }
+    clearLampPreview("Generating lamp preview…");
+    lampTimer = setTimeout(() => {
+      if (!sendToHost({type:"lamp_preview", request_id:lampRequestId, part:state.lampPart, params:deepClone(state.params)}))
+        clearLampPreview("OrcaSlicer host bridge not connected (Standalone Preview).");
+    }, 150);
+  }
+  function renderLampPreview() {
+    const result = lampPreview;
+    const positions = [], normals = [], indices = [], parts = [], wire = [], overhangs = [];
+    const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
+    for (const part of result.parts) {
+      const shift = state.lampLayout === "print" ? part.placement : [0,0,part.name === "shade" ? result.shade_z_mm : 0];
+      const vertices = part.vertices.map(v => v.map((value,axis) => value + shift[axis]));
+      for (const v of vertices) for (let axis=0; axis<3; axis++) {
+        min[axis]=Math.min(min[axis],v[axis]); max[axis]=Math.max(max[axis],v[axis]);
+      }
+      for (const tri of part.triangles) {
+        const [a,b,c] = tri.map(i => vertices[i]);
+        const u=b.map((value,i)=>value-a[i]), v=c.map((value,i)=>value-a[i]);
+        const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+        const length=Math.hypot(...n) || 1;
+        const normal=n.map(value=>value/length);
+        const overhang=Math.asin(Math.max(0,-normal[2])) / DEG2RAD;
+        for (const vertex of [a,b,c]) {
+          indices.push(parts.length); positions.push(...vertex); normals.push(...normal);
+          parts.push(part.name==="base" ? 1 : 0); overhangs.push(overhang);
+        }
+        if (state.wireframe) wire.push(...a,...b,...b,...c,...c,...a);
+      }
+    }
+    const dims = max.map((value,i)=>value-min[i]);
+    state.clientMetrics.dims = dims;
+    const geo = {positions:new Float32Array(positions), normals:new Float32Array(normals),
+      indices:new Uint32Array(indices), parts:new Float32Array(parts), roles:new Float32Array(parts.length),
+      overhangs:new Float32Array(overhangs), wirePositions:new Float32Array(wire)};
+    uploadMeshToGPU(geo);
+    lampStatus = result.fits ? dims.map(v=>v.toFixed(1)).join(" × ") + " mm" :
+      "Selected lamp parts do not fit the printer. Select one part or a larger printer.";
+    state.geometryError = result.fits ? null : lampStatus;
+    refreshLampStatus(); setActionButtonsBusy(state.busyAction); requestRender();
+  }
+
   function rebuildScene(fastInteractive) {
     state.params=normalizeParams(state.params);
     state.params.textures.geometric.ribbon_nozzle_mm=clampFloat(state.printer.nozzle_mm,0.4,0.2,1.2);
     syncControlsFromState();
+    if (!fastInteractive) syncWorking();
+    if (state.params.object_mode === "lamp") {
+      queueLampPreview(); draw2DCurveEditor(); return;
+    }
+    clearTimeout(lampTimer); lampRequestId = null; lampKey = null; lampPreview = null;
     let geo;
     const wasInvalid=Boolean(state.geometryError);
     const previousGeometry={data:state.lastGeoData,metrics:state.clientMetrics,ribbons:state.lastRibbonGeometry};
@@ -6816,7 +7013,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     state.busyAction = busy;
     const btns = document.querySelectorAll("[data-action]");
     for (let i = 0; i < btns.length; i++) {
-      btns[i].disabled = busy || Boolean(state.geometryError);
+      btns[i].disabled = btns[i].dataset.action !== "open_folder" && (busy || Boolean(state.geometryError));
     }
   }
 
@@ -6901,8 +7098,28 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       if (el) el.addEventListener(evt, fn);
     };
 
+    on("object-mode", "change", function(e) {
+      const next = e.target.value, previous = deepClone(state.params);
+      state.working[previous.object_mode] = previous;
+      clearTimeout(analyzeTimer);
+      if (sendToHost({type:"switch_object", object_mode:next, params:previous})) {
+        clearTimeout(lampTimer); lampRequestId = null;
+        return;
+      }
+      state.params = normalizeParams(state.working[next] || (next === "lamp" ? newLampTemplate() : JS_DEFAULT_PARAMS));
+      state.undoStack = []; state.redoStack = []; state.hostReport = null; state.presetFilter = "all";
+      lastWorking = JSON.stringify(state.params);
+      renderPresetsGrid(); rebuildScene(false); fitCameraToVase();
+    });
+    on("lamp-layout","change", e => {state.lampLayout=e.target.value; if(lampPreview) {renderLampPreview();fitCameraToVase();}});
+    on("lamp-part","change", e => {state.lampPart=e.target.value; rebuildScene(false);});
+    document.querySelectorAll("[data-lamp-field]").forEach(input => input.addEventListener("input", () => {
+      state.params.lamp[input.dataset.lampField] = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      rebuildScene(false);
+    }));
     on("inp-vase-name", "change", function (e) {
       state.params.name = String(e.target.value || "").trim().slice(0, 80) || "Vaso";
+      syncWorking();
     });
 
     on("printer-pill", "click", function () {
@@ -6971,7 +7188,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     on("btn-reset", "click", function () {
       pushUndoSnapshot(state.params);
-      state.params = normalizeParams(JS_DEFAULT_PARAMS);
+      state.params = normalizeParams(state.params.object_mode === "lamp" ? newLampTemplate() : JS_DEFAULT_PARAMS);
       state.includeSaucer = false;
       state.xrayMode = false;
       state.caliperOverride = null;
@@ -7376,6 +7593,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
           if (!sendToHost({
             type: "send_to_plater",
             params: deepClone(state.params),
+            part: state.lampPart,
             include_saucer: Boolean(state.includeSaucer)
           })) {
             setActionButtonsBusy(false);
@@ -7389,6 +7607,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
             type: "export_file",
             format: fmt,
             params: deepClone(state.params),
+            part: state.lampPart,
             include_saucer: Boolean(state.includeSaucer),
             filename: fname
           })) {

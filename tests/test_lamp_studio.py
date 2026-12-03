@@ -1,0 +1,151 @@
+"""End-to-end working documents, native process guard and actual manufactured parts."""
+import json
+import struct
+import tempfile
+import threading
+import unittest
+import xml.etree.ElementTree as ET
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+from zipfile import ZipFile
+
+from test_lamp_geometry import lamp_fixture
+from vase_studio import plugin_main as plugin
+
+
+class TestLampStudio(unittest.TestCase):
+    def setUp(self):
+        self.storage = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.enterContext(patch.object(plugin, "_resolve_storage_dir", return_value=self.storage))
+        self.controller = plugin.VaseStudioController()
+        self.messages = []
+
+    def send(self, typ, **kwargs):
+        self.controller.handle_message({"type": typ, **kwargs}, self.messages.append, "page")
+        return self.messages[-1] if self.messages else {}
+
+    def test_page_dock_and_disk_restore_distinct_documents(self):
+        self.send("set_working", params={"height_mm": 143, "cross_section": "rounded_polygon", "section_sides": 5})
+        self.send("switch_object", object_mode="lamp")
+        self.assertEqual(self.controller.current_params["object_mode"], "lamp")
+        self.send("set_working", params=lamp_fixture(cross_section="rounded_polygon"))
+        self.send("preset_save", name="Kit A")
+        fresh = plugin.VaseStudioController()
+        for view in ("page", "dock"):
+            ctx = fresh.build_initial_context(view)
+            self.assertEqual(ctx["params"]["lamp"]["outlet_width_mm"], 8)
+            self.assertEqual(ctx["params"]["cross_section"], "rounded_polygon")
+            self.assertEqual(ctx["user_presets"][0]["params"]["object_mode"], "lamp")
+        self.controller = fresh
+        self.send("switch_object", object_mode="vase")
+        self.assertEqual(fresh.current_params["height_mm"], 143)
+        self.assertEqual(fresh.current_params["section_sides"], 5)
+
+    def test_export_actual_named_objects_and_selected_stls(self):
+        ctx = dict(self.controller.read_host_context(), max_z=81, bed_x=200, bed_y=100, bed_center=[0, 0])
+        self.enterContext(patch.object(self.controller, "read_host_context", return_value=ctx))
+        result = self.send("export_file", format=".STL", params=lamp_fixture())
+        self.assertEqual(len(result["paths"]), 2, result)
+        for path in map(Path, result["paths"]):
+            data = path.read_bytes()
+            self.assertEqual(len(data), 84 + struct.unpack_from("<I", data, 80)[0] * 50)
+        for part, names in (("both", ["Base", "Shade"]), ("shade", ["Shade"])):
+            ctx["lang"] = "en"
+            result = self.send("export_file", format="3mf", params=lamp_fixture(print_mode="spiral_vase"), part=part)
+            with ZipFile(result["path"]) as archive:
+                self.assertEqual(json.loads(archive.read("Metadata/project_settings.config"))["spiral_mode"], "0")
+                model = ET.fromstring(archive.read("3D/3dmodel.model"))
+                objects = model.findall(".//{*}object")
+                self.assertEqual([o.get("name") for o in objects], names)
+                boxes = []
+                for obj, item in zip(objects, model.findall(".//{*}item")):
+                    dx, dy, dz = map(float, item.get("transform").split()[-3:])
+                    vertices = obj.findall(".//{*}vertex")
+                    xs = [float(v.get("x")) + dx for v in vertices]
+                    ys = [float(v.get("y")) + dy for v in vertices]
+                    self.assertGreaterEqual(min(xs), -100)
+                    self.assertLessEqual(max(xs), 100)
+                    self.assertGreaterEqual(min(ys), -50)
+                    self.assertLessEqual(max(ys), 50)
+                    self.assertEqual(min(float(v.get("z")) for v in vertices) + dz, 0)
+                    boxes.append((min(xs), max(xs)))
+                if len(boxes) == 2:
+                    self.assertLess(boxes[0][1], boxes[1][0])
+        ctx.update(max_z=60)
+        self.assertFalse(self.send("export_file", format="stl", params=lamp_fixture())["ok"])
+        self.assertTrue(self.send("export_file", format="stl", params=lamp_fixture(), part="base")["ok"])
+
+    def test_round_parts_can_fit_a_rectangular_bed_diagonally(self):
+        ctx = dict(self.controller.read_host_context(), bed_x=150, bed_y=150, bed_center=[75,75])
+        self.enterContext(patch.object(self.controller, "read_host_context", return_value=ctx))
+        res = self.send("export_file", format="3mf", params=lamp_fixture())
+        self.assertTrue(res["ok"], res.get("message"))
+        with ZipFile(res["path"]) as archive:
+            model = ET.fromstring(archive.read("3D/3dmodel.model"))
+            poses = [list(map(float, element.get("transform").split()[-3:]))
+                     for element in model.findall(".//{*}item")]
+            for x,y,z in poses:
+                self.assertTrue(40 <= x <= 110 and 40 <= y <= 110)
+                self.assertEqual(z, 0)
+            dx,dy = (poses[1][i] - poses[0][i] for i in range(2))
+            self.assertGreater(dx * dx + dy * dy, 80 ** 2)
+
+    def test_native_process_guard_and_geometry_only_send(self):
+        value = {"spiral_mode": None}
+        process = SimpleNamespace(name="Active process", config_value=value.get,
+                                  begin_update=Mock(), commit=Mock())
+        bundle = SimpleNamespace(current_process_preset=process)
+        self.enterContext(patch.object(plugin.orca.host, "preset_bundle", return_value=bundle))
+        self.enterContext(patch.object(plugin.orca.host.preset, "process", process))
+        self.enterContext(patch.object(plugin, "_find_orca_mainframe_hwnd", return_value=1))
+        self.enterContext(patch.object(plugin, "_dispatch_copydata_to_hwnd", return_value=(True, "ok")))
+        for raw in (True, 1, "1", ["true"], None, "", [], ["0", "1"], "maybe", 3):
+            value["spiral_mode"] = raw
+            res = self.send("send_to_plater", params=lamp_fixture())
+            self.assertFalse(res["ok"], raw)
+            self.assertIn("3MF", res["message"])
+            self.assertEqual(res["paths"], [])
+        for raw in (False, 0, "0", ["false"]):
+            value["spiral_mode"] = raw
+            res = self.send("send_to_plater", params=lamp_fixture())
+            self.assertTrue(res["ok"], res)
+            self.assertFalse(res["slicer_configured"])
+            with ZipFile(res["path"]) as archive:
+                self.assertFalse(any(name.startswith("Metadata/") for name in archive.namelist()))
+                model = ET.fromstring(archive.read("3D/3dmodel.model"))
+                self.assertEqual(len(model.findall(".//{*}item")), 2)
+        process.begin_update.assert_not_called()
+        process.commit.assert_not_called()
+
+    def test_preview_keeps_valid_fine_collar_and_rejects_unknown_selection(self):
+        params = lamp_fixture(resolution_angular=240)
+        params["lamp"]["base_margin_mm"] = .04
+        for part, expected in (("both", True), ("other", False)):
+            with self.subTest(part=part):
+                received = []
+                done = threading.Event()
+                def post(message):
+                    received.append(message)
+                    done.set()
+                self.controller.handle_message({"type":"lamp_preview", "request_id":4,
+                                                "params":params, "part":part}, post, "page")
+                self.assertTrue(done.wait(8))
+                self.assertIs(received[0]["ok"], expected, received[0].get("message"))
+
+    def test_backend_preview_uses_real_meshes_on_worker(self):
+        finished = threading.Event()
+        messages = []
+        def post(message):
+            messages.append((message, threading.get_ident()))
+            finished.set()
+        self.controller.handle_message({"type": "lamp_preview", "request_id": 3, "params": lamp_fixture()}, post, "page")
+        self.assertTrue(finished.wait(8))
+        res, ident = messages[-1]
+        self.assertEqual(res["type"], "lamp_preview")
+        self.assertNotEqual(ident, threading.get_ident())
+        self.assertEqual(res["request_id"], 3)
+        self.assertEqual(res["shade_z_mm"], 16.45)
+        for part in res["parts"]:
+            self.assertGreater(len(part["triangles"]), 50)
+            self.assertEqual(min(v[2] for v in part["vertices"]), 0)

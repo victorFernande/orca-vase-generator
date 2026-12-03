@@ -1,4 +1,4 @@
-"""Orca Vase Studio — Parametric 3D Vase & Planter Generator Engine."""
+"""Orca Vase Studio — Parametric vases, planters and modular table lamps."""
 
 from __future__ import annotations
 

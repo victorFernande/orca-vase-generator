@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "orca-vase-generator"
 version = "1.4.0"
-description = "Parametric 3D Vase & Planter Studio with X-Ray Wall Calipers & 1-Click Plater | Estudio 3D de Vasos e Cachepos"
+description = "Offline parametric vases, planters and modular table lamps for OrcaSlicer"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { text = "MIT" }
@@ -25,6 +25,6 @@ vase_studio = ["icon.svg", "locales/*.json"]
 [tool.orcaslicer.plugin]
 id = "orca-vase-studio"
 name = "Orca Vase Studio"
-description = "Parametric 3D Vase & Planter Studio with X-Ray Wall Calipers & 1-Click Plater | Estudio 3D de Vasos e Cachepos"
+description = "Offline parametric vases, planters and modular table lamps for OrcaSlicer"
 author = "Orca Vase Studio"
 version = "1.4.0"

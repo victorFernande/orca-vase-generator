@@ -1,5 +1,8 @@
 """Executable UI must be visible to reviewers, with identical Unicode contents."""
 import ast
+import importlib.util
+import tempfile
+from unittest.mock import patch
 from email import message_from_bytes
 from pathlib import Path
 import tomllib
@@ -10,6 +13,17 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class TestReviewableBundle(unittest.TestCase):
+    def test_build_keeps_historical_release_wheels(self):
+        spec = importlib.util.spec_from_file_location("vase_build", ROOT / "scripts/build_and_install.py")
+        builder = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(builder)
+        with tempfile.TemporaryDirectory() as directory, patch.object(builder, "DIST_DIR", Path(directory)):
+            old = Path(directory) / "orca_vase_generator-1.3.5-py3-none-any.whl"
+            old.write_bytes(b"released")
+            builder.build_wheel()
+            self.assertTrue(old.exists(), "building a candidate removed the previous release")
+            self.assertEqual(old.read_bytes(), b"released")
+
     def test_wheel_declares_a_valid_distribution_and_the_original_import(self):
         project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf8"))["project"]
         path = ROOT / "dist" / f"orca_vase_generator-{project['version']}-py3-none-any.whl"

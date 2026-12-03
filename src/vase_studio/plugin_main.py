@@ -19,7 +19,8 @@ from .locale_catalog import normalize_language, translate_text
 
 # Intra-package imports (stripped cleanly when bundled into single-file PEP 723 script)
 if "normalize_params" not in globals():
-    from .exporters import write_binary_stl, write_orca_3mf
+    from .exporters import arrange_lamp_parts, write_binary_stl, write_orca_3mf
+    from .lamp_geometry import generate_lamp_meshes
     from .mesh_generator import (
         MeshData,
         evaluate_radius_grid,
@@ -1007,6 +1008,50 @@ def _make_execution_result_success(message: str) -> Any:
 # ---------------------------------------------------------------------------
 
 
+def _parse_active_spiral(raw):
+    if isinstance(raw, (list, tuple)):
+        raw = raw[0] if len(raw) == 1 else None
+    if isinstance(raw, (bool, int, float)) and raw in (0, 1):
+        return bool(raw)
+    if isinstance(raw, str):
+        value = raw.strip().lower()
+        if value in ("0", "false", "off", "no"):
+            return False
+        if value in ("1", "true", "on", "yes"):
+            return True
+    return None
+
+
+_LAMP_FIELDS = {
+    "module_diameter_mm": "Module diameter", "module_height_mm": "Module height",
+    "outlet_width_mm": "Outlet width", "outlet_height_mm": "Outlet height",
+    "outlet_length_mm": "Outlet projection", "fit_clearance_mm": "Radial fit clearance",
+    "shade_wall_mm": "Diffuser wall", "base_floor_mm": "Base floor", "base_margin_mm": "Collar stock",
+    "collar_height_mm": "Collar height", "seat_thickness_mm": "Seat thickness",
+}
+
+
+def _lamp_message(reason, lang):
+    if reason.startswith("Enter a finite"):
+        field = next((label for key, label in _LAMP_FIELDS.items() if key in reason), "")
+        return translate_text("Check the measurement in mm: {field}.", lang).replace("{field}", translate_text(field, lang))
+    explanations = {
+        "outlet_width_mm is too wide": "The cable outlet must be narrower than the module pocket.",
+        "collar_height_mm and": "Increase the shade height or reduce the collar height and seat thickness.",
+        "Reduce collar_height_mm": "Increase the shade height or reduce the collar height and seat thickness.",
+        "shade_wall_mm leaves": "Reduce diffuser wall thickness, relief or profile slope to keep the shade open.",
+        "base_margin_mm is too thin": "Increase collar stock or angular resolution.",
+        "shade_wall_mm and": "Widen the shade base or use a smaller LED module.",
+    }
+    if "mesh precision" in reason or "mesh coordinate range" in reason:
+        reason = "Measurements exceed mesh precision. Check dimensions in mm."
+    for prefix, explanation in explanations.items():
+        if reason.startswith(prefix):
+            reason = explanation
+            break
+    return translate_text(reason, lang)
+
+
 class VaseStudioController:
     """Coordinates live host reading, mesh generation, exports, and Plater IPC."""
 
@@ -1014,6 +1059,10 @@ class VaseStudioController:
         self._lock = threading.RLock()
         self._export_fallback_dir: Path | None = None
         self._current_params: dict[str, Any] = normalize_params(DEFAULT_PARAMS)
+        self._working = {"vase": self._current_params, "lamp": normalize_params(next(p["params"] for p in BUILTIN_PRESETS if p["id"] == "lamp_round"))}
+        self._working_loaded = False
+        self._preview_jobs = {}
+        self._preview_workers = set()
         self._listeners: dict[str, Callable[[dict[str, Any]], None]] = {}
         self._manual_language: str | None = None
         self._language_loaded = False
@@ -1036,14 +1085,41 @@ class VaseStudioController:
             except (OSError, ValueError, TypeError):
                 pass
 
+    def _load_working(self):
+        with self._lock:
+            if self._working_loaded:
+                return
+            self._working_loaded = True
+            try:
+                saved = json.loads((_resolve_storage_dir() / "working_models.json").read_text(encoding="utf8"))
+                for mode in self._working:
+                    raw = saved.get(mode)
+                    if isinstance(raw, dict):
+                        self._working[mode] = normalize_params(dict(raw, object_mode=mode))
+                self._current_params = self._working.get(saved.get("active"), self._working["vase"])
+            except (OSError, ValueError, TypeError, AttributeError):
+                pass
+
     @property
     def current_params(self) -> dict[str, Any]:
+        self._load_working()
         with self._lock:
             return copy.deepcopy(self._current_params)
 
     def set_current_params(self, raw: dict[str, Any] | None) -> dict[str, Any]:
         norm = normalize_params(raw)
+        self._load_working()
         with self._lock:
+            if norm == self._current_params:
+                return copy.deepcopy(norm)
+            mode = norm["object_mode"]
+            target = _resolve_storage_dir() / "working_models.json"
+            temporary = target.with_suffix(".tmp")
+            target.parent.mkdir(parents=True, exist_ok=True)
+            working = dict(self._working, **{mode: norm})
+            temporary.write_text(json.dumps(dict(working, active=mode)), encoding="utf8")
+            temporary.replace(target)
+            self._working = working
             self._current_params = norm
             return copy.deepcopy(norm)
 
@@ -1278,6 +1354,7 @@ class VaseStudioController:
             "nozzle_mm": float(nozzle_mm),
             "layer_height_mm": float(layer_height_mm),
             "line_width_mm": float(line_width_mm),
+            "active_spiral": _bundle_get_value(bundle, "spiral_mode", active_process_preset),
             "top_shell_layers": top_shell_layers,
             "sparse_infill_density": sparse_infill_density,
         }
@@ -1354,6 +1431,7 @@ class VaseStudioController:
             "builtin_presets": BUILTIN_PRESETS,
             "user_presets": load_user_presets(presets_dir),
             "params": params,
+            "working": copy.deepcopy(self._working),
             "export_dir": str(export_dir),
         }
 
@@ -1526,6 +1604,114 @@ class VaseStudioController:
         except Exception:
             pass
 
+    def _queue_lamp_preview(self, msg, ctx, post, view):
+        # Keep at most one running generation and one replacement per view.
+        job = (msg, ctx, post)
+        with self._lock:
+            self._preview_jobs[view] = job
+            if view in self._preview_workers:
+                return
+            self._preview_workers.add(view)
+
+        def work():
+            while True:
+                with self._lock:
+                    job = self._preview_jobs.pop(view, None)
+                    if job is None:
+                        self._preview_workers.discard(view)
+                        return
+                request, host_ctx, send = job
+                response = {"type": "lamp_preview", "request_id": request.get("request_id")}
+                try:
+                    if request.get("part", "both") not in ("both", "base", "shade"):
+                        raise ValueError("Select a lamp part.")
+                    full = normalize_params(request["params"])
+                    params = dict(full, resolution_angular=64, resolution_vertical=60)
+                    while True:
+                        try:
+                            lamp = generate_lamp_meshes(params, host_ctx["layer_height_mm"])
+                            break
+                        except ValueError as exc:
+                            # A coarse faceted circle can consume the collar stock of
+                            # a valid fine-resolution design. Retain the fewest safe facets.
+                            current = params["resolution_angular"]
+                            if "angular resolution" not in str(exc) or current >= full["resolution_angular"]:
+                                raise
+                            params["resolution_angular"] = min(2 * current, full["resolution_angular"])
+                    parts = [(key, getattr(lamp, key)) for key in ("base", "shade")
+                             if request.get("part", "both") in ("both", key)]
+                    try:
+                        items = arrange_lamp_parts(parts, host_ctx)
+                        fits = True
+                    except ValueError:
+                        # Show the unscaled parts on a virtual plate and flag the physical bed.
+                        virtual = dict(host_ctx, bed_x=1e9, bed_y=1e9, bed_center=[0, 0],
+                                       bed_shape="rectangular", max_z=1e9)
+                        items = arrange_lamp_parts(parts, virtual)
+                        fits = False
+                    center = host_ctx.get("bed_center", [host_ctx["bed_x"]/2, host_ctx["bed_y"]/2]) if fits else [0, 0]
+                    response.update(ok=True, shade_z_mm=lamp.shade_z_mm, fits=fits, parts=[
+                        {"name": name, "vertices": mesh.vertices.tolist(), "triangles": mesh.triangles.tolist(),
+                         "placement": [pos[0]-center[0], pos[1]-center[1], pos[2]]}
+                        for name, mesh, pos in items])
+                except (ValueError, TypeError, KeyError) as exc:
+                    response.update(ok=False, message=_lamp_message(str(exc), host_ctx["lang"]),
+                                    message_key=_lamp_message(str(exc), "en"))
+                try:
+                    send(response)
+                except Exception:
+                    pass  # A view may have closed while the worker was generating.
+        threading.Thread(target=work, name="OrcaVaseStudio-LampPreview", daemon=True).start()
+
+    def _lamp_output(self, msg, params, ctx, post):
+        sending = msg["type"] == "send_to_plater"
+        lang = ctx["lang"]
+        if sending:
+            spiral = _parse_active_spiral(ctx.get("active_spiral"))
+            if spiral is not False:
+                reason = ("Disable spiral mode in the active process or export a non-spiral 3MF."
+                          if spiral else "Cannot verify spiral mode. Check the active process or export a non-spiral 3MF.")
+                raise ValueError(translate_text(reason, lang))
+        try:
+            lamp = generate_lamp_meshes(params, ctx["layer_height_mm"])
+            selected = msg.get("part", "both")
+            parts = [(key, getattr(lamp, key)) for key in ("base", "shade") if selected in ("both", key)]
+            if not parts:
+                raise ValueError("Select a lamp part.")
+            items = arrange_lamp_parts(parts, ctx)
+        except ValueError as exc:
+            raise ValueError(_lamp_message(str(exc), lang)) from exc
+        output = self.get_export_dir()
+        stem = _slugify_filename(Path(msg.get("filename") or params["name"]).stem, fallback="lamp")
+        fmt = "stl" if not sending and str(msg.get("format", "")).strip().lower().lstrip(".") == "stl" else "3mf"
+        if fmt == "stl":
+            paths = [str(self._write_stl_resilient(output, f"{stem}_{key}", mesh, f"OrcaVaseStudio:{key}"))
+                     for key, mesh, _ in items]
+        else:
+            named = [(translate_text(key.title(), lang), mesh, pos) for key, mesh, pos in items]
+            target = output / (f"{stem}_plater.3mf" if sending else f"{stem}.3mf")
+            config = ctx if sending else self.read_full_host_config_snapshot(ctx)
+            paths = [str(write_orca_3mf(target, named, params, config, geometry_only=sending))]
+        response = dict(type="action_result", action=msg["type"], paths=paths, path=paths[0],
+                        format=fmt, ok=True, slicer_configured=False)
+        if not sending:
+            response["message"] = translate_text("Exported successfully: {name}", lang).replace("{name}", Path(paths[0]).name)
+            post(response)
+            return
+
+        def dispatch():
+            ok, reason = _dispatch_copydata_to_hwnd(_find_orca_mainframe_hwnd() or 0, _format_other_instance_payload(paths))
+            if not ok and sys.platform != "win32":
+                ok, reason = _dispatch_non_win32_plater_open(paths)
+            response.update(ok=ok, message=(translate_text("Sent to OrcaSlicer Plater ({n} object(s)).", lang)
+                                            .replace("{n}", str(len(parts))) if ok else str(reason)))
+            post(response)
+        worker = threading.Thread(target=dispatch, name="OrcaVaseStudio-LampDispatch", daemon=True)
+        self._last_plater_worker = worker
+        worker.start()
+        if not _is_native_orca_host():
+            worker.join(timeout=4)
+
     def handle_message(
         self,
         raw_data: Any,
@@ -1553,6 +1739,36 @@ class VaseStudioController:
         msg_type = str(msg.get("type") or "").strip()
 
         try:
+            if msg_type == "lamp_preview":
+                self._queue_lamp_preview(msg, self.read_host_context(), send_fn, default_mode)
+                return
+
+            if msg_type in ("set_working", "switch_object"):
+                self._load_working()
+                if msg_type == "switch_object":
+                    if isinstance(msg.get("params"), dict):
+                        self.set_current_params(msg["params"])
+                    target = msg.get("object_mode")
+                    params = self.set_current_params(self._working[target])
+                else:
+                    if msg.get("params", {}).get("object_mode", "vase") != self.current_params["object_mode"]:
+                        return
+                    params = self.set_current_params(msg["params"])
+                callbacks = dict(self._listeners)
+                if msg_type == "switch_object":
+                    callbacks[default_mode] = send_fn
+                else:
+                    callbacks.pop(default_mode, None)
+                for callback in callbacks.values():
+                    callback({"type": "working_updated", "params": params})
+                return
+
+            if msg_type in ("export_file", "send_to_plater"):
+                raw = msg.get("params") or self.current_params
+                if raw.get("object_mode") == "lamp":
+                    self._lamp_output(msg, self.set_current_params(raw), self.read_host_context(), send_fn)
+                    return
+
             if msg_type == "set_language":
                 language = normalize_language(msg.get("lang"))
                 origin_mode = "dock" if str(msg.get("mode") or default_mode) == "dock" else "page"
@@ -1590,6 +1806,9 @@ class VaseStudioController:
                 init_ctx = self.build_initial_context(mode=mode)
                 host_ctx = self.read_host_context()
                 params = init_ctx["params"]
+                if params["object_mode"] == "lamp":
+                    send_fn({"type": "init_state", **init_ctx})
+                    return
                 vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
                 report = analyze_printability(vase_mesh, params, host_context=host_ctx)
 
@@ -1610,7 +1829,7 @@ class VaseStudioController:
                     }
                 )
                 raw_params = msg.get("params")
-                if isinstance(raw_params, dict):
+                if isinstance(raw_params, dict) and self.current_params["object_mode"] == raw_params.get("object_mode", "vase") == "vase":
                     params = self.set_current_params(raw_params)
                     vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
                     report = analyze_printability(vase_mesh, params, host_context=host_ctx)
@@ -1618,6 +1837,8 @@ class VaseStudioController:
                 return
 
             if msg_type == "analyze":
+                if self.current_params["object_mode"] != "vase" or (msg.get("params") or {}).get("object_mode") == "lamp":
+                    return
                 params = self.set_current_params(msg.get("params") or self.current_params)
                 host_ctx = self.read_host_context()
                 vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
@@ -2141,6 +2362,8 @@ class VaseStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
                 }
             )
             params = self._controller.current_params
+            if params["object_mode"] == "lamp":
+                return
             vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
             report = analyze_printability(vase_mesh, params, host_context=host_ctx)
             self.post_message({"type": "analysis_result", "report": report})
@@ -2241,6 +2464,8 @@ class VaseStudioDockCapability(orca.script.ScriptPluginCapabilityBase):
                 }
             )
             params = self._controller.current_params
+            if params["object_mode"] == "lamp":
+                return
             vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
             report = analyze_printability(vase_mesh, params, host_context=host_ctx)
             self._post_to_panel({"type": "analysis_result", "report": report})

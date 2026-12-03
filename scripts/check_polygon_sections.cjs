@@ -100,6 +100,23 @@ print(json.dumps({mode:get_studio_html(mode, {"params":p, "lang":"en"}) for mode
       });
       assert.deepEqual(fit, {rectangular:true, closeRectangular:true, measuredWidth:true, circular:false, inserted:true},
         'Rectangular tray footprint, circular vase footprint and twisting insertion in ' + mode);
+      const sampling = await page.evaluate(() => {
+        const api = VaseStudioMath, p = api.normalizeParams({...api.state.params,
+          height_mm:160, resolution_vertical:400, resolution_angular:360, cross_section:'rounded_polygon',
+          textures:{cellular:{enabled:true}}, auto_clamp_overhang:false});
+        const full = evaluateRadiusGrid(p,400,360,true);
+        const prefix = evaluateRadiusGrid(p,400,360,true,18);
+        const exact = prefix.radii.every((row,i)=>row.every((r,j)=>r===full.radii[i][j]));
+        const timings = [];
+        for (const fast of [true,false]) {
+          const t=performance.now(); api.buildFullStudioGeometry(p,fast);
+          timings.push(Math.round(performance.now()-t));
+        }
+        return {count:prefix.radii.length, exact, timings};
+      });
+      assert.equal(sampling.count,46,'Tray samples stop just above insertion height');
+      assert(sampling.exact,'Tray samples must equal production resolution');
+      console.log(mode+' max-resolution interactive/settled milliseconds '+sampling.timings.join('/'));
       await page.close();
       console.log(mode + ' polygon selection, geometry and legacy roundness OK');
     }

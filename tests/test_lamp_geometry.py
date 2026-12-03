@@ -105,6 +105,8 @@ class TestLampGeometry(unittest.TestCase):
                 lamp_geometry.validate_lamp_params(lamp_fixture(**changes))
         for normalize in (schema.normalize_params, presets_catalog._presets_fallback_normalize):
             with self.assertRaisesRegex(ValueError, "square|round"):
+                lamp_geometry.validate_lamp_params(normalize(lamp_fixture(polygon_sides=2)))
+            with self.assertRaisesRegex(ValueError, "square|round"):
                 lamp_geometry.validate_lamp_params(normalize(lamp_fixture(cross_section="oval")))
 
     def test_round_and_square_are_two_connected_oriented_material_volumes(self):
