@@ -7,7 +7,7 @@
 # name = "Orca Vase Studio"
 # description = "Offline parametric vases, planters and modular table lamps for OrcaSlicer"
 # author = "Orca Vase Studio"
-# version = "1.4.2"
+# version = "1.4.3"
 # ///
 
 from __future__ import annotations
@@ -4842,6 +4842,7 @@ button, input, select {
   flex-direction: column;
   width: 100%;
   height: 100%;
+  color: var(--text-main);
 }
 
 /* Header Bar */

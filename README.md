@@ -9,7 +9,7 @@
   <img src="assets/icon.jpg" alt="Orca Vase Studio" width="210" />
 </p>
 
-<h1 align="center">Orca Vase Studio (<code>v1.4.2</code>)</h1>
+<h1 align="center">Orca Vase Studio (<code>v1.4.3</code>)</h1>
 
 <p align="center">
   <strong>Native Parametric 3D Vase &amp; Botanical Planter Studio Inside OrcaSlicer 2.5.1+</strong><br/>
@@ -69,11 +69,11 @@ Each language is now an independent JSON file. Add one file under `src/vase_stud
 
 The corrected standalone installer keeps the HTML/JavaScript template readable for security review; only language data is compressed. The wheel keeps readable source modules. Wireframe vertices are created/uploaded only while wireframe is enabled and released when it is disabled. All twelve published preset vases and the botanical saucer preserve the original vertex, triangle and normal bytes. See [languages and measured optimization](docs/MULTILINGUAL_AND_PERFORMANCE.md). Install one format only, activate it, close and reopen OrcaSlicer. No installer or test updates an existing Orca installation unless installation is explicitly requested.
 
-## 1.4.2 · Prévia da luminária / Lamp preview
+## 1.4.3 · Prévia e tema / Preview and theme
 
-Os presets de luminária já trazem medidas de exemplo para gerar a prévia ao abrir. Troque pelos valores reais do kit LED. Campos incompletos recebem instruções em destaque; a câmera enquadra a luminária ao trocar as peças.
+Títulos e rótulos acompanham os temas claro e escuro mesmo com estilos injetados pelo OrcaSlicer. Os presets de luminária já trazem medidas de exemplo para gerar a prévia ao abrir. Troque pelos valores reais do kit LED. Campos incompletos recebem instruções em destaque; a câmera enquadra a luminária ao trocar as peças.
 
-Lamp presets include example measurements so the preview appears immediately. Replace them with the actual LED kit dimensions. Incomplete fields show prominent guidance; the camera fits the lamp when changing parts.
+Titles and labels follow light and dark themes even when OrcaSlicer injects document styles. Lamp presets include example measurements so the preview appears immediately. Replace them with the actual LED kit dimensions. Incomplete fields show prominent guidance; the camera fits the lamp when changing parts.
 
 ## 1.4.1 · Faces
 
@@ -91,7 +91,7 @@ Ajuste físico, estabilidade e difusão dependem do kit e da impressão. Physica
 
 ## English Overview
 
-**Orca Vase Studio (`orca-vase-studio` v1.4.2)** is a self-contained, single-file native Python plugin for **OrcaSlicer 2.5.1+** that embeds an interactive **WebGL2 + 2D PCHIP Curve** parametric studio right inside the slicer. Design sculptural vases, thick-walled ceramic vessels (`0.8–25.0 mm`), and botanical planters with drainage holes and matching drip saucers — then inject them directly onto your active OrcaSlicer build plate in **1 click** with automatic slicer configuration.
+**Orca Vase Studio (`orca-vase-studio` v1.4.3)** is a self-contained, single-file native Python plugin for **OrcaSlicer 2.5.1+** that embeds an interactive **WebGL2 + 2D PCHIP Curve** parametric studio right inside the slicer. Design sculptural vases, thick-walled ceramic vessels (`0.8–25.0 mm`), and botanical planters with drainage holes and matching drip saucers — then inject them directly onto your active OrcaSlicer build plate in **1 click** with automatic slicer configuration.
 
 ### Key Highlights (`v1.3.2`)
 

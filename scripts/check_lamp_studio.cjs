@@ -48,6 +48,51 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
   return JSON.parse(res.stdout);
 }
 
+async function checkThemeText(browser, view) {
+  const storage=fs.mkdtempSync(path.join(output,'theme-'));
+  const page=await browser.newPage({viewport:{width:view==='dock'?440:1560,height:950}});
+  const results=[];
+  try {
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    // The native host can inject its document foreground after plugin CSS.
+    // Explicit body colors must not leak into plugin titles or field labels.
+    await page.addStyleTag({content:'body {color: #333333 !important;}'});
+    for(const object of ['vase','lamp']) {
+      await page.locator('#object-mode').selectOption(object);
+      for(const theme of ['dark','light','dark']) {
+        if(await page.locator('html').getAttribute('data-theme')!==theme) await page.locator('#btn-theme').click();
+        for(const tab of view==='dock'?['shape','textures']:['page']) {
+          if(view==='dock') await page.locator('.dock-tab-btn[data-tab="'+tab+'"]').click();
+          const readings=await page.evaluate(()=>{
+            const rgba=s=>s.match(/[\d.]+/g).map(Number);
+            const over=(fg,bg)=>fg.slice(0,3).map((n,i)=>n*(fg[3]??1)+bg[i]*(1-(fg[3]??1)));
+            const lum=c=>c.slice(0,3).map(n=>{n/=255;return n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4;})
+              .reduce((v,n,i)=>v+n*[0.2126,0.7152,0.0722][i],0);
+            return [...document.querySelectorAll('.brand-title,.card-title,.tex-title-wrap [data-i18n],.lamp-fields label,.lamp-subtitle,.ctrl-label')]
+              .filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')
+              .map(el=>{
+                const chain=[];for(let p=el;p;p=p.parentElement) chain.unshift(p);
+                let bg=[255,255,255];for(const p of chain) bg=over(rgba(getComputedStyle(p).backgroundColor),bg);
+                const foreground=getComputedStyle(el).color,fg=over(rgba(foreground),bg);
+                const a=lum(fg),b=lum(bg);
+                return {text:el.textContent.trim(),foreground,background:bg,contrast:(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)};
+              });
+          });
+          assert(readings.length>0,'Theme audit must inspect visible controls');
+          results.push({object,theme,tab,readings});
+          const failed=readings.filter(r=>r.contrast<4.5);
+          assert.deepEqual(failed,[],view+' '+object+' '+theme+' '+tab+' text contrast below 4.5:1');
+          if(object==='lamp'&&theme==='dark') await page.screenshot({path:path.join(output,view+'-theme-'+tab+'.png')});
+        }
+      }
+    }
+  } finally {
+    fs.writeFileSync(path.join(output,view+'-theme-contrast.json'),JSON.stringify(results,null,2));
+    await page.close();fs.rmSync(storage,{recursive:true,force:true});
+  }
+}
+
 async function checkGallery(browser, view, storage) {
   const page=await browser.newPage({viewport:{width:view==='dock'?360:1400,height:930}});
   try {
@@ -274,6 +319,8 @@ async function checkLampCamera(browser,view) {
   const errors = [];
   const storage = fs.mkdtempSync(path.join(output,'session-'));
   try {
+    for(const view of ['page','dock']) await checkThemeText(browser,view);
+    if(process.argv.includes('--theme')) {console.log('PASS page/dock Vase/Lamp text contrast through dark/light changes and late host CSS');return;}
     if(process.argv.includes('--lamp-guide')) {
       for(const view of ['page','dock']) await checkLampGuidance(browser,view);
       console.log('PASS prominent lamp measurement guidance and focus');return;

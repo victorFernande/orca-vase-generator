@@ -1,5 +1,7 @@
 ## English
 
+Texture headings and other text now follow the light and dark themes consistently inside OrcaSlicer.
+
 Lamp presets include example dimensions so the preview appears immediately. Replace them with your actual LED kit measurements. Missing measurements show prominent guidance, and the camera fits the selected parts.
 
 The Faces slider (3–8) sits above Silhouette & 2D Curve and works with dimensional sliders and freeform profiles.
@@ -41,6 +43,8 @@ Interface available in ten offline languages. Preview diagnostics assist inspect
 ---
 
 ## Português
+
+Títulos de texturas e outros textos agora acompanham os temas claro e escuro de forma consistente no OrcaSlicer.
 
 Os presets de luminária incluem medidas de exemplo para a prévia aparecer ao abrir. Substitua pelos valores reais do kit LED. Campos incompletos mostram instruções em destaque e a câmera enquadra as peças selecionadas.
 
