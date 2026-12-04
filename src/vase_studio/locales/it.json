@@ -300,7 +300,7 @@
     "Outlet height": "Altezza uscita",
     "Outlet projection": "Sporgenza uscita",
     "Radial fit clearance": "Gioco radiale",
-    "Diffuser wall": "Parete del diffusore",
+    "Diffuser wall": "Spessore del diffusore",
     "Base floor": "Fondo della base",
     "Collar stock": "Spessore radiale del collare",
     "Collar height": "Altezza del collare",
@@ -325,6 +325,8 @@
     "Increase collar stock or angular resolution.": "Aumentare lo spessore del collare o la risoluzione angolare.",
     "Widen the shade base or use a smaller LED module.": "Allargare la base del paralume o usare un modulo LED più piccolo.",
     "Measurements exceed mesh precision. Check dimensions in mm.": "Le misure superano la precisione della mesh. Verificare le dimensioni in mm.",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Quattro facce lisce raccordate da angoli arrotondati. Vaso quadrato suggerito da @Roman_SET."
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Quattro facce lisce raccordate da angoli arrotondati. Vaso quadrato suggerito da @Roman_SET.",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "Le pareti più sottili lasciano passare più luce. La traslucenza dipende da filamento, colore e impostazioni di stampa.",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "Lo spessore salvato non rientra in 0,8–3,0 mm. Modificarlo per usare questo intervallo."
   }
 }

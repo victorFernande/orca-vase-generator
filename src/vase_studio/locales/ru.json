@@ -300,7 +300,7 @@
     "Outlet height": "Высота вывода",
     "Outlet projection": "Выступ вывода",
     "Radial fit clearance": "Радиальный зазор",
-    "Diffuser wall": "Стенка рассеивателя",
+    "Diffuser wall": "Толщина стенки рассеивателя",
     "Base floor": "Дно основания",
     "Collar stock": "Радиальная толщина буртика",
     "Collar height": "Высота буртика",
@@ -325,6 +325,8 @@
     "Increase collar stock or angular resolution.": "Увеличьте толщину буртика или угловое разрешение.",
     "Widen the shade base or use a smaller LED module.": "Расширьте основание абажура или используйте меньший модуль.",
     "Measurements exceed mesh precision. Check dimensions in mm.": "Размеры выходят за пределы точности сетки. Проверьте значения в мм.",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Четыре гладкие грани со скруглёнными углами. Квадратную вазу предложил @Roman_SET."
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Четыре гладкие грани со скруглёнными углами. Квадратную вазу предложил @Roman_SET.",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "Тонкие стенки пропускают больше света. Светопропускание зависит от филамента, цвета и настроек печати.",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "Сохранённая толщина вне диапазона 0,8–3,0 мм. Измените её для использования этого диапазона."
   }
 }

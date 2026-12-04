@@ -300,7 +300,7 @@
     "Outlet height": "Altura da saída",
     "Outlet projection": "Projeção da saída",
     "Radial fit clearance": "Folga radial",
-    "Diffuser wall": "Parede da cúpula",
+    "Diffuser wall": "Espessura da difusora",
     "Base floor": "Fundo da base",
     "Collar stock": "Espessura radial do colar",
     "Collar height": "Altura do colar",
@@ -325,6 +325,8 @@
     "Increase collar stock or angular resolution.": "Aumente a espessura radial do colar ou a resolução angular.",
     "Widen the shade base or use a smaller LED module.": "Alargue a base da cúpula ou use um módulo LED menor.",
     "Measurements exceed mesh precision. Check dimensions in mm.": "As medidas excedem a precisão da malha. Confira as dimensões em mm.",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Quatro faces lisas com cantos arredondados. Ideia do vaso quadrado sugerida por @Roman_SET."
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Quatro faces lisas com cantos arredondados. Ideia do vaso quadrado sugerida por @Roman_SET.",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "Paredes mais finas deixam passar mais luz. A translucidez depende do filamento, da cor e da impressão.",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "A espessura salva está fora de 0,8–3,0 mm. Ajuste para usar esta faixa."
   }
 }

@@ -1437,7 +1437,10 @@ body[data-mode="dock"]:not([data-dock-tab="shape"]) #card-lamp {display:none}
 .lamp-fields input {width:100%}
 .lamp-fields label,.lamp-subtitle {font-size:12px;color:var(--text-main)}
 .lamp-subtitle {margin:10px 0 4px;font-weight:600}
-.lamp-fields input[aria-invalid="true"] {border-color:var(--status-warn)}
+.lamp-fields input[aria-invalid="true"],.lamp-wall-control input[aria-invalid="true"] {border-color:var(--status-warn)}
+.lamp-wall-control {margin-top:10px}
+.lamp-wall-scale {display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted)}
+#lamp-wall-outside[hidden] {display:none}
 .lamp-preview-notice {position:absolute;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);
   width:min(400px,calc(100% - 24px));padding:18px;border:1px solid var(--orca-accent-border);
   border-radius:10px;background:var(--bg-panel);color:var(--text-main);text-align:center;box-shadow:0 8px 24px #0003}
@@ -1515,7 +1518,16 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
             <label for="lamp-part" data-local="Parts">Parts</label>
             <select id="lamp-part" class="vp-select"><option value="both" data-local="Both parts">Both parts</option><option value="base" data-local="Base">Base</option><option value="shade" data-local="Shade">Shade</option></select>
               <label for="lamp-fit_clearance_mm" data-local="Radial fit clearance">Radial fit clearance</label><input class="ctrl-num" id="lamp-fit_clearance_mm" data-lamp-field="fit_clearance_mm" type="number" step="any" min="0" />
-              <label for="lamp-shade_wall_mm" data-local="Diffuser wall">Diffuser wall</label><input class="ctrl-num" id="lamp-shade_wall_mm" data-lamp-field="shade_wall_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="ctrl-row lamp-wall-control">
+            <div class="ctrl-top">
+              <label id="lamp-wall-label" class="ctrl-label" for="lamp-shade_wall_mm" data-local="Diffuser wall">Diffuser wall thickness</label>
+              <div class="ctrl-val-wrap"><input class="ctrl-num" id="lamp-shade_wall_mm" data-lamp-field="shade_wall_mm" type="number" min="0.8" max="3" step="0.1" aria-describedby="lamp-wall-hint lamp-wall-outside" /><span class="ctrl-unit">mm</span></div>
+            </div>
+            <input id="lamp-wall-slider" class="orca-slider" type="range" min="0.8" max="3" step="0.1" aria-labelledby="lamp-wall-label" aria-describedby="lamp-wall-hint lamp-wall-outside" />
+            <div id="lamp-wall-scale" class="lamp-wall-scale"><span>0.8 mm</span><span>3.0 mm</span></div>
+            <p id="lamp-wall-hint" class="helper-note" data-local="Thinner walls let more light through. Translucency depends on filament, color and print settings.">Thinner walls let more light through. Translucency depends on filament, color and print settings.</p>
+            <p id="lamp-wall-outside" class="helper-note warn" hidden data-local="Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.">Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.</p>
           </div>
           <div class="lamp-subtitle" data-local="Base">Base</div>
           <div class="lamp-fields">
@@ -6661,6 +6673,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       const displayed = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
       if (input !== document.activeElement || displayed !== value) input.value = value ?? "";
     });
+    syncLampWallControl();
     document.querySelectorAll("#sel-cross-section option").forEach(option => {
       if (option.value === "unsupported") {
         option.textContent = localizedText("Lamp supports round and rounded square shades only.");
@@ -6976,6 +6989,14 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
   const lampSession = Math.random().toString(36).slice(2);
   let lampSequence = 0;
 
+  function syncLampWallControl() {
+    const value = state.params.lamp.shade_wall_mm;
+    const slider = document.getElementById("lamp-wall-slider");
+    if (slider && Number.isFinite(value)) slider.value = String(value);
+    const outside = document.getElementById("lamp-wall-outside");
+    if (outside) outside.hidden = !Number.isFinite(value) || (value >= 0.8 && value <= 3);
+  }
+
   function newLampTemplate() {
     return state.builtinPresets.find(item => item.id === "lamp_round")?.params ||
       Object.assign({}, JS_DEFAULT_PARAMS, {object_mode:"lamp", name:"Round table lamp"});
@@ -7242,14 +7263,36 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     on("lamp-part","change", e => {state.lampPart=e.target.value; rebuildScene(false);});
     on("btn-lamp-measurements","click", () => {
       if (document.body.dataset.mode === "dock") document.querySelector('.dock-tab-btn[data-tab="shape"]').click();
-      const label = Array.from(document.querySelectorAll(".lamp-fields label")).find(el => el.dataset.local === lampStatusField);
+      const label = Array.from(document.querySelectorAll("#card-lamp label")).find(el => el.dataset.local === lampStatusField);
       const input = label && document.getElementById(label.htmlFor);
       if (input) { input.scrollIntoView({block:"center"}); input.focus(); }
     });
     document.querySelectorAll("[data-lamp-field]").forEach(input => input.addEventListener("input", () => {
-      state.params.lamp[input.dataset.lampField] = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      const value = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      if (input.dataset.lampField === "shade_wall_mm" && value !== null && (value < 0.8 || value > 3)) return;
+      state.params.lamp[input.dataset.lampField] = value;
+      syncLampWallControl();
       rebuildScene(false);
     }));
+    const wallNumber = document.getElementById("lamp-shade_wall_mm");
+    const wallSlider = document.getElementById("lamp-wall-slider");
+    on("lamp-shade_wall_mm", "change", () => {
+      if (!Number.isFinite(wallNumber.valueAsNumber)) return;
+      wallNumber.value = String(Math.round(Math.max(0.8, Math.min(3, wallNumber.valueAsNumber)) * 10) / 10);
+      wallNumber.dispatchEvent(new Event("input", {bubbles:true}));
+    });
+    on("lamp-wall-slider", "pointerdown", () => {beginUndoGesture();state.isInteracting=true;});
+    on("lamp-wall-slider", "input", () => {
+      if (!state.isInteracting) {beginUndoGesture();state.isInteracting=true;}
+      wallNumber.value = wallSlider.value;
+      wallNumber.dispatchEvent(new Event("input", {bubbles:true}));
+    });
+    const finishWall = () => {
+      if (!state.isInteracting) return;
+      state.isInteracting=false;commitUndoGesture();rebuildScene(false);scheduleHostAnalyze();
+    };
+    on("lamp-wall-slider", "pointerup", finishWall);
+    on("lamp-wall-slider", "change", finishWall);
     on("inp-vase-name", "change", function (e) {
       state.params.name = String(e.target.value || "").trim().slice(0, 80) || "Vaso";
       syncWorking();
