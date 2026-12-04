@@ -122,6 +122,9 @@ class TestMultilingual(unittest.TestCase):
             controller = plugin_main.VaseStudioController()
             params = controller.current_params
             params["name"] = "Custom Ω 日本語"
+            controller.handle_message({"type": "set_working", "params": params,
+                                       "working_revision": controller.build_initial_context()["working_revision"]},
+                                      lambda _: None)
             expected_paths = {}
             for language in ("es", "it", "fr", "de", "ja"):
                 controller.handle_message({"type": "set_language", "lang": language}, lambda _: None)

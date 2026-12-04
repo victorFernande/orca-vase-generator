@@ -1,4 +1,4 @@
-"""Orca Vase Studio — Parametric 3D Vase & Planter Generator Engine."""
+"""Orca Vase Studio — Parametric vases, planters and modular table lamps."""
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from .plugin_main import (
     VaseStudioPageCapability,
 )
 
-__version__ = "1.3.5"
+__version__ = "1.4.1"
 
 __all__ = [
     "SCHEMA_VERSION",

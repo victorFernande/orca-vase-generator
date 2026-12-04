@@ -1,8 +1,12 @@
 ## English
 
+The Faces slider (3–8) sits above Silhouette & 2D Curve and works with dimensional sliders and freeform profiles.
+
+Three- to eight-sided vases now have rounded corners and matching trays. Table lamp mode creates a base and an open diffuser for a round USB LED module. Enter your five kit measurements, inspect the assembly and export STL parts or a 3MF. Sending requires a non-spiral process. Special thanks to [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) for suggesting square vases for Vase Studio.
+
 **Your vase. Your style. Without leaving OrcaSlicer.**
 
-Create vases and planters offline with dimensional sliders or a **freeform 2D profile**. Start with 12 presets, try Surprise Me or save your own design.
+Create vases and planters offline with dimensional sliders or a **freeform 2D profile**. Start with built-in presets, try Surprise Me or save your own design.
 
 ![Orca Vase Studio — shape, texture and inspect](https://raw.githubusercontent.com/victorFernande/orca-vase-generator/main/assets/marketplace/01-vase-studio-en.png)
 
@@ -30,15 +34,19 @@ Configure drainage holes and a matching saucer with raised inner ribs. Export **
 2. Open the Vase Studio tab or dock, choose a preset and adjust it.
 3. Inspect the model, export or send to the plate, and review slicing settings.
 
-Interface in English and Portuguese. Preview diagnostics assist inspection; printing results depend on material, orientation and printer settings.
+Interface available in ten offline languages. Preview diagnostics assist inspection; printing results depend on material, orientation and printer settings.
 
 ---
 
 ## Português
 
+O slider Faces (3–8) fica acima de Silhueta & Curva 2D e funciona com os controles de medidas e a curva livre.
+
+Vasos de três a oito lados ganham cantos arredondados e pratinhos correspondentes. O modo luminária de mesa cria uma base e uma cúpula aberta para módulos LED USB redondos. Informe as cinco medidas do kit, confira a montagem e exporte as peças em STL ou 3MF. O envio exige um processo sem modo espiral. Agradecimento especial ao [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia de adicionar vasos quadrados ao Vase Studio.
+
 **Vasos do seu jeito. Sem sair do OrcaSlicer.**
 
-Crie vasos e cachepôs offline com controles de medidas ou **curva livre 2D**. Comece com 12 presets, use Surpreenda-me ou salve seu próprio modelo.
+Crie vasos e cachepôs offline com controles de medidas ou **curva livre 2D**. Comece com os presets, use Surpreenda-me ou salve seu próprio modelo.
 
 ![Orca Vase Studio — modele, texturize e inspecione](https://raw.githubusercontent.com/victorFernande/orca-vase-generator/main/assets/marketplace/01-vase-studio-pt-BR.png)
 
@@ -66,7 +74,7 @@ Configure a drenagem e um pratinho coordenado com nervuras internas. Exporte **S
 2. Abra a aba ou o painel do Vase Studio, escolha um preset e ajuste.
 3. Inspecione o modelo, exporte ou envie à mesa e revise o fatiamento.
 
-Interface em português e inglês. Os diagnósticos auxiliam a inspeção; a impressão depende do material, da orientação e das configurações da impressora.
+Interface disponível em dez idiomas offline. Os diagnósticos auxiliam a inspeção; a impressão depende do material, da orientação e das configurações da impressora.
 
 ---
 

@@ -1,5 +1,113 @@
 # Changelog
 
+## 1.4.1 — 2026-12-04
+
+### Português
+
+Slider **Faces**, de **3 a 8**, acima de **Silhueta & Curva 2D**, na aba e no painel, com cantos arredondados e pratinhos correspondentes. O modo luminária gera base e cúpula difusora removível para módulos LED USB redondos: informe as cinco medidas reais do kit, confira a montagem e exporte STL ou 3MF. O envio da luminária exige modo espiral desligado. Presets, preferências, modelos antigos e dez idiomas preservados, sem novas permissões de pastas.
+
+### English
+
+**Faces** slider, **3 through 8**, above **Silhouette & 2D Curve** in page and dock views, with rounded corners and matching trays. Table lamp mode creates a base and removable diffuser for round USB LED modules: enter five measured kit dimensions, inspect the assembly and export STL or 3MF. Sending lamps requires spiral mode off. Presets, preferences, legacy models and ten offline languages are preserved, with no new folder permissions.
+
+### Español
+
+Control **Caras**, de **3 a 8**, sobre Silueta y curva 2D, con esquinas redondeadas y platos a juego. El modo lámpara crea base y difusor para módulos LED USB redondos. Introduzca cinco medidas reales y exporte STL o 3MF. Desactive la espiral para enviar la lámpara.
+
+### Italiano
+
+Cursore **Facce**, da **3 a 8**, sopra Silhouette e curva 2D, con angoli arrotondati e sottovasi coordinati. La modalità lampada crea base e diffusore per moduli LED USB rotondi. Inserire cinque misure reali ed esportare STL o 3MF. Disattivare la spirale per l’invio.
+
+### Français
+
+Curseur **Faces**, de **3 à 8**, au-dessus de Silhouette et courbe 2D, avec angles arrondis et soucoupes assorties. Le mode lampe crée un socle et un diffuseur pour modules LED USB ronds. Saisir cinq mesures réelles, exporter STL ou 3MF et désactiver la spirale pour l’envoi.
+
+### Deutsch
+
+Regler **Seiten**, **3 bis 8**, über Silhouette und 2D-Kurve, mit abgerundeten Ecken und passenden Untersetzern. Der Lampenmodus erstellt Sockel und Diffusor für runde USB-LED-Module. Fünf Maße eingeben, STL oder 3MF exportieren und zum Senden den Spiralmodus ausschalten.
+
+### 日本語
+
+シルエットと2Dカーブの上に **面数（3～8）** スライダーを追加。角丸の花瓶と対応する受け皿を作成できます。ランプモードでは丸形USB LED用の台座と取り外し可能なシェードを作成。実測した5寸法を入力し、STLまたは3MFで書き出せます。送信時はスパイラルモードを無効にしてください。
+
+### Русский
+
+Ползунок **Грани**, **3–8**, над силуэтом и 2D-кривой; скруглённые вазы и поддоны. Режим лампы создаёт основание и съёмный рассеиватель для круглого USB LED-модуля. Введите пять измеренных размеров, экспортируйте STL или 3MF. Для отправки отключите спиральный режим.
+
+### Čeština
+
+Posuvník **Stěny**, **3 až 8**, nad siluetou a 2D křivkou; zaoblené vázy a odpovídající misky. Režim lampy vytvoří podstavec a odnímatelný difuzor pro kulatý USB LED modul. Zadejte pět skutečných rozměrů, exportujte STL nebo 3MF a pro odeslání vypněte spirálový režim.
+
+### 简体中文
+
+在轮廓与2D曲线上方新增 **面数（3～8）** 滑块，可生成圆角花瓶和配套托盘。台灯模式为圆形USB LED模块生成底座和可拆卸扩散罩。输入五项实测尺寸，检查组装效果并导出STL或3MF。发送台灯前请关闭螺旋模式。
+
+Thanks / Obrigado [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia dos vasos quadrados / for suggesting square vases.
+
+Ajuste físico, estabilidade e difusão dependem do kit e da impressão. Physical fit, stability and diffusion require the actual kit and a printed prototype.
+
+## 1.4.0 — 2026-12-02
+
+### Português
+
+Vasos de três a seis lados ganham cantos arredondados e pratinhos correspondentes. O modo luminária de mesa cria uma base e uma cúpula aberta para módulos LED USB redondos. Informe as cinco medidas do kit, confira a montagem e exporte as peças em STL ou 3MF. O envio exige um processo sem modo espiral.
+
+Agradecimento especial ao [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia de adicionar vasos quadrados ao Vase Studio.
+
+### English
+
+Three- to six-sided vases now have rounded corners and matching trays. Table lamp mode creates a base and an open diffuser for a round USB LED module. Enter your five kit measurements, inspect the assembly and export STL parts or a 3MF. Sending requires a non-spiral process.
+
+Special thanks to [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) for suggesting square vases for Vase Studio.
+
+### Español
+
+Los jarrones de tres a seis lados tienen esquinas redondeadas y platos a juego. El modo lámpara crea una base y un difusor abierto para módulos LED USB redondos. Introduzca las cinco medidas del kit, revise el conjunto y exporte STL o 3MF. El envío requiere un proceso sin espiral.
+
+Gracias a [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) por sugerir los jarrones cuadrados para Vase Studio.
+
+### Italiano
+
+I vasi da tre a sei lati hanno angoli arrotondati e sottovasi coordinati. La modalità lampada crea una base e un diffusore aperto per moduli LED USB rotondi. Inserire le cinque misure del kit, controllare il montaggio ed esportare STL o 3MF. Per l’invio serve un processo senza spirale.
+
+Un ringraziamento speciale a [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) per aver suggerito i vasi quadrati per Vase Studio.
+
+### Français
+
+Les vases de trois à six côtés ont des angles arrondis et des soucoupes assorties. Le mode lampe de table crée un socle et un diffuseur ouvert pour les modules LED USB ronds. Saisissez les cinq mesures du kit, inspectez le montage et exportez en STL ou 3MF. L’envoi exige un processus sans spirale.
+
+Merci à [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pour l’idée d’ajouter des vases carrés à Vase Studio.
+
+### Deutsch
+
+Vasen mit drei bis sechs Seiten erhalten abgerundete Ecken und passende Untersetzer. Der Tischleuchtenmodus erzeugt einen Sockel und einen offenen Schirm für runde USB-LED-Module. Fünf Maße eingeben, die Montage prüfen und STL-Teile oder eine 3MF-Datei exportieren. Zum Senden ist ein Prozess ohne Spiralmodus erforderlich.
+
+Besonderer Dank an [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) für die Idee, quadratische Vasen in Vase Studio aufzunehmen.
+
+### 日本語
+
+3～6角形の花瓶に丸みのある角と専用の受け皿を追加しました。卓上ランプモードでは丸形USB LEDモジュール用の台座と上部が開いたシェードを作成できます。実測した5つの寸法を入力し、組立状態を確認してSTLまたは3MFで書き出せます。送信時はスパイラルモードを無効にしてください。
+
+Vase Studioに四角い花瓶を追加するアイデアをくださった [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) さんに感謝します。
+
+### Русский
+
+Для ваз с тремя–шестью сторонами доступны скруглённые углы и подходящие поддоны. В режиме настольной лампы создаются основание и открытый рассеиватель для круглого светодиодного USB-модуля. Введите пять размеров комплекта, проверьте сборку и экспортируйте STL или 3MF. Для отправки нужен процесс без спирального режима.
+
+Спасибо [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) за идею добавить квадратные вазы в Vase Studio.
+
+### Čeština
+
+Vázy se třemi až šesti stranami mají zaoblené rohy a odpovídající misky. Režim stolní lampy vytvoří podstavec a otevřený difuzor pro kulatý USB LED modul. Zadejte pět rozměrů sady, zkontrolujte sestavu a exportujte STL nebo 3MF. Odeslání vyžaduje proces bez spirálového režimu.
+
+Děkujeme [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) za nápad přidat do Vase Studio čtvercové vázy.
+
+### 简体中文
+
+三至六边形花瓶可使用圆角和配套托盘。台灯模式可为圆形 USB LED 模块生成底座和顶部开口的扩散罩。输入套件的五项实测尺寸，检查组装效果，然后导出 STL 零件或 3MF。发送到打印板前需关闭螺旋模式。
+
+特别感谢 [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) 提出在 Vase Studio 中添加方形花瓶的建议。
+
 ## 1.3.5 — 2026-12-02
 
 ### Português

@@ -5,9 +5,9 @@
 # [tool.orcaslicer.plugin]
 # id = "orca-vase-studio"
 # name = "Orca Vase Studio"
-# description = "Parametric 3D Vase & Planter Studio with X-Ray Wall Calipers & 1-Click Plater | Estudio 3D de Vasos e Cachepos"
+# description = "Offline parametric vases, planters and modular table lamps for OrcaSlicer"
 # author = "Orca Vase Studio"
-# version = "1.3.5"
+# version = "1.4.1"
 # ///
 
 from __future__ import annotations
@@ -34,7 +34,7 @@ from pathlib import Path
 import re
 import zlib
 
-_BUNDLED_LANGUAGE_PACKS = json.loads(zlib.decompress(base64.b85decode('c-qvxd2<v;wm1A$%8t0#I0ocd?tR|~JMN7T0%INnW)S0<@jp+Lx~ru!-BmqR-C}V#0!d!LfbqU>*o+Nku(8?19&tOK|HW4rSrYs;&qsLA@0`r4tg5W)7O25*+_^?wm6glMlV{8P<$3ARcIVM2UwSmIO?fT%e@}Z+?1#alPyTNGqqVT^J^CcxuYWXfJN~ryzXP|0M?1r))1B=0zK`iu-H*Ilhd+9>*@@^$7}dS#(I<bq{?Sh4265BH+Ze5kciV0H*6B?7vD1#i7wJp-Y_uKvZsd4z$CIa>kg6H)M(xOtJ!d=G<X@f_)ZGo#2YNf@w(<PwFlxE<d$+f*(~Uf8M*ZocbANW5P3Pa8osl1)p{*^dBaVCDp#Gior`N#;`Y-*=*+QRr(SCYGe|eGbI(6y>(W4on)Nh<|cN&f3kLI+CL8~Xp@6l!xT?y;_#dFc58~8PPLVxwXra$@d7B6ghorquH@7`(r;8#1FZqT9Gpf_VKO-{RaAy&=Q>DhL#%Rl|*RM_=8M7V!<e!s~X>qgQIdQOjBdWuIby+i4yUzaNNU+W)znuyvU8k%3rC)@n#$jf}_{PVSU(k61xFbSI?chZ@1gL>189bt^-ekTlQ!cmhGr`-)Br{M?QhE6x|oLJR0K?L4A0*;7i{-~52J8rZ09sLuy{521XY6`oK`(hVG!q};WK_?2)raR&K`@#|3l|4b&iJkws?2I-2+8(Edt~;I3aqD${hgX}z?nKkuP(z6)B7btKBY!(S=<icMxg>oRd985TGrQNOhC|)J-?|=pS!3e0pP)wk8ZkaGHd^Vnn;|NuQcp~T9b!QykWckeS*bcg$G3a&l(Wl=!)8~lD*4g-j=yo8?QV0*WuB_J&gPaExy`ym6TSzN;!%Oku{?Ag6ydc&{jG%^BHdWi1zV4KQSa-PPZj8QD7W3k%=~%Er~gt3x5bP}tG(tCH@eP7TFy0epo0}S7Pi}7L=VH@02o64aK^$3Vw=rzEu41iSZDwD%lH1_{AI%~cfa$5!wYiVZk7w(niq5)r!Tq0F4qq?{Dq3_bR&<Jn<~`1TJ!7S;}|ayh<Iz#dB$@)Ew}Bg`=4|8db``^^_jfq=azO$TH>Pb9(P(TXUuK-ZCN4wXpHC*(+jEX?@1F<lkt1~qyIemq4Q^&&_*OO62J9K{ogN--5^Op<Bj-B`n5A6sTfRwK06@yu%<T?as7Qlv~gMx8z%N|z`yir8$ESsNy<wWXYPdG^gH`meCeNcmxsede!_XW8HQ+35tJTu1OC4E5ec(yXUf?aMyQ>BKi!Q&`pN9F$!~c9)IjX4YqdaPdD6S+sV88SeI_*$+Hdcj*hjB7$DI-9X}?LdV8N^Z3>~}yOOj9xCYvI!BcDX#WLJdib6r|?dcHRAqaOh}HRev!Xi1*wQQ-l`i$`i)PZI}nYY{aCLhKIPEQH&5yO9<^*aD-vF<w6Hcbw;aZ!c5+Z(X+@vEcsaXS2>&6vpv}anWle-B2k%C*|ci%$U%WZc~+i-itc4n3^c+tlJrd4ZrC*e|<djSyE`-PA{SYcn{uq=a%zK82JaN@AUEohXiYl*dGeO`Okm*=fQV>_uJq8n=BJ5`ZV#4oBe=`(%Lo((+mXDBuv{N&z5F5K?Qg3_2Ui?HhHr<j6|$R5nj}-2|sX2B03h0>d5QfiD}QrT<!8FCcHYcT32{@%ne9Z5VO)VQr@QWqdA@C+MXjN9y?kQx>CfSByr<x^4(S#)LBoaPh6SJF|XO|Hc6g70gBRy{;-KfS>Yi%R-dGf$&=?jALhrS^e+i(kCr+0jOewFUq7Cj3D32?z=r@4u2<{k-<{D3nmQW4X8zp~iTY>4CMhfDd159!XO6{J^dNMetA!-Pd9I}rYE`}+Z~N#Ij0tDm??}l89t$xt6liV8OL;!!KF)T;UUz@&?D4#|Lz5ObEnd0AmLuc4w>jQE7*s3;p{|?>TEe6SslW73s9qCwP&n86MAvWDNo6{uUHrN;fq_gkL(+VEr@|O|vh9$WCaQ_v?`JI@gF7Q<-N+xdKmGWK^DO#>=bdnpma}MZhwPQw9{PqTVe~R~i0b=!6pvtroy?#oN#Qu%7Iz_(-qgA;hUiA<^iE4ZNEJA3YQkw?8PvnHBSdF6J6tFBVD1Su!u1Zb5mA*!Oh#tM6V4Zl!GV42K9Z%-lSRsqrR1PNXPu&hP$xz&ABUdjhPnD0EeL1t6U<a1ZgbQ8B=v~&gH%s8fYh4|Olo$70J*v+L5JECEU<+;UFPBl?E9oM&fQic*~lIL=fU^n`@KG~y3olP+xFb}=1nwqo@<OveFG6hHDQ)UiDpcxC%L9{zFKb0?|m0?&1#xs*N=K9$Q)~_ZaYtJ9(!hV({oN6v%^EvT7WA7!T)*qkn>XTvO{9M9Xnyed8xVgWhi4BG4zu|+UX^~jz<uus`PZ&glZ->Hj1+nGm5LqTP-fofZ}l0aa->G5hm%5@W27$+Lwaxz{^x*9cfz{+Dm&|e(*90Q~JZ*_p&46z^sefZ9wTrbv3so)omo>eUQr5KdPh$ee=>@H8jYK^moFEW)V$$vlxw+Rpyh<OVg?tJrczkCJ(tB$eAq$iWy}f!;AtVyGq{E(DlF!B4t0ZmC=gWXovN;(F`j(tqA|idFg<vt6l57oY#aeSPCeCo*PG6zjPqiet}X2LZv0t)QrIhW%&ag>9*Q#D#GP4$?tB5?EWxl_>-he*&-ho(Lo|S_E^_(8Fpt#bQvWez=LUD{L5AtlH6A<|K+dFxaYRmFD5(a0DU(W#;l`s5B~C3-8$L)t#)c2k3;#xru17rH>h8raLa{_(o*)*7MEOkktyU)kzFteb(mPP|BGJp!xr9q{1<!MZYMRk(l4J0#ohxgdFdwKz_$>iY`o=?V47(9L7kQrnS4Hk>r@nWC#SSHmTGAYlL_`D$w?Y)UAHmCZs1<OLw+XJLofG0qsKmsP0T|l>?UFky898slq65mn`B=z#+r6vro_GTu&ZNuUXavJ(!xjgsb*4+q+%TM=qAW?B$3C})2efNSK;A1#8jrhe}oyc12d4kOsBRVqm0-jO!`mmFd0zLl=K9p^w^<er$lJ9$sJ{323K@9wME95Q}dg>vs@i@&ZVzOE5$DOI#i+x!kY%sCdKEnj289t`wgTR{YFSmBsn53S;8I+^sPay*+taD?bN0~!erL@jUOd03~?SJK7sfqY!CfLm4;Q|QO}8$6W(ez_d797P;Cl6HETyD4B7KltKtb!Q6t)*`i*dv^J14hZlW}CZHK7uW|>wrO=5$wZVbU+EiZOer7r8U5pj5_8{B1O?V|l;q`SPf*P)Rr^B42UHPZ}h9v`Q^@;K5}OV)UYKi|x2S9;`PbX-GP5>~n>Vh9WNcC`6|-|1V}ZsuEM%ZWr7^P^gmqc-#hEMa;@N@>FujvYWf!E21=spHlV$Wt%a=vf!DyRfh3d36Nke6b^8974->TV$ucG_mjH-iI$u?C1Zow0-;$?othcHPi)(y?hC=g|L?GpNZ$y2_-7Wlp0mCulE&`3AR3mV5m^MKd7l*n?!CW->S$9Q<;`|jeJ0shek(uoCVsCQ_W<esk&8#q=gXVe3?35_gnGHkEc<?w5GI~x?B7p<3Kn34(z~AsEe6|eI)Bziw1zKaZ`$V>O;_N=dP_gc8_k{wi!C<-Q8QaKL?32x@*VQ9a})f-J5sxUhmD}>DaEVySI*wf^Wul^^Vcs&vCplAS)XkYD>(3Y@caxKgm9SlCAO`;dF>+ArsJV_0E#F$i{g+d?byK#)v~clEhBwcXK*qsS?xTA!0qk&ZMl;dJ^EntdBjjb*Gbr9XXuHLRbp3g^#&3gOL2qBka(_<$cD3XvBz{ye|1E6b^<0htU((*yQ)VMtqg!o>DLyJqRFsAw)o443k3AjI#^z>$I`7)SpQMbV}PBBLY+Tq+CgDX2BigHI;U4rx({kGPotIL4;|O*X?rrCh<=(Op?W}DznRPIU7BiKaiJHd?N~<(C>GK&Ha-Qc0Tmpy5Ihn$dSiYuqoyyL((Z!DAeyCH$L1Il2!?5s<jcq!5Dlw=0Zlp`an>JmSSl%Qx$;P(7}<?vbscSSZI;`v|IO5OGrwm76k}VSu%7~fJntjp7EO86CE!}f+YMRq;WPS^x<ss+U(UK;6udF6p+Y=Dl<l8>Nx8*K_GPYgS>z25`CnsJjS1otKxt5>m<{ka5i;2`<=1<BH6dO(IlpKI)*7h{T43@D~wiO#~Gh;qqdrg9b_`qy#vfx9Oh6JmyQZEmV|2bjP0BP@yJxeib`h*5u9Yyqpfz+@4!Ytq&Z-&N~RGdn_e)<CC5S*CG7bb)2JKU7EZ8TxUF}70zp7b-t+M9ScG&TmN#(A+x>lPf6#-57xlgmYCcBUg&fws8{fkbz0o-Kd27WrddCGaLrdR1?bb+)>9Osi&QA+%bO0(=5vbT1jllXCSMM}pPjMQK<EU6dgx$Wxl1HftnkYSXE<`hj4wzH-JgF5l7*0e=WA7rXXuRW2PKr42V)DS12fa=`f7}d=<+`szV+N^F(ix||d1m(wdZ&?0F6nb*e{)PvTyyF+c{J80nOGea)5C)%nW*cYBcFoQ2TKZUCqyJ-JPr+xdt#xj!*3%Lh7g$Wy}|0lRU87-wsX4bCAhJTt$()N#ZDhj>~v4Be0BnNPmv*^2uyX+A4*Ur!GBdR$Cb;9he?bXf$wp*;hE8I_M|*>4?;GeQnyFM0G4O(YRiK__t>S3B^2P5N_`aK6-*ZRF1PM?<3xjC8v{i~$zfmt?O_*;2`k3;R&ph1%A1~xeH+;<ZBDulFQ9-&m6);e1r$bJxf(h}l`7Cx`PaqziZm5h+bAiWOo&CIii@#8Qau%C5j#qW+#8K**rlqWhfO2;Oxgm@n~FknXqg2bnII5=5FgJF*CVb#^>ulK;H|%g@s!`faLXgnNf~p+aR`}LT+MHI#){kS2R=Di(EPi*O`rE6@Gm(6$s1R=55aL7h1&5=oF`-Fmu8?NyT-~9Qd>vQkTW|;D>!C(yFrEHpV>bV`E`-dU0ReK5ppqhO0=Ng7Vg~uP3|OH&?HFr#~mJwC=Q}4WFmt3x-^<}Tg1TB$_wPUrJIE5h9aJCCnugKfH$%|wm5gX*e%?~V+?quD>mFoq==>LcCSve8WFpCZs1V&r--~Tc4vbI%y0dkXyLKYCbtnQqo%aPlu~k$-)<ug;0KT%61*nv;X&2A0c>q@+rk=JsdXc47sVs8GeOfwdJ*P0?<%`eC$v5}*$r}hK}e~W<qo-^b>=ybKH!?@)0P`Sc*P?u=>53uOl!I7W;nM2&XstDL$-&@9!Y~7NOBySO|K&zB`bhB8c)$w>~)$XF1fSJ<h(00t@R3(?42OZS3>}UWSVDK3)J%8y3}%~cYztHN%nn6y^g~c=^J#pMgu~R$M<?(8)VhwY|wbgC}&D?SFvZ%=#Vo3B9a~o11eSHO|w`w%|=+C6GwnFCJ8~+-r1llJ;Yv9U3E5A5qYXHlp15P)1+6U-Odz^gBUdy%}0&bWsy3eTA~dwtRiQP>7Fj^HuGPN)h^SI^(>-KlgY^om#0%Je8+7vhr$XVGs|y=Ms?`%v?y%y4r^FeystS$j?IR;b^w_dc`Irfn@|~sga-tk0aI|aE5bGl`F%CsEsHy0z=sWF+bT@XjX2cPv;jZmM%mm#jlO0<JaVG2Mv8R0+pNik8~V8u<}euo0Rni_KG-Wgo1y2JXiTbkFS{@3;v~_ZL`DN{2l=!RXEeOlh<V_IycAU_ksO5bq#mIdvF8M7EljMk24r`}VF#W!%2??NAJQ7B?<c+|VN31l=$8_c+{tY4PY2J?*Orc3)kzqTdkTq~M3ZPXqpqw#M8(iE)qK56^{-bkKK#}pN{RO&PN1S*HB#H1kdJI^>blJh6YMiiB@(%<c7ZugiH_j7i_=lsC?Y-Q;K+v%)pN)WBvz(*-wTUsBsqoSCNf<0E_5cy{nU#G+LXj@6mDpU%A_vgz(h<dbb`ZK9K`HOrHBBuHq^QuT9WN_-Ll-*i$_8M60?Y>!o4+^sl*(6n5=aSm4?p8cVthWJG+xwZ@Ff*O}7otMyShmBd{TMD6K8TY-(;BlK|p2n%+L4c<jk~XRBeuUYF;7uRGyyi0MBL!kT37@a#hf5#f|VqBX%nAC_r|2iVYR@sXBHSD6FS3hQ~+;|@n+LAR75Q!MMqmJY`!c5WM`7RV?Wk<(~V+i`2O`06+^(1y~BMI_2<kGm5*&FRKHm?Ed5rb6(nBOD$m!g5GDCht8IS?Nx8wa9dX-f7~>snq?Tb~=7uL8<!ik+i^i30%tJeGAF2aKo;Uq#n2yQAUnkDKXH2;AC=!o%PN{6uNaVMz>k_qV>!a%-N*0$o>akOSe&v(xj8zK!gU+p_rCRM~$FOglFz!`mT4NjEE12M<!WzVWs*m;%I@W({XQ-XOh~8J=ocaCqSN&b{OebH^8xi#6KaW!fp$A+u0#UbasR-Hd@mohugrPwA|rk(me9P!au?8XXmTo9^k;?E{~t=^3n&f*O72V$L-275`IR8D2`&utMn&=61-c!d&=XUjEbU(oQ}tB^0v(`vJ5+TyTvD8faBb~6Quv-%+Ox#R_zE8k@WPI4F}XWtNnJe_v;d1C5sS|=vd^483$*wkSOyco{P|a8s<ajab#p9LoB?&GdY2#;<2P@u-yV(=is;;srf**z~QKp5NeV(Bh%HJ_PxE2v#oXSA5+VXhH{8W@z-Sx4VUbBeky;-UW8ikiBH13DXzy~{_50?qfRfmFFX63mnJw&O(a4<T!m}f2<cOa8kgYBWgdeBZ$n~ns>@PA9UBz9^-%bjENKY{@@Hv_X$bxWm}ou<Oe75|pDgnY2jH9Hg1%4;!6)sJAu1+ls5ktu+3vplKj*mEzu_mut@Gc`fBxtHoO^u4*(?Wv9<%HsKIZTdg*uUxm{y`|bwnRV%+p{sZj!xSvmxw4iO5Zw8s#ATWBv9dAH%^<G<!fD<1pfGBqciPoD%QtgmsQ}mk#&8o&V6ojM06PG$EC0V*|1lhGb_?W(L#Z3hRZ@B=!6W$3#N1v|y$--I~iqWh0SwuM2Z2#>rB12a+px){$AzW`jWUfy^=6`y`6%ohfQ!Yaj-!qc(Zdm+Kuej_7MPH%JeIx7K5l(!I8EWk{**HZ+R??($=qq6UJA2nVTcOIDQ0hBgTg`pJ7+E_kGwMrxWIsZl&hbJ<m<U0TL9bS$b{pG=|(GH5zsep}tT+Rsse1st9gi!eXx;_CVRKI%Uo>Zq%bN@fA+_>!lGrN4J;<dmZyQ~{Y-;97I>aLl8l0~zUOK6a;RK4ELXHX?<FNGDEiXWGq#o)j&TN?KhU1BQx|VXHdW1ck*HXS%W*U5T4sP{+P1)m!U0FiPbp4$00Kdo7NK#S6O==XU)Tn9dNn=r1i6Y77wrw?5^?%4-wN4d$h}ag_@8XjNva_l)DsTz!z)1C>2bl;apJw=|OMXktUCTf;U{qf17!-a_Mp)#Rg2C+F7cnJuNH9B;dJtlO?~ASavvvS3~OxX>Q^uzFibiQ~*>VER!fl#g^z$?#wmN=>)PzImC0T^1#pykGyQvknK`Ht;b$8mK-o#9j=-|IRw|j2`|}MIPsm(>*g99v}Eqeh*i`MmdMCre&W!&hE31NDKMBwETW}dK@c~y}sYDU!%9zM;<q^3C=EZ-@Qf}R!;q8eNvg#h6?vGiRzI$tghq*Z;Fbq&Os%P@hP7G0wg5+c2WXUp4*TJb*v)KEh$42G383+oF|%N@n#eozAwMx$PlKj?(9TZnnRS-VHc(999`#%(gSjQEcj_SHC{`L29CNSjN~BrDq(!KwnGjQNq}Asm~Nwy`y621P2P-1vrtvRw1b#ny+SGoRx;={q7Kt44-p<diL974ZpddQlwOT_vAQY>)D|kUX3|~?*`Zv$mkO7(c72eA1Z$n`C33uoHzPw`3O{t=1k1#6Y-l9ye%VHsv~Ps^5rA#+VOt%FWftUGjbgjPy|J7M_xz}=kY%UJQYyQhW0p{HeKmw}5@KpQ3Q=XX?S`$73E3^!?$_&>?CRp=5_-PggY8?kBO8l|%aT+0N74^+VxRv?td<4|*I0H88tg{6ajmPc0YEo3+5F}|aCRc#;re_kezZ<5v>fQ*KlywDZyeDyX~|LRwpB=s))_)}Bpb*(=MZ1SU5klbaAY?<;ajJ<jme50(UuAuDI7J;@+NVc(?zt0EFNOr#KHC@bPqirB1qvSkrp1V)9`9ja=;34igpOg156t<s5vK8%|mRf6R{)CbLd2vsBT6F<vF<lOOYC<mDCOc9A5C*8dOtI*k*FMJ86N^?V@b4v2N7VA)1c0#B)MqgvQhW{RF|2EeZA^3ymA>_>qd%T8im?K=BrPU$bg88Ax|dxxmIoGvsHs&^8>m#bl|2wE5;*IE)4BCJfn(BZ;z0%za@QiMc~))uuum7k8Bbs$Tz1n4O&#b<!;9DvooD%`+JhOR1{ar2kv7&yZX=`+zFCEmvyh5=1Epz>y!#T(0^{MoC0`53%VZ9L&--F`dEVIyjfuh^aTTH)H9EoSil~nmVscqQs=oGFMx^z;+p%cx}OZn68Ugv<D3~r5A{pIa3JtAks*jgq2IqFv5jTk!gjqLfZ1L5jSE4VZw8xR0Ue?ovrzvo?Jv1n1ZSrka&_$1l8TAG@MSE?CS-`#=K4ajx#)*bX09m5al5TOu3>&4WHPIL42`OiS~X(@&Yk3KQP5jTfF-bMwdlCt#5S#%9n$Pv96w{WK?q!A3nqE0Mw}tYld37gobnp4e8>d2kMkaJL;V#^H50{7g8oYdezc>;ZFFDA+CIhZLwob<d={xlVl2kLLwyq8_IXgQXn^ErlFcp%;b9QeX{o^h}jrT2jt**_3ZG2DCCV!r_=ksm9|Ij3{7wsBru1a8!SYq%z84}aLnRHq|fPN>bq>R^Ue)UY>{H~V2<}rL_XUHTF<7^%%Tj_wO`b@gMOIRy@P+1)xu9VVL9MXGYCm+(n%z4DoHm=a2CdYEW8XGn<r0eQ=Bh`>&J*875WraI-Z?-;v#JJv|K-UN{}%&zGoP86z+o;s?Ah3jD))pNP>e1k576@(uUL=%_$T!crLO||5H3~*6APN9aK#Xht@6i4gyDsaEv~Y`i-<8v1KA3ImF;=(W*XVu_ThyH3(c&$AD;MwGgU?DB^Ky0hQ>1F!LR-zNx@m&%bRU2Cm}KmtS80s25aY+P$EFY2O@7HvM?23ef($fdTE-$5uqU`jz6@<zEY)-Lv4?Gd~AJwC5h=(CpKmiDl<sf@H^kb2xVXs|aG3zcUE-<j)kqF8@{|*o)5x$FLWl4F+TP))L0PMimVi%|67+ZE*Jd6FZW<_{@f5&p#={u-l#%5$xID10&ZfN|dA4?awPv>zQZekahFXy`k3A-&W+h`eoqO)gJ}Wdgf;ZYQ3|+h*{74v?A7x-{p|?^hp7-p7~istY?200PE`S99-S_QG!@E9+-IbP}<ON^$c2F{>b3flRx{w)eFxDf~%LlUOifUkfH-()iZC(fa<oVHkf+;i3Oyd`P~npjwclW^+6HpmWO5FblcND$n=VrrMPtK<H1qsgO&Sr;nIISeHk_yeVDZm364I5O79hdK1k`|A<*xyE-L`N@W_fmA0HHgo_$mTK+ilW0MIi(2Z5jWD`5ej=N=4-J})njN1vO&irDk)Z#($hd|(Hk7oV*Hd0ttj0(owIUX3{~f7cgmUirElY;J%4kbve7q0u2g&eyoYzF2e1n<3%M*R;mI@bb#n)zI?tcXmv96{5ThPoDjq1C{e%Hb}YrxF10IYQM7J$#V}@2`3+@<SOvv0~Wj&-1s16v$*l}ZxcGM|H=W!)t>_a$NLtkz>f3pd&7$lQn-K{&-^Un#<RaInDN|$62Q3Sp#?Oadr$%ww>&K3#k0SQIPvW7B1Sy>yAmT_`pOOvFFq?lhg%+&fx~T2%dp|Lr&efq;ZZ3p-1<0+3s3(p!-CtMRsg|EUf6Kp`6qT1c=1^g1D^ez1A!Yq%Fy4or$z90_O})IU3ip*e5Zfsklx0RJkHzvRfKn&KP|BC+yg77yYMIv>NbB_kleWkB}i_|!xAXB<zWe$+jvlba%X<pf!xJsWe9HDQww-I_n-o|UGl<?-7Y>WgKpcN7SY?;-zCWH!m|p@cF7AnX1n;T9JOtKUV+^%c~OSpwmmIHZd)H0!Q0v2)wu2QcNYA1?tvA*U3k<7y<PFLFLb-|bszY4#miFsw)Js2c-#KG9KdaVzV-m_wXJWM;O*g5ymsL2wW((au<bRja43-NHLr5*0o!X^-;luCL#T9EXzgLtIy|`caOxc*XnRN%4->gPteS@n-5zG`8T@wgrvc(l?0;=_Ydbr2PExNV3+Fa}WuV;2p9z@zPjZ)20_0Y|5)`-BSuKJ)^D__NHh*QY+xpKk+_vqhf!9`lSm4^Z2M-^sjsNyTX?rG0JF%4SAEtf3HQXCkd-dNuNR0M_YH96&*lSbIuNH>=tL)ZVK(6n%hWiI!-{1E`M_doJ`u>>f>i4U}TCbvT1;)DM#USA7s`qP+ufF$6tnli>BP+PN@W=wK&OOMZs?A?TJhl0=2&B&bE`X>rKMM%z%+DfvI{SOL;OXJjT|iA|e%i3o`6mUSbmnIfA)WnQ#71X-S0JNHUQ~diOJ0=Wqis(u_~_h&6dEo6R^y^Q3ocsDBs^49^h0dC0DsQ>v|^tNkMhuG^OptmoO@saJLeu)aL&001$=YnX93up`8f<&^IF$9Y#8$}YhOF$^4iq%&;iO1wfTnuNq*2RR^X0HUQ_^%OJ0;Ajcrfu_~PQThlDMD2#pRKTs+L$8AKfS0TIVV5Haps{wZu$p@@IKnzY#ajkMVN>8T|zb{GNHO}^v3r^V)L)*Me=9O(DX2N^IiXXo+C(_{C}@|8y|TYl^<T{o(m39{1%RT;8RtS&?LcKA7-T&J%A#?p{fUI8-ZON;lbtj)PB*?hm`0c2zJs#9gtgQh<bm0^s{dWM-VJA!FJ93(liaIY38%}#P=s|-V2D9xGe2Mq@A%8t_m$eWE#*shT{yXJV<-_V(}`AU`EPcG3z+JWPRs-M7r99$|#mXwt95JDwOrYdoE4Gb-}d5{%Rl{nk$pE!Fos`*rl)9ITw8#m&g;2ZHLnw&PfRh~Axh6}?cunV-BeA)Ynf=L={XI&@Fm+cOcFMAp{hftI8012}*P4!Kf4V+(T&g|!PvnBB3(WcvyrDRK+-IS|aGdZ(gtV)^Pw5H77$~RH?Dra^{%53}&OEYHcq)XN4<I;@TnhZ{>cVeI43M-Rl<M#QM3?!d8`-DAlwi4<4WGPnU&nDT|2rJWPkK-mGsU!g<Z&flQpGLd3iZt4tdrPC8oS9kIzK=B8QrA=_jrQP}<ghu-*N^PSb?dA!oyh?+XxEb0c4YEqzVMn8Xph$1z*YQf&!HVERauflJ4s!H<*v@gtVteib#0>@TcOn+A*3_yRcF#BYPqXUq&?O3a1(1=*f|&=iME#}(MCp0Z}nNU1KudnskD8`rQQ5h=hEKX%-)SB*Lsm7iC*BUeRVU|Q=~CzY|xp=F|E`mMl1J6#%ir6eHyKC#>1w{nOzfQ+Ab#B7D9z1LkBG<*|XKixG$<gFBuUHvja0Bt&t3#%#;o@VK!4K>7kw!a}Ky_Dp^Ou>>~NcHt*Usx@mOep25j&nC1Eo;Y^b3Bw64COOzcNiL%>nESa*2GHgiQGgz4g!`kM{Cd&82D{l=7<!ni_SD!O`wJEd1dr6rsT5sT#*%cYH!@e1_HKqDx&2Af)ajyotJf>dfQf4<-kutlcQf7OrO_`l0V^CR#y=G!g51KZc{pKen!OV*=CECsEwArNJ8@O^i%}ev*uOVZ$&-qE%gNtQ>Q~#Q>>eJy-bxstv;Q7$YLZWOhtG`BumMOdGndHl6&4z|xAJM77yQ|~MJS5WYoi>KVf8kEP!IEV2q*6UEcD>0VrpH#?lcdKc7YavuT{Rw9QCVAt*ND!C9Ss0h9&O_oxZY*rN;Ja`kOP}72)TIO8)63R-dUu;#{Jct@gtiCyJ<^<o!I64#Eo(8;pKaVFSD!UDrtZ#3NhR?s%HOiq$(pe6HaOn#Kho8=5Zq#wpoc9YGEc;nGZXRhLH$cTxKH^c7~Ml=|~RJymdSM+P*c9X+}Eiv8}y#cic}p>~T+Q>E3x5(?(uwU+t{sG0odK3hGR%=;O$Jq`}q^F%B)t2P369ush{BuurIqh&diOQJw}nDMtdj>qYH;nXt+0Q<>GxFKk({(;n0Y%8G5&Y<yu!kDcu@iAh^_?6%I1O{FFfg}0~2ZZyf4&J^mOBby4h%_P}1C4tIt(7X6HbT7<)S)D3dTrPK@RM}E?x?ig7O<p|h240QWnBz-+8qTp`qVuKWG$2%-GFt>*lKHWj21rUWXLCvoQs!h8#ie*@BYmze>#VD*Ykw=D)1yIcN@bc+Um~0-xlYuMM@2Gi4}hV{WZH%CW`|=<tnJzpYv+g(R;AY776y|@!mSIMb6=WYJITUl$60Up4%C{iu91Asc9#<a6;f<-k{Y%96PBjfPTpmq*SS%u41rb@wkQJJkzNlY8xnhmKh2h%9=unA#x~}Y%o%U8>shmGH&nj?6p3x9Y_spR>LlALceWzAQQ8X6-tD%qftUt4)A9w7Hvc7oxH?YbG3dLPbDO<v7B?<U7BjjHuWhUk37Z*tP|7lI!`6>=-tBZ7sWkOA4$`S?i+%HMbJ=DRo3=r>^C5Jyj3*^scHi9Fq4uTh`L_+VqDz)Rxk*#$4W_0;PJ=I>xq&a*s1(;t&GN<7$#xmfQL}$OZmpnfAM~ZW?V|x^AoH0W?!8&dV?7`*=crcX>}~~YflIi%GHZ9_NrF>%Es}OiSi9CYXE*GE*5FyY^=>r$ZrRC3ekDb`KDck<r|?D4%~d&b10{s_o7!Zc?A=D1CM8{YB~>KwmhH*|2#>oYf0}(Vct7n%VN*D(&FtZ+T#Th@yk{hhcT1=7J~6a3-e%TmRH1cPCNpZFQg`p?)ZM<3yL-r~yOXt&DlDCzyVfCLq7rxqDsu?E^$;%gCnU@BewDO4=0r`tyQaYJ(I#*2WT+>(go#!pV$~MFgUZrvWC_!Wxs$xynn+5OQyCgF=l@7599m9pwa=|~zMMa7%5j!dvLDH}U9Lbj>KrI)MXMp?;4Y-#27QzVrBWF0Pqc@84dG^P-V6iBok&F4&Wpkc^6x|LoQ}kCrTeq-vf-h%cgogr9qkqbZsJ*R(%}c3NLx#9qh2k%RoXs%Dj><0jVblHs)v#{8~L4S^{K@u6oM3m3`_OMkiphFQyD<@gTW!B&>^wJBr$fXOjwT6GHtkW2<ibR#;!@6ixXo<Ix#lOGG8U!qz<hoGDtdXmuAQhO(VdX5L^8jW)RhErkj9jm0+ugsdi&qitLF<S(@ny#OgHJQ*JGrCOds#q{*IWddAZX%v!&6NM;fPS<u#F9N)gTblF``@@4z#Fjz&tY!d%%FO%$3hYHe++3EmVNy=<ZJUJV=21x9kU6r`YjQIvEO6fxgiFMNuAaV>B-bLM`5!Ttb$)?VhFmNt;_D-y5T2*pFpdyEMbFFe{Z-a6-V!y>q+8l3kgJcU~ZQ$A4lH|k5XK@m~Cl^@d(|$PU?8LRL(Q3D*(ANH3nn7El`bOuCGk%;<k(=VPi@fKtme}mn74MfMdz77YmyOAZE>td#|M_Go%HsM}C(8EXNgf%SF|0p4BR#g69h=;NsW6`sn>TYLx<dNGeUX1-%ao?4ON`B1pj`LbAg?z!RX+;Zt`(=#_k7SvoyAy7%=I>v*3js5Y^1n``Zdp}JV3ZLAB~sf*88=tb)QV?l~YsNM3xU>OL%7WgX5|thjoOb-EvmoezRDYY^9nxtmA5Q^_X3)tqNu>bE|ihvDk;1#M)JkgYr{^h2$8UN?@Jc0Ix`3&EDDo8LT;0I$-*0GT<hvlUGlLFIsa~OKh8+w1}(~Hi+!0tFc}rz*3sJI;curEk^LKCU-T7Cha;mcs;88)t)*G=hbx^t~yi#!K-W*YQvJgI?xeriHh{eUoG+4<lL$~fi=e^v$6AH3hUA$h20^0vD|KnS!93|)(Sf@coJ*o6GT0M{}>>VwQ3-HK+y);9+R}ZGKVoo9WrUHH-<P=!{7e@Jgv1amKz7g_bbt)11%W2oF0mWS}O3!?A#_tdBQc%;F4jLJG#5y5so77#bEJ(K>)l#&6%xn{J@sj+T6x*r9*ar_ZHH+vM*39SIlm0D`jT5rhi?vJ8Ugm$Z=g+Hk;_$l|0uuuF7G-jlG?GktEY~*J~<)U2Jp>apBwasjEzv9ga<qI$$Mk=Dn_ASvi3k0CusO2(pHO7|AuYtR7IZ>&;Cg+cg+H({CM`5RpsWR-#(lx5U}?%=Vd1eXSd$N0TP!$@goBAK&Jx)Ym>|zE0=b>G+7Gf~4j7ui3bAWesIgVB;iZ!s8DgUcN2mtNo5TkVuUMX$EW&LZK;y!i*4VN)~LfZ0U!D4U}ARSuW|5SKNjD9^(d0Iy@w(xiNUof2|T=V|oJv)kbU|bRj!93HB~(Eq03o1u7+(c_R&WGw+xZ56JjcI&AV|dslH9)0KqS?%?UL^OC`)!B_QpL7%U-@iOh6O_q&afQ;xi<nhDFm`z+>Q=nHJ0Cx3ip!MaF2%2=|0Hp5gh_kaxoCJ~W)!{x^8RjV`$}x-zsMSs7J#>saJb07pnH1V0lDo+USkjc2`zlPu?s}krQ(-OP0Ygd(^xf}NL*M;Q0s6j`d=%g1vuvf%_dg7tKs$`Fo_$Obc8cf?`G#ficf>at+13~R?%BcbIKht%%U0XXr_m-?g8Jefpbq;b2>2%CwS;(^em<dglMUA-qqh81(DyF6Ubdv#epyy+KMQ*&i`0jPCC+mNv6*JqriQrk0rG2mcJw=yB!=+^0KUtOs5a!gs$)2ycXC+c8XQEQ@#H?qucjd0_4f>VkG#nc=btf3?o12`J#?&lp?4bWF1=J>cSN`*C;e`Kt#WCK42Up;cSp?C5#)qyHk2gR-sR&5IMri&wiN14YhNMV!z!fvWCrP84Rv<~>FzVqJ#4#NsSWCWfN12lWb<HPq&rb4fuCa&0q#EzyY>aTGtzysNpn8oHV^m%Al<V~RY2YU*bO_d&MKhp<J@Qo&V85H;Z56;EZgAGY1wp1!0zMWbVOq!d1S%6k2V@i{f=LRyN|PI<Db2+>}YoyOEuiRJqX<0FG0IAB|_5caoi8<&QSMGXid2tvV1K7-8;Nz3Rkf-?RM`g$Fl(4Llfvu?q+C$+%+`}g!|UuZ;Wv718^VrWEFx>1>x=u265LPCg*~jb>h8+_Xcy<_2CQo#9IZ@eQPl7H=&>%Pk`>IO3rb6eUR>60(AFz&Wb?y9Ug3L;M~XM;9sW%=Z@a<!zr%{<?auHaObC<eoR!YLb(U7Y|8l(5pBXLCJPNA!>|(S&N|g?uNLcGbEg&5T?>|Kth>w0S?zG~OY9Y`8t=|_R`ao>zX6fyF)!wg0pXrsA>e%*8(cXGWKi$5S}2_hpCSiAH%-QKmwHt6dAy`o2~7|gH?Z$Q3)aIzoXAtqcTmnBc|hs9y(jhP&=sk#I6fcvcamdiz1+)CsuxRoNbq-Za+p*}KlSwJ+3*$o-JOnT@+>nk_RQ8ljo%;mouLW7L;k%9eQ!Td=(}%1-vLwY_*~(iCV^DSRp<>4eIJ9I7${4(Hwf~bHD@>w@I6z^f_v|Hs|LQOp9~fGt`*^+*!PZi|KRr^tj4~NP5IrJ4`yl!eoy%KEd0Ism`_?etjycpjU})FzeC8PdoUmZ-oPsh{yjCZ2T0`YGyWZxwg!mfPk7*l(OZUse;OVfEv@uB@~0BZ?xBI<p@wR{N4ksjCsTvhdjSeBJthgMfFFX1XL+4~;=39X-%MCzD1dk-WzAPrk()}^IU7<ny&+Nqhq6VG1HZGaGDzxfKb=&^oq$2u86phcU?DY{u)wOkH6x?L0clo?Zn|)uFfE@!aPd5-^jH-d$S`shIvxhLK<RxlHbU@q6*yjcR)US!FH4~D9>5EXj2AFd9vjbYqXio8i5cXr2{7JIb~V5l?3Ats6JK{bGF7hnSiHA;fW#l*8A~eBre2=@gQxgTYKqe)I%|iCCu5Wc&-`o9&<=<n-#xm0=jg_*1wj1n%{yM$`rMAqwmjd@tt!oTn84v<9b2%%;j<A`A`b^9-Ft?`Ggvvr#e=CTfbkwCnvwCI6&ml#MrAoBUKMEb9&`m9o*PO~>q&777GBjz8lwsXpRG?7F5=%+W!NUQA>YSof@J>^=h;FF?450aFnL`GcqhfsCJmZE-9@65A>BtwwRHfRkf@ISvJ~oW#4b6|BN@s|u<l0TBvMiec4v>ItN2d~=>)B6hrC<ANgR|uz;}F;qNj|2Ngnx5<PrZ>1wdqfq6GQg<>LW?Cp(m$g1yt{m9Y11ZZtW?+@!w*?tPcbyDniB=$$_4k9p4xHR)Xi;$2T|0rIY?QH^)+25LO@$1-?#&jxr8Cw$$cUxIZfedsk^bsg>oT+U#DxwA9rmSfyY0q)5RH{2S%>uBOwGL1`UVbbSK+ycUV8xZbIKN+rH32-O!w0&=K$}6DT#~W@lR%;R)8D1H@UH81EgJxv__i>GH=ZWR=rP;^RJ6?<kr~aY{aPQzRHuga}vZ_NX!d*iwNLGd===O9OaEMHs)uq_>ak1XnWAGDU;oFey<8AsE{$E?~7?c9rlcH6q_H3w}?1@?>rd`BBBkvViaqUW7P~lQIyAljeB%X>Jczs~(Tl}!5P74KL*6_7s*m)LM;n+&|Bd_h7euU0^V+XJANW`j)#LE-29J~(5P9niQ3v_)m<R&e)PAIodt_^Ix8D^Gd8FU>U&?=zo>_tsT382<Z%Jo666H^e!k~gYB>j;9I3Skh?I&MzVZ$m?BRs+}F3~n8MbEgWouKr?kzvjYe5@Csk+zR;mXcoQh4h_6+=v3bcdBcwwlVuhh0RG(Z1XcilogwSqP!a3nsfnU%CC=bYnN%kUf|2*D{1mZH9V89OP`CiQ@@oxN?_|gocNI=uZG3gqx9GOANISzps*jsG9<!w3>M`rwj;8^h#A-%82~CCqQ&)RffTySYBimV+7U~TkGSgl8lITXhMBDES3!kpP&LPy{;E)23CVbq&ue5_JUqgb$?8pocpPp{Nnb7otQstWcOq5B-w1x;(SNp#VqA(<E>ItAXzOX)vT~)=D_W*F})Ul*u&lK2f&FU|xZ+tO<#;JP`5~wbRjL`>J1+of-*W_+SoB>D`hc{%Lx-5Ud_+vFsu7atveXr+ItyUk=E>G9sJ!qIZpL!FN`UXa+Co&9d)@XEb8n_d#C(?31-4^55O@|hh`*xhVZ^G2Y;x=&Vf9xU_E$3D8K7kFVo}kqAK|wPExQ{<ml=^58bOrvcLF#_n<JJ?5x{pJK9f70dA?nFHIT~7qPq)L<@rR0YB$4SnL_M6wCIKh(DZ!_=Be7k0lfVdB`xbC|2{s)8%}j7^4dCfy4+Eqo{$&QC9>~{-Hmw6U;~1;#BLzeR6PZp6gQKw>3o;$d)Tw}_o5!Zs0GjTlHTdPg^bm1v6~SL4Z2Duaa+LCjUB4;CA09Ma`KL8*khd(dxb&t%bx;>mY`TQk)6T2oc!)tzE55OPvX-cH?Mh2^g}xe?boR34<VcrTH6qzY<5$7UUo|8>=4~CEHK4U64s5!gj6JXfm5%vnCUKAyn%=}ifu{S6OxJS~$|h#0(CNMcs_Cu2`^TqmbBzuqowi`qAM47Ii6H>gJ4TDWQ%e6zEUw=5jH4tE2cgcq4U6hYXWAwIO?b3e8T#9N3^%gteapV^bn}E)<agtmpKe&K7M#u-nK(3^2*Ls~eG+=v?~6<?YP413(mS5s)y46jq2bciRusGjeYOhR&}d+~B2RY5OkaU)L!Xp-DL7qD78(H%J2rhg2Rf5gU4l)ov7hBKHr+2k)9H^%Y7KU1NPoCiXnK=<MSkqraOwENXNOin4RWA#KFejsS_`0bHhBe;u57<7Bwe48HqKxU8JE7bsZV&4dz66EQ=OKg(v3qNAvdB<3-a}JQK~q>6x~3Dr*XCe8=GDUI9*5G8JwP+G_``$IqsMVeCMF)yAa;DmniJvSW6Xv=}C!xxO5DGx9JCjrAzq%G3h7_Y**6&Vj3`X`HN}jlfjF0S{V>J>6#(}-RqM<yz}b<pa%$4bU3!{i3H+^01s9U?ZA`NU;!UY%h?{Ati{QWp&me7b97%F9UXD3XKKA7N5hzpu?wuB=)|ZND0;f*0^Z@yg?21@60Wxuw1Clzg-k5E8n%BR;p}|r6pc>CPdCv1ioIwajLzdRI4ciCmkpVEv4qB<Z}B7F+SVFl&{133Qy4eY8V>U(;B&F_h$Dhrr-65_@i8{UQvaq`RI+J4d>Hyx6NZjNF-h;m9uj41h-HmH$E}Wfqe}$@ID8hGX05?*X%#~Rq3gM(8tnk|j{B6xsU;S19)F(U>xU0P-yxjhCD`*&Z<kgJAp9?kLg|6WBIut7KTbme^+YDYi*vT-d*Sd&a+4VT!-1i1)r*BV->=ntJ|KfQ3$bCqyQ~~@3~3<;2fPdk$_MOtnhy*tde$9vLfs*RRRw%LF#0^J7_CZr;7<p{oaeqPsO}uboc#x1OJqZgJ{*Mk^t8_?&ZeigZW4ewpW=mwP5p%t4d+{Rcf{El#=Isl#ev6L(HVYtN@rj$@`Imn|IqQ}+t6}`<O#xDiCc&(Ht`dE(JXuunnHCwb}V@Z%((N;VhRY-yb)C+%^OhxY5p{+uikgAA6G%m|6>(U^DfAS)C}^pQv{iJ8D#DqAkQ-oGxw}8b9<8Yki=z2C1T=%X0hhI)AYZ|raM`YYhCU%Av3LaO0rxSVDrrZi4Gt7(a5)+eW-J;cVi3g{BM#DBZEBeomMxcsh0-&e9Wa;+t3a>X4dtjx!&n`K=e66cHL;gv*FJ@`u{Qjy8fs#^}4P^9`Yw^2|?e~JKb)Qsc^tSP3_R140@+=IY>8hics{fTs5Lf*L2rv{)Rf%PIveT*bDs)l4fXv56~0pxcg$r2-|EM3XM)o+>v5XLXZ??$=8Vk)Gw#rC4mbx`J`6{N)L&%d#CZRtL`-{N2PlVN{86@`NT~LDxKC7{fP{$oPmAHt4hIsfUBD(zFl1k_8>`&PODqxU<WeYt3sxaskj0&O1l}hCI(BwZZ=k(h286ug?(JNTY^pp9@{U=!cHQSmTcS0Bw}w(guNd+Ouig4eXMtZMvJqA_@gWtyMm{mw!+hiwt`N#gVUeuPBXI4t461n<zm;wApY3r%YAfZ_;g9d&b=(c(?ufZ;pve2`)FV!yVc=OJ3{?5L}5e5m>|??ttR;NO^EQvCPICah>a{peax+ku&++RPV;A`VD|>i!H(|=@br64!j8()J#@jQJF1-1KMy<Jv{{8Hc>18|^!|C+$6Op6;i5P%?FUM$+W_jZLZ~YpSqf2)2ZgBn2}a$oPQ;GmS^COOKTXBnsDh`96%y(tGblctQ=oPCaflsN^v9=rS!nuX;H?Il&L~1`YNR~{TKF-~fIa=nFzISLP>;Gs%EZ%Xbetg}*QZX54qpN*k1FjV1k%BDH(4Lh`c8Vn1UQhUUgs68p-51`(h1Orn1H(_q>3LH6x|Vwx2j6@p9e(Jtc`28jFG1GN;kQBGI*899~Ks!$)@_LXGZ4YDRhr3j<M1B^yXdLdxyzwL3SOofbRo;4q@Nwo$9C@SjI=srOf;Q)32-S>!h~Hf0X>|-8fTS@APVtuaB`LSUU)Mq8^<AVCa^jMJPH+sMSKzjZanqMR)EY2|Ki20f_F{k?7Q`N+5b)9J(e~B@|sui~9qjdznP+BCCUGahOY>=-d1_mM|{yrkrJ56%gHk43q9<`>bgi)r00@$HOPnBclK?rY3F~5`A|>rkA9+Q*X%4QTE$I#G#*#aej7^4Fj_7#MP9QuRCatHAWer&_xI7s=I8>sG9+Y2}0kkKG3znhT^R2uu4T&a+j&=yem&HYKb%HG`xt6@d1G7kqku5Do5>T7~Zg;=oubjC^~pE&#P|g7AxaQX~uN%B-Qo@qRWsX6N+BXjJkiS_HaLsTn@z1zkM^cdzG2my{HO~j&rS8{{=8Q+(Zc<+3@HpRXhEAe~@&9LNG7jFb$}FERD^r4wv5UXptw`!B>w=rvg*Jjk7#7YAJrT+EneTo;Ya%R_U4{(_<jh+Z~R25yxmsR_AIT-DrcR@80^{4hu5<kAK=c7&LvmL`6C84c;gsq9hra0f$%Z81*#riW`M>0P`L}>dZZy0gwZf)!EyhA(;T}TnSQVOA^DX0;;P*UD6~$qsaoM46v>nRRHtiS61A5(m*Y2IuU}xz0)<n48(42Lw^*<x+NQ?-E7E$YVRG!?6Lr*GQf)1^SK9&h&`^POa;1qOhgU}x22S)G44&T3gR9BACi7l3U4=pp^^&Pufn$*r3b>d6L)uAiL|E2G>8Q!B$uug-(L336ir-TfV(rr`FO+LkNqL;-~tf5mPAy_LGC(Zno&3bx}WX~beERWZ&ReZ9q5k0JmPNLyQuelC+S+*unXhJqulx5%oJyE?xRTL*Xh<J_zU91m8spkJfz1M*3$>+?!{@dWr^Ks(s1%X)ffx55Td()dEYO)KG}X|fbTL=^R*TJu4kXYMnYf<_`S>95y<FALeqwS?;Y-7UrZCByRQWQZcZtY+LGR#<d4ge9z`M|hZ=tw3LXQfC1JTT6nyV+ZAwl|>NyZzQDZC5_YUNx5l_v1WKa68GHW9*kl!pq;<vyUX90=>dyNW6yjn0Eo9l~-A5%^QyDzCTVZ+4t4!2zh`L0ep&R$?CF5WDjRBFY>=K}Rk+`AT)W8)KP(#gAOCGdEyXk+=J8YIse4VyBwoFEe1ZWT`ce|cSO%xP~NVM4<!w?O5!0=1SLgyQxu2cdrMOFLv<$Ha|Md3hRFqvo|JRSU2z<vT+AE-|~eR@iyJnO)Fj*m=)D&U^ik^E=6@72rJl=HHm~>jRu02S`BN2a(Fy5jS<rVA<Zyoq8p0IkH*?n@@K~Q{cQ1xesoht%SDQMxP;KV{WDtG|zt#DSM}N0cs^+Q)vj$`K~(fku^{ZO{Xg5KShcKisUp)yhp=m`r+n(H#V0tm3rBX@ZEjt_+sqzPAfP)tW<2@K(xgI9$(w^?><B73j~ZgD1?O5vJsKwe@Bi);&tB}Ui$Zr2$p6T!+MFK`Dld7<=n?iXw*UT_qQ&QX=s>w-gHa0+S1hT!c*O3Gp?g^9Qk}&K~+U7?m>a;aiXH#<y|OO+%}r2edriGB6>-V6t<lMsmdD~z8=C+0$hTxS7E%gjx^q9#?5q;ZrI>@)^|z@w|d`WtXxyfAbVb>i4v04$8s8M|8SDQ!@}h)z@#)0ZNI1HR$=VpVT0^Fqe2AJd|8e%(ORLz!gIOaQia1$2p_{R<ElwF1|W@?Y5M?Npk8)TWgxmh!|ag`{{I|%kU)E>XA;2?LE1C-@gf1(-tihlyWZ*bOy@3hd?Xtc!lyWM>XoE}&t`)cBi_K-i<Ml=2Jcz3!E>-fpOQ2Y_W0AwA?!10;Nh*%63Zll@0|vo+lPf^%>|!%&#9QYo&{|W@4%DI=BeH(K9X6)+)L~wjlkzH_lUg16`N$|sT6qsTz49o;o+$fi$Y-3)rkZXct5U>#+5+tg^Fp^aV-+VBbFWU5Nx>n8X~mLI&f(3yROFFXEMUmD&T-Jn{x*4o~&nDKn)2CrMP=9i@Q&(-L-(-$7U5p+<jez?qz#OZ&s{XTKFmDc_rV~ldS^xp`-7$2h8|;wMAD<3{T!)HZi;$B;n4>N(ea|Tkq1!IxsBwed4W$b>{Vor0}TcfMnhdIPqTS*L9fq*NwkdbI<^uhs{D0eGg#|N2{r@_q-9Wk@vmBc!W`^$sq$_eRfu4;}(<E#kDZ}R1KQd?3&{6(YXQ&KjD3qD<0=Y)*gnBv$JWQ_zoQJnmXlFhc%HoQS*S2_?`#^C|mf~A(sD>R3p*@PBPQVja9r(AEU3SuO7P3+wb?1Gafw9CGFzeN3QsAKdm?GR<4mLzE7g~O*s|ktQLw-(<(dK-f&aI^LCrLfzF(xPM$?lhv`_5YVle?)mG(+Z)9UC<zW0qvdT;I#4FLDJlFypzjwICf#6sqNtge&WAZst&cmfPPuYR_oG@Mj;0lJ3PZy7+o{B0PG+zv5#^y^M#dPr=b<;PFpAH$Czs=Jgcf$n+!G&v>rV$SPq=^HWLoXye>)N(auV_89Q>R;O%aIp}mk)r^SFzIMtZgYkKQ^QAd3?Uwd$1KL>^l{U<o03G0{y}Hrya?=GcY=zB}ohS5p?^b^G_SQh-K(}*`SHK6C@%{bbb_q_Zb<rN`$^7iT8d57=6!-^J9mYql+w^B<hijTpeH1Ihqlmq~1J_ZyUa-dibUc)>qQ3cY4IhpELG4R;G?|)YuQI^Tj8-KwasR9iX4xBFGig0DT;H=&B<K*%B!_pC~=;Vp;0#`&`Ksncq8%W6`C>3Mt~fEJx*0`N>vLzJx~QZzO5al*O29Y%O8=UV7lmU;|h@fLjVOpQ=wyK#)9;&XXLY2K-nIMpzwx(~HRu8hQ(6_|W`q`gl#s<;eh)fusOpiCiA-awI}nx^5ovQ1FqgH}cPeA4@z*?`I_veyuV3Qiq;%_Q_)g=7YQ`N}o@u%K;+Kc`8Nm$>LcrM}4|_jtmz66=aGx*o@s}o;#Kebz?KPuO#Z~&d8xs#sEt!AtRW~u83I5(Bolcj8BQcQ-zTxbFC?nAn|Y|Xc*M;B(MybV~TwGPkU?32J2aJXPsEEhU}wA2L}V|n|ji&v<LjQpuY$FuAs^b8R0w02r~lsp`i7#GarTUn3ee(C+CLwoHO#a*L(rYNKZ$|v@_=(_hCjI-Un=Z<V(=7;_gI@4TXqS{<M`HT;iouvMojK1>$)R2)J)jKLgxXS>ZFPr0@keG9zl&GekL+)oEBjOGp9j;|N(5XrFUvWI_9zyl#g+sDkYO=fIHtO}-ZsId|g0o{qzt$8o23y>q||3gG?TXA{_UMsI^0cHau!4~o$JKSSccsN58FYkM-N{pZ67+B~oU_P29J_(_57=kmh0JzUTn1x9Xo<B`DhM<p*t9;Pp3wB?7FHwHw1C-GKrVA5;!PWHYu^TTiPV%1z{FqA$<|NBiFp5-?tN`JgI<$FY7Z&JejHmE*5^F7Pw8KnL$u7MxvVrvG|-`NfJVABx?_#$+~7}){eBhGLT^Q1Q525~>YRDpwCV%$jR1w)7Ct3ImkP$f(S>hm6aNskV6Th23naG=}hU7wU9NEYukxxf><yxLSJ=D)e<=AhHSW>#Q_=kM@32i$I>*}D{XNtWAD`FOSgSQdA(9(#V>vtsi3$)3s#@$z)9=Mx(`&+_9v79jq!-8S`kLVgYo!|z=RI-m#&0qj=qMztv{c;bklUIoNw;eZ!=7?Ix>gP(1w0)oHY#Yii&!%N$}lM)cJf$)jnraF^2iXYj5_<!PsPBX~`5-k4KfJTlxzM>)+e+MmA^K}l3&k}CJjrMqcr-;O7@;>2gq{R~0k@&q28jV00stCj%ooE4P2CKRRiBCUAoMcigID8UZWO$wI96&@Zd7cI1Z-Tg?C6mYEk9KKJg1s_v1rYu-;Z!qnY2iTB=@DuiK8g7t1>!$9!7mdSKBghag78Oa<g^}X`N~dJA2|LWyEKorsetBsFdRO=-s3jaN4mtl;qcR<*c96^uIn5yP5d*x>&+(1e2|W2$Zd6KO6!p~C7fV~;y=qzeOm8ui45&q1mkb<a3rilkDld|Q@-e}0v2EEM-o6Rw5?!#^@NspSEkJl#eX4v`UlcneEX<ZhQ!}Y{EBtusB(c@7fo(Q;U@-#UM>TH@WG*;ddxNS%MmY+TVWlja(?Wu3WA^XZo>0h{BDEVpa>fc_6(Xr!Cw;!f0L(ykuq>EI^cCDI}R%Y=Xs*-p5CR1Wc5>Q45&R3Pqbx+O#oWoBvqlobbn|`bUOzecMsXLPLo&kdh&#^c`S%_rUx;&Khb%BiQtXVIAj&*TJvMtL}VjPf0F2DfbhA?lPpika_$Tbgim6y%a!u04Q8K7yy!}!y7Sz|%{!beo5#nVp=!tJZ)pXK{gHdd;%{`PFz=WtqkO{I4+MqJ+C=Jtxl9D{0<LgV?|M8?eO44c<iXm3@I^cJ$KMB;LOJ9;#L}v8_vQx!qVAcRt47_YYOQ|)cowdusC${sKCt`1EMi04tJPpE&DEjqjfX6qf$YsVEL9oc`9VO&B_2*v^Bs}nRe<}%DkJN05=%#)r6K`BU6_n;t6?xe`gd5`f$<J{Fl)$`A?`;f8qIDTlh4B2x_&FM(;f=me%!6?(S2c;gOvw&Db~x}7-vX=NCryv*I*in0un}emfGk>LxI@8plV^m2s9+A!&`>jWrnj)H7A&>AtqTRG;shk@LCT1#A<v!pFCscGiH$)k*e`MNR{Ei>~qXRE+%<?UNbNk#S_YCfmh60PYpRxL+b;q$BRIA)u_9TOmn^Kv?ypEBmz{0t{*i|oNQn>tIdHwM~GJd*t056G+?HHVC)SONEgV%?6+_Wk@GBhL~$NxzhN`SvN9NZ{sANBo?-PYCTQj(*iRj1uZ?b(9jlUWY>4_mLTzA>)PWitO+Shuctwg+p%ez65N%K}y|s$Y{UYg2r<em&DZ!?R4b@lJiUJ|n5;6hxn|A$a?AeW@yE1Tk{PidLD+8u~7Jrg)H5iy)2LhDCfdDJ16=^<)pI0$Z2o4=od}OuI`K^J|;3y#%kU*i+ZB2S`*F9-B2b~v3bE<b~%7&Y#-+s&@4&)WJl84Q2#J-fROb*MwOJmsi1KnZ)BrjmjAX}jo9G_IEKG9X?(eTfZgP*M~4~E}`!@%9fURrJ9Yv+ORDA15CqYC`Hdc{spfLAOr%7E|cSwv5yQ7h*C&wj9n#%abF?QnM;%OK@s7Ph0^<);eIy4`r9sl}%S=B^5d6Zx_w=yrJwT+S3NK>8{Z#xSw%I4=dDlh-Iu*)C-cxMZcT+r;KTC4yawPq5&mccU~yK2uc$u8$+MNz0K#VNue9{Ai@Y%n<T$b(y2~lrTsJsxA=}JwiJ~J)Joz-PF;{JU(68!Irm3@**~U3vR;S%eAy%sYriKP`We$%SyVGL8Hq{J&-ICU7f&7#*)LIzrdfun*39%;b!?%!_U)!Zbq0Vu%pkP=6HxXD;endF3+Fh`H0=l0UP2RJ<*-CqRfSi8&GaC>RpmO9V@Ur?Qphm0Z=Xv!aevM6tU#nand2$K!b=nd)01{1x&7tSdK6$7B0n+ZwH)aI&Uc3VC3+_;tmmWPi0zlsVFID1CDcCIcD7itIY^7+o9v5vTU;shXpjgEzBzrD_~rS`-sn1M*Ol0E6z_yL>rc7-1fa@2~ylBhVw&OnUq1rjpBPV1TIC08(&OhX>EswOaGI{k*}702^?HK-h+J7?4vxZ;jw`Q7QV%UI3p1$52`WY$-52D6>nbEm~gC+JxP4mf(B0?N&o11yFVbD_g*_;yFpL0{%v1CIO)}?h@CN!YwYIi(qyc}gNv|(Vaj&DB<U@Ofp76hSm6yYEncu8-J2^zfp75|5OY+1Cu6|b!Qsu3G6=ZwTs<8I_?s07DWGn{pVa!u30!t@Th8-H_{(;8fT&xbXu93QLc?uOms)Is4;A+PY?JfCC89aybDnFmP{`g5C)q(A?_fOKNmBQGLZr#kbuGc(yqmU{2d>tWtX1}NV>f6Z8UQnorn}`Jl1m2aP;lPQ%kt=WPIh~S39|=u3)0Uwh@u@5z#H3#Muo()*vk=C(%U;cFB9IB+vOn1^WEkihNhFr77PX5y+>EY0?0VN0Q&Gu5k1vyGUywNsDO`?4hz&h&fCTeR-D2=hQLFoJXY&zyh&)*R>7i{DH4Z=?^dEzoiatY8nO>GskBI-#HvJc6eR;CK86YH9`|`8zP1O_O3P_=Nm3x2Ipa8S5o}<(y+9sb!;L0%9mCC_PTtBM*akjsTlh079>;&S$U!25=K@Fc3POFolaspVQsvWTUx$bE7O5&C!JK03siOw12F4Vod&4%-SPuZ)y(RK#8DPzBfQFI9n<Bndf9WXz4rJPPdtah%k8ifco+D1T^ZctZ?eaBW7IEHQCY`!rS7(jdEYdr%`?E-Ib+nET?`3e_<LwA(Us9m=uHN<9o=Nz9{$z^w{xdSfM~JEi2HyLHZiLdj=z}8M`&s_OIgl%rLwl=^>OgM+>pg00OJI$29VXJ->w>t3Lt{sJ%LC$8Sh&4QjYgp8q%hvwdYAN>!Xm`m<vTDVM}@}L0N-tdGD%lX_#Aq10zPCyz6t9d@*bUa<Q0g8&dV1)pl-Td1L-~5jWY;uX_2o;EP;1t&DZ-!c>m?E8!~5svQ@As)*<A8H&x7d`P$&TpMjTTq<+4h4O>&2FKpPtds+_(>HREPig|M>@mF(5??}$OB~5LVT{zyHLj;^7+;Xx}B4Hd{fC0*KF$&fa?Y$kU!JjPcZc@z_fN3|vx+5LgyFP^soXR&h&RYIT0pH_o(le8^bf$R!F>}HO(bFc6g9C`zYyNNDF*7oPnUW|U&i@e`2J7{?0Bi>B(Q}49Dye#J@8p!0`}d9ZmKvHyhf0?L)x<{>%$W9?qQ8v@kNGk7>YO^cY092BK-P~w$?*Wu-!uUL2as*!(yYXe9O!=1S_!&2!2}{t%55MTPt&`XjiP~&-%%rM(()xPFwVW)D*(KFw{g;A`@17wJvRY0?^VOVO-;Be1h{OrI($A*Je9SFfIkhwPm*asW+G84)<=)n)3<IB)5K*vW^6N+0m6+F_SD2Kjr+9#!pB)@p}H1_PHm8Iac#A+UqFLz#7rRsuA}8y6!^3J^MF3&kw<^0@tKX}cv1Zma=s%f;=twS1Q#n}z{Lk*O<{q5Yfm^io;*zG_a;{porS}0kMHaf^*5qI^3EQ8o>a?EKH{97ER{8iE1@}_K+BmYh$>2zr3LaWKXq8Xi1e0P;<i2unL~NY>xe`D7J#?B&g{|T0p3zXZ*7#KyXA=%rd@R;xfI)-E$$04Vml_Y6ycryB%JU98^U`dkzD~(Pj(D!_vWCpw;MHz$ZiAJO_O5*cJpb3hl=Xn)#VG{IM5Nx>8?q`7dB7Ks7Qirb@66CEOGF$mP{M8Ne&3&brM7)88ZUI%yVvxb4_CF(@25;m~bNtnj5rFc3&(w?v0sve-^)ucYCNqtyZ$znZ<6SKr*&WnH05+GIeh%$i3D(V0fMGf8{XRc<E{vHIL3l$BD+C-|&V5&4!3UD>xLSEs)75?0q@nq#a{p{eU52;FZ(Fc=ZUDucwv)F}`WC4Hu4$j%PR$oo7)ObMM$iputF#VZ;%jfN9WaD^!MLnq=v4*AjWX38&<!6_Oy4KKnT3$_Z^8TE+pv4$ejh{Q4<nEw6W;)$A!fWj{kPqj^r~AtSEUf>&S&nG;^XrkKb|3Flck5Iq812a!PzSSq1hE;carx=Yd{B%bI@^-eZB8S1E5*8|60W2VWrg7gehQRpyM0y_ubF#`rwE+Uzj$@CK^XupveVO(K9ap;en;JO<%5`L(}SsU`OpfM{8+w^7S2U%^I1yN5lnr?a?R1xW6L8!S=34o}OYCw{Vttmd6#-}0G`Tg~Brj<{<s;OnCjs87=)J6!8jc}+fJI@Y%&nKj*cZ`|vs8f2T$9<_$dBoF-6NV3|2D6%T!BI#hl{WGzswVK6U141MBSz>u;5Dn_DM{yzdYD5IQ1|3d8nZf%VU$l5w;-%vbgL28FS-SU_40>*U;gYLcfS9k3S<5M42-c}oOyR~=7+_(4;SaoF3!#`&VIKz`{Ux=p~cyEmf!nv`S^tb(0Xy^jm4Rpi!(<SXFgqd@5|*wZy9jwr5j(bym2WDxL%xl4Ry|5S)7|$ocpGTyI%TcW^v}!(y?<(hc0JO*W9h|7iX_6&dpJuY~bs~xvv-JUSFI$vp7qm_-1kLG`^U-ZsM^2b^XXMw?1Dw`%#L*PJRmndvWID#hELMGv8)#*vp?CUOxTh$|tYnaM(*%ZvJxP{iU<t$}0niy?pZ6@@J>+9{$?EU`tcW^M@8^ZdHJ=?_B@>E=|GAso!r}{`BXS%b#T6*G#?Bi?b&e=MKu~Yyj*#uYbSt-cO4&-xur1V6bzw@w?=MHA7?nev=*(&CKz|x$}#2hk2sj;Xh7eQfJSB^s`66P6uaxnLmQU+1@SAe7AJ-hdbZjT7Lh+;>?H4dmk?zoE<h$dxg4@>+0M!p%R{Bm3+_7f8<_$d*{}Tr8mB!GE1+$dUx&=4Mf*KqxgUaZhk_e_;PXP$ED-vi&ZThe&g=PCuNL9NcZC02`+qjaqjPTzWZir?)cKxZ!3`9i?gTrlhfz}4F?~hGggo{7AuH<o}0K;iu7Lj_{QSQD~oeq$kM#~@uj7YPg$Veci(vR&f%Y#0B6AhvsVWPeE)?={jclCNj&`P`k|#`Z`?h2eEFj{|8@Ov1=4$Q7OQ`8?k)Z=bKNY-mDiT$=ctnZIVWG2BEQonD?r~%Kh7_of1j#rwUX+JxNmDuN)X_Sb3Zb_pX9RdFV6jg|M<!d2VXi)O!D^1C$~&6_}$l!EzX<;AD%e1a`I{s5x#ut`(Nh2U7R^zM1zayy*qPy`QUd&G&s|rc<g-(6#VW7N0yF%Lma<!^A)G}krfVJAXg3yzWmw2rIX*4kt>f3Uw-q{(hr}2NV6jCPq1V;boce+Iehpp^M~(z_YP^K<@e9!G2%-nKae>t;KNr=UtPZN1@sXQSR=!i&wg|F^RE+V_%HKs$j<~EPQ~Skfev4K_0%sn-c2T?3K_oq!CCq|Q?w5>eCdnXl}|6ocSPL3E`M-k>8-alL#_@PzI^V&(v|ZsB$fT=zy0gR7bqdsm1DwXgrfC{X3T*fEzTY-MT4(ge1-Jj(pzL;947-}>G+R#=17u!Uo;Ym@Nkxr9}q7tU;W$y3s2NFRkwWpYbz*x`3>sb8!Hz+hMt-EnZzyiy%Zb1a^c*axi6@}KWti@y~r$ip$r<H6ktmHaQBnf?p(ZFiVPQ%M^=xqGAeQ5zs#Q{=A^psyz$e@yO$snznNKj^Ar7X2|Ao<`ZkLf(Ewlb3Oh{S|8D8+Q}XSgP;vZP{&aqE=GfBf)RhmHKb~EjIV0mBUAJ=S?DEl>Ul~%oi~yv47iVuM)eF7&j+nF1!3SqjD+CiuR>)CV^Hhv<^U|Bw5?h1_iB1wBNn@iMnEot9w2^a$+9Z4M&e_YbuRlAy^u`r_2&KO`Lkr@o#hLe^S6THB7hRqs%fGIFg4$NzJ7p4u#-@fn^J9S`-w7cw@VRR;@E>L1GR9#+&6m%gT7Km?bvQSKT;FLLRHyV1j^6#?FyzzBm$XQiU!@88&R}NJC`V1}a&<uTl?$&>VOmg5??YWuj6qS2L&Bev+Cj@w8_gE_@Y6||lEt|<$=)KusG8_CwCCSXNmV4`ld41tSit8>=*(TKLZ25_*tIGUI&?3Sgl4b;g`QB(ESAHeivTPuV27gTz5&fNH8R8~0Md!nxyA;Bq>EZj3ZO+UA?;)_>C(G$RJwGc0+wztToo=oH)XOyQb{%-I{hyBY`0E`5=aY>Y$H!}>B#$cPMsxNtpcH*>&0LGx^js$^P4N5{s8%SjouvQK*O0npmnS92;=YSw@GJ~4qdwY@mu|Y>r0=#bLWkDn&#y<-yypQmY`v8mtoe${3DSgU#*<J@UY<O)Dw21Q$a`qfk?P~_G?HtvVKlqAfmu7&geR0{m%TbbnK&F<_{|WJ=J2+Q<^LpPkhb6>>_vW9tKG<BAUgY&)hxuiD=TL*IrvW`woP-rZ#oM^ov;qAHMtM2jtOY`=9o?9O}OG<ISa8pQ)zw<f9Ah;tvJoE;gOXY?!0Bjw%C-*BQqj5_R?Q(pMK?M<1L~#s)_BrIyzwDbDBx@cQznw{k@21B%z(`XOhZqjO0|$%2`kCGU~+Zy$8LAtO}KQ5@Yvi!<{wMk_uZ!oV1~6(V0OlSj!L^5lDBpgc}qd_@aV{+DZ)#8kUyu>9SFU%^HC@s*`de+C;}dUbK;5Sx6jBqpTgTd^o@!1+vtGiMTaiuiR^0Q!~VH<vy`sLGfaiMc|8-oo4n7k>8TY7q2gbwGD=VT_kci>g@-j$R&PeV5Sy6va{y+L<7FiF1h0nE}#^MVZCX-+leq(#h`zL(!WR6L+aqV>%SMPUWEWxj;94DN*C%m#aeC^K%IbtH34E>Ez+%<DV8Q&Y|wfvA=ufBMabO6y3_F7s$%6f$i_iUAQ}UD)&Bzi<dH(!!tC*_m_Ws&xW&Shlp6{Xi}LKWS<nv)t3j^-~ILjvtxOLJy}32^E0e%=EzeZJ!wJNCxwUvOUFNuLKS%XrIVkCSb^7m^Xl^Z=ZN!v`(Gq|gz;^td-{M%|1v)>`vq3aJyk%ShD3Z&wGjojWAAma$nt?5e~)RVDauKGGH>QTy>sH69fl7hvhte}IKBjtI3lCMM?`}h5MN?HsO<7jG{vQ0d?_b{Ui$Gh8lq6T6pk++EM0jOait&MTY2+!D;9t0r=KwGN6w~==ZBGWF*l4n7+>ttUv3;*`E)*y#$P`FwK+yR96vXi^v&J(FI&*~IWD1c5(%}y^6wse%`C@#xJ)8d$YH|s<?Y?izaS%N<-2n_Vr*dar9?8mEJ$A&$$Ee}jDD`iED+B~rwds9JQaSps76-=?5n6Bc@^dqW<dLQP8{W#`$PpV^O$|<irIB5a^E@t34oVD_;cgPeNq7O-#LAL<-$4U>qBsRu+&(|A~Jfoi0ofJbz=FukGSH?689>>_7|N1QW&%@N&)^>M?>bI07e(LwhG-Zj%^99f9Z$ABqR{mt=ucHgZxt;fo6}pmxuSuyF@kEu>Dlz?yJXEZv4Q`(Hm4yv`i_u-!PAVfKNViLGAO+e$51?E?+4D`kSAUx)G&Tf%MNbr3qb%^3RmkM7IO{Rll`UD*~<@;J<Y3>dKFYB>=xN|E)yn^SJ&*IKuLPIZj6FyM5sOOK%-s{`_s`PGR-)=#viR+pzu;xko78h}&Br|BG{9F3ug{ZOk*g3o!$a2~7w~f7lQHpX~VO;skxL|12X<B^qPpt66gN?wmTb^u>{W$bYgaNQgpVDt@}cR5?=){$Kv?sK~yRZ(mI|YRho{rmS3?nI(^6`S@EaGe1@U|Cc^HM{eix#mg)XzUKWn^4N*VPY>Y&0HW0|^RyyPQG?4D$rwAc^7+AK%<(%*H^rWvG1S=^lp$`LJ(6&n?9gBe#H1e9JpfCezs_eCeqd7(3@@t!egEjqm9NQ9{r>L9=az2#1m_j;iIe6M5(h_Z1+39c0Lx##m-@i3o=J>T2~mP256&0_BPaDWEQ>7V^yce%>D!uL5|9w5YTZkSkcozqBUexUa`l}=LMK~$7?ij-Ykz@2y5o0}&oA9Lvvla1-bVOxg<P$lep>qZG`e~4^Ta==&aRv}Ld#c8GVc>AB`v<;8s90fa{Bn<>?<<mhOcz0DC=Z);ov0fc=W^Ne|&fMYxrs^7%1#GjEe@Ae)#h4C!d-jR8X}f6t^_{F~?B8<YPmJmQF%^Cp)C6RF-o>L%DQd<?`u-u*&A0e*@y^!Z{A?Xgw!Fe)b)GLW8?}^(YvZsQTI|UR}2mack-V>He_pCP+>K(J-h(d`>5StO5*i^GyyEAPBp3{rx1w_RIWSB0p9xzP0@EC1bS>>BfTOz!59!VrS3XojI+e8Zd-tB4n%G6nu$3{N*O;k@HJG&eDH{$w@aV4j<Y*2BJ>wY74%}D|bG9{m!dbGLmlQ)XJ4Nn6JK<qZ&HAc223Vp<Ztw41MR7Pe4;dM_#!@%AMqx?$hGzF-Vr#V@i%0%X8`Y$)#84Mb_~V&F`7(zTxf3vn+kSP^3?EU3%pK4sIR(*}U+8Tnyu?gQbH<GWQ(h9HPQ~2fy6-Z0X&ZrMHe{Z#%ei>YyB`RhJzsy*dZO0n+^A^s)mic1*_w{Zwu{SUU9i@@HQz9Xy%+By;7#oo_#o!+@&r(GQ9j9`MOKkVE41g$oZ<5dYIJ?p*sid)2}62j`gQUol-g`)vp2*$r)^ol)m3NkV-<%j39t`+=N9wB3D>3t19P*Yx%SK1@WK;O{G!K0!DRqEXHr!w%u|fFG?K`G?*^cvn<e5;2z>5ZF(AKXVDf@~MxPuYQnTfgqt;^AZHpieHN>5R&6>=GW*bjmp>oK>_1q6tL|S$nfsvCIoRKRX=nOUO>$5<F|PKp?|Xv?p6c|zO&4*xcbtj9DpJ&LDMuAG)X-d9x(TOvuADeapPi`k|R4PJpU={3j3*?wYo?F#>%N9*rA5kR5eO9zW*@Cw{&cVgd^hluU%d`cA>1ZztZa!3bCd$cR%^~?g#JEC|BP5lI^A=j58p+`6!O9occZqkga@ojb`@l>&H=;BUIAsgf#LH!WO#f9hq*@8(09d@9-IO^-yn?CI`aEf`6Ul3~!SjsydT(ANMlk4=r(TbIUS0xg#;D%<`Q1;rB}ik5#PF`@O6|ACSrP==V!+pCX3K_JohK%^$mS>AdE@Oh<-%Z3EdJci+DZ3r`(C{Z3kj(je1{H~x9fXLz>1q(5@|&mXWE^%a)<$<OYbdb4a5^}Ey|qgC~`TC&->+DjeGPO4q;Y`r+-#S-HK6S0%%zS0XGDwIDuJLrWE)B*Fvfv`(*0`2fx-T6SxR3C~k&LdvYVjYugISx^>?J2#r+yjvyd{{k;Y<}N<5yaBW1-Ly%jKX#mL=upYy~Dy?5O>}_%nsmdY)ZddybXfqm`w$>rG8C9e)(%5#AhJFv7djqco{?z%aMb`#rq)0m0h`TBylh-cS0nAkL9nfFP(jB$d^KxQvkrsH#4$_^vnD~-b7Zb9>o#}#q2w|bLJ_;=-LO?(=1{triXFOm=lSSPd;5a!|bKb7bppryF((|)pV<<c$-8nrnPkFL)n?g-71kQcIU*=Y_W9fF;mVwhM&J?B3CrorYpU0LhS@oC$C?Y9plo=CTO)So%|tJ+J4D|+AB876>gYdQhufg^zO`^^WPiSOlVxz`+^Hh?wUyKdv(_YDS(xqZ<4CWUO1u7Co-t)Vc$BzTm7#ju`AhhS^D7$ViClTINzmCEgKX$%F(3nwNu0^z>tTC$9(Y_*1^|T?|gsEs@TfU#h<dT5>oazZsCwM*4(kg8B<FkdqqWN@^}-`a!*C35P~)D7p|+w6uC^^^)cB#x7}P}mQBcGyS~CK_{;Tq!9*2qvB;D%;>*P=EzFY3pZ!DDXzpqYvkX(4Nc~}^<Qm>`k!{R83wV^>s$&dzeKTPl>9pbcd@RyZmR)K!+l-^(UVD*U4M)Y;fIk0G)cCg?fyxXfL7j^643pvO4>?k+M<tc?bM)5g9*kr%?wmNK&j|mW4`Us@d+^}W(GQBoGyE6or@`+K1Idaf+dqZFmiGLi-Hc&y-zhzFKdRo(kQn(g6=)f_#&<<ICV)74MFNeLd6ht0{`{@w4?f1$%IRa`oESp#=+awf`22GQ<MH6{%HT<TB`eI))#ZbKFAH~M<6k8tGATo>bL-VR-(qi+H%~qSrZ~$?Dr|tW-(<{vu1?|hW318}HWDKt8CAhrD12jD3&qducWoqQL-7OKof}y#bbjgcZzc5lP_Eo4YCAdSDQkk~_NKYHslA^wcW%ACI78g=b}FwcnPvHhBiJpI<Kc>Tly8&;wq04edDJ+Ft%9i4i)`rkb0qV`F5V%8W72&P*)_Xlu41FS#?))#=CoPPCP^bi#X;h7j;LFGIS0MZU(T`c)$O_4Gq-0Jt}e_kT&cRD<NqD_hK_|V7j7<Gp#Qsg`{2T*g>$!OZy$9QZqbjM3l|rz-kvSo(6R6hm7ZVtd12mJxK3qm+&*qx(XnuH;U;~2ec@d8nvR99xw;vufA03d+eeD`bS#{>J&WpSbmtsYevA6_y7VY>Z^y!y)WAg|!$o>^#CC1R!n+IS7OwG-F5W&a!%-j5uzogg@A!?gaDsaLDwQ}#ZO^OL)LZL2xzuCf9aNaP(PQBYDtTU&eVtpxOkK=f@Ik%1NZq*3{XbYJYFzlS@Cgn75E0_0apQ;Cr`vB+TQ_bW;SbC1{-6)$7p@W6kKLXHVSm4A1I@%ip2Kr8dC5&6%nsKUF5jNxiI^|B3WTcsnF{{IymJG!l-HWM8zf&pzs!BNW><tzW5NQnRI?D6+E};(J_GNbqnB4v<n|E<qre!bTtY0Aq95SJd3t^eUB7*lJFn`vl^YFao>mdPxj;paJK#5(-Wycx3OB(E0Bh?C%8v~DmXS&dP_HjjFOQ(|h0p2nC8Ei^3=GuJ(?Y~}bG>u>bzVF_fmRoI?$1F6u)N@!E-qZ-n%-m9xS|Gq`!HS*4Q?)6O{jT`xtHggTH%tnWZ4rz9eQzt+60{-4sOtYuiu{2-Q_<nV13^{e)~;u^hH{8H%F|OnJj!o1uruN4sm7k7`F%l;cnZtCJP_&lwK#sKvP&>G>}8I*sjqa@P+kq6Nota1Vg(@)6SwshIk&s22D#ZJX!b*f-e2yCs0k(=OWiha|0S#Zb6}sFDC1dW(fRsgNSu*@XJt$P>|%a)K&VIih@xSX}nJH{+v<_py)Z~YijZFiu+PnfE@()F-tMS%!q&_l5(Mn>ryH^RdIvL!YQ;!#rV71uTi74(5d&dde>v&UoX2=g_nWZ$%`dds>s05kJ~f$Yg7`&N^@b}q_Xf1P3%nwiHzvZT&6;b{y2Ymy?C1nYrlE0JWu&emMBNHz)6+n!hG?rm5hpg!jTFr_pZ=yG(ZhqV?q~iU6F;wIt<ct9f<mP@$wb0HMBl;_&P7yqrBKJ7P;Y~<uVpDLc@C%Lv?Py!qVfMvN>kOz%VXkS@@dQ`5co*TAJ63+`OCxbIdFIl3Fo2t}5KwqI6b5>G_m!`u-Nuhqpx1!Zu3oabYzH3cY%J&b-Zqo}+V@`KfWE3%7KYDJzB;@$N;I9aj}IR9*7IU#o6laf;YFs3qXS<-u-#AqKt3YnH{0P_j@JL;^&C%nJ4NuaDou#V}+E-DGaQj8(#m)@W`<HT43^A58rXvyQ5ZV-~(3E|`aoA{B91<RVQQ)ED#->wv3Z0-}?sM9qWtdu3?3!(jV~rT9E^50ugo)HGW#Y>Rix(1L!O1v4+ZtK8lVR*Y||Z}Qj8l-ZIFYu9U_k@X51S~Jp9sFHbMRD5+)Ne$K`rB~7{{D`*1IFX*-<XOK)x}6G?Tu#Gs8WVSs*nve_=1X)%9*Xw3#0&XqDxeDY*A!d<EsSoalBV)98?|J4-hY<$<gCl6w1uA?T~o=;HoT_iWf0~XxX1&zj-pDf&x;Zq^p+d(9B51z&<_?XEDT}Luz*QN%Vq=^^$1)YYLrPh@7zAdQuP)Jvcbks<zLsuIQ{5H{U=KTM7aGnnQ=TENZCV*WqGpb!FopvQAgWV%tk~dd~}WNS(tPO4a*P~UNQ(;ONz#~kBWKwGu4E(_j=+$U3U@*u3oVcWxh_#`ivFKBR8fG?aqMVa&z{`(C^ymL+K~WX{*f!X}y}7dKS_iv6?zeEguFMEzFuQGV89P+}1<d>V~o|ScDe_dqp1P$wLzI8v7(k%QUHT90!@rFRyv#H`WqVnX~ZW!ds*ezFIg#7XO)r&l1XDoQda`YqZF)^K77=dt}vj0qN3g6x<NKgZ_#4#GgX6u`~7sbzgcn!y5f!Qk61;*YdWYq%Lk=bdOYrVM~38Uda4Nol<rk9&!f_GqKQ$7TA`HgbabN9;@+L?i0!{7t2?cdxhu`jp9aPJI>3y^n=_5L$IN5W~qPsc;=hjZ9}HgD=lZgbjbc`zN{u+;p!oB*@@hlHV3<Vh}zXAnv_w^s#5vehcas2Xe@sVk@Uwx-agbdzp&j(WSw{jF*xY7iVlghE5!%9qKG8H&#V#hv7K{fd8M_v$2#_LRUE&PtBa_s=UGyueqxCrqh4d}|K+cJE-^}aN`fc}Xuh5XMdqZzf@j7dxjvT~(S)(gJ19g@m0o$0WPl3d&_Gm7*K~@@t~*+IFa1m#l*QSG#Dk2v_^|FmTKI;TO?6K==v6V%Z>0_+2K{qJCy{!5Ra+FG@2jE|Zj$x)>XS*3kbfVR>MjgKjh}cWY6+#|U3kMzX`+HMYU7+uQC(3+^X(&#4CC@8#J_oq;39YZ^~4QVVYzc~d*_vHeIXkm2kCO;5WDakKe#4(@P>+Z{>-r|a-&~Yrrl+&mGl&8il{LANae*%#OB$!r?9gGDAaUa$@BQyU*<$6k9ah&MU2M8{5YqU`E>~brKC#?+@!y=yo5}vZSMA)j*j)wpL$Ae&y|TV9n#G^BqRMVe`1yWvohyZ969St&n0}Q0@CJSFZQ_%icKHgQ#D;Tm}pF%YsN=~TcH-tnxm1Y`CFm#Wt0P!yA_If9a8*)Y}q*ybXYi_za45rK5Ui0D2k-_Rkn|QR;oI9`JV5KlKnII<RT;_u=5k|RB$KZ-@HL4y>>S_G{Zq?OQmd8JYu^>N<~1i#%?4ViyX_#R=cV@rScmUiM5UDUR9y*dG<^oMCN&soJ)ykc+ttQux>KkFz{7WytS5X*K`(g4PVJMT&!_*msRD0uxfcIdZR^6@A3(jnjgvCWJNRg)xt-_yI+vV`+VUGZ0dZv@FOCO?=O5uy!iFPN0}S0NF;quAACly@bCNCyRO(-`UoG<$5h>5w_dTQ!0`dK_%m^DHr<LbZ?Gc@D8JoMWBE(5%w1%TMVNc4kF54CETYUgwM)ahx=edsW;Z47$05$2^|Y`>VC<lZ;5GK!q@hQOH)qk5{G=nASiv(ak<VGK(xN$=Pdmhs3f2)n8+Kjcey!X`%Az~OTzxV3S?;DR7P!12A#2mLv5lUV)mgZpE8i844r57|UDY*k2h5uC_ju*0W^RMzFZKHWn)|Y*IFc;gzmhLw)@7#Vj?L4|^ixmQ+&eRxE@34#c1LfC$Zk*qiREUNn6()ov4cRRja5=gNC;H{$)4l_W`lTF{e?Rj5t&c*7w%cyJv<^j5+sqWdYEby>EYpi{P@|=HzGfw?Sx}X91OttE=zpU#wD2-@IZb6lVeP4_=4A(fPj%x#St-Lt%@}C0+|qy-hU5%n$$txgdl|Bl6VA`P{>_1nKleY49w#_w#Yc<G!)Fmh9ZiYk`T>iF~f{~d`5Z)?ec>3b9~`?cIss=#sE8Z$vN~qPY4j1xVj?!;5WLP<Ro;YGBhaQ2sjggmkARKLW`O)%P4nImX;v-4JX=rBDr!R?+)teZ<;}xeSAkN_kUle3ub@5k4YiYzLcnA51Z}ns&?UnC}<zoF%rxdLPWypV(svy2mwY5c=h45^peYuoTl+B`6Kt)%=Uw*`A$IQV?y!N&^h*v6`EOIdd1~**Znwa?y}hRBT<H|2MT7|jJF0Psn7+{_YN;|fI=h((Qk6su7j}2su5Q-c}6LEtqDIw8{maw^OH&j9{4bQ=xieQbbxgtM4S^LhYlrU5_tkhZ6WzeIP5v%fMKRm5VtMBZsaGixqd<>xEI7tP<7IcnGA_E{jLeq&3{wp<o3eQ-8}O0m<yCZyO6rt@xE__dehB8ZFmz_3&6jDh$@Lp36=RAC|#)x>L3Oj{ts8@P|7a^0M08mj6nyHP5W331%;!#uHq<MM<C)TeCd&VMH56ESf8l0Ce;E|D6-fLH_rDOo1P&sa<bT=O~hg-&|MH#S4hc&8B@+EvQ2RhUl@q4l^=dCXb1X2M<JMWW^>A|1lWhi_fR~P*c<@%C^Unt!%U5*tczTcBQ}k3VY+u;2m!DA_=9H1kxQd^I&^|h;f2siF3B3f_s!UM24WZkeXOv=wF&{o`#4XAV^NqT9N1H7_+Y7lA2Sav9HlLJHHAP1>jDhDOO+i&J`Qs!5QiR3$a+Ev6iFhJ$E+0+m_hd7+7(p}u*|P=Sdn>k<mU&(x~E8rivaiBid$23?PBCTQk}zG^vMS}PEvgOpFPUI=snn`h<xBNqxdb6I3ck>26)w*&fE*FDHhH|Q6#FFjv-inBzV|l5Dqrhbyk0CC_)TF_@kPh`}9E-2vIp#tg2MpeT*j7i3nKFG(i9qX{LRm!+~%`Ds=aUDRw)Dk(LV1CJ1`fsDN;+Ws=@iX@hx8DT75X#>pe6B8GhoG6)~M?3QlJ(8i8P*;9;)s?30MtMck_XhUqdNY5yWG%ihQeAL!Tz(Hj%X>M-N>Y~%UtTe()CfG#n+7qRAcaN65kP33|G}EqpPu1c`LR=N9q3`gGC+%Kmk{cCR#U7s%F##-mhGLeQ^GuOQia)6=+{a2=D-aK*;i|Emh%RXITBNaLYS1sb@u0@l`STNHEtib)y{$FCh~!37^wQl+p#02NY1Z`mk*vBe94y*~UcBZqASIAw1bG+Bi3LOJ(zX&2)TqkiylTY7kL#LxWC4hIGB!g{G6|`#cQOcNCfJy(Vx(nH;ijU?vnL`#=Pl(a5kU@+WjzX&kGUm?jTE7k?GtWRRR|JIOZ!u%LU?*@DRHnePv}b3U=FVmQ2cEzgLxF2lx4Ie{gnNHxnZ&&D6NTG-6zJYxXE@;7!~()Eh6d><UJ)5+hg8I5vpXCMhjQcRk-l7K&jdjKbuotTf}q<QsTA>N)iOv0hu0BJV|}xwQKy9vPzg;lc$UlY)H1jP-!svjiR-~jj<F3rGFj;uV$CrU?D4fRp>uYx3v<GQur9m+|o@^#US|T9;VZFDZNwtExDFEBI%{+AR*Ia{((>b9@i{TA)LlPDyveF9VyI*{_=bHp{=DzmL7A%qil4(q@o>GPd>Ka3#~0z^blSvUz=tc!nIT9g!Msd1CiU-a(qm%$;))rhfVxVLAu}4Ml0?wto}GRO;H;xi=<GR>)+8n4^bpuiwH4tqTZ+O$#J3hT*4lRjy9x?&+cjSVr$Zs-E*&rj<N~A$v923h=&JzQ;$pqfHx^Ae5A)ZRThxGqJeRK+{T0;1<?c?C&f7`;tFtwr-0-PRw!t|oUjS%wBqoH`;!aH>5h;#!GZL^z1W;=pULmDX<MO8f)}Gxm2mBn@SoK39~xdK5QF8|F_;zbBn+&R_APZhX&#KyW37j;n4_RWc2f5*``LP5t_Iy1JPf`4wr~YFp4e6c7m+G^hCOw5C$OktimMP0VVeflfvchzb{w@_JbIO<;utIR`p`FR3gHu@O(=KTJRqOQ77_AfPpGqzO~3~(>ZdHw(Q!Y0?O<OH{pm~o!-O;o{=Wz96jd2=i(KhZpl(T3{z5b2Xi*DH+x{HnPftjW-ZXujOUNb3u~+oAvARTC%-;?V^y3m=a81CPBetH;d*X&_4RH9ffk2d~6q*)Z2J0<VP1QXiK4(ZgkEk+3&MDwU^(7+Pt`I<!iW?79eDV_XP!pqvMr5SI4AFBT+z}P9!rF&@*vqab&(QYkMHPh$hdVEcmS*;wc1@{_iq?DqJO2&I7CmufxEewO^SQd2kchfZK-Sl2in5lJMAhHAAgOZA$WW><f+wIlRMn@AT7<Hta<p3-C~8;A<f?$uXuA^h(oabeT_9`zAwoW}N__By+<V}cG+&Bo+AN`<uaYCw1!ZCjA4A5xifXOs?s=EkVzg5!#AP_O$O*lY%!CU}5BiwfJtf%!t(#+N(x;EY;&r7gHj8{SPDLBs2t&QCr>^rs$D{O<^tvwsNB#I($QkPPY0|mFRg<5CnCht{<>j7)){^oBTw%unQ0#5l{pOptX4t7%J|-X#{Kl6Wbun}*wb5v|61yx^I}Tc*%^I}6xhiB;Sj7u-<r}4;n-(1VrHWSHiE~tha}eH5rBw|3b9rswn9*39z_A>AVvA;kR*=dff4M`~N2c$68Rh_HYcONxi@*j@TtBWOn<MxL`@kaCg^S|~1TUtm-pk9-ECn{S$OZ8uy9%F7gC&R%ub&E%^Dca7ujbMl88JD~3Ya_?u<Y!y@6AONJHi?CBEjM~y@{BG5tV+4&_JQZ=&*Wca|G78E4v}7(^KU3-~^~v-aYTOh@oNpSeilP`zjqvx4|n;_eJ@gvDQr92$2qvH$jzOv;~1<12tn>yu4rpkmaI6Sm4gjW0<AUi#vQEvW!&`Hb^VdGS*|6-U-wfc}9gI$$ng5PXhisEDPmjVUK6W-jcsixY^6k$5x<%e-O<HW@Oq=TBTl87yz)PRJEr-q|Ct<4ab&5#*m0;op7W;V%bt2Wm<;UT})fe6yWC?u<gfr^8QcVRs_D^UlZUKoj2LN#?|1m6O``fgh<I9kttXbWf$IDBda4VCS0M*HK#}_LfjFK){AoyCOD;q7+i*6mPQO}sV#C*H@rw$G`aUx;;s`}`-fAs1(9(*7PQ6@27Fw90ZU-80Li8L5bB{}5U0R67bDlL9Ay2@-cH~J7b{nkP>+BNIdt74!wZ)v!ZYolX+c$BxJ1(hAHK*s&oJl;fpjrQDq7y;cbIvK6xKfB?6E|EDUb^o@Zd^KwifQmxzilTgqmrBww6Qif{2or)U$ET|BxQU5yk%tA|7$<SGhs=*y{mCJdicb!Yr)(_-2q_tbOMSp?f*Ltm^(%)pJ<}%_Hm*3it)MP@L4>7e*R4jZl8DpjGI><KIOn@u8y1zEHt6rloeLB`{m?`hI=D-;c{0JzSwqu4tG5KVb3g7y1hMqF|Ke++QkvH=)W^`E+Q+SebP{Km54M;V;=gSCK|HF=CmF88-BIxgsp;C;QKHZC?dGm_+@aMy>!aGUOiHawD<?*B8Jv(>8>78tEbu8?eaQ4iAE>fQmF)v{U;z+sn(>JfTI!*E-0lxW=Jy!%b{7T}%gU$j_RoiS_uoD>K-Q9^hgwqZU_1OVqf!?yEo;3uwC?(sze4FzU<vmZStYxJF#!mEQ#cx~WNTrOF~~DTcBwXASpogr^~pQ(Y)fekU`lpUBv4Er&G@IZ;@`p{R`Y(^8`h7?LK-f<X&{Tq4wFfXaAs<cT(oQfnV29OOHx<~YdkyB`Pn!%XZvpYG|8HiJO^$4f&Xw<o#=66cH9z6@$R!N0`Q0pR2I^Tk*^3%*b+()VFm!#uu~jV8Tl$NXn52y%Qg{b9L3ilqQOskjH#7-#PSHQ1RmAsWM9peVt#5~E_BUJ&Cy^(M|wdeSa(vHO7GiaXBpF%MX=_$z+4;e#hufAdco9P#z+hh-r9S^mRpOammQPsRFabQlIPJcp;aad;R9VrSz~5Abk%B9+PZpKZo-A&|oziC*}!@pTWvusabwb_ZV>tT3Kb`Yhkw57dZ7&PsQ>bLkwO%-Loin#VX<qBEIGWk9obCL&#l-sp!p7&_oC4gL!>YdQWeEj8MmxeH&<48nF{p6k6m@%~I27K>|T`ebnVJzZyc8W$tHq;Io{yKxvB>*H+<B%|50YF{J`yO}-POyduUE=2u+&A@xv{+{&tBK%D=nDKbOPYm|<04L(86ud>($OOTQcrMYubS1K98<B3{__KT`yb=n%3s0i)L>h+YBi+4cn<N^{NW1V9`3R=#h5w1ubK(y_s_q{@EO)_W#j*J4@>sgx!#}_QfH5h)?Y|jFo^PkJJ@Da;W@x#$VgoT^a(EV{tDfyioo`==lk5Lr6KGs<J2p^)A;YHQ2?SIMfx~U*C4^w$ewze-0g_iKTGMNW!3E*k2cj;jL*RDwgSb@!!-IU=5ko^N73+)zk#BFoJixd>qC_ek1h*BU^?yaW`V(eM+wNpnZ`2593w#L#N#^+90T^5OXHVZ*z8BecK+(hxS9_zYJKCk{_cA_s+FPJi&Pv^Qz%1lEptKzzOzxiN@mk0u4B*gyn?aoiB9u2Mv1f0`NGW6#>g-Kwo6z89Z^u#t2^yeb&BEFC3=RNaCOYBaK%%>sYK58s%(f%Pe3<Qr6NfJjUJg$7CJ?Jvyn#0XfBrnQ*p5V3BALj_&m%4@tRJ4`QkTVrz0nD$7)Ki3iS@=wx(vpX3B12&o1y5h*Xd~@8%5rOSJFzm2a#UStFg``a$!8$4~qbS#54QxU0wAX$@cc=j99MM6RE_9*);Is9a^d={trcO{g=%7L>z@fJONj;w+UivM=q64WCnU+QXWh5gTc@n&xNA0D%&NI&LU1AUzMgftT*F87T}l<%aJZnIr#|CV=#(E95hun!gGWmu;OE0TNQK~tga7#1?7`ZMn45`6<J;UE5ko!&riBQWheS$ce<l#5)290RxInvrC$+}s(}vK9Gn4O$H)M)<cDPtGl^@FyRmMt#v<7yXxX@2gHqFKHSM%@P>gJdL^81O7~U+DB?G8HKg>o3qXTFtRIf#%uqR$xj@LN|f&=bsP9s|DaZZDD_-F6-@m=p1+?_K;+|S(UhPi+-`?Z4y>jqgN*4HYu(vE0Shy=Ovl-iTK3pITw;*jB<^ie4LXbSORnh=IW{&f5I9p?-G`rX;;A8EH>pnX2LC>gL|dkiG>@i*w^YcI42KokaolH-}ONuKByEC@t5qlSu^P$z?IG0kR#3H_FYko&}l59+d+cc=jr)K%MO3+izQ8YoH4j5f-L|H<Mt<aaafr}q`p7z5hpxBUt2BbNjEJYOJv8~oi5@hNnKn%)oX2_FxT$v`D{j0wk6mjfBN3*eR}KMl6?_Y!>%T`_F`1XIg{H-;Jmgcw*ZLVt$=b^cp#v?~tlNNH;VL6f~0kW*g+c-(`qf>gX0TPURAe=+c8`-kOJT1k|yB*?HlNPlo1T(dh2Wb<1w8YKx)Jr@C|v#Xy&8(#xY^AF%iCs8K$f(qI|i=n3<7DbY>dI!D>yMooiU)f|T4ZFV64O&K+7;stD{yTwN`=iN>@HFqnx_Us?b|<7;u8UK&NOCQ~xkP&vu0sl!2F~vJ8~j!;nsT_AE|>gRcA9~?QQV3sLMomdBoT;a6Rte2#a^1DRHC)h1zHHBTG_MBuIOF(0vZa;5}B4@Qg)DC=kgu=?!QDFMUZA#RO5cKIr<YBj7Laa4F7_y!+(i#mw=OOPh`$dz@Zh^d4>-*(u0%os_w)tfQ-C>YmKJG8yMA!XS9Kt08XU-FF!t{{;wb|q!b(RWTx8>2C2M6KM3US<M0RF^e=&bq%dX@91A#9j6#yg0wV(iNs=Cbc@5Vt<b4Cqqt}y^Gmsd$Jg%b_mBO)bwfcJoDQ*=NyH+!2J`=3*rka-|W;8f+^h*&LRUBc!rAZ8kDd@b>mywjtgg`Ie`uCgHzx&gzfBnzz&L%w&iygoJ{zk{y@ONjkUU0?h^yl@n$;+WCcI5togNOpOERLuE3xI6NCc9mE=m$(x0qSTZ!x7);C&MIa!CBIB=yae4MiSzcm(j>D^us@}*N%Q<6%5>{0rs#xdA^Nj5COv=4!4Ya>j2K78r2D31RpRA)UZ84qxf?<ZFB&xP|Y|HO=ZF$3VqXwp?(ZPHI)ol`GE(4&4kCYiG7vuKd9T{$>`mf0b}rX9Gq11&?dNoH_>m(Mf&;^-3cX;G7KSzQY#ET@OCr-Y=@uoy&47+c(&BdnmFkOheL4zIhy1jYexS&TS~*dl+hXt!^g}Jf4+hJ(Qb@Sh6DNiLB@`BJHiu3(h>Xqtv8YB1dRwcrjrDg8K$otC30Gfiu|TK15zR#ZHmNq{t|TKqMDlGzi2;nMUC)!H?Y$Oo^`|KKq`@aX#&){Y21~&em`!WIKX`5&mcNtez-ij{cLZ4C`2BgY97bXL|tbay>z+#Sa^z8dZWDw3RM}<@8G`_MCj@Ku#EN<T3h^e9pp~k3hgJkqyLQ?5kGhl?c{C-Kmz7t@gR!bzhpr3#nEj}bY?l|8bGX*+Z~9elTkA^ojfZLV%@n;J}M6w9ZFKtmyz?uXqO3pPA;{RRul$0rzol=1k@Wwm^pP=z&3H}-IT)vaB?@|;BIH(>d_Ch3lnx+b}&K4l?gUZ@wk51C<K@bMTu({krnb5*jLDzFyU?ih0gQmZ*X?>TXW5j;IzSABE1xZfP-gk=zR>tI85#)3(P=o;?jG40dmHOSbiusr5M;t4gqcxN@gI@OMjrrkxIw<+58PdXX{YeyX^UPZ%i8Uxey$-4%WYs-WZxRfw32p+VIjvG}m7-qpG=^&?riRi|$znewuh3PbWk`-WR&}<E32}A~6q+KK$94$o3Fzo8hB{gz{a~9upWE$r5HHj?$X}(A-D3{3@fxz~V2$I@8kmk(4BEB6Bgw8Crs=v+6+f4jC0)=%uGnT;h&c8`14-3TyV=+2&w8F~AlC`5=FB3lGpS;(?)1Ww&AjQ9Oge80!ozlN$z2b~6rgt1C(uGdgg#nWWERbOw!!aQv~GX*7KkeP9)!pAd=m{h2dtR}C}P-ka;spn0RKFRz(_$s#dtA{)hD2NGbF#)#E{{4hPAf>>=8{sFUPx^gYW219*?D;4HhwAqzHUdd(gc2dZ_2bJlaZvG2)atAmn2OIb>3mi>P;eR&!b5{xJB?z6@NShaO0wWjb#KqA;#*9EB)z_n}*aVe8U_Kwi@Ugy@;C0;;R$M=&=e&Z03=fPLiiuOOJ|I1kiEV|PJ9CQwxZ2r+Wp;EEiJU$3^5$6yIErb;5-iq-wNJ5Blt`OO2t^4$W73@IdDVbfA7+q|;H={`C0HbMi&LT`DHVx>^+1aNe~cD*H`a$~g`{$`u<S)hRo)GIP<<`KzG{zAo*ScoRXz5H+^Hg-c<7p<gMY<QB=+L%35otCGOdHM;?zIgVW}O!nj!sw%kF|*^hJdWox4UvX1<j^2L6MU2g)yy&-_S!iG>-fnO34r-HZXLIuj(ecs|d~1D;HBy&I+GM0FDW6Reah*aN_URAM71&9xLF>Shns!+=eN+7SM)3w&1X3n`b-X;PWQHDKdm`~lYAhxJgt#kLOAN$3f2q{55FFbypR<vhs^wdAa-`5-+;c5II>WAM4q;5qaQ_CRg)w;q(~I?T?R4K-GrQt^GMIP(O2;ZBV7$XN+FC6Pf_5ANPIuoz+8%*a?t)t?j6hV@(moc?4+=|#Q^K42yBXHExH>X0su*RSvZC<$LIfSvRm`np*W{mXd4lKvw)n2WneNw)_;4!Q71w?P(WG(@Buo$#P19RxxWKah-1W`g)f?IQl42BRh2lMUb=xtTJwoYRy8VbffLJ^GG}xu%FmHz>D&If9f3?sGPRd@Y4=bh9ry7)_gyjRdI%RHg0}U>UU|yWHi1NG+~SMVF%7tcM09BELz2O#$L4Euytpv890(b>y&GBjJH6>cHSfVvqxB9NVBwjgCyDRp@;=Dv=6+`|yZxf&ofAL_f@C?y^D>hoB=7(KMfjLnK{N^^*3zm>7TCo8VC2``bYcU8gU_-PnNVGr~7kU%4F};40&&=L+<J>8aHso^Nw*E!E$1egcELDe{w%0nMvK1^OdvW#i)26t|;ydvGUdQno11?{xP@dC6U8o4uJ|G0M;PJ%c@16AKhhVm@5+z4}Da5pXP4a&w|Sh1J!u2-bj{F9OXuG$odcv_RYKJP)G99TN;?T~lYrsez1$T8YYQl8;2s{-{igqRv5ID04N)J5Azj-Ww%03<B^j$RNyb#mOJyP*WO<bi8-#OTl%5p(8Z~tfMbVkyJ2by0TF@Mbf*17Gvjh<Wi{8;e5e<>Bd^ubT*o#xd*dRI@MmV4q|tB+N_>Zrj_@`2B?MzWj$E8SyUo%DIo8}E(3#ewv+<pe2xWep0cpd#k{#8()NkaWVriQ9297Cc$=H_dQ_>~Pr|fOoE~+5HI(dKA%0D}Oid=t6$$F<iQ2qGFS%oSX&x6JxFO3h@R|Rk$Gnp8^lanLW}KOhL14hn1b%4K4Oa(XWv-j!1pzRb|Lmc{Ay{)h16#=j@nf!Id4G)E{7$MYHo(THkQ!(ua#L}2!0o9tM|Qn<F?!(^jSgbNw2N3Z`gz!Wv1!1Cxt>rln?AJXkhfY41oJ%~4N4ra(orsAP)eLbTZ9epNSwYxRSTkJCLzOEl;ntHb3%^a?a>O!4UjD|c_UaNV?=3zYn2&5Qi=SD51HkB0o^M9k21@5+s*9xhxpQ9;@42%m4645tbed4?XFhlT0^l_46kIUFak~MQ0x@LTW+p4fRA!Li+{ltgtLmXi7!x5zGK@N8Au02!9Tdk!v#b65A@CQUJw-Vr^xhvP3V*B84%!HDJRN@u?{#h7?rZIM;O6p)vO2vp_>_FngHM4$YR!y%??nIU7*XA4C4j)>dvEH&ILBVn?k_|N0%9Z9}I{j%Cc||!T?61Y5Bl7fkSdLonXf=IKo9B;p(Pb+BC|A9RaT^9VI{8ILw@6H7v}V#tZx|@kDO+<vz?}yv0A@3b90PQiY-T0?H{WCBz~L%+!L<1LrAh%mL4GSyT;zLyKYyMvyHMr`wZ}gIbRRa*Mdvv+lFfpopkMK*gZuMRA+)7}W!+?1ny;@p?jO$yFICs;>~fqdk#Lf-gZ7%0&9GZXqU$t7x?pq|N*eC0jJB+5gutlrA_~+4sz|Umt9vog@Q>#rQn%cKc-rN)RPv@}g}a3da&p^n=^jOA7FA>~0U&>~eG?D?=9S+r+XUeZY9^!vG{K3*<~DG8pYn_Gg#}kRsXK*MY&f9Tf+(AtWU%@-C@+&=4Ea`OW!uEcPe1$HpIJ(ow5*<`f^O)4!(q#mop8wP$-E6r93Ug7W_Ql<g(n2<qBPycAHi9!QDXWN4<zWYgr_SHY3Mf>dhIj;WkjXD|0T#fe)pR3SbHi}xxN{G{iEK^epPM7I-&gu(FhZav0>hs3Gu*=7>c-?Tv?gj^9nsE;Myaz)`a7O?|Stn~-M9}G~4*$AIuu)8@v!(ev+pTXH0s#PD=iktS+@n#SW|8!}H2K({0Ju_TCU91(~H}c2M@>T$yp|Lb)uaxY2Q`XZJ4V%HLzH+7xz32>1>DZYc3xYFPuZJ6}uWH2y_T(dLw%~zhXuP^#-#RftGw?4~>5&(ap?11zZ7#Tg4C>#E$6$@VYutP1L1eI3CSeCYGzM$@Wv%+ei^EW#+Hsc0Gz13gXxIH*2m(XBx@DE&P#)AuGfsKmUfy*|ryd9fyZq2veHH@0P#=HqJl-+C>%m{(S?G}(cV*BE*4(zUyl+2vV^2S|rrz;#<j$s?rTg}Sb!+0#89Dx?GGk9XtyNE*$M0&zY5VChFU&gGsu%A4&(KJ#p%-|C^{Ek949)@nV~v-YB=%9+ntJK}X3fpuZxc_gxxL2YEgou(jRJ@8AlSE67_&wXt%;Y7#Wh}j5MIHlKD1v}tckJu$vfx4cnG!vJ#$X;&gsiqan&gojgSiUgSE!uVWT`}t-J^YQ?MRAv_>bL#VQOnKqxdGtu$7Dfd5_|JmLRFV8UN2b9@(nsZ3b2Q;nfHd*Q(^mB}X93HHcO*7FhP-ljFRY%QO_i~n8VH$q_(yq{_UngEZi*}PRKh2bRd$3tKe@VxV5W^@F5a=}?%(6JG$gBk11vmh{nb$n<)_#p_20Gz?n${tz|Vj@T?&RL}=_Ufqt7QuORXwAI_Ub9Z_N6r?E=m@ZLYr6;}?dxNb`rr}ll_6_worzFi|G@x_Kr%94A9`l5&iil?YQ;%-2Ucl6Dfm$lthJ}G0}~bkEVw@U7^Ionn1n;HCTHvGV+stRkw4^rDl`OmgP&+%2#ui;YkmSA1M6G>f?&UUZ%@33^;(lpt%>o=fgm_PKDFi_@*6<M|BA58k_`H3I0&~RFqd7}w~qH<I%g7RtetMd>fOOSb2t!!H8bjzS5VbG*#}*1Pj1$$KZODypx7<n2MQ_883aD4k4(d_$ZF%q_IlL-dBFP3-g^b(jCcq2xgAi~_SAw?Du#j_)K^BF_p9(7XKu=QxYPvXfCtp?Px1H6pa#HS)`KNvq{<Ln1dYj?0vk9hFRZQS&PK^Py@%@f(IJW|nkynF2thTdKQGzOrtNomt1?IO?FmQ-e&e!$2G(}P8ZYrf``MwjKJAo&1y;dE68E_>WIsOnmBAS38+RVRuqWn$gg`&*MG06C6gC(b%+U4fcCCEqtd~L8!37322!z4~0GUAd)whp$v#i+h<VN?b`E5}3FiWlc#>sD?Jw#Ljqkz|>Q|6b-aLdsOyyv_`Q?Whb-S!0U8PD;7zTrvv2_y@xns<O(pIU1bLP34=t@UsU*2|0JO{f#{k(8H;mPui_@obZcUpqOipDx$)GvZw#qJ}>kiojZ#K;|f&T3c294OCj2kN-Ak1gvJ@uxLR$BYZs8(<5tPUqKSU&mbM`dwYfn`GOlD30Q_)gh{}(ya<i}^(CosIKL)f1oi4Z6HXuILnB~W7B;{PN8o!0spT8RR0u#40CkDwmp&1e05l<Sml}beq#^tvFE)V?&!N}^yox691d49W;Ryua!<EP%x^nB1$OP8h!^Y4s2m^4qz<+3r&N|gCU&Ct%6am-+;Nu8Rfydw`IhEB5Pzc0l7U#ijQWl(5dV4YUfVI3?pDe+lfn5sL2)WI|nhk>-U<&hipyb!W84&Wf^aL()t+<J9<6^0Puj(xCf>8-OV(r8_Uac0z-~0@m4C@}IGwXhs0n~V{I3&%w;a1=Y;4-$ytd%kQ1=&fou*T3*W0;gD`Nj49ZD-@uwM&-ASaPw)7!Dc$_MkQYqcwAk3<va(CwcWq0Z65TBW8277D=Np85Iiwk&)VkG3HLV<o4{VTCv178t;yMUEv8ghX&wDS@((qlXh$~H~?N_eSA;<6^-t>LI4RsT4W|90L@x6AOY~Lg;Rwi^&<g9>L<tQv5NzM|7hfo+2Z+Z9Dw@aC@f1jk6@RBIre-SXxn(Uk76|V76>us>;M7)xKF@0YN}6a{1?FvxLKQTJcO=30#{C-^U{s}*3mA{=bHl+3=PKp(P);-pVHxvbECb39&x>J58bC?iQPx}3f&+4q$K9Bug72c?4AaHw!FN}{k7to#`x^zI{RT|!m5_j!$O$d>su$_ev5_p+WJNKQbrJY&?hzZGf6~vZEghoc<?3p!isk|c*wCY{(!Hq-ySMAeq3O+<8SC^r2*m%OdC@xe|_{g_`9#~p2zSf?Cr<3lW9{6e|@x|&t&Z2=P|yS{0;n#R}=a~{`P%gHqX7bcTd4&vnMwUUHd!;1b|anu!er%xJr|LeQRxrr3L&KjsRF3JM}@XFpryB_0=n=Qx4xU`HemLXcNpo)B}s=_IwP%!LGG&=GJ_1rX+>!;(TLi-rSkbMDUFZ>B{FwhVZ&%JVS59=Lm&;w8I-Ux8aLHPYR83^3FlwmfkW6L;LXI9dJ!hna#e0I}dDO?7z463b>!g^X~Wkd*HA8_TcZg=fiN8i?!;kzuTUpD{7DCc6&Z07}|JpYG|^z9=^l*AHC*?oT0<snw!NCl=#*W$Ua|lJ^y44&)JlW@if=-Z)*A8{(4aL7z&i@_chn^%D~jJM(^?B0=@Nu19wK8(z;lGu)7{ZOwXRUC*kR=2hX)uT5CLBG&R+WZ_D)=Tk6GS;gM2A7+dMZVre9+6jK+yQy!~NjaWmojaLtOOTH$0Yx%^^PjCXvS)a8w=R=z5nX%ZD4(*=jyD4nsoe}<GprM<csb&rHY<R*TCY7mOo&(3$)}%H1P7fcOo8^@y&bQOh9}mB=#5J|WgOGC`Y+JKaFhm_oXg@sLjMms_?PML4cw=cXq!XS8vYb{rEUXP)%qnRY+W0QUc`0b_dFM0{(+0#xc$>RbE;*YI8?PT=ib%$2{k`ohbeK;rXlb|RC+*dTVKH0T!_MJa4#k?=*X`%S&el-l-f(05VdL%MMP2Lm+N?9V!M+VVSDwlRJ?r-Fq74EXmP+CWC}pqaIjDV6r+TgWz}1wLjs;TNl<*4aO>aD2LlO6O)V@F0SUhwd9X07nudjjsxC7*KhPR!cDoy&(t(5{M)zN#JsSoXeVb_8lbo*e~c`}L~EeUy{i->6GWey+M_g~nnZ@{F(h3poAu(jd>x^DZ^@Gd)KE$cJ4i=*};8nz;%LOjjf468#YWMvXOs(L<;JK%uG>9}3YTR+TL6C3sUDm-s2>|50x%*(CjdA(QFSFVW1WNYlrQtWfaDL(>6vtK-hW#Ga_e`I#zOcJl*%G=0Ui|H4Xa)C2e@hzreBqjMCvr6QZw4i6)`EeSJv-?xdlyJU%%)}DHSsS+IrW(sntckKS{G+wAW9@G6qOQ6t+$n84yT`cynP>J->mV0p@MZ>Vd}IzfEnFri4&II^8C9S7sa`ExJAz&<=>WG@m#k$Bwd=tgK0Q4!#ql2`+UTtH<{6eofN&zAD2g0f((8>9X!Mwcs-l~<@{WmCFU*6)s1>KIxtG?|OEh3c%j6c5b|E8|SJ$c@Zfk4Rd4cIsYjT%W9(=x5yob)w;vwGy=l!rXUg8o66c4ba$z9G-<656g*w0twg=kUpHtP1*!?lwIYkLHiX>A=_i|@o0B}%d;0RhJ)EgWdzstaDJ;J}tOY%4KgPfo)Mo%wy%S0M2DSnYT3(OY=14eJDn<CMq!YU0@&t1@TL&4Ydu+M%Vb*-m-R8ZBByV9+V2`mC|>6I**o*3l!9eDkn$ECaZ|^glzxU<)@E9@j@U(CP*8ynBKhtG=}+r+8O_#BK{V__y}f0UO4y*(^<EWv)sq)wSex8{XT6%@G=Fe%4tpczdwx+ne=wLv9nc{R2q#A-4;=F+OVzFKKPq@W82V1-r2Md3}A1ZERl;wv4fs8?P1u4cHup#c(${q*~Xt{j}ioJIt-u7?7$AaU|4!I$kRuT5HF8*EJV5nYyk;fQm@-|AyXvX~VU>^1glw!qXdU+&YD=+xa)}9J6@SKY_x+53f&f%2{<;Tcdl8XPcfT>qdE@zP09dSaZxxZ?RTJ>X$cI!wjk%$J1X8>*R<oN2u{<y{%ep<8xZ8*{=~_l%GPoN=8=Ut$KBzvq%&?_I&bh*Imu=Qg$Wz3%r`Y!=Nk|Ly3>5N&=3e3l66jMKWySsWm=l73M_riClh>Zn&amYB1(8ifC9ZPoUN)>KR5yLGoB*N7n4V(4N1}9%?-`#`O=@<^mW8PGuGRXwV{!#SPf0z4@kow91?$*T%64_i$c4$3jUhYykqhu{et^+0F>CC6{@!@UkWfY%5u>_pqjkzAS|I7xzc&YY1KhE(G9!ug?EiDe(^x5c|B0FKvaE33m7Mwc>33aIaQ=1Ezyh+QUN9l?m(BV(=2SxCt7m{d^iuq&@`R&RFBgDeBvDslK%ZC$G<eT+esz^&*&Kuu}XG?ge%M=UovJtg(3CSsmiVU)26A6wAcCHT6Pec|Nu08S@z7DL+yBQ7gW;wvX#Oc}3XJu4kXN!*yM@>lq`@l<Q<xMpBC61s=%(=__e>#!nsXs*H`EVpSjKsvgY8dh@g*mrFGmKnz}$q03oBO%Arevom)$*G|@PhZM*(wKcOB%hBOLFS9jw2n%TJJ?BC{UmvsZBY~C_XEii2gYOHD3hnK6uxVM`{Bo5m>U{mm_TdY=@}6UhhE`?a)>5vz#VyKAUVCAi^&I&-Luk`ZjKSHc5>9Jv33+(=gsPZGdXh<FjULv@Pg&W)dDkBtStrlf`sZU|Zuj*mi;v29c(6yA-?b*5c_Y`NMVWuC=V!dXsw!3bStUaJ{mJ~Z$|Qs~D2uWaS}KYcjz@>}CWCwmjy5+Wb9%}*G|-5Q9{bdxQ+{MWzhB>f$4-IlMXt|II`2;PHe`Eo3!Hkl1(_WZZwoS*E9eTA9)Il)WUgCaabd4+3t2@0Cawvr6(8dPm3}}!W$q=KVH!DD%iFJq>=$oXjL>s*yY0<2*5IJxMEj3Oi=oYF%}wbHD|pk}cnlxnJcps(m=~c!>)u9V@#E}~y}WDcG3MWSL#FOx{@tFQtW}DpwqpKWC7FE9#5#SH59w<t7GuCYEk6N;&$s95dy4g?una?6XKh^=XJ{Tj3@#T$iZIbe51HR(6s48@!_0lKKIi>?lxxpk+IvrgRYYYVtU+D7a&4UhS8TN@b6*X+!cJkq5X-wPmoY3g{}5~q=kbfi(2zCr6oZc2M_f+=JWHO&Ff*X@ZW^5gpega2&JJI#NmxH~GzN(DU_AJ5I!OR)>pA=?=)UrfuQ~hHn9ZQOFXH3(My;^}y!)&3_R~dp%UR#%$~3Wgsm;DhS1_N4zIS$O>L>S9`%6%u$tc1McJRzhHdcnjF>9xbhfQuB95c$gA0F}^Lz{p_j+U1~5-_0G0`IV1GrnVP0TyK{rWZ^dz*3}6gT4H<I)C9bKwZE^u0QqY8H`^NbJdC%2dr;xa1_&C-mmZP*H0f}kyPnNpn9zgjJ93BSJlrJU#H{cdm21mKCafb|1xFmM<7{OYLz8>W(}XvCV4ZORG#C(N_McK6XqWI)T|tF-GBY-U;jUw^fK)')).decode('utf8'))  # Replaced with compressed JSON by the standalone builder.
+_BUNDLED_LANGUAGE_PACKS = json.loads(zlib.decompress(base64.b85decode('c-qXpZIc|wb?^CAij1%chA~51y51LLT*nRug9mc}j4%)-@r@(9JG;Ap>Z)cv3^2oB1VMUj)3#Q-mc72V<ttOBErK>}dF7>TUD}Rt$9@sPB&An-Kf<2>Ihk2mRarefgKmHk5;0wsm6eYt&pCPWS8qN)FQ0$;&F72ZRL|6J9O=A>v-J6wf92xy!)&CVe;M~LKA);GKGMIDsu?aFWO-Rls>MeI-5SNY9+v#j^GTW0l`J3W{P~xE`Qr0suF@h=xLe>YSJY6`ALieS&tKE?Qcbc{C3MmIaq;<E!}<pOo!RSmraGEY!IEe=Rp~^JqBxCInw3+XM|u>O+tIhODv#zm9mVN{FGcrN5smaPiBmn=j&AFtSl^H6iD+2mxlT)yqe@3nnIA`LqT+NLFRrKp$YSxs#b0KTN=lt)Rg_8kY&$xvlw4Jk0&k`KbTrQ5h?=D;)JSbdyIDGpDJT12q{>Pqk&a4EoMuPVuJqS7Rq#+J)SOhWBUNZqBy}8(GD=oPW2y}bKF?!HpHtS;EJL~|QTc?LU{0;Aqm0_(!JK+2D)e0CbSXJTg?8w7qNS`OjaOt5GE*gGkBdV!pz^3Fp3QSz6j@HC-z$b$GF4GEQ_)Np^dA+|3#cLF9rX5sYQFd({Ufg%dDW@rT#j-YQ=&Y(OO-=G=2@($kVUEGYMF83oGM1uxq(r}zcjU|+M-cMcc*HO>sPXTrZ5!rgR;tbJjtI5L+TqUNupnj4$we!=eksc>PGht=uchZ0sEJ|7G0&sbbd^?=r5he3hi@)dkd+4DLPa~csc$^jueKux#E8BBp9rBvJpRVE1#$|9%2;blf@6{PriIrXER;qd;@<k9^nVyI!F}y6vf+BG#%%Qe=N*vMs)3luJ~u1OtVUt)NsETedThrTjf#=x=xoBUBx9u_mDb?N0O!e>*DiQs8Pq%hW^v?$bNj3>&Ao8Pk-wV>Q}U`p%X6WY7)^*93`6O7>k1BILcBUrSyWLE-sCkG0niOvPyMSn7jtm!1sA*=G1>OmQ=!HiH2ceD@8fccvE*PB*}_sn5AW&;hk!r;s@EbEy_KbB}Mcf{}k;e@$eod_z_JrnsK8M-@~oTSv5%X)(|OP%Hzqjl)odMQyANvlAg--EIZPE@#gg6%)a1_iYLpE8*ly+y(AuzsH1_6w^Z{aL&lWqr9oEmoTCPcDPKw}S?4JD4P8u0Div8$896FH%sf@m4Mp>h$J9_odovO@$ta=@zlToIlwhxriz-4Ao*Pu&VOCPp?IsGtdROO*AIxIPz}`c;8wx%1jcH8(r4(w$1C!+YP}68s(Ipb#LlmII4BXA;bCNNa@+>{UfRH~(ybWmBKujE|5$4(d{Qe*QZS>8p+a$MMig-d^xWg+!H6*$4B0b3|Zj&6@`X(hgP`Re*W)dxaGK@#ri>NO(5Ttx`O{;RI=Fx@!_z|AIq2@e4-F?0ucyG^}IO%u46U}DPu1ey$%n-h`OYKt74ax1V+$$s}@At*$fBO4>9DRd2bezkoh~KuS{^$3<{jVe`sJ=NrNxu$A%Esvw?Q;`y4|95t8aI9*jdn;AVry``g@5VRK3yfTzArafoT)*a#N{!IFZ*+(xH{a(FGW|9EW-;;gVKd6<>wdwjf7cMPNPd%j@;?@l`7BZCl8m)F$rue{6%zOHbWE3mBs&~%@qul2Yzd~w!g7>{{h|JD`@Gx5+^MBA*IcqS%f<nk|b2qNh0z(k4Yp>DiN-<%+jbb{k8XiexxYWt~#RHl037u!Ufb9mrT8`&<NzWVHrn5+{xxFgy*<>i6%fc!$76A6sc+Te2vzAZuvJVHOg6V|MYwBM7w!b6kCU)$&hqIrhJ_jI3AeLjaUc4_1AP>(qu}IG`et*XX7~0(YIb~JmwNzIM6vIz<rF3Klu0PT9(HrRCc=gdPIVCNW&isK=iA>@YA=y`zycv%fBGggpyvNaif|Ka8jDvUSjHj^oWG%9L;kz$p)10&i%M3xw7ugoh%ozB1w2s&jxX-NFqjo6*ZFEi}#OojJ~=Z4+f;1V5n6xhIds;vVsOHU8BX@U;L;~k2tqmw1^jxT?myVi6<m(qRX+GW$B35$@+?t-rUtmQjumuc~gs0jlO!BMOo(}3O0f^C|6$7F%-_{>0c7onx;9GjN0o0-+r-H6K;{l1~t))dNXf+G1?hW*HQiL;J=fTsK1sav{*&2K{2E2JYw<GYfz(Z4KtGA+}Dx`y;Yt)oX02=l!@rVuh1f!Y8GOoDA3%Hn{s`sUSvJuzB(?Vds@#U>a>)UM$B9qmfMGS_KniTQV`2kG@vO=t00w^{>jX3Y8@nQy?s!{$%vNBh*p<)6b(?3L6XtRcYg{kvdrcYscEt_(fwmy#S4tiJi4&`)f-n{+>TyFxp1A7a+=Pvf|E9`hxh0iY6-8Dq!5-Qj8Ti{(8E!q(xk6KtK=eNQkr3PH$yS9Xz@tOK}!KCm!va~F%3ppT@Y$#)vPY5pHTOtHL{Bl4<l+-sxc{<rBQrEV~AkUsOOq3^m4alNK=aN!svo&2Wg!GrF;?VJinN;XSMzQOFXDV+_t*;WhxOgY0jQ>0Lj-?OmdE-0a|%a&<?|wSYXTOR6L4v4BwZdLoT+d$t5oMPv8DSdH#M(L*1AIyZg5e_byZ2xvx<-^9)1~<%C|^p*G`|dYN;o`)j6#WC>-Qv+3qS#rfiWQpaYd*wK}}-D^9SZ$+>Jq|fXsz?q=IfBN3<L~o{VMI_eeMU;)BH<SBsVKJr}V||Kfb$T-%;S$8DNqv+hCEIa+a$dx|<R<gkj1!Epa6}jQUFvw7oAhROazdl_%``iCi;`TR)t0LE=KWcmzD2^6{!kCzibNdvdC_~vSac-2p_)l{mq>YEB{Q;hMS9RPZ{9amgUqOZyOHQ8v2E`sqx$la`EvB;kx53EWZ}%*MNWt2Y$ijCd1)ZSyaXb<dhS!zZN<DsYCaN5V;5rYJ-mK<ui=HxE`<Lzdh^8OH6NC5wO7K|0||^kZ`GsDUkcEAf2XB74OOQwU9$@%l;scBNHv?QT7=7GlHXNHdOuA52`#3qkspfaAQ4_@Uh6mwn=>T3yc7`N=}|29<t)oc?wdD%^IOrORx`GXNe?=q=XSG#*C<<pZ+^?Zopk=$yjG77vG_x$jAt>w(B44enSzcoGy2n2m5;Q@6tbsCFPLCCbein1(`~*u!+p(vv9+zrTH&gnyq1Z+hqmOY>z;vaAxhcdOp#z3Byl>TX+<hu4B<M>vuZN6;#jh!IZP_p%OoeMvLpMBDVu@!<C5%5%7<>=!-`(SP&UyICHz6A6|r_d=c$rpN$LsPng!;xf|^n+ehj_3faL{A{W48_6rXaA;o+D?WYG;sbtI9;+0(3x7C(W74>yf3@So#>SwamYD>E7%qn0_Vgs%K#4wC|fm6EO?m90D0*r^DOIb1&wW-vwX(7Q+(i-vKs_?WY!!YO*1R;5B=TxUj9L3mRo*f+y6T9%)$Y|+9Pk25kN$q-Sb3A3x_dOA!hcs*1(oT3R`uk)QacP0#tJoxxhu}xSX`X!SZT7hO~oN{9;Nsgm}I%qhBP0g#L5r%B}npyFZEK%E5q535mRngswEpBRQ8nq?0zG@CyS!tXO#%p7S@daO%$yD5P+hXuiF}TP^+r|4`O>gVDE~%zQ{Y8Ir&eX$pj2~+F<T8KO9>D3Ai=qv;7MDn&cAP_<5?Z<}#1Iy2?O62%zw5iu-Tb>omlKJw8|TA>y*Bg*G-0|$i_+Fr_8nk(g4I~a)kqEDx-~ag>A6s_x$t19^{B9}L{Sd0%2qSdQ{Nmscx&;;Zw`+6zbtKEe2$AWgka5V!jbPQ?0ZZsuQC&_9Jkbtk$sE5;AVoZ&n_5BR2-*6Q)<7F=k8hKdEr*3X+9(ykmaFQ5UyvZ?GGtuQqfG_CPP|<;MRVN3O|Zx#al1dUc)-4`ZXifeV}1LkK+=0V42xue#1W3G_7R?fUHq<i)!;A+U?->^_zEgF75AOP5SPg>o;yeqU_whdHv>9wBnt;n~UFGyo;;5x3Ay1zPp2QvwM5-ZTkBb`x{dY|L;hu%Vr*XmPz)-6V}RaW=EO0g3*BSZ1FK!i>#cFvgc|KX#qdvbIx~4zmubkrAk4QhZ^fSHYR13j+}!Jy}o<x`a$H}j_gikAuNem!$)8GPDp;{IX38F@?O&rji_<L^OCP(!9i7EFlreZm*d3`;9q6AXBL=C8UiSs2p*8TnM)+EiEd-ZqJCMO>Kn8Il)dlUr3R+-E?rM<e!`n%HT4$lKo`S|6mD^AP{Yj0>Q?N(arP;yNwQd(G`HhfbV*bHp?PVEALrRi_WnVZ98VzZVyt@?e)+$O9C^_=n+kqqMr#Ts%Iy6Yy$5e+w5p`k)m8~%XAGX)RglrpKH$`$so3kyGzqY5Sm#J@TAQL)EUd`BqDH#bgd}yXQJ^7~rpzMaAToZEYdYbQSbvFglJJd;>Y0e^Bf6~TY}LWxLyciuKs+BN%`P=l8C|#xflwZ!dB0Xs`$$^3j6YvA$-fbgNT$COU9QUGX!lqo`@YI2=-#6Ossxo=tSHPdntf$-I92)Fbj3|lnMV4A2Nt_IOvb&nLXSCDjqS06DH;!3b2OvsUV;b5)p}<(PvR0f0zAzrk1E%VNSWw#!YOw%7A0)?dEIDVwx11HFWg`JcmO9LI`1{ucPv6Gh~+JQ^Nsic>mPJstn<Z3=`cnuE68D6y2E?y(c3ACn73AxS2|A6s9Jpwn~<fe+ifcRk+h9<Ko!OVRYW^EhCb@Gcm&^5QM=>VE9M&EPAtCU9eM?Il&w1_qMkzm{H}YAmKD4(8{}rizD-)uVW}n)5eK>;3*1=H7tHk+eaBd<_{KHnH8oO3hg3H07vF2|+LOsCWA^Ot6?8@UU3XbiU6Tm=vf|Ujg@jbp3%AIopyh)l1-27%5;2-xgNIr)v<vv{xx(NAlX342bsAOd0<*evJ?q7}vCrB+>+YhbA38l<+nLWs;GHQc5~hJEFZ#m>O6UAH`LbWRFL~yC%y4`ks<HOH-)u=~e-A=7plY*6!~mw};wLkm^L{IvLE;L~y;2{Ecm|UOep`*=s&Fd^wlR=ohYSW5&>Fj7+_0j2Unf(7x;)Ve`!=#!noLy06DZ|cIW<<Ez=F|UT)j2Lr0TS*v9G)Nb=y=-Z7-!1(lr)|Do(}%$&^%#MeHa!xwn%Ku}d{X2@}uzOsfTqH{*q7*D?z{Qb8a9AwI6rsE1#H@~gOp7+c@UifKGUb^AThE{#9q*oDk9ZWxcXH{))^X-ozdR{lFx67xO;{v|`e-BB|7;2ft~m>pkdJb636)B~mL8XH5%Y#m)AV|GF_xL|p^W!&-Cjt6->5(!<=q%1|q71$}Uf_^`{zlD`Na$C?ONRNw>D<caBwJT&IocT62Ua4j@faxu-li^lx64o1vxPF6-c<un+$kwcJ9w_V<?sFYep6O;79#B&hlJ*7yG_WC=YL!M*{3$grl-+mIG1PB+pV~sR&?d7HGh=90iK$uS@_0UnA0SR4J;ZrUqlYUss#56MWVU5Pyv0O)6x*^hLET5|BGhr-RaTNGR(&$E$7J}TAthgyJ7j{6c+6>ffODcpXDWyADz;hB$HhE4vT{{5M(!9RSNs(b=^lzLk}(;OWH=;=E~TKP1yDhYDRssD2yrW1SRUlOD|2Mm6-v2ypH{vh92g|iw5Ki5o8PGD&E?`Bc_1aE-y`0m$Y!+OpvXgnr(p8l*Lsd-waq!E`jS%4Ey+d2p24^zV*-t6LUW=aZ<-adX|~PlIgJQ3jo*Z5)y2nYB_+gO)5sLIFdq5L2KbOE!FrmMYNslvR1X@cg{*w^@{vr^C^J)Zi~(z!bI9#pPwY95zacNX+<v^y!uvFFkr#@)(=PZD%#*S<Olnq~WL|bC@sTXpWE~DMt$1H^N`}qW$Qpn=7I`b`2%Aui0SOBTV@64=(NN{sW+A(8$h&1lnWY?TAlp`%iyMikr1cBpdNj)B7IKX35X7Y@&xW*+9#zRuHr!Co1E|BK2p}$s8X3c@j?J)rOl?d{^L;j7P{awfKZ%Sn%nq_?A<n3Jvu!`%gsc>kDK$A7N=rV{Vl+Glv}&PajW!^=GZ7o`yivxBu8c#PBco#)_atoTeb)PB#3UE8>HM?KGn92^{Z=Cq24tQ>qB?I9^=4kl41`w<B{Q!dRh0il<Kx3`>!K8YpM*!T*K0`2cA0U=#^p*STLZQkr%ocz%`PzeDNzuFyF{f~jdEJ&B7}TMqw0wCKpM)_@AsimZM!HO<z%=iT^0?<{Irt?t0{@yJlh(}l1W8Ez(heabinQ`c4AhNDLeqPtzlKtl$_V|mgT;kJmLxvpG7gv?hm1+(%`tq%{oF=sp=fQBYXN>*aLd|O!?U+Y7WarT9@;NV?*>%np^PM4AmT+fW{ps`hm1~p=G|a*06P7ao^upgLtc;|3q+WlD@;e4<SSiXBH%y6D;(hnP#|v4Xqi6v^0v!BcRT3)E;_V;9NB5nOVrpkd0(Zhy4==`#baoQcAWZ8ZDnkYDklBgph$b7QI45qRjT98gMt)8}}F#ttD!jVa!G{!c)_*?2<0Xde1~ws!3%<rb-u&XjD#X^Ml?~#_a{l<cEjk4ZJR4l(KlgO7bh)x}A~K!>EOqk$qQ243rR@+?-i?F&gBV8ew2m$w=oHc~J1krbUbNe~fD>Hu5nm>4aa9;{_;CK~tqPHJDSw^XTLDy%=FJqH%!uMV4Kdsj-3|EtTc;P*1og=^cfJp6x6FvW%?3NWZGo#Epu5LW>HUEg0L;O$pJtnax;ftwRp?F+OR!!^)(7<iNtOL+@wfYphP#ad=zvmD{?$Q0P+J6{V^qjD)X|B8pHfxmEv!Q-XKP?@Tq9WJea7JSsK6lecYdlV(`r?$wxV0rqn*-lz3XVutQpv+8CBkEFI+HtbN}GyCnN?~la6N*W<N(S^tn-w)2sLZVEIKNqh3+RX>o<M#G;qp@%U*CYbX_+x3M!FCJQIu1>xWj>WHa2Tp2gc4fKNOk3C+ZS2aI{(A;=JD7V#I*2_qz+?6`aEBizhp1MOn7IL@Yod7<D1`#Mqa4Xo9eCTLG<Q;-PF`XaEKdst;Eq@cyq`pcypQSAkN#2hB)OF$Y6vG3JH^KKa6l^b_nug^&4v!{OeHBVk8*27aE(a@eDiQ6EQ(w@4DdK`$!QL6*RLOe%NeRZ~e!QIN2}YC&X>^YtgU%>VN#`#qDTM0)bu#>>|Dpafrf*nv@2uc-KboK5YBZU_*W-Tf6>?unQ$3*S%_oo$xQ5wkP=l0zdKE6BEYa`Q1oLlqODz_ja-o`?`Cp`)kpEvDGY4e3CR7rJ7>{a+qbLXHOcHnQ?}rPHkL1Uq_foMw%AX)I<#xCzXvvUV9bPr2>(q{thH(99<x_V9pAG9S73KtnZU39+gvi#r0Ga*vM@1);BLkq#V)HtZvXcjInhQomB6&9U4W-Y`5XHsNn6mkS-d-nFx1~*|y|`(rsvy@SvZ(x1}&flG;;~u&2h1N$ShWsCIQ4<*l*E?xO2N<7BYyg#MjXBeS1l9194Z6^*c6>+bCN$^$At2X%~$OQkV^tba+{YT4)2kc@JagEAl$3!~PbJnZu*ts|p;EXM9M^(S-<=ti`l!PAMz?Z$f>t|!wLE|Xb>FkmckQf-q5tDw;MibhfHpeRLx!v%SyDBocjK`E6`9Fm;{_F5v1$qT&`al7#hgU%DVV?Gps0}b#PsL@mx#%hz58-thnMwum8)2wV{uf6bQ&OUAIfy$mI(y@=0-?Z&^G_fI64Y5r$u1IONTWB0uO*ZP0i(4Btwv=2t-gYg6+pZFjlMQgP;6m}Dv_1A=?Y5E;$BoUv`k^wDhipkn@!%ztUOgxM<}G%11r||v|Kjt}1q8TlahM)e)J6=k6$AHwbit3&!=EO}i~MlCXGYcIfInmRa0aZDv-|2u_SuW(KKr)3p}m*Z-Vd+Cv2xk#`z3SiL$=qqU-Zu=M7PO&*W=o)T-(bwQkj<x<L>1q8s#Qf-N*~x6ct;Yol5rDkBQ-;Ax;uj98+42#Y0^f&+|;ujB)HlJm=ie?2Grk*sy*17JG)!ZKLP_ZfSN=Qh^mxjo7=+8Px%D92R^9Mvb0X(ZF6;xRD|_U&W2j+IGfHB5}}5fayNfJZ1;$9kOObnq?*nZaatxURP)df|iW-+BU(o#zKUJPa><}6;}>0nRT_`$*PPOXfCbHE0eWSNDt-gbuC=#+-)EW3DyzoOJsOuILcHnmogqI7{StU>>Jvyi{H1=CGYoK{cym}IM~*@VtEL1u3oa++5JMI!gZYYB?|0R1yVJ)bNm#>uWzbwNJ7kPN5QLXw%xGxF_7JY8}Vp_&R(9JOhO&oJ=jyzma?%3zbqMrU!(OwBKG+&r?repxE8WwFlIAC6~oG$4Z!K9gw=2U1F;h+S2yOU_?;1%&=SzWe{y^RZyZrKS;;Z1=EfyP^9(LKk_}{?vx_h1q7^tghRtUe;X9(fEl7*rwweknDeN_Ej!hbEQ3Y=gX*@J^oq-*T>mKWT1}BAfo))fdG}gnZ1X#gOG0&iR_-Etf^$^=8B6d5vg+gR*>E_cx?U6i&rbsWRnKaK*1TVy_4Vo_KY%?h?PMx54yQrCLx5^XiqA7zZZb>7<HD)RpyAwRklo&pwq45jLI5*zfKr*`zDAwZQ2fVcU1IQN6n84mfGvsG8(LTa$(OD*tw*9&pg0Z08WSN{M#8F9B_hrb4&mBT*=nfsS0%~r*A%k7c8A_y?D=NadMdz91G^9+{tkS>HEi<1j^iCbV;U*8YlsMq-@afIDEiWl0IgNXW%^2=rmbOlHmJ^fWoO3#2ZOz<oXnG=NkNgo$g*PgZQz@*>wVE%^c6pn4b2;zfn=ZPm4|>CtZop#}P2ui=r;$byW^Rc?u4(xSsaA*;vYP*pMk8vFxiPmxS>UaUkB70goeS>*x1h-eO+4X<ppkmT9;Y)Z`$aj&#$%hxT{On9E2!C?pq7Ui@a2jTH5{>7pz%ddrM8cAk{9ri#i=iD=3?D%^XalYrul6mpkfI`ENu4NB|CN`aqt;>2ZuUMux4hZOXf+J%#$t(B`{GU^L+7$)I%d>6r@ZYdNs3U;X=fbC$3`gZLwiZ%`YxpZjvb+h18TduwiV+W(%~c%x!2o6g_#-TAysa$%)wluTIIp(W7Sd(>&vi&Zt~`G^^i7<_vXkg(mQ;-Ks1^sPww)Y#3(6IJa^7==zFPcHX%`#1<`V8tVAs{XAwJ!LGBlGz%<-_1y2SxT`+cTzgl4s<{eZNuW6(s2L4O!=!W)x0a-r#5oJ)zmTyE9ow7|pS$>Cn0|a>$hbabDLriVJ&hu4_RLhAz9J`MLgSu~LFd^6SfN%;WyMHFHylYY5Ml92DM{MUGDm%ig&AWm4|e}6+;73|-{u`u+ZqwgTPhs{juGLgy_5RmIw1{9Cm-3x5L?k|9%Qj3l2dsNJTzfIG_z)KRYMeUJ*|Lp>p<3c4rhI9fq9XChg=Mt1se!ifzWKrAviP}i)G{7o(q?4M9#{&M04HyLDmATI~;BIH9jgRd)rh92PW`-z`6IpLm519*LOxovdKG_FgiY8YoqK)i%J(i6n`dJ76^>UIp(8|_CR2|iLN_ntzn{z<$BCkH}-5!G)ALFbV(hM%7^u30}T!o-qdl9yP{sW3UB3N;X2bJ8(_mPk@zbXFHqH39UIlrth_X0RMvf@+dexj$2(by8jEet78||cjVgwhAsU*_VT;!x4s4hCR@2zeVLN2>(F@}VFM=|yY~D52pw5@gB?etE(V(3byQ8rG)E*aRtB7k<kpPz{Z7k<SbT<QZf;WGmpwpj2?q)76Jr8|BQYKU<*&&hsroI(TnngNK+)AQacx=fiTfEQ1XlTx0`r%wA&_MBfX=pr<_iWd(Hgynz60JR#-8h6jNK&|-2E3y=gO0IZ&2SXd&=F=5x6P0QIq0SnLs>YIL$(JZeJ}|Ml4q0?gAA~5C6ft$Z?<FEU>Af0kD|DNZD=Hr^=IlH+nEhiQ6nf!P;h<d_i!p9pu3Bo%&DK@aM-&HyP`_8J@<KI@nia#MYv;+J4=F5Pn6b7o~RQ}+d))*np;(wXrsI}ZIMDPKIXPCNv7RctacJZ(GW>@fFI7xa7ht3#$g;KI}w`EU^(Ap2hDg~VWGP(XRmEk7fnIeSR7$JHYc!6ESFo)ccG`|2wWK6YnV^+iio{=B1}!vKr`7Chgy~OGSiO6Q#67k5=<=Ja{0hCR;Y4f{L}~DsD(W5sEthHV7CCm^B8m68#)rf!M+>mml-XHWFWg;XEWf8-w*nrC{y4ISi$NB3FoZqKIDc`139xI8H*nY!P^p>QDUPU8l)5gcGx5ynbOEMEo`BBxJ2Weq)RCT9aKS&CTzan-~&QUscqc!v&H*RPzqZfmXfZJIW1!`Yn5!p0a#$}6qf6PoEDE}JZKP9=+)WUaYd4q2=QU1*YIs<KxupCDdI$!#xj@-zYaLZI!~&?_JRzs?dY1yNB7b1az2^$FT<iiJc+jJ4YVJ0wPp|y#<g*@sbazk47W{ck5pkKCfQxlQ%E7RGlks{c1yt=h4p%uwV!(L!!{H9?B-c2F=XaoG8SPfA#c#Ac@}3T+(_{uRCa%ua?-4F%B45@U}w#6+HxH0Wc1dy9JMeSp$t7aozDAOHjz6k0)>xv{*0pf)3^VcVKq62o>+|%o?bVJki<h5$<y4QecU2R8)27M+@!h3Ffxh6>~UlvdLT9d5q785KQvP>87B7_nM320^KUe8@x$9HWsVU?^B8ra@El*pR&{5EGFU(!SP5ey-7-&n^~RNL*_{^kA#3`r(#&Qc$Ide!o<y1nj)51oADTN>rD!)=qT}(gUohWqcc#MK#2NuE6`8Vyobln@Y24<m0{dRMvle_GeeY~oQ9dAwtol=kH0J3H&$<Ou)q@G9415=6W))VHvs=hY>E)VIk7C)-Clv=K#%YyRNW*^JF&jFvO4#9dibm=4v8;FAMm#!iQC+$1nqlUv7Z-&IFrx{;JhM@A>9(;6r4xh*&Ea_>(rOgYO)f?p<B77G6`KY7n00_UR>3o;OpDhTGQMr*GROP{=G7=vz2?FQKL>Ng;G~0HO(v@^!$sN~Kv`q?qltaQ;e;YV-Nqzh$$UxNT2&gJKWQ*o7yK9o6w_BqxY>(_62e7thG#9kt<d-Vd#b6>a9itu1|yp+T!fLYfB6=+8ID=*+?ECNTd1P<EPg|(h5bU_(qH0cycpSi8!@cm+KN+EZ?TBU$76LSp_X+OjrQU<>d@2rSa6%8Cb>Jv)oeH2rxr?aa_`8O$%^;iNz+Nan(_dqw^clMix~skJcUexWiXg=e_+n~cs+#&X^#2|mvblI@N_pj+1MX0OE0Qq<gOP##LKJ^6IP?E=aoEZ6mxcmdw#iw-OOw8_8HAbV};7Da8XSr%#=dP|CQtVe&cZO&KYgY==w;<%6XvPsI6OCm1A~1<&E6mdh6ozI$e&B)M*DFxtC6;Ak$^+$X{6_J5oIpcH~oh*@mH!8_c|y4;j211Vox&H6Bv_4d5Yl01w&txgsF4b)f}^WIvEYL-H>HL*l<JEF}NcWkSl|4IrfZv*tm{zsrG;-Rr9(A-mUBqeAL+QX$ur(T3rW8_YaJhiqR7gCV=uLRiT5l|Ce7=xP@T+5EjS2y#h^eh6gv`Vt6a<61uf(!X>*2xR>`2!b@fJPf4yqr-q~{9FQoERVYg$i~kg0Mh&2Pk^kibO?}*pIrcC^LK~;X#Q@|AH5$v07&nGkAKYM9hUysfIrF~4g90~^A!4H=lV+Y$KKm#hd-{8bVc-I<4zy<F?2OVeQaL|FdrMgPXj*U$`an=s=&v<#Xi<!=;|q;$0av=F^|E^t3w`FOZVl%Jbrn~vT3;ECUf5q-Ejk%o|ovjO6tu49iJ?(AkVRLDTs7DT$Sk9ywt;UY+UK^92-AZp*fzGBEWKNU04<7*q@*cbM$|8QI5^uVV0wRA<S~@UONNGacP<*AjjbK<p{_Ad#AD+m)`DYH-@i2BW~j}c<BZRj%&{FRCHtD&W5m!Yt8XgTI15&%Sny>_ri$AWq`&$JY(~Bi_yq`g$RxE<4O38XMHMwXKY<KBb{-jlxM&(u9)yV7{*o7HZhF#-#&@a{?+0znm<?KFrJ!Z35t<_pAWydO5zTNvGKEuVQl^mAQ)R0diaZhivb2>>p~BGF>tYqUu^#FVi%jgyU4}n@1@Aa-dkbbV)t4PY%y@LkF^-O+J{;UT@8{JJC}MXi^0oH%wqj_A6hYVbqQCo=SB#t*uD~mDt51Rk&4aVEvBOPqYtJSy4qzaHh%{>ik(YMf@1x53!LcvXk!!oUtL<F|1&^IY+VQ<5<8dLj70xe0F2nW&;v#cT<jqu1}^r%5xol?GGgOrn2XrG)(1okT@A1hTNjpK5PNQfQHb4ZeI&%t)h-ON`MU>%*txa@f!K2+j6m#O>xUqQuP;F%_T1=0B8IN^f)In3yDY@!@8uZ8{(Au&V(UT>huFDv3Jh_{%~MH;OK+b-LtJvR7l#<U+|NP`U+?E3hOe)mhq&JSHpxQVOvdYDA+9H%4Nwr*oZ&_Yh-=Ss{rtoA=C>jC;RZ6@6#Q@#xo(brxS4!6$Uxjs#+w8oZYt+ZlMpwVdjp5){`8oLPXD)Bx7D+2<D|Aqnsh|}SA&e`{&Z}_uL~O8aS_cg2SwE7S%HX+pKTtZ|Eq~Yw14(t5JOiz{Gs_HKtF6<c=qT+{P#5Iq4uGNPE&qz>fw{-a6a_m*`Ilu$it`gruA_R*OSkemTLH=EY>;*hEJNqld}w;?D>rY3^$tn=?KH+_s@tfJVW9o$iki*tFQ`}-CsAZ@cfwsX@#9jK~`bsQh-$0y3mFc`oFq(LjPx%OW6F~VG=fec7TM9pIsPX^Y><1gqzE|10ihu450_xS32Cm#?LNru=%@-8f^Yv0vhbOv4l0)bE6M87`ht34Yn@Sq(S+2Ic87?FoP14@Ju0t&+z3PnqcE+5GB~T)Fuh~zXA-w)`b8&uyrAT4QyTL-~t;zJDkAA&rMJQ*PY|0seqfzeSILn_2l!+d4JFJ_0NLv_q5-*1mo9pV+p^n=SCm6FLX7G>+4>7MyS4L@X}4Q`Zk$+m&w=s{RA{V^T(Q4e4R^O5MT56MlgJ9&vGMly|riA2I~30&P>xgQ}O^#uXSNHl-}uSS`0n!M~j`;Lg&d}O>|!UcL$#5{ql%;=63^_=l$qo<;lMxQeOK?2$a{p(q-f|e|PwJjh|gKUh{XDi`Tu@3&jgw?!xh!zgu8D??;D<*ZA25;Wd8;FnFyCK>%LoQW$&Jy|ymc-8yo4Dx|xOzTivCv-?sO>kRn1mC~I`u<O0K5q90$vs@#nZY}w2f>O8c9M21+JI_;V1kbH0qYbd;)|}x|(p>B6lcD9#|Ll5sa_h@$QyjT<=6Ggo+?kS}j}mwGXPy)g_askm1`D_TJQ)U8oC1R@x-d9=u>2pgWEl<aEB!RMU6L_pqQPa)ga&sD`^p;M&s+Q$4381GtBW5;S{Ap2nYA>usVFCMd8lUiZZ^Li97TCsq3TDl3}VmyI6A6y0%$#Bq*BuGgo3$ID%`#jB(KznX3<>|qxkcfAH+K#Zb|wh^v+;+vs{sFki-+-UqQklBc==US)j;$2QUJ1bsp;z`~wdrzkHM}VaDyuvtw{K@pTirdQ4ZdE;BC6K`^Fw&3tIw73_kApm8byjbluDWQoJ5e*+!2!yi})qT}c<oi9EX=s0&`(d5TnrHM8Ycb8nMF9=2MP9~qBYjETi@AGHk11LH3(Y~Tdle>XkZJlR6PEKAVnJ+=g@fY8Z<?AtYtHG1wkMo{T9s&&tLFIPMb5Rlx@;;)RpO3qt)`^wd$*E&8CGn-rIe!6>KT4>O1y_-B%j8ozk_ehsp2-P_F{9eVx3f{MoGYd&qIrXvQql)P7+(B?qV|yYK*d4UFX2BCzQ{S88WOQaz+9^GFjr1~xCxDQQ1!s&4mB9!g<Mn|tP;e_?c~Fla*0ZFNA&{c=&!~5GeFb_IIp4jOH2X89R3(WI~XA5cXh@b-KQ4(CZ&<-dqGx|#ZQLuNG;>c-B5F$uSfXo61}oG6*Sj+)e_d+ZYG~}vfPvaYwk7s+8)^44k^eol>(?aL=I&>X>N~N_O5&=q{W)s2k8}Jca(KebJzJZJ~4iijOfDVq)F*_CUL<5+8lp}wBpF$C9FB!2b;6aU_MBY1%Pw*PhiZ;cqSETQRhffk`|eDxN}CNKai=|$DX6Qlk6LtO4jf>^C5Pj&mH13Y?6sX&|Nn&qY0s-&S1oDej0_2aqG=*8LdE}lgHc%sS5`4d@c-~<TdplxUf2bE=!IW1$|87E$0O@nsB0C44qwk!74Vl!yGyq1UY}|_oZlOs7SMuZtuY8gdcB~N)_hO;V;EsVt^(hx0gZbR%Ft>X1{qWhm>fxvk`Tqd(m_<8jpp&&0l|C0Zzx?;G9+(pRu0Ha83=fsRvDW!~aGBT~8Jtr&^tbPIm*%m2y~YWWI46^GA-A#fMP~Svty>h)}neG(XTF-$W#x6r})L-h5W@6=>TeRcHj_>qut#L~Z5cyM>wSu1q`dOi2R9y2)ZHYp>rPrlGR!jU(#J*W6#WHRH0F47IBfRkMVeQ0GVrPoqmW#iQFP@xgFvC09b*DSjVt)|7HYN<yIdclU1J-nqQ9eQp%p9BR4!2%7evvFp~;fzq*a44+xy?1rRz6fa82->6uTIyah*1;Z(1Ix|*QK-2A+mGU$?-SxDSu0^P0S$8HxUE_%r8Fj3foEcFktKRD?AnHV7_cH4E^~(`;wxyP1>h3@pbt3yLpt@ain*@+|pVy<KSS-#yOkG8)&j~$8b|lXP`~Gi!>l9esK91)oLjYU64?RS_3853GPM^-L`*pfaD;DhLm!lCWTk5X1UWO&yx?B8hn^-2adF)wX>x}Y<PpZaxA}T)|96Z4zc#Os}KyCFXyC~0QuzcVPLazKF;-A3K=LZ_!>)8aP?hd_7C)#g5Dm`?B5xW$4g<u;o8p668;p-!m`O)H$S0(<7zms!1rY_En>qtd+D?Q0J1*yxNkLs@2)$D5{y;qs~K#OYXGCW6KvP<|1Xu6$w!XH*LpD9NscEB#f((Un!*bbAg(vAG-+{30*`7%14r-8Njbi0d>5uuaevmjZUPsf&E(I(V6y_~P80;gQwIybD2O(kWd0X`Q~f5(gUrr?9yAzmH(+-$=+U*nm$b%%&#%TktfekP`>ot{{kUU%K)RJd1+)Y|ZM*jne>!@^OGrj$pwTL8Q3H|W=m>urMF&YiuRyVn=rz1e2iExt{E-&&1fcc?{|Ui=u!w0uO}_zq+rrA@GtuZBhw<9*ydC&Vsh=Y@F0*tIARY<J0Z=DU++CN!5ex$bhjc;9?Ti~WJ-Lzf+Zou7^bbft6t;&c#WXI@EGpE4uKd!mE0Ym|VrWaBgmLhZUadr!3CcAX+8Nfuz-?aYnBi&XezV+eG&J5}R^Z0Sa#CA7PJ{xmxh&)v6=DZ$W4pg!u|ZT>is&YDm5q3?YEWgRyfX5aZ~t&5}=es@_HM=I4r8piBjifeaHfPmLdUDOVt9unRi>lI;COh&3gQaea|9^OIyDP{CEK8HqHQPE4sySezuOv^~JX`>4x^Ud_7puC-QIF&(QpM*P;5e7rE<IzRt-6U;lq)&Jl;->0>=7s9ptWF!DcSUxvY@ap=daXt=UwsXu^!BrK5|@=r==XgasJFlP@c_O;``$jP-VJ>+Oq9)$Y|eRwx)&|F-cEs&v3B>zl(K=@yCSmG-fM#PTD4@z2*0Dt+>?a>Uw#{9d5F7rGd^O?&Q@Ocu=l+FBy~nlD&58J(P$r=asvxegcy8&*@xmc>jUxa74(O4oBeg_AdK&hnql*}c5>F~J4inMOB`_{%>jR1EZ?D?v6ao@MwPh?^bnoTn;+sfv$}XMrEiyYeQ|0ie;X;p>f=uz%lEkFW)Gp4)>o%ZoNqb=>TA2uNi!yUFzdzjdBP*Jwp4)E*IZU?%06%(tyFe{DdC8Ec}%6TtVX>QKYA^HrqXSfaUWTgIzaNXADFfaROo?I+dcHq3O&$xEDZPCv+~$hNVg2t9?qW}ab*o$+}%9o+L*s<i%0C*$aM*U&GKX!>d#(rX@ZD9_FvaiEI|0<f1wx5+&y&~<<IU$!|s-yY`SY3?-a@(ji>A`e<&I4#wMu<;bVU_Sql3DNUmfbu-h&-(v@dY5ALttt~`NzT#@`q67yC29^~H@m1l{JtT_)4J&{-RG5;11@x^fYWHatl<LFH=|73HdUW;|ThMBzNySFKF;kF%Sc^=D0tEuWVt~bm2b91F$uqgL8D$bpR33hb2?`4Y%pVWlAG{y&eGnBW;W&>EQ2^k}?S}W#nC*kd#M(Y*XKu!?jxRZ#x%tjuOI>_#{k=h8{?~3RJEK1CF7QReNBhY*_Idw}prJ*{<Xd##3hH!qe1y=8TMPI$#8d;JFV$WzwAp_Z{<H&r|R_g}%*=QDB*gQpm7z>I!3XVp*ddSldZvN)YCa8T*BFc7No(;&p=g&$zPaJ1@-1L`ij?H%<TgM~3w<B<!Wif^zFoR#DFgM{wIeb=nd-+=7En8hSwfKPx#H~=5#+=ngfqU#|tTVJ4g+{C!%|0_3rG+3xA;ao*WW#8^gIWeq{utm8QYesUV(7Xut``%Qqcly&N`jzFo||XsS(B6fTob$?&+!5)%VIGbv3Gfqnt{YT3^wYaIP;YN8Jl5zUe@5}v6}AV^QhHK&`Zab=n(X7q5wwItRoOTlHPUdM-DVJ96fq`s>Gk@SbFsZhtp$Un|HMV)w4Gvl9@Ds0&Klq_HV-(&F^lq^{&PwXzCrBtOeMs^by1=+eN*Uy&Y1=a)^H%SYT6LT+h~3;COp`CIBr&-18dG#Kb;1ckiI${icTRmLpR$JP09i;Rpgm4g<lu7-<)B>%sS^pTrH!3R?}~JHU*lStSty4HjSKv-oTv){~?7_T9I`Wlm6zt!&ueq*AwqupSuSzWc(xd#rHodoqD%F>jSV8y254ZHF}5OW7i8yvf;f?o}pI!z;WO;}>Q2RUEs>dmif~@ztg{XE^GV*X6UrM!I5Ua!_H(MfhJ#nxaguFENkrcC3pD*NoK|UO(K{^&G1s?|LcpKbZs5%#;kZ#tsGtfgA4%ju_qL-`Fyx?x|>C^A;%Qy&lfqUSi7OO4%Ce^gIVTnOKZ<6883$8K8BcWziBX2FtG>qw*BtdK?;$xv$K6ibD!7yL=^T%BslnAan`sXTLf{4|4%)Jft(n3Y?dt$2+Meq&2XWT0cVT|8kbzZg^Qc6I4(7*6t`{vP+uvBlTn_ObiEOr^pbJFt%Ja<(eDdeLTI}##-}SBVnZ8f%r=8gboq)Jj0X}xIxy1>cRCplN8hJt_qR$#J9~xT29&uD@1L+-T{?Vaa_MRSOSc_D=;H!Y1GB+?HDDPYEapI@HT7jPEMtDVVxU>?U87*rt_HRqXfXo9wiSh`wnG-N+5WR&O+~i^P{wT_dFb`)OxtZE0P7cd(AzE#EV<)BKVwNvgtc-arh9U-It`ZI}}dV+AZ;u^kVrCTqT=c=In&o*6pS8H6OrssmA$_UMyed1<e4(5TXxf0nBC&hXP?oz3@nVmofy^@UzQceJTL!<IUh_jq79k*Lmx6-pPgF5z%BFEvUIf4;9i{#_`C*c}|A%K>0DaI6c-3-93(EMDZyyH^fsu1i%~AaWT(QgdY?Ej-S7cqohD#oZnSib!A_mo6Z3J_>@xFn_G?cJ0$IIuFURmFl`O_+bhaAKP9c*irW!CUpkCcXH>Pwf8O3sJBh{ry;kYO2<+}l*GK`}w^3J(B1i0-pyhxUaXB66-ceLhYATS~Q;1nAO7hT5D^eb;gJ+XWz`evox!8f;D7SS@h{&a48&PfbTN>G;#`c*xqv6aCx-{`eo;<%sS|E;bR{Yjsto^=@${3zhG^xo9w<S=1q+W4n;}q-6H0m!(_zh2h43U&>j6Zvr;C?->jw2J0NH0rmjJXv;nJ<L0h7d|HysTzRKg4Zd<Px81b&*$Ggk#O;2K{z;Mqoj&@;c2kaW6{urrxPG8un=g*)c-J&0*tCMR6*{^}Orwi}=+vOlb^A{aNb=_-(TI38FC-6^-<Nm5a*J3nBED)Rtrjt>9;RytAI4_2qr5djnm#gI$1z==S9CGhrC+&?q08L$B5Wtn6&S>30%A6D0wVwyfLHL8ZY<c!U0d`4Aj1uS9ukz!-<x$X~oSPBerC@3;Ce<KRQ>iR8*{fVo%c)>Bz6b}!--a4oFGJ>W^n5a{sG?)f!O?46r;xXXtGWovmI#KQv@fk*mUdLn+yHuLbd3C*A-?2Ssa%ne`<_pvKu7r??_0Si_#MjR?Ls^1bT$mA3{sUQM;S12#CM-nnGJ#}nOVmT|up70c9a07@$)M(zeKqYHb0K?CM66{+n5uwiCGu@I<eqC^)86%nOC!L+0NY6tB87kQ&$L<uZb|V8{Fk_%FTD-RVQyqjN{k3>shL(32a}|!FJ-o@<ySL4+v1G)Bl&k|&+^3-<{xQuyo;Ff3YcLgG^8`~1tat;PXEMc_SVcpiz&lJJbMEsM`F0zyxHB6#cttN_@j#`eIbh$VEZ$iBc!a=w-08(EHUqC_@<;%-=mkR6iCV<P9Z#?otU(93i!P&3ss?@WkZ#(I7e8$efzifx<$OE9UOaHISfiM3$l+?Azj(z&U3r>8i^6DQwB#KU0?jD`NJg*4T$&D+(GU8fwZ$sBT{dHTkeXSfdKitJ<ilG2uZPumS=!KrG2rZ3PS2hUMW)tr*Nqs?|G3ee(ma-rzj<;aURhfkBHGQ4lms-I5}Q|f1<h%>i&=Fg3#_PzW-;Qmzm5(xmHiTP9QQFvQq-AL8>+{NGWu*Cc1SD5U8BitN4%{df<_cLk>|9K&KeRyAUt)8`W=m29E)e5?y`D>vhsve^XxeD7PyS}5YEbXG-j3-XFZ0WoL*;F`I-2RXa-*c-5B1{Yn0jr!O=_)hO9969c$wC{;qf{I0I~FrT&Q{(&w}F@*a&op`+HxK{I+JmrOFv9EAzyKeAxsz&mTWe(d8-_;I3nHOeGcK0DVw<tRp}K1YGi%Ycj$D~#2M_lWIevZ@d}+O2@@>PPFsL9VV<)`QD!7})IXHjt~-M);6>ZI_mjFc-NyF^f`fofa`ZHS51Ob9_t7Hu@>FNDdP6W|chLuIzd7k^9|skNz4Uq%0TdY4=7Wh8Q#j@tPTu;y=_Kf$e0yI1pt)uaj7HMx0=}tH5lIDT$&q-YKq39u;<=@|x|UZ)CX6EMdg%owmlq8R?R?;ab%<4`<@W>YO4wFKBWvEijJj(cbALJWW&8*Rq`B`pJ-!`<^1_MFg2=4dN>?zIP{D+a|T%B!luCMrZWv)_ATBURsy2>5XUFJj%FS&ZCUW4v+FWbxo}JkYO*6@~izkO8S@S@eLm3UTOZ;Z62k6<Ea8EubUt{8gz>fq2!jC#Zof75h`U458P}nYNWl1LKPX$9s494c;mRjU+kSJ*~uKm^(!c&N<o>&8HGGMQcnv{dBSVLC>9?ljYfEz`R^2w%PEvq)O8-SIvb-tv|P{-9_mRFv$v3M&Ev(tc#z7%Kq^H=jP1)MWMv7X@-Qplc#pA0Af%h_Omx}DsYFLJg6dREr4CanA?Zw&8i-2zi?mHDi$Vj%J*dhA8!M&{<0hw)41C^UHW%zq!>FvvGHx>}@mCxmRPx_(lTY~?Ek|$!a@&{Mqg3*XIP)cpN_$<0F_n~(<bJ#Yp;A6n9YR!^JT^n8yhHMEh)9l@!H+b$szlI~_IajL=6aH0nxU3l7#`dkhf;P*XQ`A@N<*c@ianXcRf;n$@~Zhf&Kh7!1V=`KIFYDe-NU7f@k6FE7QkL6Wr>BDuVu@Sl#>RMaygSy36e5qBxN>NoN0(jc|vWZW)kJQGLn*7$Z;YO?Ta`a=pLsMDH%x#0aXlCauTnAq-?%w36t_`RaR=zBl?(>hy2nWAmwdc^682&k@C<AV4q5Pm>uO*Cz3}2Fy+p8%&lL>T`uJzi#Gnb_=_->lIpUYOF3VKOBwfIDY+$R<-`$)Q=pX0q$~qWO8Prv`Pv~;mVCGYF&%wGN~(6G14PQqCsOVt9w^B=OPeUl>**V;P@O`eJTwa`#;I&<>D5@2_Ce>_k1mMyke!c5Y4gJq@`yeIlJa_b6en1qBP~QqWF^1_eF~CNJ0fMwebyyX-qhF>2axhm_B6^KASFuA7pHm|jxt^aMafsSy-cmT3`dzNiJp%obTL8n3MpnV!m_1IN?udd{H##Qp*k{5N-J2FLn#$cXX97mn^14h45nl~D|x|{m-M{k1*5si==l<oDMiz6wLk+;IUHtExa^fE$?U81cvew~y1@zBmCCgVLRdXWrL+aF!_qjpHjGNNT)cTirR1((wzWf1B)@L`Vt^`1j@9{cDKp7lH0cd-DodSmQ@L{5?y<cQ8&0J<%Bk}LJ+XW3`qvMij8e%AkvJNu2BUKRR2h}A&!_}Xu8cXuuTR+6Yi6idXH@P&PMm_MG-G8IL?y4B*-C`UMzR2)veaiLRMwAd6j5mx!c`%arG9csWtuIARPIjWs^AmUR)U`kRN3TICNIRaYG=zhm9wgl2qf4Y(k!+FE21hru%P$}YZd!+PUY2@L6y+7Ey)po`d)`6xXLTA;Am>q&yhXlG`nX;t;8}kj5VB?sTdqQ-#g4oDKT$Ivh67FN|x7-URhaqW#Wd$M#z=il*8C$MP@2#=d4H#ZRGM0BUC&;O-d!}Dl4EWN3rKhQUfT2<pz0`zT--2lXZqFdz7ViAQ|wosOpLHlCSx!0<h#t)#o4ag2q5zhOvZ#EzHZ9lnr*QEu&Z(Z(0~)X>ay0EHx-2jIb2yP#a>&W@CV1sYMOaYav+1F8tWJ5YGay9H~;eN|}endOHWZ@`QWLWnxvmcKff)t~_)(74<91^}#Di8Rg3J`1RT_Os+h<vvcEM=hF2Kx$@55&DXEry1CazS6*M8TxpVIj$2t+-$IaE+4P`l><u0%6AyYGekD@{Yk(yN)e?fGMn^NkQU@89O15A7;gu%AoDYjE;a2jC9A45T4?rtTj<jMdqg6KZGl{#PN|PD3<wA(cL+T(oXn@$AEWoE^T_AI}my#)IVVKhj>X?)wQTmXSJG8Ww*!dT)j(xJ1N$L46+0i4Pw(fyadWoH<q?by`7D;8spB2&$D;H){2A^>T$|;0OJX2$iJcmgeQAy1s_N#G#$o@nRqO#(1JgJtW1lsT^>G7p}%6*kjraYSLlK@oSR=n$yEu&M?Bd5bDTUB+XTY{#vUE5((+SXVOrmRv^pV12qFr^NWDYHRrUm5p6DQP{_i89}<+QJ5EfJe#3r0R!J_L3-F50A0m2>~vR(}htc;#!!*c@{!Z?gK@c#ICyWQWE6}$97EEVb;V@9*$K~m^q1!4Bf|}v?U)}r&%9~^3Z}PxnnuK?&DC_FlNugX`kqlC`<gs%08NowCXH~qO>d&ggEtJDC=p!E;6fD_d+NSMSEw9A$Gzd4k0KH=kzb^zq#Ep=p|6Pq|5M=O;<VT6T_wONf8U<wpA1aP@3g}68CZ^jbMm!u~by5PvK2ojkBRS)|X~Y#WxI_<X+$fCzSfM<_$e_T0=LU2~#F-I<YD>(e1|Ur%Zya<0QBaFedjPH)*n!nS35*J$%U|YfQ~P#w0ADGcYFEiW*1?;3fT*I|VUGgMvovD0g&8IKlk|VHLV05a;%8=1I-vgh|x^Ou}w1mjNctU##vA6^tekmUxj`!kOG@VkXtbD3jir8b=v#_|d>*nFRxYACI)~KVYvjTT*WnEqPe0C^lCb8N4Y|uStR$<Nd0*MoUrwX@z8FRf=8tbyFqFMspRF0ZN*UFBdr!DXWo|n?Xt*`fEH#r5mnf!E0`*Es2eWnwO7jla25s%^nswlJ)qJ?JRT)l?I_bN0mHD?MAl5JT5l{lC)2^P?9ikXaUa$9MEo72PIEKf)#AYYz`z@Z@>8r$<Ct6ImZnzll5tBkSS^Qf0=gTN!Z#FKxtwb`Yd)$7E}EcfRa=&m$CK*Hfyu?2?TzX+_M6d)K8NrDKr3-0a}5~LK$mv+5j;C^}?Yy43w1V58h^B`bim{B<uIKFU@R?;qB5k2mQ2pk{tCWILR%>Nje#ZVTQox4Ey#MscE^KYQ~^R-=Ib2aTq8W`#ed}xILic*DCm;C0?a%6NG@04ku{?1wEW3*#h)ujg#C-(@M@1TAE}$*Zg(|lZ+8$SjvgsHcQgolM^(3AjvRC5`P#!hx1IgS(4ciHVOF4+dUx3c`mvOZxVPe>o`D>?14zaq1kZGt$`zn6M}kT?8^p9GL@&{ZMuNbj5DILkCaj)_y|dw80?KL0|-eBrg8~C(hr+j14B~RImG=0$qasN<H27OMDhh?45c<&FHR)+vtvja`*g@J<SmOPKr%7-6)Iv4krelOU3e3Y2Ok8zCHA&Y)`^d_rnF?&DXRyMWGh=DM=BbsImtGvzj0oEso9YQZ|fk|faaDMu=Rd2_P`uI68(`lKS<4x#F37P9C(TuA!++0lTFObU?gL6%*<~6Jvm5nUwH*`g$}?ZU#KKxVgn?}(t9J~^m+XiU)-qDUMR`4K}qu1hDP;rbfn0BlQG)O4CPH;z_C2LZ+R+5(vR@U<Ej|O^@i11DU!UAiJ)mG2s;SL3D)KKRD@)AMLRP<veb507vVn}14x>!C|C_PwhE(RJVtlPv7Y9RH0g#hE$Y1#Nr^1<93Wwc<PCOox>?-=ksPv}r5GX^cNmiN$AsPnJv5^~RFEN=u&v0KbqFAdKVmj$%~69EJ(6R&d|zva9?2@Nz$1<B*JMZ97-=sCbHf11>xqr<B=gA8BkMJ-#z%TV9vQ#HL<{nFB=UOU#Gt^@HR-h~jj^$*dnl6D>&_HO7ik)#NV4Ct;rMPbByYpLA5PKP!wIJ95F}lS(*TmF0&ml=$d8otE5aj@7$?3GkC^81BIPe`!<ZCaeD}UVi=?%ti;C0@R;2E*BFirqDKdqlqGaE;774^20j{hB?ZA?>hXvx+X*1Gezy*@yYc6!uo?dIk)avethB9Add=5;Qku*>P%*cAr1!IQ`mxZB`&Rri$7@$UW6Zz0cQ|<V~jqG;n8XHN<PnBAGC7iTPjpX`xBdbk}lnt3tH-!a8UXAlO_^vg>B9U8NQYbg{HU#rKN~Gv{G$PVgp#dhe2m6%CmuH>XG~YZg^19E9Of#?aq7TVp>xpHHip1wv>_(Sy2(bGs^VM2!ywzE3kQQnCnsN-2B1`p(J*Vb0;x;I<F|MCIEApm{6zw39ncXg3E`adAEYG9_nnlo0-~N-@B`|U_307Qmy<LikBgy^7h@TBF^17WYH1gx&Fy;Um_*rNero79_KF16whZEgsg8mBQ=&y_e4;tAtN2AOZ2yRuOM6Qg9Y%Yw!MSA5&SA;{hp6e{#Ef^%*53!ZVo)~>LD9EFum``yg+HT!A5+q0Q!osHVLWzd)ZHl`c9b^U133PF)c`Ldx9$qmaCxP)0yV1XK5ad4I+-P!#f;8gRa6%@^trtn>namfe7qMf>J7C_&DFUiM7zr6VH`gLU+5n;e64KssyuYvUX}xj@6H>RJkb6aaJq(46JtkxsW<v62ksLgArxrJWg}iQ;y122_@wl7Cg*m*I$76P4FzBj=LN<JxW-+b%Nn0YMwMgWErQQ$@^1A%(tVt>~ts($g)Pbf$+xLz-;6_8k0*hODbt#Z$RAgowC_6g`l5!|Hlm>=22USy7%6<|2mLn4o6?>b`agYQl!!2_=CaZEF{r&iQ{~g>m9ZRXY5J<%7j@T(ulF48hh&2VWg@N3$5~;<2G=G~})x<zD<Y8nZt8?u$AaSpafZPLFVm8o@5V3><N#;n!TOt7tWVQ+h($fn0@g4}IlT$8H3j$diHsUl3BOrqbn)FAr7I?{ez>gASB}hiy!+jJ-h2arNkZKV9nDn9_of&3c<RO1_nEvRRs!rA6KOQ!fZBj{f5C5?}K8=mr3xMpTf1{T6Ya>8PV;T=1Ymg*Na~`l(#JZuvc}qoUjg(F`7%Xv_KLz?D4wRvIo+P(>NfJ`1U5TQsRaAbhk^O}mocQXzL}b)8{c@upWh=zF@053X$&5g@E9OR|*qsL4%Vsm@fHR%SNE=pq>H%Lj+IF<>;5N{`&0e5Ta$uuK;E2DRS;$q)D$ZH>kFQzgpCGBYvn3htZJh}KX=Ck;kl!5tv1b1WXGqzzzGmmNeIiJ5=9K2^z|xP>boH4X4>hz_2BcLaOe1$ZVyWXQ7MUCz%4*b6UZWLx@_6U>)=z`Hj?Mc5{x@CYAj75h%uhLOc%B-Z9}j6nwRu+AsTUg&4~LTx-d&YxU2w=1bWE#RYH0+!6Ht>Ot(wf$*$5Xhpr%|jdBGVwVNJkIpN?&1W!iEEWOs6jXlzyN+ziO>>PLTos#+jkP-d>#*Yt#PYkgTi2$Cm9Q;^q-fH(;Ayk0Lo#RmI$T|H()7)Vo$+Mu@MFk_~jEXtm}hf!(yk5*IRDejGhbMYU!y_)V)*C4`x44m3JF9g!WA>=*<ve7+NVPuo1Z1G5%$3tuqu7L&VbUJ^6xkqi+Bg5^;UyB>Ibi7Fx<hcybh<A?OuvRZ;kMjsf-bO)=^W`YWao#~eUZIv+{7}WkG8W{2S;~UcMVkfb{b;cuhh=83KUEauKEG@6A#aN>9+itn2KGpQz!9pqK!K#Ld@aLnnWIF;Oi+y2J6G1v=9&b?;t{Q3uPq*7DCrY6D(owUWd-_b8Re9yDAch&**p!>3_yA-E5p?=qlpkvF%#+4bnyr-aQ-S%s@d`fHZ^Da9a*c2-%0a@ME!|;MTRenrqAjcttgg5jVc2VzW5N+gWf}>Sv<n@T?&V+;ONYwp_Z#<7YkW27E+&V&9XKaQU}41MUV`c#b^s5j`K`t(jlqi7LO*0n(*TxHYCk6#@U)~Et+`9y)@U87%O33Ln50O4JwlKngA&hbj&s@a`DJ~gw)*hc#*q`ruEi5D+>=5>0U=&yCN?VL3UL>&>>=^rvLXLBke;txh>9u9%Ljkk&FDuI-!x5X^bT#aLmZd;z^46C4;yFkF4Y?UMBU>7Ht@Bjj$$G#l|s`o${vcHPpc;bcG78?uw7N`3}R6q(NLtGN|A11m`{cNE!j=S2U_fr2zkNqWdtC8I5er)m&BPlfnHQNzE8Zh}f9V$n|g}X+F`P;DQelAwtjOOkI#9$=MyzxIGI>@)#?=0X)*|zEGM}G)$JUBzKLL%mZbfWV1oB0!*^`vL!Id-K?|}>0X$meQys>5(LFK*L^ri5#>Hja&I=s7JpZA^R-x#yNiFM+T!#t{^;@~uk#*}0ZKj!0wt+!g(n%tN#3fCn8l@+^CXKto}_6E8Xx$gNwS0}iJgmh#-;26B}F2)fs&B=4@#`c+8oyoGbJBE6pp2ijwz{zHBs_198rbOl)Nlrqe+$ACB=+|{W7NHE-%I2x6)QbO3HH`pyc^@l9E|{>P2Xhkx3Vw!jm+2=DdU$pyaAN$-)68rO&!RN%&WE!bw3mAcI|2^$=3BFic6aM)pD_i&deLv7<`H$x^5!4piE&VaNPk5wQ@L0VPEX$?TL_l_;rkI<b1dL9xi<bfTng!XziDJ_}5exnBrFu1gBO-wWCU6@AGlk|u!P)_MqC+wvoE>Wj>Y5e;;xx0rd9X$4ccG&=wzp5Lw{+yEyI7%4N@di1aW8?86zwVaD3O;tQKcw{70Mw68(KUavP*<9s~n%4PBF*$ouc#X*46g`rg&6LyjjP%7TC?02Az+r!7@Ai$wdl4BI@Z0P135byp_Or!@WiGSRd+1g@n4bzYQlJHr8?D)h_}~mL!Fl3kw|LZ(Uzi!ml3;z%NVhyjD}W;dNxSe!l2B)bM|zK(0UjBh86GLCUI!f+h1ro*s-@`2Q^}FGxt78sMYVV`bR=E$?u)EWkHlc^fk*Dcu4hY$#-^M;J`+09gZ$Cj%lcX3E7hmtBY)k{BO%J%A#WhZY8AJS9eF3m_5d8s_70gjMt^&T<j6+__E#sY7?5@+rl!n%TR^|A1=4^UDQl3;x?*j{evxj2*vLEP0h=3iD6AQ*mC9PlMW&*QkLpMdoiQ1Wbxz9o3g}321UnxT;_RpzdQ<So#u#FFB*tcYtg6~9Hp-P*8SBa8vOOIgDOJjSc;u*2>r?QNq)%tZTyy7TTZWIc%14+V>F)LeBop>HbLdDD9|<#2+(#jTWMQrp(UU<W;R->&V1(IC;}>e*+}TKy^U{hu`CjeWS(21s3eqFXLob)^Q)eMbUa#{h+#8^ku8k#GfF(IE+3Q6k#<ryHfk|G!LBDSBj}A=o&h=Y211!m}eSL2=nB)!P>>imrrV){nl+2Xft6{2S?Rh1;#yK$0iIpsji{5xO**n>bmApnW0ju*;tR!oak=gm`Lra=O6|E%cIAH<PhnTc4HAu+rQ$f<Cd%-YEu#JEw8peIt$>2NeLx}m4H-#va{)++}%Ef!=T^68}2C+l|6y+`{3*($EE|+Erk8)Q;4icN_Ty3e8iCzY!M6`kTP%n_ubB4+uX}pX`>7`zYNJ*o+lC7apeXxp#;DA4c9VSxtJu{__I~7S8O&5<qNm~5<=}=0H0yOy0c~ttblmd2wL!)-TSTyCMQ_+<2rux~MO&La0!Z8oO8<#F$d{nxk^;Nr5k2aT*|7~<}gG{+In<sHujl}tj#wq&Ylo{p1ReFIzJg2ZJ83ATqTlC;5snf8rX>u%t1_sgHp;R8ru1~X^4OFGn)W01BR@&ZYJdiYS09RS@c7%c)tnv`Ca`9e?eKFez)q@^lrQfC0)I|qbNy|PElM^X=PR(KJ-^Z;)1%}Qo*T=0~yf>W68E4xEGFD98`Vf|Pp#J&()Yd~?ilzL;W(Ph^8z)_e<y9!-EI@I@cDw{)X(kN&=1!$p?iwS4&6nDk2vIB-@68p2d}Y5mn#IdVmVR=VX^>{wa@0q~;(z4*G)pH<%C@Q21GKaYZ6QxA$6E4=hD{loP7n#IT1K|~bzNa&&RXMe6MAZS0B&g)&|u0{T0H#ZDy`poG7P!2K5?&By4}XhIhR(HnhDq@U0&lQM!prLXt3*b(Jt|I1b;&J(Jr;ey40t!E)U4471Sl{=3nyL?-bPKA+R1|K8RGtj<~<Ztb)3PhFkB{8)?g))jrT=y*pZ?E~SxAAziYTFjw=K13+lx@N0T8m;4ts<>HY|KyOJ|RoVdTvN91tO$EhU=}e~lr%18XG&%JW@6j;-ve+p9(%W2WWLht937b<7OjKSGEgl&FCbU#+-$1k#f_p61%D{{ng4t=nf}KLz9<M_dnMGlaXspM2BN)spMs46_Dl4G96j=GFhQ{Q4z=P1sgZl4{ikfL-6wKIsquB&wf`;jhsmg7}mG;ZiF-I$ytZ2qPEgU8yD&`gMLMbuZsHYyFV6cejCK*y3ZYEjjjS(>+9L2#UL`>txtMjP+eZJq!dg(Te!{qhONa5MyBh;01Dj18&)6^|OGW%FgW7x~&+b|Z>&(}(J*#dN_snL$L>03j^EH;hB)Lw>gro}QHrK9bFQplKVm6kFrHjKuEP$0#Ov!=B%Mbn6y_5jB_sgz~C7|2>+!I)Hl>Hqufr-{atd?s*?2pf|}A5RkCF(W;uwp%>9$n9Juaw3bJ%rZ`KO5Cgi9WZ9$gE5T~?~yS@OKxH@&0hg7CObQ9l%&tZ#Gksw#AIKkWn#iwp(&R8Sj@#E5Ex@<SUL}&F&p<GN{=cX;A3*Mu530>7awv+W|xvFzL(kq-=bu~^A1yN!p2iCD)Ux#l*jz45f00M>t-Snd{pM44UOx8WlAg7UdJ`CG7l7=hCmfUq|6~aw9y5O(8UicOUl$fDU)UaJCs?S^GKPbJ<|jli(9BBW$Gp=(`mcw0A&__7F|;2$hhuhd&q89tO=H>*aHS@$UQf5TLtQw^D?ak%*0HyMb|`T8tbpdW%4e;i7UL!gpA#>qbe@s)+T_N&RWk#Jl5M~^^uvB4+nSyD1lJKEFM`m@t2#JY5HJ{aC}w^eO@MnJq)eH&@y==-m)?m@8Ob!wsYr@f^f0fE3$Em&Z+=%E?iW<*)UuyITMBJa5LT52RT#G%q{c=z?q1hb%iF;M~3&%L^+M1O*A5Eo-#XAi$K6)3;R05^naOhJc<hv-6w1nL7(P%`T{*oWn~5jZ@<^CSqY;lyQnk<Dq3Bl^8z$^E0^Y5a4WZdpe&XHG%vT7xah3#OzKwI(H1eaF?c3#xA`0BJaSCrS?*4uIKzUL76wrC!ZXFPYxq?9@tI>c%X{dVV!=`wjRo5QXfECxvLm<<NmB9OVTvYu%DKAq&JV*VO{iLlIKa&@j225X!BnqBRS2djiZatQC66{u^G>d*n6Vdrx?z~+zIJDERV<W{*oHXpSaYv9X#~BH@Elp)#@wR$%toDk<6J^s#9zJwRnz!NU94>{QnT>A@NJ@|*?R~j>FhgoleG3>>IA3bG#^FsrR<e?nk-3XI5%3I&eMG4?IQN^G-ZP(uLdL{eV%5XVeIqCs53G(=Ou45e+j6X+V}HghnT&KES<#b;c9NemkK!`$_~n+b$}1HDdRPbG+R7kL_{ObSeL;;U1UssuvpDR?85+7(~f48DU8%?ZV|K+TBIhz9V!!o&`eSDG^wSJ6sD!!zHg<hS(=OY5Ek8=tj*CJ>gI@Qb2QynP&<X?XkH>|k;r6hy=<KzO<f0kdBXr24*+R$ppmk#RX{X(DupLGHuTRzYKzi*1eB)Tg4sMw(;n;eM!BniQIO05F(;RID)vOkkRJIV9_IK+(;E5d+kYbdB)gyGB>cLmnv#d@bGFF~K39w8t+|>Ur7i(PI(nr(#V3>JqJ;WXwvW6a{_Me;``$2Pb6L)WLpF@O&D>KZQDqAwL8VOX6JJ6@F!@ChvD9df;@QA8y++`!LQP#?+m>)A@$eC!EFHF+AW&uYDRT6mwbpnTTx7}JG-5F{WFJKexEfy5Unj$h_KMGT*6$Uc>n!Chz9zQYYz-R%_?hrEu`{1%u$YbdTe!Gkj&oM9D`Pn@BPHD?)z0sGe8DC!c^`1D$(EpM71f}?hC)s=|0p;d6pf`1Wm}5O3;6S%5^B?L{RV1Nj>^Z4rKIx&Mr1?OUgRUnwXCk)0#-tXF`Kd@*g8zu;%vIz_5f(p-E&OEU0SltX7p;HP4{;{X;Y&5K-wI#i?a*bJT?(t?kML5D4XKkRPJ<;TLPU(9%g30lUiVGd<hP<X$%<8J<3b1*HuDWnAe7iclfl}5O5Qfnm4V^h?YxuIARvCLPXN`9dWK3V265ugsinz&Rqhhj25#GeLnnVu1!h~Nf+u98)pbgtH%U`P@qx=@tfu^?c!Qi#BW}1L>2lW0N8c+k_H%@65oWYO#mk%p_>3s5msURrkQI^{HEb(0M$OLw=<e|+Xzk`-t4if?~9#!m<<yj!MQU~<<?yZ_v>MB>eCsVPLY(y0}M_VN9CmnAUIv9l{psDW^gvbv6^X`7*6Q-;+JsgdN`a22@^PG7{ZxxXt7~IaXWPooJdfZhHddTJ)6xDI5`L);k~;yf75Fwm!?DCY(<$-{bb<u@HgwR$#$?_g5LC!4xQ{@Cw3EM7Uv+zYh?vbOP0DZBJ9o59iS0c6E)4^2Lm|>wR!lamOYV<Xt&!_CI-^PoN&Qddiq7?x060PCmjIxSm8z|UrEGsUDx}|PU2)zqmtN5dn_!;CbCTw?dy8Bu+auPn*skg&+GNB(Q#x)%4<?LX_1#l5<>K->@?DN6kvG;szW?6iyQl1WG0@8z*(!43<5JD_;PS}WdNs`rY@G>(@Zyr;cRf0YMzrsXL-A`_COF7sy<xRqB?1l7w>bW?%)o0w&Ogl7t7gDF`Di)QOSmKA{L3p4aAhiS;C%pDm+eeqR9-Eyj|Xw!|)tMe<BbkDm5hKR!lBs7j+i+?0Xk+-qM`bMd4gk@oZznOm^l4o(?^m>y3ao_gj81$^0VEdmG9_FT1O&#{BUtFf*}j11~{x*7LDByF}JC>UeG@XLnH~kwWdU_y`r`S?e}Su|tm4-pJ|ZYO`K0r)Ro)GQH7ooydo2Tl3+*==dOwwzDBhr(Ym;bs8U%WK{8G@kKg=kq7O>P*PeoWIg9Rpib9-t@^vRk+S5W^K9p3b++Ol46U=<Yc2%BQaeRW<H3dxE|=?Ib{1wGE?V<&E(aG|G_$7gZRnDE)8NiCo2(KsBl1|{7Yl=FX=6KKpe@68vMS%ic3#$1Ne?W8cK&KVwDV9yT(_y6hp`@z<}<t(Pg>Z{o#C{!*Pkl3^D;drpSOtaS5&R&<UT%{i*NA6WfBjk(L^skKr{-y_WG1RTvJdVP7$FJEq)VsDk_9LtOgSj;Zx|Y2l?Vt(r=?f$W-iU+yk+bhPZhf7G?AVJn51OaR4-Gs&eBX&&%|-ovOI6rU|Me;|K-%I<p{kd4eoxu9Q(qO#raLm@9EPuZH&qx}^GjWAVW>u_Z?sz$9OMviLq2!w2jDjWQ0@;r9cXZJHtm?EoT_9y-xUx`gCO#l$=~z=eBQ`cb%Y@hKHA?JzwT-y7gC3in+L=@}$?rd^`vH_*&z2CilU=J{HdLp-D*j;D0!L};E(g6H8}$B0--YksGHN$8#QUmc)#%H(UnJI&v6$0K(hjOp)_i5@RLpdRq(omX{XURSOL??mmta(U}jzT?9?4*^4`7S<Dq0uB*8=~}D<k2e6Gw>byCWRtCp-g!`^_iz>gW>b!Wcr`nTF=u5^Vi1~gU{IwPiv>O{tkaDXJ53o)aVQgR1uFABJV}>Ms#$c6=0-JMd^(XNmqEo#IKfM|HBHEZ|K_B7X*q`2NW;|5n>3ke_9lx@3KCO2uufdt0^&wZMum<?I*97zEBA1v7ttwK@9UU`Ve~3rz8BzgzFN(x%mewkI-PUzNm`;skO&N{QI!v;nD8_r($O+LCkqGMxW}N*Q_-BwH!UG^-cYD%yo}5#@1`|`<HSO2P8x61asom}9_Dj;V%bM@UQem!u%z=Yqw^-OwDs*4qEiI9%J0!C*9CNP^S%^aqREnm0iBEgYdlV6Ky~??JA)Z4R&2KS06OXCcH}xGfafH^HKaBxPvByA*PD#a%Mdp-W!i|&or?M-y)PZtVRK%~rb(`7;y~2d8d^N(Yf#%9pYzs$Z#p_Bx*=_{Id`b$yg;U+TAo7b{8~l*IGm=`*Q?<<`Sv|Bs^uY@;(U0{Iw@l1w+?NdUdm;B&TETLlZ0hHnvQx%%}VOhQLd*l62gSeSNSSw00St(-s;<BbY9gsDO%E{S9$j&mUXLx=(Ou22_P2QK}M&!LesmFZVMASU$3uzl~ykPjJWOtbnel3#k`74x|B?!Jne;ZI)%bcmzCI@7@^u+<{aWv(42A^7F1y_$7dpQy3!4FJmY&?CT=+!k2zo<krw<i!8tE$%S)4r>-<Dllah7OG<uEN_TJ)?oMiPYtPGe?X)UW|$tnQNZ<4B5!EAYGN>t?uboKZsN_a+JB*hnJN(6Mt?Lh-P9+XcF%K5Tin~1amn`^sHm#NukrT>81&tr3PktZxqNpmhY#^xk3SaGI&Ys)V)i5Ht`K8kK#+PfKD-8<a9M%f<H-_AxTpF20A^OBmP-_cWEdN;D43Y?Qy6UhteGECZ(GrYX`v{)&>Ae<BOV0~;(SshQua;A+$Eg&bv(wT6a{sSw*IJq^?4CAbqwQiC&jgy6IFN{-q^As9q>L&?-IL&PErsmmToZdy2&WHSoAJ1S}LgSPRDJhq@IHA{<BFC3;IGt8T+T#RM#~!gH0YXKX<Zz9or-L}JLeoyYdoBOM5)kLkV4PG%K{gAY_K0UrPkSa9&O<f4XUoDS2QMC6q{2>fubvqRBB?0lKZI%|3y=(iSLq$%>|Z;1^L3L8D@JHTk~(~nfQ!tO%V{#;Q4KN4OG1Kk*{PmIuoIVKH~By+4?f>Zgn>xe#2Qj%bM(!&bLu{|Y@w6XpA;_{r3F?ouX?7+sj1p2yiMFlCD@+*UH<D9pVFkDeh?4PGU(=xe-Lep&8)e&!=&*#+)ZA}Jug`Yz3HhyHbI-dd6nOgN3W7aRJ8G%TYK!wYM?jy2b7$1(>7U5P|xSkpGqEHmsG`uRnIda&}J&GHVly3fLa~0xq~X`Zi`c*nvUrjZB@o*FpKg@0h_*2%nqu$!H#Gcny29JX2<JuEzaiU+h5;(_0rDm24xd}eVzVlFg9PspQK!^#@Muu0Ap~#!Ai@DyuO9iG(J!W4(n8W?yN-3>xhqmmyi>PqcEyw6Ag1+%X?cyO))g5i%+H@oF@H_3l?!R{(NAFrg;hB>Y+3(#N};^w&Vxw8$0YwVZ5cy41>%}m!WyYX4!^hULym)nO&Qac^iy?YJ8t&o7mcIJ|+^3C6asz7Sr5fqbJ2JmKc3JOmi)#EArAH3iBIrdXMVq`xwI%OzX?Q-h-Do48fG2#yzX5Vvtzz8K7U9#Mz*owg-ACmx1e<(gdWZ8g2|9d5L3`;2-I+?uA@RniFiMT)52Yz*4ZKBp<Ngq<i>|Iv=&{@+=SG+N9~ouCUydpj{iuuu+9J#ZvlcK9vE|AXthA#nv!PuB>}bQYY4%*~V7NdvFp)BzYHEc~z4DywADJps7fCeO9Hs0-BW+sR5~!o3<iNK&3gD>*~_NQohcQLYw^hY^<8&)KV$yitfS9lZK&`SJ)ro_ez6Ed0WR*?vFy1Cm|3eN@5EcgilH{ZXuo7RqNwT)&*`R?r<jMLUs?o(=KB21`a^wTZf1cyl-}k0*pzc#IlFU4B=k9<PA`Ej@pWHh%N~`tSG55@9AY!Ny*5i3-Kh`uUzoj1g*_;Fo%hfJ2GvX21kG;xu3NckRV6Wi2Iz6U7K?VOAwNLg+#QcX%_QXCp`d3FB#(J>|)YKko1z@Z!~Z(IMRD!&}{24F;dF!F6XhC_C1tHbNODG8RzY*Hbg!R&?2vDh%*wAa$z|t(%sv-)%_roMMYwU+;jfj03@=$B;}*)^V2zzy!TpW^D$j*+P9~2B57Tn=4_0KTw^omwr$3xm`D+JP)u3xXRKJ#Plvp!Nm$_yP&Yc=s`uvl;E-4K7-EjnA21q{4IJJa=_5mW*Ui;UFd=yXp#`WK#}m6AMX6#FcNUS3IuN}(h1V@LZF)mvq5%T`$&6L-jnW`r<xe0VIni8?bM9->P)Oe;%NV6QEKwgWBrW%Ra4cczx=scp@21`7iktZ)bCvDfLZxGP1EA(nch4ddi?b2@<7+ZKN*y(~XSiYRq21E@@hw?sH^hC!_Mw*{jalsF$WXG|JKQe=JyjJuNnWdxdrYh(l`Y)}^zoj}iUp7tzJT`Oo}%_NkZF{SMO4bC%s0h)JmhU-W|&R!k0<a@D9y`y?QfDcn;U1*%omB9!#)~OY62-ytg-9^P0T8i8nG&#9Mh7i5g(f*K6)W<+R16dPETbs=MWJW=@z%!>tx}LRX(tJ=#4TT$y&Jw-5>^p^&80e5dXO<fkfVzOCwoV;Obj^FtH_<EU)-w-5dZ?q^gJnzl*V_jvVYVuxn6{Tl=zNJq70D)jXzYfH}K`6-Fj+4T3b~rK>pJL#l1H_&)O1{J|^iIRbjY{cq}YJGSGpi+|KU{_)V$tD8z~69DP-{w4s@gw}D$X9NFuIM4Al=$ij{d-3V;-UN0Z$7mV|<TqkX?E<fQ>R}*XuX3d3NuPEpkgxI|(Mc;+3j%2hY8|~D1muplErB`CdH4WGU7>M3gC-1slnXRkq2Vq*8IM!bP6qwBzxc$)6n4pvia(8$N5(a_2JEBf%A~b&5VPyWL}8L`!fOv%kI@B<vr5p=dHSLRR7_QQ0LY!HXn-H(jr`@59_nLLeSLE9<2S#x)rbXZX2GJ^x{y=eRPp`g>%l)>gOyZ2(s-vt0ldC-mG`us5diX4ys6;LC1<a;0Fb%FySZ0gl3h67oP!5kqH8&_Q9NPnTz~?~axqWW34y$Ur6Hd57T0BS6^y-0(C%oBTzooBD&A>BO}$vlFDVD|a8B#Ygr?4v_a7S(Hid}{7ulU-uld((!F<mMdP=-}i2tKum|nDT0oV+>XZs9$RFd_5iK$)>1X6NHyaM%31Imd*6nvldTA`4hhsS>ydv(!>%rv7<oRIcoBRQTT6p}gs#~w+yQPeB;JiyDrOi;`LHxOA;Y7B2Yb?<#vidF(b=Ho1(>5G#Eb==E&xsd(4jkHjpxk`EJ)&R@AUQUPfSHd%aA!V~Q;`l(ZRMt<1yn=?uc{5TIsig`Vdc>A~aEq8au30c|o2icz=|$MnD{fmHV1N@T2V9Wdj9sT8Qlyx+R@v`BA}^t*-~zYa@+KVeRsMNmgFM<$$l5=1i3~5we<1N4c^3~UKL?zwi-r^%h*ydL71CP5E<AaYL`WRQaru{gPQ)#L+r}jy-LvteR(^7ba~)YKa}-~SV}AloXYL@%s9r1sBuM#b-SS-kq~ub}Z7gI9{wTL|cKrvqk8-=QN7Lp$N)o%Z(F=W)D^{3RCM3BR`PfVz%gKlv=*(X5WAl-0pwkfe@e(z=;njUmddSDUw7g&C<1X;g<2_R61bB}ejqprikGCuS4g@<o3W@HTc($+~F=IRlvem_#`Ep7u-L{fx%c|r!YKWs?+YL3s9LjEt+yZe;qU%#lasFeV@&M!!ZSQtp0(i$u4S#<V>xg^zs6exs+wE*39g)D*t&ygNIU>zSPt(?Iy90*X_5N22-H4mYny77PBMMG!tmCoX46zX+25&)7kkvpYdA9iec2pOPmGu)(#P9((k~yOsny)s~fCj#=vTc^qh=MmpBnr=>uHe$Ki9nSRF9XgWB6DA%vs$QB$ydqh>aG*Wh*O4WQ<5OLjeVRdiO@#SG6Dok#6}2}@fD*jUyNS0!&6Gic7_>@ew@%V1~HlmZw^C9pYR0s#Y9s|M6XIf^fu0QP%}t?r4h>gVuR19nj%Sw@IBgcy7(X|8?9q}T~8gyh@K|h3eq#JMPbBeC73!xW6V1S)h{BsF<tl5NU(Mz4}?Q=_7g#WWCV{?K6c|_DSpwDhn*F3Y2wg&x%7eNYT0Bf4#tV9<3UX$Ju9*zzf>F`#-*B)Bx7xgW79Yq(!}pyl$chIdNp0kMjQQmf}`_rk8QK7t=Z2JJ<k!+R60I0p{Y=F|6FvetwnrfM#APvi+uRm>kIZm8mV-Nqo@*`&#YwN(jNs}-zm>o<4<vg_wwNp3WvHm_)K-SC!*{0^}-zjFE&qydAvpFC2i88IsL}oSO?Cdb!n7~Q?!j*Bm*iP+XsBo;vsuj&5ZzQaWB8mj%sX&nuxFfY;g}~S6#@%1~`l8w(gq70{4<WsV2n?M=`g}`3B?gfH;v0;u4dC`*M;z@?4V}!YKCIXtWlO8KRKNxZ}N7o^#EE_2_tWWZAP`+;E!M{L}Uex=h7G-pDB;Gepi#ReTMsqKSAHuE=t3_Ol0W^Ei!o90XyCINV3}c!EOMF}EU5@sLDO&Kr$pXGAuxk%=ox2c~!@W=*ofV@;Hz=17T}q-a;67E193U_!EW&;%*6p9OAB?eP=unBNV0;w5bDMeddZC*G4FA45)r2xLk@7n?{|witlePfg@2&ETXqGLe7Vc%c?6ai=P<H|ETVHYd^CZ#~^WBuXrJDbuxx%oFnM?Jy}(E<>Owo`Hppdume?rD>Y+OATnEH0HpZ4{0G2&1<4dmH&L3l!&`7n5s=kJdDc|&y?zN5!q&pT7xY_Mf7BIC;fWBh_~3?#a?M@v~6=Z9S*X37_ovydRd~Rmmq&8*rI+q3`B!Cw2pC<Ms{dWN-md(JFLAqVo^*fi|jsA4%5gRY-$j3rS36Vjz@p`B?cZ|maZYg@dO8{NSmYPoss>+`-?n;L9e#`M<TF1DWOr4YL^VSg}A!7a<7Kz`4e>8Zn$W(#-S|{ZLMgjFeVuF_2QEfyNBkitau@4RpF_07Th5Qm|V7M-ODRe4)<m7r&jTkv!V9<!Nx#`##F%?i{(mCG-5&+&r94moI#T@mSnXjAgx(9^#K;o5wI?(q3<q=XR_BvZzL_~1P=p5G?cU1u58Q$WNp21Ho87Nv>CLa|1#&lipTMZ9Q!A&tW|bv1)Qne=i?gk&H=O~GvY*N6pc&#$4-BNqo|hAG7a&i>rW=w?^`SAaAnm{l)_FW&}O{oPXtBf9Oo^E)LNm3ZB^r<kr}z=92{a94{hvATh^vem~@D#X5|8;SjW3|PP!q4YGcu(XA2vTLjxcwxR6}ElEpDQ)z*zOlty4d-Ezh`6+~LG);U_6`0EE1UNM^`I(26z&GO?p2rt^f#f23s%pMPJ7VwOG!hnKiypyd%MXtTh%Oo@d5U0i19U;M2rupwBXaTI-wW36c?z3nA$svTIhXrN@4&Bl^tg3hd5YM)6k~Y`XO>qa$V$?+q4VL#@VTSFbxt5VY3Q8M1cvme458hQB@Zjfv{8yiU?{9zh(SKit9{gYW(Stw#^B;WvM?Y$#2mkY*-~HJS|KPKK{Xq*n_}TyVH}3jV1rL7qJAd`~;op7nPappL&wlIi!yi6=_Xm&P{q4u^{>|fuzyH|>?|uGf|M>XfA3c8O_a8s}KK}R4!^dww{Lg>?^DqABPyX|tKc)w5n!o?~!$)8I;fFTyzde5VXOG|cE;4-h$9VAVcfR<}zkT*SO7M5}E8h8oFMjZopMCUgPV?8F{nocX`^jHFe)zjTd-T_Q<vWib{sl68_?z_jrdfnPfB4Uz|L%X6(*Eps|KW@8e)9O?ho60ie*T|d{OP}=f^Yu?b<g8>|M>B{fBX2|PanVgJC7g!&1c{F-%;6jez&gj+wXk#0o9r+^-&}7JAXj0c>IvE{XJ^K&))t$Zh2~i4<Ent_mAKCm&fn^xy=@>5vYEcPWbrYcezpNRUbco=bs<H^F!pvFZ}!u|Nisu{9^}ENKMSe{XHu27k~Ku&wuCt@IZxB$1i^OlP0S0@w>le%lPo|yMNgw7Jl}Z57AoR{?TW@^G^+4As6eT$M5`)$M3#NWeQ;nz2QK$_{+!dKEf04e(Dnp|G!Uvj|SamAOE+SU+8`dyzueEKY9G{U#Q(01jEn2_ul7^zW>Fa{$`6{_}Rbw+kgJ+AAR=mU&}2IVfgt6-~Rl2AO8HkA9(aadDZ9tOg;1OOYnt1`}CuqQx`n^@GF-;|Fi%5i+}pl2Dp%0@6qFTK6w1@+fus_y6|Ve{r@-jZcT9|TbkfsiSy8AnKn99&zTvUo>Mjt)s;Qd-Pv_gc9bQnqqmTtN{CCyxS4@jnMH8F3UmR107*zlfJh*?2N6VI)=2NcZxDM&#8du-UKe-Y?!J8oAQ7pwvdV*Y`1b9-eEGWh@^5`8J=+G>3HM>37h1j1Z|a3>!!i8R4{}bhGLxVCc0c!x@V=!#)^JgK(@6T>F=p%Y%osK{M+Z{CD{PiOocPmw#M}jZg?PHA5QilghBef_98(FO<1YC?&$oEXl~3~C=xb=>4GvWLP*lktU=}kpas8D7$;2&hayQ(SH!@n8Tjn{2!4N<9Em7mc&wcO8D{sBNNf3NhFcDEk;45o52AB@Mh=Xy$BjRR7;_uQYP9iZ9OLKV?EqyO}YgXnCyt!2eNMdDlpggie1lT|p=*?apD)C={)W052f_V7#c-Wg5tt2P?*+;(~k5s`({M`G2<lq$jm$<GM<jSCz>4Q%GXPV!R#7qo6Sp_c9+sgR6)6iW@i|Q_nnCKiy1a{)*zAfVSWokPu#r|tIkfPEnI*ejv2z15<^5N2IX*nClQuJ3poM%8W?1pg^S@ePq_LD1N97Uo(@Yu8iM6oh6=1sl@j`s@vvC~;6kYb2j7L205kVKsqK`t9p(SNk+ZN5Mv^|G{IBFQpb8Je_^70)vxY!tB}WuPm1%QL*jA!NnUTGrotiTa2pEHM@RjkjQuDNx1p%qag;!74&?exl(jdIPKH`KM|@s$nYnGaK-_(ewgPMek*AX?~C21LFS8pE>fT9!rM28m6M3-t&%j@2JlHumA9C{w22H?xN8Yd4{a@fo8;kvtYwT;wYB(`#}$SQ($0#g);9=Zk7A;WbD{RLKs+)q~r|nqMu!K04geV4c+;>Z=7(7{wR!Yw6r&edM334;+BnOH>zT3FJ10?2_O7Fe)!zGPb|3?1*)hT5G6J%F9yr|hmn|yZ1V8#(RM~vL`5)}fjOaXHZV~pzD;?LUdWdta21KBk4e0+26#g|Yy{r_-@V7H{O)Bz7V%&HJQ$)A-VhAsxj)wnRw&N{4f2Bxe?0X&!&r<W0BGOOy?LQ}Q7=AWa~5@QG8I@MxUgV_jPssHOMGtGdz4eQ2oMqn34{cVjl;m@Hz^{G9Po>_z#c4b9HM=_Fyf6K(ZdLny{5Q~7Fm8heu2HA7p4&f<|d|{+6qx*g$aQZ@5}MTw|L?_$6A3j`n#)s|0E39nu0ZUSOzgDIfe1c%m~V-)GOGe{s1h<ipI>!_Y~IU)gT;8d;QQDHdO5NxopYCAgjh2Avc2B!7p=fuv$2V?PXq)&wY=;-U7mip5SNHp6^z<D-iLjE0zKd*hV3A`f}B98$&xRR}H=qbuW<wR<H_wqoSPN%tCNv0T|W54dQ6MgEW)WFo+R?as*OaAG;)&Bdb-_0KZ5r_&X+=Babc`&yfdF1<+ArxN3-w){^lK2_)GiaUCld&RJq55HtYU2A-%lHeFub09&mJwxczQfB9SK05tQX()=dM#~l1JLV<?$3*a7|#v>Yk+4pKN-ta+XZt7ylM{nUtc{Bsd>_2(}c99;(se<;%<{yY0eyg;$_pN{)VI<^42Z9g;0+7((c*DUa7#k1;?P5dMY5O;|=}pX@XOhBy540HSDM=Q?6TfyCNR~U55hN+j2v%`ty^?&vn$#N{ENwhNAug#6!_fU=Qo$pYM>F8jnBxz|91RlbZ56ze1@S2r#DgJ_i(eCbNJr2R)@W*67+AE=DE^?-)tvWw5AEn=N*Egye3bH9C&jwl07L%#iA979;3Va+HZA)c2Ny&)*FX36as>ARTuDtvh@hhihGuw<PGm_G2HM1(;F94sHol}LPd)$x*$9&=fNo<<p63qORQqC>Ne=#&w)(yK9b}_}fzPR7GWq(I3F&y3ElL;Uq|sq&UAa@huUCSeR8e(pVL0ZB67&SuhPiOz)m5-3qxwMINsV#7)S6YzRS+ooG4Agu8X!f*seuJQ$#D+$ISmL(wkS;m%F57$x4d#W{7JoI;4ZOibcezklm$v@1-ju)jv9yGyb?|&J?EgX2wVc4mPh=_`EbV;UL`p8mGxN%R3$6A()=D+87`R0a^GI1Z`JzULX_k-xQ6R6#c6-*nG2zk93o($an+d<o>Dcl`m^CFEAMCYf!WxUU;&jfDbhB5;3<Hfbl_8}MnD2@a)ujKL8|nYU$9s~uf34<r_;ds|MC9?>BEfg!mETAp!Ins!{-G~v`XjzJPnTcVAom{*o|5#gGG)P+{l%<%&<h3)Ccn>Ghbdxy8$fGh^+cf1dt^MktiY~!bd;@3&N6PKiJvfHY{-@j3u{YLVH_-Fh!<xB#<S);2jNMTxsiB>CuoA#nRi}#$_Md2tIC4Lk-cIh7DuMcIkP3qBNheaV-7aH~JjiK$g~G!aJ4eLkEtf#U;>=BcTpJ%Sv)kZ%1P|1d+<*(19)a*UI8cFp^3uX&Eur&@H)znx6@8DU4(}K?~i|8ZimPbslsG<<h3Y=DwI+80u0){lKfxm(YN_EH91I%DoW5OB?NyhoTSNiFxUq00+RMz%Q+NSg(X2Fw1MZrM)!q^)R|UxYbC>Vq|nAjEU*5F8M37)bSz5y&_OC!%hGw4A>Wu(3nm~gV!Jg<H&ApHC#+~Y$Fgcz0DC25*XL5dRE|u#|(S~SUt|Euz)f7H>Da}sF={CGB8ofZ<2E~3JqDyM8aZf=J6)_<f%Pz&e!{f2n<6$ih#(}Uj=o;O05b;rtv9B=tz7_qqQWu8yZuLTROEY;G&^1y<E1mHNpY-QszBJ>1{+zB^)UsWQ5ZmE&#^#rbhh5$Hbk?>bp258OnE|WOC#lL-AVN-T{{Rx$o8IzA-w+T&Gir6naef31;c%7XfFg6MrjCZ~<y2$;efuF-os{!O<(P4tp=hF2c+Nn*xL=DonvoM?{tNXxL1DWt?SS>HUB@sEtC*)Me%8R4;fG{^V3CwN(W&(_2V`+v)Egk~nxn=W*b%1Cy`S06G(Bb)JD8u?ipb_rVxjFD)j0T;nHRf$iCprq0%}4RBlUnBq1*p}{3!le$(2n%?3N<t%KHsfY~Ey8_2P`>6B={L~MXxwMzxM&}jd6U+J*5-CG`6mU%#n*OV2fe$Q`#*i2kqC}QVrZj?qlRAjo!lax$eBI@-T|2y{B2Kk^&mlr08fK1Um(R0Ll!R7CdpId}Z>}GDGdS^Eru?P+x;LCt`EDg}wYImtoi!Y0a#8u`Fxb-i7;Im$$aGF9lr;N>*NnzlTATdb+s{j``AVx{S;wo34vu2S@#p?8E0s6stBGJBvtunFI=#(Tl^64R2o<Rs5sLGA=O~8qiqeLLy=4^N>V!0q%A6-u6S&UO;hG|>uz541D312h6xfk^j)i>h6PckwL(YyP;{sI&S7~>hC~>Rn0v>*?P(4*95KIFGM0q-PS_Lvh;SmK2FbL}%Ppc4{N=C&t`&0hhfwtRfg!QQsj!0RD2fJQLt;whc8bYuTeAKQBKBW)O3!q1Ky{%sOFEcslM#14VLjYxU>Q-CmoAj6Ghspy-hNMfamX1b=uRd_9h77Nzg$k=FFeo#0x&H;y6r&^kWl-)Q$K;qk_fDW>>75XAOxvE`<gz!AVOd8hnjeVk-qP{p21%cng7iw)1z@3=xHYn)LxqBip@D>Y$uR>V)N+VINTKKX1@CFfo0>3jLd&a3&eRq#q253r8V)GU=K`2e-0Zj<d-5scgnGk^{=zFSxoo~-fQ6Rd&u}uJXgod>h6<(3J0u6k=|fPVB8Wf#vYdNkf`s}rY2x{Q-Nkd`gzC8)(nwnud6podW?*|v>bRktiReNNwL+Fa(`&^IrDP(|1n)`*FEAX3qA^I5rhLHJ(%3KZ4B;uOG8Hjr>`?L(rw#Z}e|65!&II709IDmfLv<_uI>19!`kVeX4isjkoq%8i?PYA>Iw|1keF=sryOClXas+oUW;ZuQ=MNWu_P4_m<={KX42P@F-{b@+;1c{a%mqIQBWE7a&wR~X8<}n#4pUNO2ODSRNmsbDa;^)46pfYDF}ky`S$&pbe*dRFKW`!h!V%;7gNNS4UesWJr@*A4Skrpt#aw0PDa^9;>=oHfV|32|?B;PyTUq^}0%WC?9IR|*Xc8M!go;P4NW%|N*rKj_!pjYM12;hL6Us3c59ML0N(ciBehB0Y9g_}M%gOo*L{mFyiAHN}OO?69F)3qvrZ)fNB`2!v(yxU%l?gJ&i2md~UIm6TM?&drnThhjuH-*sAT<U&1>2)CeTWvGNIzZSFQd``(~1uMY0Xo#+IaoQI)9!aGwL;N`Q?T3>Z7P#bP*h?p;hIvnmX*fDjcdlNO3A|_KQhgBr#_68#_w(MM9%iQT{mC%R;5X0Q8IlW*3!#Hga8PsqmTVNfBB;;*k{VxX6xlh=^lP9<2jGRo(C*^~|z)+6|%VrS{P6(P9)X5LFeB;IqRJifZ}s2swa*WJ*5`<EYXalc^w%)N>s2vjJ7vX8^*HpFa|YQB|=VP9zQ^se&t8+8a|2h67Di1wQ=O$KJ+Njp0=FCBO?aZ&Q4Rbe>7lA+p%@*i2oa=zU`4nFm*lax>0s7B&@wWL!Pw1Y+dHd}*E7OXL>_31^|NnnMkaio!UoR!qwqe$FQo79OkBth_XCHVcj(jdpq(z75c7HC4xSkx;GTBp3#He8?xpkua^W+q~sXtF;@RRh$)T?LyeBM9Kw0pr@(w?gtH^Ro=^*=6it(rB&JY0;LrcKxwA{s=|b775RyDsq9<hwbD_4zlvS)p^LY9gs}+VN6haMS<4zl#wnWgK{`dW12lPv@tBtj))iSxu|?;_uex^$DEs^gUDM?os==MrFu1F+cyx&9KzKD8VX$U81oUb&IRx)|f{)K#n6G+UMIIOMtKRVZIKy|MLin#nD=oep27}dG`U}7C9<@MW^)^IpAoX*j<u&5Nnjh110mtR_V$8EutiyxWT%S2{&zQDdU^TmpquK(-n!90~jSbZ2Tdc<4Qv}MGjJkEo#xt4>Z=O@6R?dn$xyaGGE(BS%80Do^nIrs;lCj1s$)q<v6E>dFe}Qpo{ElKk?Rc>LgX^%7BmZWYvKsfT%9Yy^qfdbtc@+pW<GRL5SdQ_9IQR(!8Y%N?0?l8X@@MAoXk~4JofAz+j(bz<l>cnp@%ZggW@%CTO<|5h^^@<S!X0M(D}qEiWq@@~2Fma8Y?Ka9X7Nt3$xI?_fVtoM0d~Mej1`GZtBeFStB|!2dPlbw!mqheYL(d#e!+!SYiglgZ}B~cUcU)gZCKlJo+s}KTHAttxGBA#_43K%&ne)J$AP@A$}Ilo7@n4Kdbr@7F@?XO^Nv>-*AlTs5ViUyt2wf*S|@VxhA|uyoP+SG*@3=`wf6E(y(F%s%`BTFh!D9ZX~Wv`3Au@Ai`ia`xuRp*s(Z&ermes679&{n&_J|3&puPFbwFEhU_(83;Mp3PrIZq;F5B3kwwzGPNlUdswH5Fo7*bdwdvZO{zOWpxvS5;P7+eW?yaYz6MYs^4Cf>cH47>@vXP6upjgu27`2{a3n^TDH8X(;YMw<o(IZ-Y&i)UVHb@>+ci4d`JLfpW_X>oT5`>TKHf~%hf>MbV&2MIYEFI^G-mVFK4h!y>Q6>X~zl=nR5&Cm1Mv^vfWq2S6qmQ9^YFN1*#?SsBk>;BFONx%29!*PZvFr$bX{HQna6c5=sfsV4XBqFW?f-yjGEzxFS<CgaO!L8@Jpdox*&gn;Y2b?4nu>BfNuKvux%0164!P<~e)mpIY?M<e=?1~1Ni$;0xiaN4$0_WnqdNVRpV_k<)2!ZHYZF#@jFuGPFl{Fs*)%A|2y`e0{(u5CZ!|LiS>|P9TUA<xHLkj+8yoLy5U6Em_a$-?}PgG`}I<R$d(J>2PS}Lytx|_UN?i~>sr#jFsFM*!<Xo2m1?p-JDIu7zY<tUVgYD4ep?*z%3HU=-pFvZuEvm1uug)IvEDa`0DG+y3&;kMU<#9Nse^Pd$k4aG_0WN(-~@z}O^n@``719cACeC20;5t1EL@4!26bUyNst=1U6`Y4s*P+Iy0j}x>(bG|X_DE^xl7_EuaC?&}4S|li~Z=p;@$r`Xa86&^wCj9Rg;g<}=4Vh-MMT>LH`iD}!ac<tqn1)=&E=eHE@GX-l@&^8TSYpsg)~*QG=P7}YtUgYrvK$}8BpasyuxNwI3p@hvX$n>HP*yX1w-}sGZh2c_UjZRlF>OnWW{}vNi)SeOj!fIC0vxP%tK0sjdt=}r)eJ#c2dq=7iXsxutBQjBrI8^^yW!C)Y><~@avsLDKeUAej-S25uM1vS0|sOayBr+{ZAL~n4eKkw9;+<A4BvnV-92?ntLuj%t~Pqx9u_fJHz9)d*E7{GLoc?31FJYCc0r4gUAn0ZTMqD1?Be-lZ2l_)7qek5U@6Hq_l{FI6teDRjGNDu)JCO<Qt~ZjB=Nq{j(e&y`?X^jhb=uiB^Acad43M@*^((`IMKPOeipWBE{X7mt?eEOacoL2DGDwm!IvT*TZU*@y^xJ4)f8!l5~fm4Mse|V;vpM^<ctISUa;N5=Ak;#)~&&d<I&d+n{4qw09y1WOL3_=J#NGXHOA3(wuk33-0t-j{F#Ldr*TDaWy2t6LZ!wyjOh&zmRH{5mFpnH@BZeOU@hAlgd?10RuQc(vYVHlr0;!jn8a1L#n)jn%b?1*g?&-lDG2Bjb3?bZAh1V%f^WiM&gzA+z8b(ae?br;2LGlP`epoOOY1a7+vlmceuPSG2>(!)9%4ARbyml4ZtDzTI2T`^^_`{8QpIdBQ#`5$<otg}134F;o+XRvV!oKM!JLar#r@)OF>}^e+$|Q0xwCO-l|Gxau$_xfiUk<Octq3R6z;jW0AJsOVZ#VwFqnhlehg@H2xHra5#j%*>te;1@IwaLrOzInjlk1TqYOSOob>`_bI>C{EWn$ufLMj%PI3P%c{UEe@5k^z#Vjnu2>kz}7<3YhpqPmjPp~~SD!`i=dV?OFoQ+}kXMJ_GhJG$SIU6f(i$%`E-!Ot5_{U)}tp>OU{|D2I;Y|4n&;m$<1nPywoy1?#G5D(&mzNshe4xKxqy<rxzC-^K^W0`uI2%UxR4*f~bMWD_37CEgKL)hyg?Ey$U`PBW5D@-IQ#)D*K~Y+TXt3zwD=`-w!~u-H7Z>4#)(jV^Hv|@4d<(5JK#xp}m!Ei6qD2>%Y1xj8X%jKJ_=dWJ3Bj5t&&I-#(Zwa=i##xpr1JjR5Rb@!kS31W2Rgun&&FH`(#5Alh<$1|$<q-pAZzJB(*Iiw_H5y7K<;SqHSw$SH^!HSwSx`~aOvVpXt^ue4$&7;%<NlO(=fVy!7jbD@@7*Fd%E}nraz49t$|PLV>){*8MF!vHM{`q17x2#>qWx;>4!hUN+f9wS>Obq)Wi<C;vw)AE<`2*l^VL-fri_}J0!NEdo^IH?f&UU>%D73tA>v;3&6e*1jbz~HVm*R{Fo)VG{&11<^b&!u~^8_hRX1^qYZT!Y`PO`HY5iRcsu5RC?v#&a0|k2CPJlX&EcQezOL4Q*HtM1qdtUDj$!A;MR<Hb`iLfm)R4=9Li$GRY=}0`HqvU3);^6gfaC@B1k#3jdPb~qBqmMDA_p`m6tjw&C&az9-tZM_dBWQs2#TUM58p&Op*TQIa(vb&hf9C#;r>3GL{S@qpLbcrg>kiuuTg3f1%{QD5`uua+l8=QoTVi_Ch@vQ`wJ#A44W+nlfXBeINK=V;1!%&mLzaNPH`8fjWmtK-Ucn4*5BAhs!95gw!pPP8aV*D;pKg`4@qyK{yn6&m&D};LhX}g+Qt8crlfkLH2zNTexFbbNYOO$HGJ{=D$v~|z))4CiKU2PQY;{Wq|~Sia(C51RRQxZu97Cq^LuB5s3_5Hz}<TTH~w)Hz&C9JeUSSR=-xar9LHJ8jp(fuE3AbM>J7FZ+D8Y>+e&mBxZYr;PSTslVPJ34ei^bEamfoLQO2df36y3r6NddZRP5iyxB~|SIQ$zw03XT`p~C>+ys=1!q4fL?iTZsQ2OQa&OqL9aTWO960TUv$jSG$+f$0t4RAXoTBt6o?=ICVuL&F9yzM*}to6{M&$#tA?Tw~hV2V%!qTor;37dlH(Iuj61LWzSuJYh+TwvmDqCpC!_8aV6IfyLoD4(^biYT)AZr7RnoELaCg4&XeP8LHup)7xSgxH(yDC8Y!`9$pTF92j(;%}W{zQ8LsOiUbq|yecr#zkUA&80BCIk&O@YE%2J^pG%2P-68pdOP|;KsD@z<?#eE7yDi)ml8a~-gK%W$1(hK(0nmw6qU1q0#5rttG}yLDinG~`N@*-`W^}_g408?}`Y}5cxb3p+SCC?SB;K)+&!cR~7-`oW(#VO14ts`2imD{TjLM!FOAXQ^k?82fE&LW6Cp^*ut$Gf0J2Z&ENhdjt3%3vKAlxPGP4ec(qytnSM=~dNrW;B<<O)b(R0t$ZRa|wkWog}|<My4Q(uzAV*;53_I_>EUPeR`V`!s=LY%0`xhLzxD0oU1cfI02qI7qCJFhqlf1WYhncBqj>(A9yDvJYuHg8Ph``TN3XzleS?ey}7cr0^KbIGPSh*<r!5v{>-qMobFPn6#^ijett{QjY9dH0hF>Wr!A@ngr}6L1PhsfDW^?_lA@MbsSR?T>L~zR0Ji2S#MauG;?kF@Vn&pTWj`*n!~<dK<Ph6(^i@d{PpV8l&cVoh}6^we0c=P=wMdG$fUb!0vr$8Dle=H65*lA9`OU4JRl)+<ddi`!=m<a6vYu|VapsQd6tS5pBJY<A-pcGgT=pITu_w3c`DD(`e>M8Gi0Eq|8QkkdfA$cf;{UT93Oj6^eT!ra>ic5@OgA8(&+oDD`5s-Cvd&$i$2e~hr7dRbAK4U;Pv4?x$Sop-s?5Z#L!oyz;<BTYXV<97V~pJ+uPg4@s<PP9v;Cg^2&D1@NdBj7S=u5&;^tFXOqS|7Vy2U^dj52@$cQQ+HEEILMZs)vIDt|Z(a@tAHFM1G;Sk4D_Yq=_=Z~7K4t^r^LQNOy@0y<8!mu+=fa~9LkAsp(J(u^-28HA`5*}>QXPuzr1kbfYtx8j>?6yLUj&Li40V?zMc^k!2r?Ko?)`uH+XZ;~YNQ~DR6uhm2#WOa2Sc72h2$>4*M|ionU`cDh)$3G3^G6jabO~L<h%;<e(_oGnlvcGtBn#5Wz7D!g5@v11!fb&V-6Z%6a6G`7;(}&hE4+YI3O(wr0)PLg#uWA1AkUQLi+azcei&bYHZU^loCqDyYLrsN|g#S)JEE+sE&lud^YxnTGRo+_%|I9?9<SPlp8L>a%psXGs3psGb7|kI*S}^7pCb!j`d((L_2pVRt0YKkTC5IrB;$lBq<`o>~&RZ2mqU#aZhGv4p4~YI<k5E`s)gS$-^EE+9KM=*!)O~ZGOx_pn!DBz*Xbzr7fgeZFC$bVtw$ZT#~cCC=nKMGPPfKaUB9u+1fE5u9N9Y_bEOU0cm}*`xn$DAk#;VR4kW%Ag8?)Do{||&}YL>?E(dM8{vRi1qy)IQHt;Jd2@_|4#i!&P{AMVu$5i20Hk-8?4uo_s$2j4i%S>q`5F4;EF?IvvrQ)zG)VMsM!}>%4joxKIwh;(53Y&^A_9tgEUyk0DVAq;d!_OQ_CbZRwz0bb5&F)MXM#c`Lz^TW5Kr@>)wFQm7~F8_st9znW`0+97OW2+SsxDfc(u9-RuEQf4?%DIqNI290&~xQu!<_c%Dpbm0`I;Ak+)cUiHAD##Vw35P8U~z7vB_TjbaNRk{02G1^5a7ciJqwK+e)Ez638rcb6-`K%N4{2gK$#;@)Jsg=5}UGJ&SX?D`D)DKf<(^fT2zT(v9%P$n%-Y3Nj!XiwX$AQA}<C0F22WD#g5s4RH3^EUp_AHqc(U`e)RL=$&#iX?K{QPly~EE5cfA{C?~b~L*#RO-QcNmz8l#MS%OYgW+)61a3A!FyA;v9*y#^%<%aVGl(lH;AyIqiV#Z2cY+4mz1!nrXPdY^(Dmlgf<h7Epada<GU>JNgHS7xqwl90+<|QTB!?Ot5T1GoGOlp5o;YwLoaj^0@C|Gf}bXJ(DxC=DsV{L0#hjDtg3VyRnY>><6XAMIOdcLpT$NNw{RUoRO`iE@uK*g^bXqPY3b)!;d*xJ<ynlQ0>&l#(9d}yYGR13D~=y*qr1wPgkCfQ4GLHSK8e81ga->ki@M8a(Ah;!T7u*^6twrm;Yva79n{m`SF5g3T&0oQ-<QV)6KDN+C`8(q4(iy$W_vrYZTN6Oj^YYNf_X!TNH}e*ZQc|SH9A6GeKajia@j>ZG=3$2q@T@fyPk)&0`fd2va|;}$5vaRndPQeTuyu4F8L7*OC+M9C_~o6ggAHU4<N}gZ4iC#@FE8&#Ni<NO~KgpdLS}uBoIwTD@CtmnGzQ?Fe`)Dq>_OLUQDY{h&X%N$2<`tPC>|_1Id^~o>0+{i1SKV>`CH)6jLc&LL|g)<R`JYULX_PtS2I<IugW8lH!<t$5md$-l>yvdQpW&40(CP2}+<{NL_84?>noG=;ol-yb7y@Dv^MQ%8HYcF(aigFsQ@jNbr9+JBN<^B5IMCV#6795T|LyOk{l$+UqKg!g&NDj>4NB$(M0eD*@{hmDY$FfC@!ss+BOYUSrcUqN0gRcBm7v7z%W!h1C_2^58CS;uP7gxQ7)6qHSeYLJ8Y}R_G|AJc`?#3NiuqFn1ZnLssOh4)WSZRZqc_8Y8WXT#-XIjd5VQcb|@^qk<W;%8(<MM)7oH2Up>R$WAWF8sYcdWmp`<a0dEVVTo-OQKO|eMTTQWm?a$8Q^)Y(R0F$w3tBizTk>eqp%bhN%DG%B?I2c6aVijp9$iIVgc8V*L?(|}OC)gDdx342QD=ZTewD+D%&Wa;kBD_okQ5iyehD&eUD36Ri@=cTOmWgDFW?YK@v%P}%0FW+Y}Mj0;4!24&5}4Fu|NiR-aO9Sjm#+)&O}BWR5KkT%F2-7VUs~P*qGOu|Dz)bF{;=M<@EH^2UQ?Mow;IGrQ+@*G_eXIU_D-?7>zh)+9Nvb3s>Zr_I`?Dx04uYImX@uL9e?&4J>Ppq_?~bV46}6i(XzD5KB%;40{-45I%S=NZpp9jcsvcPcbUWG6T-d%dNwq4Kd{mJ)<bnkTj|BQC%%--za-Yb92L17p>-Hr4ep2!6s_fMwB|3JzDZYD#*E0PdoBGm5U<@aa{#=ti^Y(bg-RCZXClXc6ptM30#+bC=yBWCv^%}Jg%!n@f~TnYAh$B3!1zZ$5`@c&=%deP(y0{`H8ZYvrhS5SDP9=<VI8UGMGy!{mjZVtGfM2R`m-9i>9F`uLTT92S_r4yo2e)f}wS3dmIzg$jjxt?&3ei6-_;|0K{`LHbYP{38}B&WDv?surX)FNXwqWO__ja3nD^irt)NoAp6L&hC=0Ku1WDAzBwkYPXwo`LXc=$+CDNB!qc>+#KOvR!a%Bq&+v{ziodRA6^FzmWg0C>KV?7Q*)Z7;bgYR}-6O_34i4LmFe=XJMoi=*$bCvCwqf2$5vpXCMvFkw9dqJknvQA<Hk;GAwutGZrNpgORU>(=Qi&(2PfWYU&XiTc?1o%rlwe7D4Te&K$!`=_JAxQXMo{`}0KA$Va)X7eu(Ht4#_DQW8%g*W%-qsVQOO|qs1J|RcIbE~^G9+mx5c5Crh|k`ljje-`hA?UK#6b~|EN=yV|gQm`Or?khac){T2#p}Hw<N?^CcziuzIrCem63=T+u^#t-NijX^6m1ofOswjSWO@UCm21flZ#Ht)6o6HwEebNE1B{eqr^;XVVn5!L&%e+^hUMn&$zE#2YaoMhfbEx;;506kkBteQ~1=X=B+vb!M3-+OoUBHqi?{!EZ87Q!V0Ql!4MCQ=uAAbSQkN$2!$1Abmxv3sv0013?O+iONtE=QtKyfNyw;>QLbf1+7LDOoDD&ad;&7DX0(?w2(HzzVyJ&GEr=w$?vmidrT(@X1OSp!nH%fe?&X~&`L)EF<6crfms1hqUuJ`yrqsO&4W>T%=NI6InsLdD7yX2eztxuSF0iwUJU*EZTcEYO5wE{*oc(blQQz`3Uu|lkN(?Bs*>`+RZ<K)j@nr~dX*<)8IS4p<o9)|*c9E*2Dwvb)SE)Kh><5-pqq_s0zL`~P{{-xy#$qY9qj9?P+5on&>{75`kcC<tPD9t&h(&*=|TDn^@y!SE-+2|ONvk#Avt=}^>I!imn6r#qIaCxCE8$qyV6v}7vctfAYk1QTjTRa+)#}H7GGW<5Gg9@s)?83d`p#6)hEO!!2xhzyTO?PZdB_avhEsdSy6K1zKTy?f*z`4^w5Zml$aqwAJ`pH0V~XX*n_$380QRizuy8^u;Fm#S#hPA{iYq)QO2=$`2uGC9my8`;K;Exga+ny4NgL0YCi#4-=ZnXT2c~Kf9rxnl^afmQi&1V0p+2pd)hlTJVlTiC~{YF<f=$aj;}7Hb(KS+3uMioV&oI6gAeYI?;hBa=4;DqRXb47N68WDv@)@Uk0E1T88udP_sk*IxbT(~;xe3?;RC&_JP8+=9`v!`_LO7`v~G^*l0JPD2Cpk+F<IoBAxhfdi!gMz^(1gUXn6v>6ybGWRHv)>R>&E;?NjCE4rfh%N%1Ztlaz;Bh|DGB4miV(1E6@fW#{|v>#CLU!t^l#fnXb7s@26+yyzN@wkz?Lg}RP|R%o>gTHjw+kuMm<D|hA_9Ya@5IJTvVmfwke91G_l`Zkr8F>IgZ)qU?S3|0k><;aLFx{HN@R2Ju#+q8Y;@x67z94a3cJ~6W*u%Uut#T8_81Rr4^Se$j?;5Y-pEH9?t<z;A=G#gsvg4jjIgiofy62yqtPXx(%7FOXgcj}FdnCxo_Oh!2}cJ|o!<|K-3;S8EZ$*`S%iI{~ErGAOfK)S|-%JiGfF&O8LybVb=J;m7`tN`W82kTuIb6gldl4cP3zDmam$Shr)?uqm}XRevt5#l&R?gW*7Q5UXZ7RnjZ;^k>)Ei+CkgaK}!4dN+{p4?&8Gh?iZs76|nmNOsA^-d_i$Y>Q=)T}tmo&@|iB@^XkVvjLnGvzO`^4aD4V=GX>KZwf-?jmVd8l|387^<a4N7Y7xNRERoT1hn$8A%b*DsZGgmQ|y3lrb4z56Y`)rT{<JYOEEf$ooGDt|IXM{+6}Y(0P-$*Ekzo-UOxnIV_Ik4#^bEinI&!tdZ4`785?E%{8e=Dni^&FgrRHVsIIPS?YDDrMlQfx8cQ+MU{P@C+;f9+&}E1E?lI|u%I=LaFlAZ6IeoxMZGr451~6W4B`}O7nExYG6z||v$qp^At>7>QmA`Dh8zU$k>iC+B;mPcP&J_{)La&J10O!aI?vJQ8f&^?kW^fGliy+H$xv9kz^BI&0VYi@V90~ZR+(C~Cl_?HFAvmQ9n{sl8XSlyxk-(QYyOAyAPy=1pBC|mBU|N$-DA@Oj2VzM)xs>S{CH=OU#xxS8mq{0d|BoFtE}go44TK-B^2-ru%Y-+druf?d})Nv2h&=H9z6bg9i1~13KiU7T55Y*0<(p;@3*f#SDe@A5eRj1MWY1xK8tT#=qu!lv{RPz{Zi?>301Drrz0cA%B(wkT-@RCm%KlBERAkr#2gtjZ0PZDMOf4(``KjOH>qStqJCE+SBMuGa*u7fUYUYx1u)&TjUb*zx|qZU%&@k@h2Sip47C>5scp_SdHIGBT2y?kgPe+O99j9UijAg=>97s?MLkuq9=~*C4!hB)p~q>|VykEeHG!`CCe`!=wB0u8y8{^*wN8GsQUdJXVC-E(ey0WKrY60WDvPnD7|FJLYPgFnj0=H$)P(}&@8!wr6&bs(<`woLRuqPCATncZT56O5L(*kgFla%TON81CQ5jc`JkhFAYVD(rl6*FXoxIGWCCQof`lR)5SL}160qW)Zz$U~=?QvkluHgr~I7yN?+=E`y56ta-k#HPt=&12W;Dekynif=LAi1L|SL_@G0O|BkX5h=qPQi^mO6spcRY3DDfxP4zm{iE}lxBc#kjTGa2Pz};jOt=K03*W;82ph5opJ?=RvubV0tmtT@w4>VKwWL>2TEuYwQ~d{HC?|j17r+6A%P`h+M4J%bS~6y(XvWRDExg#fUYi7Wl+D%sq$GUsorG$E0!FjutG1{qkJZ*AP$TaQW4O13?WEB3X;b{6$$CUt)JhLP&d(=?J}hbBd>~)^O+;VLBKetwXdl;Aw)}^UB6InX&uBrCMI^mmxV+<Lmg`0C}}7H<{=eg)ix|XL2A;a7e)#<iW>r_Y6$R7IM|zxrgpVMKD;#!WrK2uh@_`qB4-p1QTnhrMc^n07_e}bKIHjxsDvtW1hBE8x`+0yrDOH#q@w_$c`e9nYgIrr10*|ShEt-sqZXpst+TCB5|P_;e8z4cQ5I1Oa`QHax)tT9j%c80i7ZgWljNL6b^|BvB8dW0%LxKtl}ofo6tb!4<`qSydNoLDvwos=Ps?f@Dx_$KqE2X_bP-cn0lNaU2ex2J2L8i^7VTJI{-Ukvs=#O(20^ym1zlZFfkq=MOWw6}tnfHxn(VO8AOn$lLXdC+dWHWa(4v`++6IZqwCL@iTm(1L*thPtDBp;v>tgid3WT1GN>vhLKWr=L2@Kjqf+U86v&Tw7+Y_T6_SNHH?;cA0`!ri-ie7cU-y)A9m7L?zjCMrFEqS*76*#H7s<=yDHbJZaH)+ya-T;sp_Y|6qNyMN4t0HZ&k`$@Ig6OoCQTRgvS8-ey3ltG1)@tPwMDnUk`ru2yDS20$RJ6Pq9>mSXjYCUA)m@<~q&vPJ+^QC+!P+|))PzKTM&SbPJF-)i3^^OCSz$<5IUA!~OjHRQm#r%BYP22*6Fn&Gpc4A@YBnP2L!%{2mFp@Q$zszsnX8|;>=^h=9BpR<Y>+I!R3yBaexQrUxdMAn|Dw2yckNXq!P?wc$h>^9%m_-z9OCMecSq=)XjO_DUrUQGD>G@;Cz2O8gft603vq43>22&=4v)I27)U&hMqFDhN`m#d$X$!s$9c+X7db4h?S~SZ^Qk%Dt*xxgQ&0(4Qn1w3qFiMa1O0{+1Sc4tz~hCG*%^};ljPn1aH6uI=(VMiR}EZ6EW`9Nq*RC^Us}DAzO%zvc81NdM;cS;%WaWbFRQ9)`Zi=!Txa=8*GZV6l?`fEOE)&&GOYNRBLt|K=XEtHZs`hAMjzGPu(m};D!a6-QD=p(%pyktvb#W!)TkCprK`Jo6--w;uSHOs;&PoXg4L?~!upsxpqXTxkUbT_K2asIv;{Lw>G8U+u9ay6AktN}0NnIY!Ul>f2j~^4f?UFm42nUyb>g8gqZODgTYz;ns-t=Rk+qoZ&hoJ_tC+rkJ~??`+87a**}T_Yz04;3ZkO5oINtDS33Oz<T7}L36kTESR>#Nr)^5AH=B<YMmd4ZU{f6e&(~TyprshxW=5N1g5lxEl!D@nW*U;10ak|kG>wMT2?*g$E16nl2ADnL7JKc!&w7|UL*f1VT)VG{&bhLJM#Oq>rn!u!J1L5$X19oRqN9XAh&O?4K*3$&Ki6moBYoe>O<^?csci)ATIbDi%oi6pn;jNa&_9nch4$2YKV10AqQ=zFd*4oh3@Sr}?2@~i_G(&$~ALlzhEy2L`Hg^-T`qPc(Zt*FaV|%<M0p4>*>&N*j#VKzl>K`UP&EZ^t_zC`{sUuX9^5&<xhNiCgL+BU?tW~4@xhvjg)}iD-yTj!tiREyr9WYg+-X!*35A(a*?W#2ie}Q!mloqWT?waK#{~77f*b&r}3?6VH$=jcn8jLcM;;*LDHLGx>`kQ~!3Pt{igl~ie`#8~{m5QWKHMCOesOpgL9G>FD;b9XHyQ?W~l!UyQXz%R8P1PMy4DxoO8Ck{kx>5Tv=!hN%jjyfXBd%1(>C%1RDrkF}y?4L6qZ?NSHY6r4VP}cEZQbpXEfdZ0kCPo}*{Pwye}QH-ugpk8jo+uu(Afjig?@f)ZfpX1fYJlT%Jk{P;WyTwE>XJ%s$}s)SK>hvv~6hNX`rMz&9}rlU^WvVQ}BmGJ>s#$WN=ruHg<fPLwSNdxGN?8HPO@D2%Lzm+TktQMy}$Bh_oO7xB5ia=^9v}^&lYb!Yh$Q5#dR^DbWGVmtyyuPd7*<xN9K7Q{*G)t{MKPiJlXG*!2$o>EnDoY*uWGk1k*3@UQTXe*>%N@4z;r-TvLfwohB_U5)VJwQ6+?e{Oi#KuiwL;<VMf8rwf@U0A`;{$Q1&g<^NCp#(#Q?PyA1sf&n0g*SN!5!DHQXajx$lIK~0xC<15a3!g(7bm>k3gT7?45KFD?FLM7X>YjO5Uxr1GxP(D3nT)e9xgj5MC;$h>RS`;YJ>ON>YL-vLW97UKoHQi^zTrCLHK85i%^yi6;13yf<M)R39OJ6I<3NiKZ90LmP5B)F7P%8lLw^J)Dng&1pd&8whjhmX@asU;GG6i3Z1GR;4K2Q(h33IX=n#c*=be*gtcw#c?f)&xC;*-Chj-WE$(Wi|8643e4J>76^AeOT&~dHEg)92cmsC={`_Ti{B9@e6K#nu`FX6^2jhol-R+mH*!R<2Sj8r!;k}0DCXy~aO<+aeLx~hwm+wb<n&?8q1@}&e((d6Je4p|SVAQ~qrg$q10t6EGY**e3)Nib-nT*gd+})3f_Qc1D4&cLkG*ki06j@jAKX-l_ZbISElz^?-T&0%Y?QU=zJ0CVfr`(qM2ZN!xsXMY>p0ZsM9bH(#iMLAC3VFAhfGof<ALnEBpmL<8_ni=oT`}$>qBb5r=CS2Lr@`o2@K;biOKtJ1l)^(+mu4aV)b*)Q4=Ov++5l#I2MLA*Osk<QkW0U#8g~vlbalfT;C2KPn^^MWJcyaZjo5>R`(Ta5y4pa?Hpww4HLXT-lco-ekqwbpCk(s+cNWT$hp0e5PQ-fR57AJ_--yNUO1rw7$Jqmd1NLmUMzq>jpbOLC&*t>;UGodU%$Xv=XYSpHzJM`XwS@=k23et@rB-$1ZpYh%NRT6MS91zxp}N0|6=HBsdMlKD)P?vkbqGyj|9s~kZhxBnFMl~*{3n_%7-(N!_Kgf!ust3o^!7i|&evY3QE4}52uhB7>T2VTeue>o=;nHEq9@eJAX{9$ISaV`Ktd>Z;;h^ju$kG^QLZge+o!YYaYUUqlA4`bE2}aai`R(X-4)r)S6pozb=ZDrO=usvTnV;Mv!rjszuU#vgpN?%+eO#l;~_FRs1&quRan#IKqu@4a7){+R#5F9WL+e5#SoYiOf91l3~CGzVqm!l{T)?8?Y}n1>ziO4?b?_?&~#l~Dor0lf&x0R_NHb8w~~hc#U;^hew=UbP!grS4P@97NPmi+NV7Yt{MiqpHA)hqdUp(*&iYmkZG4MLXa5L}bQ{XVW>7(EXfZUl!k|b}=I_CGVOB6&_^Yd}y#r=_?>=Z5VPe2$Rr9|K+}av%>lB{mgNFJ>khS*{(k<7;DOx1mHK{;`_9|?Lb{rZwyPw|Sx0=zE!^zYK<VQe|PUsuOt%xGDH?{SU2t>09N8Y5xUaHp*Lu;oVv=BzMx=uIhWmHhGL}yK^h20hrJjr($#IrULM-ikM7T36+Y>w7MC&nYBE{1=>)ZxEGxl0uKx|!(wQ~-xoSm&L*u(3uFON3F~Yq+48*H1Xsc!wE%3>tQZDtPJtvMYD#{|Z;^l47H&t@FNJrb~}68|AtFp$Yz=o&Gh2xhRa;295<D+`w9q$O0n+1W6k`0P`BQUBvs23S6cqDSIF>a`}o|T2u<#!q#eS?2&<Lnzib=^9##p-BSIM#Ege~j(=^fEEPw17|^5vh$-m2*3u~{-5F67>*xP=>&L(R^Uwd~fBfZi#3+7s`yc-L)9usLUrr~?vR6OSpFdLTOVqo%-TiOah$ukA;)n{c0LYfEw)=rRv`bm30Chap$r0c9l?zyD!CBIB=yae4MiSzdm(j?mx>WzjUOW1cc`$I}j)GJ-+dggK8pOabXo6ivzICVqm1=btz6d^GRJo~}32Mck>(*L_3Q4IRAI94|ql!ma-HE1lbtu)93|QGEp@7YV$FhNlm+(KR+nU<q4;mcRpYAk)lj?3-rQ*{q^qab4Ev<?B2_=y_xwsQbt*F9Icj5_PJ33Y}UyUl@bo$~xYvQ&bI2>8AiK9t&TX$Wi(-$4EFJ-g_!|)C6;!9S;*7$vlPezwm`bQZ%((MQ%j-=O8`mfE2&by!yVaMDhf#oisbQ2|VhiDc1?tUjoiH>;H8cCmCgKnHtT~quQ?T7lfv+&VRh`|QW?!)9jDv^EZDs^<rIjdm&c10txfJ?D|1<}!97c!F5?`m$1EMCN`x`b`0qx#deX4>3#l_JF}&GF_0g{mBNiQvB!L}<MGaUSg}w6^%`dif!>E3}{FjQ&5Ii1@**H6&;A5G3GILsPiE(0}d(&DVr(bK-6n2VFz8gyeJ|#yi^L?y5m@tw4y~@4m}RWt0g*NlN-M_GvC&@2U(WhkBPr6jcsLQB*q+P;WR30I9_SwrL_%P1!tD=;x;<aJRc)>(LK13s+U2uAT%LSFVCSipTZ6Mj^oN$of4uMP!A%1@;xXUDbMi1`2&z`t%Nam#F}eHF~th_2PIbT$~4<)uH$Cuz|zm!C`^B1drJCrY}Iw7!k`ZvZE9Od&v<cb%c_6m}sUy(Bx?Ez`J<W>gL>5r*~bSwkQjY4EgSe3OTn~|Hhgd(4+~qy_nRFmoB2Y{))TaO)v?Kq9nLzpG8!*5s#ZX5+WdPh3@T2Ha`lHxCD+q{CPLg)kw6hR=Fl3lpoYnaFwYcS;CCOQF?c2n&1%*KhHS+F!+nA&}hf`v35z^MCZljXV4OCKg~ak-y@@<9=-H-6qh(7)<(2Ds}`L3%jrf>Q$pNXB_HJ9g2V%KjJRQB5t*MG9#ZZ|PXp@=?Ibs<Xw0o9kX!X}+L-Z&ryFhbS&Yu0aS>e^=2i!qzKIsF3eZo8#asTBPuQ-z0L;zi?$%B;Z*=u#ni+UlB>GKs#qrmN39w2Vh}D7o&^@n$7;PT@0ljtBch|IP3+gKzsW8vt)wUG!N_Q9TP71j<qB6aApZ|iH+yjp4h6#L}0FI`o@IM=^-Pc)cMG$&PBkhuq6BxNbC$0${WIPc_=qX<bN`b)hd<?@kwA7@M$}M5VwbJpNDLBaRz=)yfxE;m^q(?Hbt<W9xT%*z`H`#+_b_@;@`Sj4_&C@J!6w{0)SVIfuJ~gz*iL~trp(x>JJTzx|UUw;zkK@Qlu+~k~C0Hc1i`zv?QhTfktOptd_+vD{2MsNFtk9<1EKGY5Qk7@J9#l)ss*>DnpmT1F{^j-9A9AOPc;cdKiVptOgd(vScTYt0FVR`MA|rhCPkUHu2e4*HKj5(IVHPcM;X-%cAR;s0N*@FN!O8>W7szLRB)`PMjMYpn>wr)K=-mW~E$+|QdBBrxobN_Qb0Rwl{|Qz~7uW;9fs|q+JMFG%@s3-Kln(<o6>3BH|9bFQwJ)>>gzg}fNn8Uq9>yPF{4JOdWev7=<u-(#5KAh&XbjWPU{KDJ+)zXAQaK-_$H<Ot)MX4l7aF`9{eoRk8?Ci3m+>R?&YBH1Rudh?x3o7gPrw%t_yY9EX%;yp(TT1e?7bUcF~Yc+kuj61wOdFV)^iDP`rA5{UgW)CmAnvtcI%}sZc7)(^ec?g7Qz<`RkipF`np{r`qycevH0)tp6;fghQ*zSAcum&6?ZU6SgTd>(_MJb*by#KA$}kk-_{wfOmS1h|1t5oqp>Sgks>%LL(92?&Oq2S*9ubng^anXwJ3g~vjsdOXcxhKK8+w>OVysZ)e`TCcerX!2vR*%nY!0dW#T5X%L7h`)Z*HdbScu!8mU1d_MJ*+=4dTuY-wdAZg*q0M#3l}aT|jli5?E9acqN5YV?{BT87@&*NadAaH~=TcJPo69^xM-Iv*Ih+j@-%>gLNTL`auZy`+7wLA1YP9&o7d{dPqlexxro1+f9+Gr~7kU%3;1$XUj5V+*u^>8a%+e%j)*wf5G=PX%avpCUh<GN5^#^&0+(wX$>Ys*5}E2aPzB4pO!#&+pxDj`NT)N5AuTTz}!OjXjN+6AKh>!}D;>_i7PIN5HX|$;}7#?U-HN5W^ghPjf(X4o!*SA}#o`0*IENO*oWwL#-Vj4RngAmB_p%`AGC^jmu+E)H&!2bzV<Rgeq}1b4Q5@g8+O0G6>JNn#dpGP*Vpc>6m-#Ys(&lLr1EM2Y9cPBB@}=)OW>Y7j5PUYFyRec6U3fbXZ@oU+!bBYe!eSjr#8Ciqon#gLTkwkGt*CkCbWT%?%IvIt$2pux`6hi8M(8d9UFz1qx1Iw1aZ~gb8g%TG*FXBlt-i+b1Fq!-Kb)K!H{-JaCI%k1KV1rD_9;)8oOfj+DJ?tSoR-9!)0P83}6ZiQK$IGr41WY91#a1R=|)vH<_T9`nMhs;6uJ>aGBAy9XHXZUR5F5rnHlfd4<b;{_p@|NqfQi9;~vrB0YicNp3KM@;W;U^o9RWfnUC{Z&W}v=X_gI6C0=_70Bhnn?b7;uf_IqxRnvv1;`5@b<-q1F`?dgo@d;pgo7YRbz<$zw*+c!~rWE<st^9#5&Z)*Z_|;(N`#IL0p+h$S@Wia>Tm2g&cp-s3np+!1U$ejbMpRCw@L`tImf=Dsg^dVdj6DMYqcSQJ(VM2~PIxCe|^S_%#v||G$Ar*4oq95sX%zwML@eJ6`Fe#0WI4BT?-gZv|(yA>{fWyYMgAg0NOiY~l;N`oFO4j0~hh)#D$0$s>TN|L^FVEt&B2;!knX`z=A~f9wPS&Y5x|eHinAJA2|%HZ}?)_%z=o0zv3zHZV<qZ-45-Q$IF4Kta}nE>|*)2V~`)$4$-!Hh<8Lf)SRk^CA4;z=~IvMX(SKn0QUghuR5*_*)$bcKpIE0&IBBZtCuEwF&^?!RzXXlb`Ku=00R~49q;n3;iyU-fy*Zf1JR0i{0QFQQmJ+hN1WZ$|*`E#3TtksRf@0)>GJ+4~^lnsOsUXwb+7ektW(bow8Bw5!!zy?ls1Jn(Yx0l^CcP)VwHeI}M}yp-Q`<k9C@!P>1BIPARId5m^0ZqN@#j38GMEtOfHH8bopxjh2G6oqx}Fv^D$x28PlFCoB7&dG_1Gpx-3PfMGFS58U0h3_%H^gv^q-wqV~cf6(xtk#lxAy3r*=7VO(Jbb<5%<FN$;kT5KeGo7)X`2DulPUZomNLTl_0Vux{7Yno|Bqa>;0jYb?5Np!;?Y3qt<|n4d#vh%eqgK1yt@uE#{teA9W=6oMJ=+73u;GCcl>66GwwHJ#tZOgvQb^SrVBdGh(Ci?SO_Ouq1mPPKQt5(rgE|wt+syZznuuFFDMP#m25%}9{G_qMpp0RB;<girgr4a2u08s;LE`qV(~UMf{-y~EAry%C9=$E`Rv-#*u!wya$6S99{NVtF=*@wgeN&u#n(){^wsqb|E5U}xHtxKN1`0L!<GA!v@-{5?O+4?iU(^AyKfP{f54Uh2Vc$$ps&gZH<z_yj1Md2!$d~~+Byt#QgKsU<c)FF+A~7raWDl=R1X97bP<M>f`ovX;uQmRl9+$35zR+;*evL4yHCInKc;L=_D#Yt4oZCb!kl?iY0IH)&aE3ZE7y8-N7rRDbcxjnYnvbz#+i>sdSkl03-FO}0KIPr7$w-pWPHSq#>0l;tzuO5F{V5NlzT3p-PI${l=fO*YL(2r#PX+3WlApOJ9ur<_34uR@<x6+Z@t<)G>iM6<z54*;S-3V9r1Px?yyDcro{Wj-`~zX8G*Mi<Qv+|N=Qe8dPj}-CvJzl5-^3f1(DywJqWKn{<2BYdC!F}q>WR8+AA)68d2ZCM(*eaSgZ-+3g}<zv4&XhJhH1kt%PvAK46x;!9P-p!ML;a$V*wFB8FUUzWpO#KzVTl>rBAJ+C*$3?hfGe&C$kWfwGVUz&Jsoz_12;3sRki9WIeFjz=`G#uw(Wymv9&c54tdo1CbtXe?7p(KdHE%BqJU-)Hk3$mLfCg5G7?({4Ql4;Uy}uh`$NY@SPUnT7!$M0E;vUE(85EKH;`Jq{M+>pmaEVKOy7p{J)%gA}07d1`0-a5Q_Tt5MB&rC&cM~VXPT+0sMmImXH+a__fCC#TA9v{WkKT#3D))1s^4X6B4nQF&1I4b7F~yu>RNzT(Cy`Urj+_+#)acSHr!l;Po0-zTh&#F1S2G@9l29uPCl;C`Sm}b=M4#SHNqn30y3M)lx`W@EeB7@oFS)OK89xs5n(!wz^LI+}kqz+3r9zP}i|qL~otOjX|V6-t0%qUA*318}M64*sHanxd+{F+|r2YW+SQbH8Sr0QltJdm|A=*F1$o^lbeKW<_L~3VU}V+{C|maCt-)huN8T=x-BS7z?*oq1ux(>WNrg1SD?X&0B%h%V=e39h7g!>nb|H6F?D%tkjahuDz^-67TURAi|=}yB$(6y@FI-p?rFXw)+vH;t-yUkSSB=qf1N0<cVOL?C@3K%u@OL%!j`QF3=3%ywFW`2>xW=P*6E4gyDu|_1u8%f2xxXyLxH^;lBJY`k!Y3f)fd2~Y7s{5Q-TWg1u*<W*Veui5%sT$o=;1SWG%>BiyBMH*bs0<BgzvZ0uV*@@%0d=`n^@PIp}Z9Efi2~me^C~Ru^?r8>G@J`)x60gGyhN5;pHQ<ECmP2&WMAXwUuX(4#%~L(rq8&E$Fh>3L?upBbu#KKlPeqmNb=-}uvM8-4UV(^oDWdHFXM@TfPiuAcv<priiklJ|1VJKQP1S@#AG&T})R<C${dvHx`9Jip-2@A=P;emx%d3IpD9e`#v4^rD|1@+<z>lTvQ+bF#O*b?CoM`mf%3`KR8<gy?qaQDtbNyfqCCYK=DPk0dL}k@Dzv>FI&@WZWN_EzQsR&tLny)Bdx9H}K9MdFoB1z45H~>J<+d+WTW`Fdc7s1?NQ#{KXT0c*YwZ^oG~Htz&N}D+cdI7xkZQ`Qxeb$=rG7LuKixG`|@F7OlLP^cS*z->5gUpuvj5VwXk_OkmMc_6TSk#ufG6rhuQ$Gmm(T2C``7O@Dc_;6fGUU%c#76HN5{WYOE04X{MjzZpu@8(6LMtr}pW{=x{%zycEWhF+iNr%eb^B>()N1|AAr5_~QKJhYtO^m4G-9-U{$OSwINey5Z@G0;Q(++%O?c?5E3dFVsw*|z&#13Hv@p+~CSwV{T3lUpU&7mwcgV>909Di24_Y!tcc(TX>GQ0m3q1PpebKPf$1J<p8!Ge<lyudrE8_c6286g8AbSRU<#!C)WoKi*J|N#Y;oywTUeZ{FlM{stRja<}qqlbd>j1Hd8N2<Gjj2SIXp!>=oI%RKxrGH5CP*nfQtyQ*AREj=2FfCZ&zrIV%7$?NmXVkwt#qJft8mn(AzmE5Ga@G24q)O-5a8yG3g<)Ntq{j>6Pp|bb{{(E`c&wq(Qhrb?A@?QM)c-Wg5tt2P?*+;(~k5qyE^m~8tUiOyyHoVb!Z@vI8{?9bO5sCO|eyR%ICp_{dmb`Q}3gVML9)a+Q>%BDS2KHq6sl$4D`{Ulb=V44w@94mP^dyYu37jD$YH}qE=P9W;>1C%u<T?;NQI1c(1zz(C{jt+oC$J~X+}p|kNn2W&q!zNLzmNpk&O|7$JaM3Ul8js`C!hO^Qx>G>d1eIOQF`0}^z@czU<NK2PZ)4{;2B6WH8F|g32L#tGN^DoD@zCbPX*)&Z}1Zh$Fq{`^`?g5F|f`B_?`ah2Y>hjjMp0h{WWws{La$)j5qa|-vB!PEyglSGU(MHJnzJyFF(EK9qmGQr4j7${A3G8A2jBkqcJ?a@qtoq0ae}f9@t?1$VNH;OC)wDirrj4P)KRcFlJ}DcMN_-RvS9<SMm<DPS$V!?i*<5gz79$ZiBk^M`ugfOe8*Md7-!TVG+Jlnj9@Xeo+OVlN*%#NBMhhJWk**@6iinq~j!P1dYk7Vse%iUU{1@OKVy0q>rs36jjt$Om+|f$XR}w^`DQS>2^Fx@@*O<1ix`vEKatV_@V#&z*`wB<$whi!A27M`8WyY*zXL1Q=fS0*(-l|3P=d_^Im0v1wmnhfx!%2&TpOP4oWLI&~>nZK@9?-Z~#CiHY$0ttk`ko26nxvEl~B)%X#iyX=xMfA)*o(1w1C5GQS?DY7Vq%uJa4(itQ0|+QU3&T*pWHgh%8jkSsK6o&ipMbh%dGn&pl6-s4diFAtI@p;pKuDGwDblXR-`e1nO9UN|YA%$JwO#k)d8rM?(N(_0uu=E$CSn|b{WR9YL)ej6Z7Rx_|zG@$KXULJ4e(3{;;XqxadNJqbK*U=$wa0i+u%aDuUG?|tcA!(w%BsC7}R|QA2oZn-@>CG%4O_pU*4cthY);mZos})lrgr*79C6<42MMO=|gv4E{1%8s6@P|xTO(C8mVKsRaRgg6m-KryN3ciOev2+l~txJMxdXtYU$rK0!aJayKs0>V$@|zY`TLg+G*aP6>2u^{=;3k!h7cT(N6rY)!0=G$7a9;NP#ju&){6={s3yTJJDOe-qHVbPu3N4c<%<X}a-wGmA$lvTVY~=II2D*)N*>YdLG`|BzCCrGm6YF?2S`>d%<FGQUdzj9w`=JL=<L8;AH0x5efWpLKYz=w~gZ?YBlW1U-<cms*lqdPc<-M)a+DTxS%n!2UVvjKz?-J}mZ))8eKSGAXAdOhb>j$|+D(xRKo1?Wz8imQISO|!W)J_jFcfuz3C*GWAvTURA?AX^8o^W+kOYW3)uUIf?$5unK<S~|qcJ*J;=$=f6KrE$2<^r+QtThLSCGT2TRSruUAeJ!|tu!Dk@gJ3?Ber<H7{aoAFaX06&Li06V2-^U1KL)e@1YnCzXd{!IXeVi3GNf{jq2)3n3W>f0Xu8sok3`haB6*C8l%!X+~NMLK2X6>W1JtgX1RP7a7yeO?H%-p%jrIJpE6l?ALT15$SH}LvfwF|&u(B-vgKvsQl4ktRfZ-m2TBPe6IQkC9tOhfUfwK#`z;1yAySI)rHmkQqbuQ2GD$>uZL$~qc<?28!-{t}c*wCY{(uEZ=_hlQ^;uRsHWno-4G?c&+PF|C%L7N@-z~^UZo{AOx1OCB#$4!=<$<)`lM{TB+gLr>*prnv!+J+H@}w}EC*S%zCt$MqBWn)8Np1uJpmaRzC7*Cyr3%!fxBP;o1^gG509YJBCPA(+kGoJN)hnn|4&F2Qo$!)q6HGnU1B-5CNesckthIJ-R7tU>B!&IVROQ8#8&r~sV6}??l;lW;@VaC?L&uQh2!(&R%@cJaNQy?&>B<m!=b&)2@0o;=5R&i?xF)E~CSJpy2exoRM|!(yoX@kV;QRI*`0LgjY^X?HjM9AOJU?LrMRIgS&C!h%$*TlSE7K<qd`R!{D)#^MEl1=W;E>+r1cso*w+=z}S-6n=lb4$G=`hB?h2-DV@J(n)Q1uuJl;gK>A$eqAYIy^FJh%`nq~O5q-coi&j6Vzvi6N%v)4@s@ppf9Xo@bXU&*ofskmB2Nd`>h-v01pK6cJ7oNHJJy$tuMK09ncnmPdQN<V5AoW1f<Q|LDyZ{H0+&04uFbcpFm@IFQU(>`6xgKl0ubHu82ae=&qb$j($XtVcFHp%IhHh4jdQV{dcB8(7uD$8MZQWr_3dbU-`8Z!B?Lh>jrSN{_a@iBV{xmL(F(k!?nAaNxYK0!qB{VlD#2ksGp{Ryr&S!BO-oX%~svDB776bi+0BF%i=S#78tjqnFE;HXc{rKEfj+8Kbpf8CmEspIm^(=uM6Ii;tsXwi14k!?hfWbt5nOFH@z>WTh`v8G2lKKX(z}qQ5**8d+oC2A(TV<pQ`xe`n4I0S!YX@dK3d7neAweG$mwdHzwLDd{*CNbS>sR|KqL<=HZdxc38o|72zEp!D>x3ZP<n8T`j>AYUo9Rr=+)3WTD!kj7*Q^q$7c$z3q)Y5<?;@25)B1L)C`kQcg$h=yKfYTxgF<uASilMV;6lL5k>XJ*lL+Z%&-*&(YLM53P=@aNF56(=gh)6C5<I&?x7M!=&gFD>B=I3RK|<Y$(=C*$7mT6roD&nvTgUVa<T<rbGj+QBtJA}ZoB*($pe6#E=6<(>kg`LCYAFmPZp4~0*XcnsH$fXG@*-=K6BIPPWM<57&HB=2KZi9C`Tz#W#>$Iv+IA1#dv=i6c?mJp@ols7qAnV<HCbEVX}x4rG{tnr|(8_=+n-74)I;rz#+`@gJ!T$I6^aj@}`IcT+Tn0#>XzE{bp^6)R^e9qgJ88@{6FZ32)c=H%)*Mm8{dU{}r<3C8WfeG*3b4-l@;Y31FBstUsrVu62z!3{oMK^C@m5EkPPl3cZ&y0GLuf5UNXuu5Q$So%ALPjo+u2%4a-sWQI6&{azBRj0};Pado29lfiLFq%v8_IGD1d0ck(#Q^<QR7&rhy9leazoSzcMx^^+thhs*4yfZVS1ZK-rTC#qC`p7Bp~28rG*0xoOQt?6&zSItU)Cv{E;yjVQFfQ^%V$wURHng19}UOwqTqfaZ0%%TTMKF=N(V_lT)DIgm$PYs$eNM=?!GO3^3?uDgV5(_6u8kNY;Tvl6+GzbW8*2fAKk)0$aE;`>fo%hE^|#=bZvhEdSmc8Rc2Yv^s?z2>z|VxzC1iU^YurS(&TSN)0S|-G(;-1UW+EO-+<m(k6Uhd26G*nhfv*{U;#RlL3HWWoW`nz0eQ@;Xx_C83qvK=jD|_wy`bvKpA7rRo={oumd>^i{Wl^NHxGfe<p4D9d6V>3`iX(ITGs644vl=yyYVuFpv|QT!4WhKt-hCYaU;P73eQ~D4&4vG=q(sCopw?=^Z@BQ@pWXKw;sBSBCk>Spfuk1G|;y8wNgLB{y5%Tn@kiIp(IL11cl+>#+f$2bGRvKm)=!IikxEYW!J81XR=b5>!C;Ys44jr_ipFkyUuBoZsV9BnloIpZx8B0XbgEt|WhfNAn*rD9g!E;v*`PfTQSw!|6qF7&biP4NZFKNfCV_mtPz=ToVo;81ooKbc~ieP-7JN3<Cq0FgtkYP3#Hn`TK<b(~rhD|H0ds1>>M}ya;|YXpzd?8qCz+cvn7LWKNP}<Jd&7IB#BJqNEnK0D)bZn?RRryBFA!(>z&tdBbV8mAtpRnA1dG7Q*|hq5bqRgf{{w0&u`r=YPzU_)`qTJ`dw-QT*fqd+_=5%tZNM_dNFwOovi-7ZXVrhP^j);Z0a${60=ahZQL&!P^<EOrM~>&1K7*o3QeFAISB*=ibhNIR+!e58+&37O>vOLV{K1`b&#R9{fefeL}GePkE!S)G5zZ;rj3#Bl^fs<bIrIK6qP4<?SU!*hs)WOWWbNE(_R)k!L#VWL8E}isS`u$pPtWLF&U#9qy<T8~un?eVns;@I2N$rxj<pl!F1p;88gM`b5-Ze-k`AH!$CMVFhPMflL=7AA7MJ9S*_pd6Ne)fXePmPV}=N_=Fz`w4^wz1Ah;EUvN}tZg0bQdt&G3@|;m;LGAemul(Z=99wjt><PD)&Z=vSuE*r{XSZ0-k-w8fn|62*)<&gpddn}6hvy5F#YEDROd4@5g_IqvclptwS9s3WKQ9Y&y9Kc)J}TqkVR$`$*BgFrMy>_A9{*Zi8aIDcS*rB2Ita0$_4sFXk`RflC(=%6s3=}I9vua%2l6T0+Kr{h$5U3*5QZLl?4t*z+*AK$e|c|}odOA?SDqLtt)A!zdj8xdIQ0Q~9y=r^dLEc7=n7_^eQWSM&Rbw{;V*6pSw#UR&IvrvJi`UbK0!Za@->=a8aa$BO(aI>IlA5c#xiSgP;uh=k2n^i3r3TpI>QRyG%@qwLwwHRK+5AmsL;BJktcqfIP~XtT=01OJ5R_3jK{zGV<YFs85bfR|E><1EF3(YKFWu*u<%41a8Gm7pzwM3Tt6J1J`|Q=XzMJm2;&UR<HzCQf=Cf2+Q0$xyNsgL68et055`ye(2sJB?xYE;h|)k<g9dix@(Ks8*lJVezG`-jAa{Zx=66^wV_0hHG1wZVXRj*Bq&Gf;LC38_&L;t$B~K&83|LwnLni@fO8lm?!#BgX)7Ko00U|vZ5B5$c3E*wMgkJ^S7gl+jvu};38MOCBe7tYK8{Egezc}U3%)wiwl`YOp6O)(P?3)1E@p|ZUXSb$Y=u_8U!U9c35ytTb&-h4XAt{zwTU}gia_eB3QPw?q%yW#yuM=mqJQR|EA-xuQhxMBC9XEQNNK<jW-~z9cB6SSx<!=RA2de?<0yc7a#?Uhuza-{5&tM#|yt&3vOn-i_yth|Ad5lR?*>#}$c@7wDtK65@*A`!=<>h@EUS3|V+9KC6W%<VN`SA;Xd>Nn6BzZELRG#F<N_McK6XqWI)T|t3e8$A5Q&*f!fI5|<Xu#9){Vo1Mp^f<)Z}DOVJv2b+&a=-{PNR-R=M8MA=MDrq@GDE%6?F>hfSrTE;V|fQzczq#y0$<^X|lJR6j>W+UoX#4)&$CKyckUuG4cusw}mm)tTw1}x&wm(=6#CSirqE+8a6*yM!)`|h?E$paZFXUlvl)y^XBK#)fgD@bC2=Zb@2@twrD|6ub?c-CokpBu~6dpNLS~I%izL6d%PgNNJme@gI=buw3rkp#nhn;g=lbF;M$i`TN)l5M=}gRINszI9vrw+<+lT<*ORFbA{<+(m3c5x4>UkH^}s-cJI^fRu+?wEyU9*_*%b{D4)X)@YmsnpIPS&g7+2d`FKzFNo0=h5IBuqL6Kza5{#hlmScq_V`6qjVzBDnq0}xKNu)8n-;evjKGVph0`b6jzH!K_s6_yZBIH!hHGL8)l=Z~!U({F)7L28l?49Dce|I%+3E}Zx7IVK0uca&FPqrq{bAj!wZg7ZgC@Ds|Z2;;!<_ERk9f`8-9rkY$2;v3%|!(%u}Bo+$g!c%YHT`XW9JO`C)gBIN8OMl;xUNwh&gYSWj3nM5U4^n9Ng`Zr}$0U=+gq6(8fw9BMQIXP4GvSOZOvN}{EWOVKF39f?<qel-C4ZiKB*Y$AcZ+W@61Or2<K}%|Nu6Lb-kxlkffhG+n?I7o6jaI?fPI2%Joc`%^b5!paL3NGkJz~6<8M$D;yNNZ(!4)}L2yY-H)RW9fG{(r4yKd@!k8yFm&g58;N8Gzz(WF&!;bvVa<^vKZVYC^a#z0%5l~O6&GSrBNocguEijV>fnIW55O2a$Vz>41U3nynL37gB=B-k)=P1lvS$rvOenB5%6|WuCjh*V!(q?&cSszFknTAJQZFFA--o|_3JU750At6seXlaH@bu;VAFm1Yx1Rt)zhJ3aPdr3F0$Q~q)C3XS3rj*;@xL_c7t`(n6SL5hD((XOa&w=d3v=LI0=SO3hj6)|>OgJeudm{nb0!xwSLoBbwZ@v(vEl~I;1C^zmzx7P$8xnY>5B=(b+O>hQspCT-KgAjLco6B))Hz`p1=?H2y006OE%47olqsbL&|zfkWO$29JXUa21;^8!Lq43bNOd_ZHbsrFrGuX}?{|pP$}a$6!_UAsHuHktIPxxmcu;PpC-G1;us95};tP@2#C0qZ;T)$d?G$(!brr>G3HR#6^m(4{IZmg&<gpYO*N?n*Ne?K-f=k>@e73Fi65}&eMhwD%{`<fG`~L#5ZL0+')).decode('utf8'))  # Replaced with compressed JSON by the standalone builder.
 _PACK_CODE = re.compile(r"^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$")
 _PACK_PLACEHOLDER = re.compile(r"\{[A-Za-z_]\w*\}")
 _PACK_HTML_TAG = re.compile(r"<\s*/?\s*[A-Za-z][^>]*>")
@@ -167,6 +167,14 @@ pass  # [bundled] hoisted __future__ import
 pass  # [bundled] resolved intra-package import
 
 UI_MESSAGES = {'support_project': 'Support this project',
+ 'lbl_cross_section': 'Cross section',
+ 'section_circle': 'Circular',
+ 'section_triangle': 'Triangular',
+ 'section_square': 'Square',
+ 'section_pentagon': 'Pentagonal',
+ 'section_hexagon': 'Hexagonal',
+ 'section_advanced': 'Advanced polygon',
+ 'section_reference': 'Profile diameters are reference sizes. See Dimensions for outer width and depth.',
  'btn_surprise': 'Surprise Me',
  'tab_shape': 'Shape',
  'tab_textures': 'Textures',
@@ -458,6 +466,7 @@ pass  # [bundled] hoisted __future__ import
 
 import copy
 import math
+import re
 from typing import Any
 pass  # [bundled] resolved intra-package import
 
@@ -474,6 +483,16 @@ DEFAULT_PARAMS: dict[str, Any] = {
     "neck_diameter_mm": 82.0,        # [16.0, 450.0]
     "lip_flare_mm": 4.0,             # [-15.0, 25.0] extra radius added smoothly over top 8% (z_norm 0.92..1.0)
     "lip_bevel_mm": 1.0,             # [0.0, 4.0] subtle top rim rounding/bevel
+    "object_mode": "vase",
+    "lamp": {
+        "module_diameter_mm": None, "module_height_mm": None,
+        "outlet_width_mm": None, "outlet_height_mm": None, "outlet_length_mm": None,
+        "fit_clearance_mm": 0.25, "shade_wall_mm": 1.2, "base_floor_mm": 3.2,
+        "base_margin_mm": 5.0, "collar_height_mm": 5.0, "seat_thickness_mm": 2.0,
+    },
+    "cross_section": "legacy",
+    "section_sides": 4,
+    "section_corner_mm": 5.0,
     "polygon_sides": 0,              # 0 = smooth circle; 3..24 = polygonal cross-section
     "polygon_roundness": 0.35,       # [0.0, 1.0] blends polygon radius toward circle (1.0 = pure circle)
     "use_custom_profile": False,     # bool: when True, base silhouette comes from profile_points instead of base/belly/waist/neck
@@ -691,8 +710,37 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
     out["lip_flare_mm"] = _to_float(out["lip_flare_mm"], d["lip_flare_mm"], -15.0, 25.0)
     out["lip_bevel_mm"] = _to_float(out["lip_bevel_mm"], d["lip_bevel_mm"], 0.0, 4.0)
 
-    poly_sides = _to_int(out["polygon_sides"], d["polygon_sides"], 0, 24)
-    out["polygon_sides"] = 0 if poly_sides < 3 else poly_sides
+    out["object_mode"] = "lamp" if out["object_mode"] == "lamp" else "vase"
+    # Keep incomplete or malformed measurements blank when saving an unfinished lamp.
+    lamp = out["lamp"] if isinstance(out["lamp"], dict) else {}
+    out["lamp"] = {}
+    for key in d["lamp"]:
+        value = lamp.get(key)
+        try:
+            number = float(value) if not isinstance(value, bool) else math.nan
+        except (TypeError, ValueError, OverflowError):
+            number = math.nan
+        out["lamp"][key] = number if math.isfinite(number) else None
+
+    # Keep imported Lamp shapes identifiable until the user selects a supported one.
+    if out["object_mode"] == "vase":
+        out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
+    elif not isinstance(out["cross_section"], str):
+        out["cross_section"] = "unsupported"
+    if out["object_mode"] == "lamp":
+        # -1 records explicitly malformed counts through import/save/reopen.
+        # Absent fields have already inherited their numeric schema defaults.
+        for field, maximum in (("polygon_sides", 24), ("section_sides", 6)):
+            value = out[field]
+            if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+                value = float(value)
+            valid = (type(value) in (int, float) and 0 <= value <= maximum and int(value) == value)
+            out[field] = int(value) if valid else -1
+    else:
+        out["section_sides"] = _to_int(out["section_sides"], 4, 3, 8)
+        poly_sides = _to_int(out["polygon_sides"], d["polygon_sides"], 0, 24)
+        out["polygon_sides"] = 0 if poly_sides < 3 else poly_sides
+    out["section_corner_mm"] = _to_float(out["section_corner_mm"], 5, 0, math.inf)
     out["polygon_roundness"] = _to_float(out["polygon_roundness"], d["polygon_roundness"], 0.0, 1.0)
 
     out["use_custom_profile"] = _to_bool(out["use_custom_profile"], d["use_custom_profile"])
@@ -780,7 +828,7 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
         geo[key] = _to_float(geo[key], GEOMETRIC_DEFAULTS[key], low, high)
     if geo["ribbon_quality"] not in ("draft", "normal", "fine", "adaptive"):
         geo["ribbon_quality"] = "fine"
-    if geo["enabled"] and geo["pattern"] == "folded_petals":
+    if out["object_mode"] == "vase" and out["cross_section"] == "legacy" and geo["enabled"] and geo["pattern"] == "folded_petals":
         out["print_mode"] = "shelled_hollow"
         out["polygon_sides"] = 0
         for layer in ("ribbed", "waves", "origami", "cellular"):
@@ -805,6 +853,87 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
     sc["match_vase_texture"] = _to_bool(sc["match_vase_texture"], d_sc["match_vase_texture"])
 
     return out
+
+# ===========================================================================
+# MODULE: vase_studio.cross_sections
+# ===========================================================================
+
+"""Polar boundaries of regular polygons with tangent circular corner fillets."""
+pass  # [bundled] hoisted __future__ import
+
+import math
+
+
+def _polygon_sector(theta, apothem, sides, corner_mm):
+    import numpy as np
+
+    half = math.pi / sides
+    angle = np.asarray(theta, dtype=np.float64)
+    a = np.asarray(apothem, dtype=np.float64)
+    r = np.clip(corner_mm, 0.0, a)
+    local = (angle + half) % (2 * half) - half
+    u = np.abs(local)
+    # In the sector adjacent to +X the face ends at (a, straight).
+    straight = (a - r) * math.tan(half)
+    on_face = a * np.tan(u) <= straight
+    center = (a - r) / math.cos(half)
+    delta = half - u
+    distance = center * np.sin(delta)
+    arc_radius = center * np.cos(delta) + np.sqrt(np.maximum(0, (r - distance) * (r + distance)))
+    radius = np.where(on_face | (r == 0), a / np.cos(u), arc_radius)
+    return angle, half, local, u, a, r, straight, on_face, radius
+
+
+def rounded_polygon_radius(theta, apothem, sides, corner_mm):
+    """Distance to the boundary in mm. The face normal at zero points along +X."""
+    return _polygon_sector(theta, apothem, sides, corner_mm)[-1]
+
+
+def polygon_perimeter_phase(theta, apothem, sides, corner_mm):
+    """Unwrapped azimuth proportional to contour length, zero at the +X face center."""
+    import numpy as np
+
+    angle, half, local, u, a, r, straight, on_face, radius = _polygon_sector(theta, apothem, sides, corner_mm)
+    arc_normal = np.arctan2(radius * np.sin(u) - straight, radius * np.cos(u) - (a - r))
+    length = np.where(on_face | (r == 0), a * np.tan(u), straight + r * arc_normal)
+    return angle - local + np.sign(local) * half * length / (straight + half * r)
+
+
+def polygon_ring_count(requested, sides):
+    """Include every face midpoint and every corner bisector in a manufacturing ring."""
+    period = 2 * sides
+    return period * math.ceil(requested / period)
+
+
+def inset_polygon_ring(radii, thickness, min_bore):
+    """First contact of each ray with a thickness-radius disk swept along the outer edges.
+
+    The input is a uniformly spaced angular ring in CCW order. The inset of a
+    fluted contour includes both offset straight segments and arcs at reentrant
+    corners. A small central bore is retained for profiles thinner than the wall.
+    """
+    import numpy as np
+
+    count = len(radii)
+    step = 2 * math.pi / count
+    min_distance = radii.min() * math.cos(step / 2)
+    reach = math.ceil(math.asin(min(1, thickness / min_distance)) / step) + 1
+    offsets = np.arange(-reach, reach + 1)
+    indices = (np.arange(count)[:, None] + offsets) % count
+    neighbours = radii[indices]
+    x = neighbours * np.cos(offsets * step)
+    y = neighbours * np.sin(offsets * step)
+    # First contact with an endpoint disk.
+    root = np.sqrt(np.maximum(0, thickness**2 - y*y))
+    disks = np.where((np.abs(y) <= thickness) & (x + root >= 0), x - root, np.inf)
+    # First contact with an inward-offset segment, including its full projection.
+    dx, dy = np.diff(x, axis=1), np.diff(y, axis=1)
+    length = np.hypot(dx, dy)
+    sx = x[:, :-1] - thickness * dy / length
+    sy = y[:, :-1] + thickness * dx / length
+    hit = np.divide(-sy, dy, out=np.full_like(dy, -1), where=np.abs(dy) > 1e-12)
+    segments = np.where((hit >= 0) & (hit <= 1), sx + hit * dx, np.inf)
+    return np.maximum(min_bore, np.minimum(disks.min(axis=1), segments.min(axis=1)))
 
 # ===========================================================================
 # MODULE: vase_studio.ribbon_geometry
@@ -1092,6 +1221,7 @@ except ModuleNotFoundError:
 pass  # [bundled] resolved intra-package import
 pass  # [bundled] resolved intra-package import
 pass  # [bundled] resolved intra-package import
+pass  # [bundled] resolved intra-package import
 
 
 @dataclass
@@ -1365,7 +1495,12 @@ def evaluate_radius_grid(
     n_z: int | None = None,
     n_theta: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Evaluate outer vase surface radius grid (z_vals, theta_vals, radii_grid)."""
+    """Evaluate the surface along fixed world-space rays."""
+    return _evaluate_radius_grid(params, n_z, n_theta, rotating_frame=False)
+
+
+def _evaluate_radius_grid(params, n_z, n_theta, rotating_frame):
+    """In a rotating mesh frame each column follows a material meridian."""
     p = normalize_params(params)
     nz = max(2, int(n_z)) if n_z is not None else int(p["resolution_vertical"])
     nt = max(3, int(n_theta)) if n_theta is not None else int(p["resolution_angular"])
@@ -1388,7 +1523,17 @@ def evaluate_radius_grid(
 
     # 2. Polygonal cross-section factor
     n_sides = int(p["polygon_sides"])
-    if n_sides >= 3:
+    if p["cross_section"] == "rounded_polygon":
+        geo = p["textures"]["geometric"]
+        if geo["enabled"] and geo["pattern"] == "folded_petals":
+            raise ValueError("Folded petals require a circular vase. Choose Circular or disable folded petals.")
+        if rotating_frame:
+            theta_g = theta_grid
+        args = (theta_g, r_base_1d[:, None], p["section_sides"], p["section_corner_mm"])
+        r_prof = rounded_polygon_radius(*args)
+        theta_grid = polygon_perimeter_phase(*args)
+        theta_g = theta_grid
+    elif n_sides >= 3:
         alpha = math.pi / float(n_sides)
         two_alpha = 2.0 * alpha
         sector = np.mod(np.mod(theta_g, two_alpha) + two_alpha, two_alpha) - alpha
@@ -1888,7 +2033,15 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
     """Generate a 100% closed, watertight 2-manifold vase mesh for spiral_vase or shelled_hollow."""
     p = normalize_params(params)
     lh = max(0.05, min(1.0, float(layer_height_mm)))
-    z_vals, theta_vals, radii_grid = evaluate_radius_grid(p)
+    polygon = p["cross_section"] == "rounded_polygon"
+    # The overhang limiter constrains change along fixed world rays. Otherwise
+    # rotate each material meridian so sharp corners never fall between samples.
+    rotate_rings = polygon and not p["auto_clamp_overhang"]
+    if polygon:
+        count = polygon_ring_count(p["resolution_angular"], p["section_sides"])
+        z_vals, theta_vals, radii_grid = _evaluate_radius_grid(p, None, count, rotating_frame=rotate_rings)
+    else:
+        z_vals, theta_vals, radii_grid = evaluate_radius_grid(p)
     nz, _ = radii_grid.shape
     height_mm = float(p["height_mm"])
 
@@ -1896,10 +2049,16 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
     drain_cfg = p["drainage"]
     drain_enabled = bool(drain_cfg["enabled"])
 
+    def add_body_ring(radii, z):
+        angles = theta_vals
+        if rotate_rings:
+            angles = angles - math.radians(p["global_twist_deg"]) * (z / height_mm)
+        return mb.add_polar_ring(radii, angles, z)
+
     if p["print_mode"] == "spiral_vase":
         # Outer wall rings from Z = 0 to Z = height_mm
         outer_rings: list[np.ndarray] = [
-            mb.add_polar_ring(radii_grid[i], theta_vals, float(z_vals[i]))
+            add_body_ring(radii_grid[i], float(z_vals[i]))
             for i in range(nz)
         ]
         mb.add_tube_grid(outer_rings, reverse=False)
@@ -1945,26 +2104,36 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
     effective_bottom = min(float(p["bottom_thickness_mm"]), height_mm * 0.65)
     z_floor = max(1.0, effective_bottom)
 
-    if nz >= 5:
-        r_for_slope = (
-            0.25 * np.vstack((radii_grid[0:1], radii_grid[:-1]))
-            + 0.50 * radii_grid
-            + 0.25 * np.vstack((radii_grid[1:], radii_grid[-1:]))
-        )
-    else:
-        r_for_slope = radii_grid
-    slope_z = np.gradient(r_for_slope, z_vals, axis=0)
-    slope_z = np.clip(slope_z, -1.75, 1.75)
-    extra_radial = np.minimum(wall_t * (np.sqrt(1.0 + slope_z * slope_z) - 1.0), 8.0)
-    radial_wall = wall_t + extra_radial
-
-    # Smooth C1 clamp above min_inner_r = 3.0 mm so narrow waists with 25 mm walls never invert or crease
     min_inner_r = 3.0
     min_wall_gap = min(0.65, 0.80 * wall_t)
-    delta_in = (radii_grid - radial_wall) - min_inner_r
-    inner_grid = min_inner_r + 0.5 * (delta_in + np.sqrt(delta_in * delta_in + 0.16))
-    inner_grid = np.minimum(inner_grid, radii_grid - min_wall_gap)
-    inner_grid = np.maximum(min_inner_r, inner_grid)
+    if polygon:
+        has_relief = any(layer["enabled"] and layer["depth_mm"] != 0 for layer in p["textures"].values())
+        if has_relief or p["auto_clamp_overhang"]:
+            inner_grid = np.array([inset_polygon_ring(row, wall_t, min_inner_r) for row in radii_grid])
+        else:
+            a = _pchip_interpolate(*_prepare_knots(p), z_vals / height_mm)[:, None]
+            corner = np.minimum(a, p["section_corner_mm"])
+            inner_grid = rounded_polygon_radius(theta_vals, np.maximum(min_inner_r, a - wall_t),
+                                                p["section_sides"], np.maximum(0, corner - wall_t))
+    else:
+        if nz >= 5:
+            r_for_slope = (
+                0.25 * np.vstack((radii_grid[0:1], radii_grid[:-1]))
+                + 0.50 * radii_grid
+                + 0.25 * np.vstack((radii_grid[1:], radii_grid[-1:]))
+            )
+        else:
+            r_for_slope = radii_grid
+        slope_z = np.gradient(r_for_slope, z_vals, axis=0)
+        slope_z = np.clip(slope_z, -1.75, 1.75)
+        extra_radial = np.minimum(wall_t * (np.sqrt(1.0 + slope_z * slope_z) - 1.0), 8.0)
+        radial_wall = wall_t + extra_radial
+
+        # Smooth C1 clamp above min_inner_r = 3.0 mm so narrow waists with 25 mm walls never invert or crease
+        delta_in = (radii_grid - radial_wall) - min_inner_r
+        inner_grid = min_inner_r + 0.5 * (delta_in + np.sqrt(delta_in * delta_in + 0.16))
+        inner_grid = np.minimum(inner_grid, radii_grid - min_wall_gap)
+        inner_grid = np.maximum(min_inner_r, inner_grid)
 
     if p["auto_clamp_overhang"] and nz >= 2:
         dz = height_mm / float(nz - 1)
@@ -1991,7 +2160,7 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
         # Outer wall up to z_lip_base (keep >= 0.05 mm Z margin so adjacent rings never quantize-collapse)
         outer_mask = z_vals < (z_lip_base - 0.05)
         for i in np.nonzero(outer_mask)[0]:
-            profile_rings.append(mb.add_polar_ring(radii_grid[i], theta_vals, float(z_vals[i])))
+            profile_rings.append(add_body_ring(radii_grid[i], float(z_vals[i])))
 
         # Interpolate outer & inner radii cleanly at z_lip_base
         r_out_lip = np.array([np.interp(z_lip_base, z_vals, radii_grid[:, j]) for j in range(len(theta_vals))])
@@ -2006,23 +2175,23 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
         for gamma in (0.0, 0.25 * math.pi, 0.5 * math.pi, 0.75 * math.pi, math.pi):
             z_a = height_mm if abs(gamma - 0.5 * math.pi) < 1e-9 else (z_lip_base + bevel * math.sin(gamma))
             r_a = r_mid + half_w * math.cos(gamma)
-            profile_rings.append(mb.add_polar_ring(r_a, theta_vals, z_a))
+            profile_rings.append(add_body_ring(r_a, z_a))
 
         z_inner_top = z_lip_base
     else:
         for i in range(nz):
-            profile_rings.append(mb.add_polar_ring(radii_grid[i], theta_vals, float(z_vals[i])))
-        profile_rings.append(mb.add_polar_ring(inner_grid[-1], theta_vals, height_mm))
+            profile_rings.append(add_body_ring(radii_grid[i], float(z_vals[i])))
+        profile_rings.append(add_body_ring(inner_grid[-1], height_mm))
         z_inner_top = height_mm
 
     # Inner cavity wall descending from below z_inner_top down to z_floor
     inner_mask = (z_vals < z_inner_top - 0.05) & (z_vals > z_floor + 0.05)
     for i in np.nonzero(inner_mask)[0][::-1]:
-        profile_rings.append(mb.add_polar_ring(inner_grid[i], theta_vals, float(z_vals[i])))
+        profile_rings.append(add_body_ring(inner_grid[i], float(z_vals[i])))
 
     r_in_floor = np.array([np.interp(z_floor, z_vals, inner_grid[:, j]) for j in range(len(theta_vals))])
     r_in_floor = np.maximum(min_inner_r, r_in_floor)
-    profile_rings.append(mb.add_polar_ring(r_in_floor, theta_vals, z_floor))
+    profile_rings.append(add_body_ring(r_in_floor, z_floor))
 
     # Connect continuous meridian revolution (outer wall -> lip -> inner cavity wall)
     mb.add_tube_grid(profile_rings, reverse=False)
@@ -2078,6 +2247,8 @@ def generate_vase_mesh(params: dict[str, Any], layer_height_mm: float = 0.2) -> 
     g = p["textures"]["geometric"]
     if not (g["enabled"] and g["pattern"] == "folded_petals"):
         return _generate_vase_body_mesh(p, layer_height_mm)
+    if p["cross_section"] == "rounded_polygon":
+        raise ValueError("Folded petals require a circular vase. Choose Circular or disable folded petals.")
     plan = ribbon_plan(p)
     if plan["triangles"] > 3_000_000:
         raise ValueError("Ribbon mesh is too large. Reduce ribbon count or choose a lower ribbon quality.")
@@ -2095,23 +2266,62 @@ def generate_vase_mesh(params: dict[str, Any], layer_height_mm: float = 0.2) -> 
     return builder.build()
 
 
+def _polygon_tray_allowance(p, foot, corner, seated_depth):
+    """Parallel offset of the foot which encloses all rings passing through the tray.
+
+    The last ring above the rim bounds triangles crossing it. The opening is convex,
+    so enclosing their projected vertices encloses the full vertical insertion sweep.
+    """
+    sides = p["section_sides"]
+    rotating = not p["auto_clamp_overhang"]
+    count = polygon_ring_count(p["resolution_angular"], sides)
+    z, theta, radii = _evaluate_radius_grid(p, None, count, rotating_frame=rotating)
+    stop = min(len(z), np.searchsorted(z, seated_depth, side="left") + 1)
+    angles = theta[None, :]
+    if rotating:
+        angles = angles - math.radians(p["global_twist_deg"]) * z[:stop, None] / p["height_mm"]
+    half = math.pi / sides
+    u = np.abs((angles + half) % (2 * half) - half)
+    # The rounded foot is the core polygon dilated by a disk of radius corner.
+    # In this folded sector the nearest core feature is the face or its end.
+    core = foot - corner
+    dx = np.maximum(0, radii[:stop] * np.cos(u) - core)
+    dy = np.maximum(0, radii[:stop] * np.sin(u) - core * math.tan(half))
+    return max(0.0, float(np.hypot(dx, dy).max()) - corner)
+
+
 def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     """Generate a watertight 2-manifold matching plant saucer tray centered at (0, 0), min(Z) == 0.0."""
     p = normalize_params(params)
     sc = p["saucer"]
 
     nt = max(96, min(240, int(p["resolution_angular"])))
+    polygon = p["cross_section"] == "rounded_polygon"
+    if polygon:
+        nt = polygon_ring_count(nt, p["section_sides"])
     theta_vals = np.linspace(0.0, 2.0 * math.pi, nt, endpoint=False, dtype=np.float64)
 
     # Account for custom profile or polygonal vase base radius so the vase always fits comfortably
-    _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
-    vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
+    if polygon:
+        vase_foot_radius = float(_prepare_knots(p)[1][0])
+    else:
+        _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
+        vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
+    base_corner = min(vase_foot_radius, p["section_corner_mm"])
+
+    def tray_radius(apothem):
+        if polygon:
+            return rounded_polygon_radius(theta_vals, apothem, p["section_sides"],
+                                          base_corner + (apothem - vase_foot_radius))
+        return apothem
 
     r_saucer_inner = vase_foot_radius + float(sc["clearance_mm"])
     rim_h = float(sc["rim_height_mm"])
     wall_t = float(sc["wall_thickness_mm"])
     floor_t = min(float(sc["floor_thickness_mm"]), rim_h - 3.0)
     floor_t = max(1.2, floor_t)
+    if polygon:
+        r_saucer_inner += _polygon_tray_allowance(p, vase_foot_radius, base_corner, rim_h - floor_t)
     ribs_h = min(float(sc["inner_ribs_height_mm"]), 0.45 * (rim_h - floor_t))
     ribs_h = max(0.0, ribs_h)
 
@@ -2123,6 +2333,9 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     r_out_base = (r_saucer_inner + wall_t) + z_out * flare_tan
     r_out_grid = np.broadcast_to(r_out_base[:, None], (n_wall, nt)).copy()
 
+    if polygon:
+        r_out_grid = tray_radius(r_out_base[:, None])
+
     # Optional matching outer vase texture with clean bed/rim fade
     if sc["match_vase_texture"]:
         e_bot = _smoothstep(0.0, min(3.5, 0.25 * rim_h), z_out)
@@ -2132,10 +2345,15 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
 
         twist_rad = math.radians(float(p["global_twist_deg"])) * 0.25
         theta_g = theta_vals[None, :] + twist_rad * z_out_norm[:, None]
+        texture_angle = theta_vals[None, :]
+        if polygon:
+            texture_angle = polygon_perimeter_phase(texture_angle, r_out_base[:, None], p["section_sides"],
+                                                     base_corner + (r_out_base[:, None] - vase_foot_radius))
+            theta_g = texture_angle + twist_rad * z_out_norm[:, None]
         dr_tex = _compute_texture_displacement(
             z_grid=z_out[:, None],
             z_norm_grid=z_out_norm[:, None],
-            theta_grid=theta_vals[None, :],
+            theta_grid=texture_angle,
             theta_g=theta_g,
             textures=p["textures"],
             global_twist_rad=twist_rad,
@@ -2156,6 +2374,8 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     # 2. Smooth rounded top rim peaking at exact Z = rim_h
     r_outer_top = np.array([np.interp(z_arch_base, z_out, r_out_grid[:, j]) for j in range(nt)])
     r_inner_top = np.full(nt, r_saucer_inner + (z_arch_base - floor_t) * flare_tan, dtype=np.float64)
+    if polygon:
+        r_inner_top = tray_radius(r_inner_top)
     r_inner_top = np.minimum(r_inner_top, r_outer_top - 0.6)
 
     r_mid = 0.5 * (r_outer_top + r_inner_top)
@@ -2171,7 +2391,7 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     z_in = np.linspace(z_arch_base, floor_t, n_in_wall, dtype=np.float64)[1:]
     for zv in z_in:
         r_v = r_saucer_inner + (zv - floor_t) * flare_tan
-        rings.append(mb.add_polar_ring(r_v, theta_vals, float(zv)))
+        rings.append(mb.add_polar_ring(tray_radius(r_v), theta_vals, float(zv)))
 
     # 4. Inner floor radial rings with raised drainage ribs so the pot sits above water
     n_floor_rings = 22
@@ -2179,6 +2399,7 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     n_ribs = 8
     rib_ang_profile = np.maximum(0.0, np.cos(float(n_ribs) * theta_vals)) ** 2
 
+    floor_scale = tray_radius(r_saucer_inner) / r_saucer_inner if polygon else 1.0
     for rv in r_floor_vals:
         if ribs_h > 1e-4:
             u_rad = np.clip((rv - 0.16 * r_saucer_inner) / max(0.70 * r_saucer_inner, 1e-6), 0.0, 1.0)
@@ -2186,7 +2407,7 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
             z_ring = floor_t + ribs_h * rib_env * rib_ang_profile
         else:
             z_ring = floor_t
-        rings.append(mb.add_polar_ring(rv, theta_vals, z_ring))
+        rings.append(mb.add_polar_ring(rv * floor_scale, theta_vals, z_ring))
 
     mb.add_tube_grid(rings, reverse=False)
 
@@ -2198,6 +2419,285 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     mb.add_disk_fan(top_center, rings[-1], normal_up=True)
 
     return mb.build()
+
+# ===========================================================================
+# MODULE: vase_studio.lamp_geometry
+# ===========================================================================
+
+"""Printable LED puck housing and continuous open diffuser, in millimetres."""
+pass  # [bundled] hoisted __future__ import
+
+from dataclasses import dataclass
+import math
+
+pass  # [bundled] resolved intra-package import
+pass  # [bundled] resolved intra-package import
+pass  # [bundled] resolved intra-package import
+import numpy as np
+
+
+@dataclass
+class LampMeshes:
+    base: MeshData
+    shade: MeshData
+    shade_z_mm: float
+    info: dict
+
+
+def _lamp_wall_limit(z, angles, outer, thickness):
+    """Maximum inner radii guaranteeing 3-D facet-to-facet wall clearance.
+
+    Shrinking XY about the axis sweeps nested triangulated surfaces on the
+    fixed angular grid. At each facet the normal travel per unit change of
+    XY scale is at least dot(normal_xy, original_xy): under inward scaling
+    the horizontal normal component only increases. The minimum is attained
+    at a vertex. Restrict the bound to slabs reachable within one thickness
+    of either neighbouring inner triangle, including their end rings.
+    """
+    xy = np.stack((outer * np.cos(angles), outer * np.sin(angles)), axis=-1)
+    points = np.concatenate((xy, np.broadcast_to(z[:, None, None], (*outer.shape, 1))), axis=-1)
+    a = points[:-1]
+    b = np.roll(a, -1, axis=1)
+    d = points[1:]
+    c = np.roll(d, -1, axis=1)
+    supports = []
+    for first, second, third in ((a, b, c), (a, c, d)):
+        n = np.cross(second - first, third - first)
+        n /= np.linalg.norm(n, axis=-1, keepdims=True)
+        supports.append(np.minimum.reduce([
+            np.sum(n[:, :, :2] * v[:, :, :2], axis=-1) for v in (first, second, third)
+        ]).min(axis=1))
+    facet_limit = np.minimum(*supports)
+    lower = np.maximum(0, np.searchsorted(z, np.r_[z[0], z[:-1]] - thickness) - 1)
+    upper = np.minimum(len(facet_limit), np.searchsorted(z, np.r_[z[1:], z[-1]] + thickness, side="right"))
+    available = np.array([facet_limit[lo:hi].min() for lo, hi in zip(lower, upper)])
+    if np.any(available <= thickness):
+        raise ValueError("shade_wall_mm leaves no open diffuser bore. Reduce wall, relief or profile slope.")
+    return outer * (1 - thickness / available[:, None])
+
+
+def _lamp_prepare(params):
+    p = normalize_params(params)
+    if p["object_mode"] != "lamp":
+        raise ValueError("Select lamp object mode.")
+    round_shade = p["cross_section"] == "legacy" and p["polygon_sides"] == 0
+    square_shade = p["cross_section"] == "rounded_polygon" and p["section_sides"] == 4
+    if -1 in (p["polygon_sides"], p["section_sides"]) or not (round_shade or square_shade):
+        raise ValueError("Lamp supports round and rounded square shades only.")
+    relief = p["textures"]["geometric"]
+    if relief["enabled"] and relief["pattern"] == "folded_petals":
+        raise ValueError("Folded petals require a vase. Choose a continuous relief for the lamp.")
+    lamp = p["lamp"]
+    for key, number in lamp.items():
+        allow_zero = key == "outlet_length_mm"
+        if number is None or number < 0 or (number == 0 and not allow_zero):
+            kind = "nonnegative" if allow_zero else "positive"
+            raise ValueError(f"Enter a finite {kind} measurement for {key} in mm.")
+    clearance = lamp["fit_clearance_mm"]
+    pocket = lamp["module_diameter_mm"] / 2 + clearance
+    male = pocket + lamp["base_margin_mm"]
+    female = male + clearance
+    half_slot = lamp["outlet_width_mm"] / 2 + clearance
+    if half_slot >= pocket:
+        raise ValueError("outlet_width_mm is too wide for the round module pocket.")
+    if lamp["collar_height_mm"] + lamp["seat_thickness_mm"] >= p["height_mm"]:
+        raise ValueError("collar_height_mm and seat_thickness_mm must leave room for the diffuser.")
+    # The output format stores float32 vertices. Avoid vanishing faces or
+    # overflowing bounds for measurements too dissimilar to represent together.
+    puck_top = lamp["base_floor_mm"] + lamp["module_height_mm"]
+    # The user measures the rigid outlet's height, not its vertical offset.
+    # Reserve the full envelope even when the lateral exit is at the puck top.
+    outlet_top = puck_top + lamp["outlet_height_mm"]
+    seat_z = outlet_top + clearance
+    assembly_height = seat_z + p["height_mm"]
+    if not math.isfinite(assembly_height) or max(assembly_height, female) >= 1e30:
+        raise ValueError("Lamp measurements exceed the mesh coordinate range.")
+    tolerance = max(assembly_height, female, p["base_diameter_mm"]) * 2e-7
+    for key in ("base_floor_mm", "shade_wall_mm", "fit_clearance_mm", "collar_height_mm",
+                "seat_thickness_mm", "base_margin_mm", "module_diameter_mm"):
+        if lamp[key] <= tolerance:
+            raise ValueError(f"{key} is too small for the mesh precision at these dimensions.")
+    count = polygon_ring_count(p["resolution_angular"], 4)
+    z, theta, shape = evaluate_radius_grid(p, n_theta=count)
+    foot = shape[0, 0]
+    # Inscribe the male collar. Circumscribe the pocket and female bore so
+    # even at preview tessellation a round puck/collar can turn freely.
+    facet_factor = math.cos(math.pi / count)
+    female_vertex = female / facet_factor
+    if male * facet_factor <= pocket / facet_factor + tolerance:
+        raise ValueError("base_margin_mm is too thin for the collar at this angular resolution.")
+    if female_vertex >= foot - tolerance:
+        raise ValueError("The module diameter, base margin and fit clearance exceed the shade footprint.")
+    mount_height = lamp["collar_height_mm"] + lamp["seat_thickness_mm"]
+    z = np.r_[0, lamp["collar_height_mm"], mount_height + z * ((p["height_mm"] - mount_height) / p["height_mm"])]
+    if np.any(np.diff(z.astype(np.float32)) <= 0):
+        raise ValueError("Reduce collar_height_mm or seat_thickness_mm, or increase height_mm "
+                         "to leave distinct diffuser levels at this vertical resolution.")
+    outer = np.vstack((shape[0], shape[0], shape))
+    inner = _lamp_wall_limit(z, theta, outer, lamp["shade_wall_mm"])
+    if np.any(inner[:2] <= female_vertex + tolerance):
+        raise ValueError("shade_wall_mm and the fitted collar need a wider shade footprint or a smaller module diameter.")
+    inner[:2] = female_vertex
+    info = {
+        "module_diameter_mm": lamp["module_diameter_mm"], "module_height_mm": lamp["module_height_mm"],
+        "base_floor_mm": lamp["base_floor_mm"], "base_margin_mm": lamp["base_margin_mm"],
+        "pocket_diameter_mm": 2 * pocket,
+        "pocket_floor_z_mm": lamp["base_floor_mm"],
+        "pocket_depth_mm": seat_z + lamp["collar_height_mm"] - lamp["base_floor_mm"],
+        "module_top_z_mm": puck_top, "outlet_envelope_top_z_mm": outlet_top,
+        "male_diameter_mm": 2 * male, "female_diameter_mm": 2 * female,
+        "collar_height_mm": lamp["collar_height_mm"],
+        "fit_clearance_mm": clearance, "shade_wall_mm": lamp["shade_wall_mm"],
+        "seat_thickness_mm": lamp["seat_thickness_mm"], "shade_z_mm": seat_z,
+        "slot_width_mm": 2 * half_slot, "slot_height_mm": seat_z - lamp["base_floor_mm"],
+        "outlet_width_mm": lamp["outlet_width_mm"], "outlet_height_mm": lamp["outlet_height_mm"],
+        "outlet_length_mm": lamp["outlet_length_mm"],
+        "outlet_end_x_mm": lamp["module_diameter_mm"] / 2 + lamp["outlet_length_mm"],
+    }
+    return p, info, z, theta, outer, inner
+
+
+def validate_lamp_params(params: dict) -> dict:
+    """Return normalized parameters, or raise ValueError with the failing fit/dimension."""
+    return _lamp_prepare(params)[0]
+
+
+def _lamp_base_contour(radius, corner, half_slot, count):
+    """Split one CCW contour at both exact sides of the straight +X slot."""
+    def radial(angle):
+        if corner is None:
+            return np.broadcast_to(radius, np.shape(angle))
+        return rounded_polygon_radius(angle, radius, 4, corner)
+
+    if corner is None:
+        cut = math.asin(half_slot / radius)
+    else:
+        # On the first quadrant y increases monotonically, including across
+        # the face-to-fillet transition. Choose the first crossing.
+        lo, hi = 0., math.pi / 2
+        for _ in range(48):
+            mid = (lo + hi) / 2
+            if radial(mid) * math.sin(mid) < half_slot:
+                lo = mid
+            else:
+                hi = mid
+        cut = (lo + hi) / 2
+
+    def interval(start, stop):
+        # Include the square corner bisector if this interval crosses it.
+        bisector = math.pi / 4
+        split = bisector if start + 1e-6 < bisector < stop - 1e-6 else (start + stop) / 2
+        return np.r_[np.linspace(start, split, count // 8, endpoint=False),
+                     np.linspace(split, stop, count // 8 + 1)]
+
+    front = interval(0, cut)
+    side = interval(cut, math.pi / 2)
+    back = np.linspace(math.pi / 2, 3 * math.pi / 2, count // 2 + 1)
+    angles = np.r_[side[:-1], back[:-1], (2 * math.pi - side[::-1])[:-1],
+                   (2 * math.pi - front[::-1])[:-1], front[:-1] + 2 * math.pi]
+    arc_end = len(side) * 2 + len(back) - 3
+    radii = radial(angles)
+    return np.column_stack((radii * np.cos(angles), radii * np.sin(angles))), arc_end
+
+
+def _lamp_open_strip(builder, a, b):
+    """Connect two open, equally sampled arcs with the same winding as add_quad_strip."""
+    builder.add_triangles(np.column_stack((a[:-1], a[1:], b[1:])))
+    builder.add_triangles(np.column_stack((a[:-1], b[1:], b[:-1])))
+
+
+def _lamp_shelf(builder, outer, inner):
+    """Triangulate between convex coplanar arcs ending on the slot cut planes.
+
+    Advancing one vertex at a time keeps the spoke near a common ray even
+    when a wide channel clips very different fractions of the two contours.
+    """
+    xy = builder.get_vertices_array()[:, :2]
+    outer_angle = np.unwrap(np.arctan2(xy[outer, 1], xy[outer, 0]))
+    inner_angle = np.unwrap(np.arctan2(xy[inner, 1], xy[inner, 0]))
+    faces = []
+    i = j = 0
+    while i < len(outer) - 1 or j < len(inner) - 1:
+        advance_outer = j + 1 == len(inner)
+        if i + 1 < len(outer) and j + 1 < len(inner):
+            advance_outer = abs(outer_angle[i + 1] - inner_angle[j]) < abs(inner_angle[j + 1] - outer_angle[i])
+        if advance_outer:
+            faces.append((outer[i], outer[i + 1], inner[j]))
+            i += 1
+        else:
+            faces.append((outer[i], inner[j + 1], inner[j]))
+            j += 1
+    builder.add_triangles(np.array(faces))
+
+
+def _lamp_make_base(p, info, foot, count):
+    b = _MeshBuilder()
+    half_slot = info["slot_width_mm"] / 2
+    floor = info["pocket_floor_z_mm"]
+    seat = info["shade_z_mm"]
+    top = seat + info["collar_height_mm"]
+    outer_corner = p["section_corner_mm"] if p["cross_section"] == "rounded_polygon" else None
+    outer_xy, end = _lamp_base_contour(foot, outer_corner, half_slot, count)
+    male_xy, _ = _lamp_base_contour(info["male_diameter_mm"] / 2, None, half_slot, count)
+    pocket_vertex = info["pocket_diameter_mm"] / (2 * math.cos(math.pi / count))
+    pocket_xy, _ = _lamp_base_contour(pocket_vertex, None, half_slot, count)
+
+    def ring(xy, z):
+        return b.add_vertices(np.column_stack((xy, np.full(len(xy), z))))
+
+    bottom = ring(outer_xy, 0)
+    floor_outer = ring(outer_xy, floor)
+    floor_pocket = ring(pocket_xy, floor)
+    b.add_disk_fan(b.add_vertex(0, 0, 0), bottom, normal_up=False)
+    b.add_quad_strip(bottom, floor_outer)
+    b.add_disk_fan(b.add_vertex(0, 0, floor), floor_pocket)
+    slot = np.r_[end:len(bottom), 0]
+    _lamp_shelf(b, floor_outer[slot], floor_pocket[slot])
+
+    # Above the floor the slotted base is a single stepped C-shaped extrusion.
+    # Walk from the outer wall up the shoulder/collar and back down the pocket.
+    arc = slice(0, end + 1)
+    shoulder_outer = ring(outer_xy[arc], seat)
+    shoulder_inner = ring(male_xy[arc], seat)
+    collar_outer = ring(male_xy[arc], top)
+    collar_inner = ring(pocket_xy[arc], top)
+    _lamp_open_strip(b, floor_outer[arc], shoulder_outer)
+    _lamp_shelf(b, shoulder_outer, shoulder_inner)
+    _lamp_open_strip(b, shoulder_inner, collar_outer)
+    _lamp_shelf(b, collar_outer, collar_inner)
+    _lamp_open_strip(b, collar_inner, floor_pocket[arc])
+
+    # Each cheek is one stepped polygon in an XZ plane, closed against
+    # the same indices as the floor, shoulder, collar and pocket.
+    for index in (0, -1):
+        outside = floor_outer[arc][index]
+        inside = floor_pocket[arc][index]
+        step = shoulder_inner[index]
+        tip = collar_outer[index]
+        faces = np.array([[outside, shoulder_outer[index], step], [outside, step, inside],
+                          [inside, step, tip], [inside, tip, collar_inner[index]]])
+        b.add_triangles(faces if index == 0 else faces[:, ::-1])
+    return b.build()
+
+
+def generate_lamp_meshes(params: dict, layer_height_mm: float = .2) -> LampMeshes:
+    """Build independent Z=0 parts. Only the assembly raises the shade by shade_z_mm.
+
+    resolution_angular and resolution_vertical control preview and export detail.
+    The measured seat, pocket and cable dimensions are independent of slicer layers.
+    """
+    if not math.isfinite(layer_height_mm) or layer_height_mm <= 0:
+        raise ValueError("layer_height_mm must be finite and positive.")
+    p, info, z, theta, outer, inner = _lamp_prepare(params)
+    base = _lamp_make_base(p, info, outer[0, 0], len(theta))
+    b = _MeshBuilder()
+    exterior = [b.add_polar_ring(row, theta, level) for row, level in zip(outer, z)]
+    cavity = [b.add_polar_ring(row, theta, level) for row, level in zip(inner, z)]
+    b.add_tube_grid(exterior)
+    b.add_tube_grid(cavity, reverse=True)
+    b.add_quad_strip(exterior[-1], cavity[-1])
+    b.add_quad_strip(cavity[0], exterior[0])
+    return LampMeshes(base, b.build(), info["shade_z_mm"], info)
 
 # ===========================================================================
 # MODULE: vase_studio.printability
@@ -2665,6 +3165,81 @@ def _arrange_items_on_bed(
     return placed
 
 
+def _print_positions(vertex_clouds, host_config, *, lamp):
+    """Place selected mesh bounds on the active bed. Transforms act on the original vertices."""
+    bx, by = float(host_config["bed_x"]), float(host_config["bed_y"])
+    cx, cy = host_config.get("bed_center", (bx / 2, by / 2))
+    bounds = [(points.min(axis=0), points.max(axis=0)) for points in vertex_clouds]
+    error = "Selected lamp parts do not fit the printer. Select one part or a larger printer."
+    if not lamp:
+        error = "Selected vase and tray do not fit the printer. Choose a larger plate or export separately."
+    if not vertex_clouds or any(float(hi[2] - lo[2]) > host_config.get("max_z", math.inf) for lo, hi in bounds):
+        raise ValueError(error)
+    centered = [-(lo[:2].astype(float) + hi[:2]) / 2 for lo, hi in bounds]
+    if len(vertex_clouds) == 1 and host_config.get("bed_shape") == "circular":
+        # A regular odd-sided polygon has its circumcenter at the model origin,
+        # which need not coincide with the center of its axis-aligned bounds.
+        radius = min(bx, by) / 2
+        for shift in (centered[0], np.zeros(2)):
+            if np.all(np.linalg.norm(vertex_clouds[0][:, :2] + shift, axis=1) <= radius):
+                return [(float(cx + shift[0]), float(cy + shift[1]), -float(bounds[0][0][2]))]
+        raise ValueError(error)
+    directions = [0]
+    if len(vertex_clouds) == 2:
+        directions.extend((90, 45, -45, 30, -30, 60, -60))
+        # When the bounds touch opposite corners, the free center-to-center
+        # travel depends on both part extents and the individual bed axes.
+        half_sizes = sum((hi[:2].astype(float) - lo[:2]) / 2 for lo, hi in bounds)
+        travel_x, travel_y = np.array([bx, by]) - half_sizes
+        if travel_x > 0 and travel_y > 0:
+            diagonal = math.degrees(math.atan2(travel_y, travel_x))
+            directions.extend((diagonal, -diagonal, 180 - diagonal, 180 + diagonal))
+    for degrees in directions:
+        shifts = [v.copy() for v in centered]
+        if len(vertex_clouds) == 2:
+            angle = math.radians(degrees)
+            direction = np.array([math.cos(angle), math.sin(angle)])
+            # Disjoint projection intervals guarantee clearance even for diagonal placement.
+            first = (vertex_clouds[0][:, :2] + shifts[0]) @ direction
+            second = (vertex_clouds[1][:, :2] + shifts[1]) @ direction
+            shifts[1] += direction * (float(first.max() - second.min()) + 5.0)
+        left = np.min([lo[:2] + xy for (lo, _), xy in zip(bounds, shifts)], axis=0)
+        right = np.max([hi[:2] + xy for (_, hi), xy in zip(bounds, shifts)], axis=0)
+        if right[0] - left[0] > bx or right[1] - left[1] > by:
+            continue
+        center = (left + right) / 2
+        placed = []
+        for vertices, (lo, _), shift in zip(vertex_clouds, bounds, shifts):
+            xy = shift - center
+            if host_config.get("bed_shape") == "circular":
+                points = vertices[:, :2] + xy
+                if np.any(np.sum(points * points, axis=1) > (min(bx, by) / 2) ** 2):
+                    break
+            placed.append((float(cx + xy[0]), float(cy + xy[1]), -float(lo[2])))
+        if len(placed) == len(vertex_clouds):
+            return placed
+    raise ValueError(error)
+
+
+def arrange_print_parts(parts, host_config, *, lamp=True):
+    positions = _print_positions([mesh.vertices for _, mesh in parts], host_config, lamp=lamp)
+    return [(name, mesh, pos) for (name, mesh), pos in zip(parts, positions)]
+
+
+def parse_active_spiral(raw):
+    if isinstance(raw, (list, tuple)):
+        raw = raw[0] if len(raw) == 1 else None
+    if isinstance(raw, (bool, int, float)) and raw in (0, 1):
+        return bool(raw)
+    if isinstance(raw, str):
+        value = raw.strip().lower()
+        if value in ("0", "false", "off", "no"):
+            return False
+        if value in ("1", "true", "on", "yes"):
+            return True
+    return None
+
+
 def _build_project_settings_dict(params: dict | None, host_config: dict | None) -> dict[str, Any]:
     """Merge host project settings with print-mode overrides for OrcaSlicer 2.5.1."""
     merged: dict[str, Any] = {}
@@ -2674,6 +3249,24 @@ def _build_project_settings_dict(params: dict | None, host_config: dict | None) 
             merged.update(raw_ps)
 
     p = params if isinstance(params, dict) else {}
+    if p.get("object_mode") == "lamp":
+        # Reuse ordinary structural settings when converting a captured spiral
+        # process. Keep positive choices and unrelated printer/filament settings.
+        spiral = merged.get("spiral_mode", (host_config or {}).get("active_spiral"))
+        if parse_active_spiral(spiral) is True:
+            for key, default, minimum in (("wall_loops", "2", 2), ("top_shell_layers", "4", 1),
+                                          ("sparse_infill_density", "15%", 0)):
+                value = merged.get(key)
+                if isinstance(value, (list, tuple)) and len(value) == 1:
+                    value = value[0]
+                try:
+                    numeric = float(str(value).strip().rstrip("%"))
+                except (TypeError, ValueError):
+                    numeric = 0
+                if not math.isfinite(numeric) or numeric <= 0 or numeric < minimum:
+                    merged[key] = default
+        merged.update(spiral_mode="0", spiral_mode_smooth="0")
+        return merged
     print_mode = str(p.get("print_mode", "spiral_vase")).strip().lower()
 
     if print_mode == "shelled_hollow":
@@ -2742,9 +3335,10 @@ def write_binary_stl(path: str | Path, mesh: Any, header_name: str = "OrcaVaseSt
 
 def write_orca_3mf(
     path: str | Path,
-    items: list[tuple[str, Any, tuple[float, float, float]]],
+    items: list[tuple[str, Any] | tuple[str, Any, tuple[float, float, float]]],
     params: dict,
     host_config: dict | None = None,
+    *, geometry_only: bool = False,
 ) -> Path:
     """Write an OrcaSlicer 2.5.1 compatible .3mf project archive with meshes and slicer settings."""
     if not items:
@@ -2755,8 +3349,6 @@ def write_orca_3mf(
         out_path.parent.mkdir(parents=True, exist_ok=True)
 
     bed_x, bed_y = _resolve_bed_dimensions(host_config)
-    cx, cy = bed_x * 0.5, bed_y * 0.5
-
     parsed_items: list[tuple[str, np.ndarray, np.ndarray, tuple[float, float]]] = []
     raw_positions: list[tuple[float, float, float] | None] = []
     z_offsets: list[float] = []
@@ -2784,14 +3376,14 @@ def write_orca_3mf(
             z_offsets.append(pz)
 
     extents_list = [it[3] for it in parsed_items]
-    if any(pos is None for pos in raw_positions):
-        if len(parsed_items) == 1:
-            final_positions = [(cx, cy, z_offsets[0])]
-        else:
-            final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
+    if len(items) in (1, 2) and all(pos is None for pos in raw_positions):
+        bed = {**(host_config or {}), "bed_x": bed_x, "bed_y": bed_y}
+        final_positions = _print_positions([vertices for _, vertices, _, _ in parsed_items], bed, lamp=False)
+    elif any(pos is None for pos in raw_positions):
+        final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
     else:
         concrete_positions = [pos for pos in raw_positions if pos is not None]
-        if len(concrete_positions) >= 2 and _positions_overlap(concrete_positions, extents_list, min_clearance_mm=3.0):
+        if (params or {}).get("object_mode") != "lamp" and len(concrete_positions) >= 2 and _positions_overlap(concrete_positions, extents_list, min_clearance_mm=3.0):
             final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
         else:
             final_positions = concrete_positions
@@ -2819,7 +3411,7 @@ def write_orca_3mf(
         tris_py = triangles.tolist()
 
         vertex_lines = "\n".join(
-            f'     <vertex x="{vx:.5f}" y="{vy:.5f}" z="{vz:.5f}"/>'
+            f'     <vertex x="{vx:.9g}" y="{vy:.9g}" z="{vz:.9g}"/>'
             for vx, vy, vz in verts_py
         )
         triangle_lines = "\n".join(
@@ -2840,7 +3432,7 @@ def write_orca_3mf(
             f"  </object>"
         )
 
-        transform_3x4 = f"1 0 0 0 1 0 0 0 1 {tx:.4f} {ty:.4f} {tz:.4f}"
+        transform_3x4 = f"1 0 0 0 1 0 0 0 1 {tx:.17g} {ty:.17g} {tz:.17g}"
         build_items_xml.append(
             f'  <item objectid="{obj_id}" p:UUID="{item_uuid}" transform="{transform_3x4}" printable="1"/>'
         )
@@ -2888,6 +3480,11 @@ def write_orca_3mf(
         "</model>\n"
     )
 
+    if geometry_only:
+        model_xml = model_xml.replace('xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" ', "")
+        model_xml = "\n".join(line for line in model_xml.splitlines()
+                              if not any(key in line for key in ('name="Application"', 'name="OrcaSlicer"', 'name="BambuStudio:3mfVersion"')))
+
     model_settings_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         "<config>\n"
@@ -2904,15 +3501,15 @@ def write_orca_3mf(
         "</config>\n"
     )
 
-    project_settings = _build_project_settings_dict(params, host_config)
-    project_settings_json = json.dumps(project_settings, indent=2, ensure_ascii=False)
-
     with zipfile.ZipFile(out_path, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         zf.writestr("[Content_Types].xml", _CONTENT_TYPES_XML)
         zf.writestr("_rels/.rels", _RELS_XML)
         zf.writestr("3D/3dmodel.model", model_xml)
-        zf.writestr("Metadata/model_settings.config", model_settings_xml)
-        zf.writestr("Metadata/project_settings.config", project_settings_json)
+        if not geometry_only:
+            project_settings = _build_project_settings_dict(params, host_config)
+            project_settings_json = json.dumps(project_settings, indent=2, ensure_ascii=False)
+            zf.writestr("Metadata/model_settings.config", model_settings_xml)
+            zf.writestr("Metadata/project_settings.config", project_settings_json)
 
     return out_path
 
@@ -2945,6 +3542,16 @@ _PRESETS_FALLBACK_DEFAULT_PARAMS: dict[str, Any] = {
     "neck_diameter_mm": 82.0,
     "lip_flare_mm": 4.0,
     "lip_bevel_mm": 1.0,
+    "object_mode": "vase",
+    "cross_section": "legacy",
+    "section_sides": 4,
+    "section_corner_mm": 5.0,
+    "lamp": {
+        "module_diameter_mm": None, "module_height_mm": None,
+        "outlet_width_mm": None, "outlet_height_mm": None, "outlet_length_mm": None,
+        "fit_clearance_mm": 0.25, "shade_wall_mm": 1.2, "base_floor_mm": 3.2,
+        "base_margin_mm": 5.0, "collar_height_mm": 5.0, "seat_thickness_mm": 2.0,
+    },
     "polygon_sides": 0,
     "polygon_roundness": 0.35,
     "use_custom_profile": False,
@@ -3080,8 +3687,37 @@ def _presets_fallback_normalize(raw: dict | None = None) -> dict[str, Any]:
     out["lip_flare_mm"] = _presets_clamp_float(out.get("lip_flare_mm"), -15.0, 25.0, 4.0)
     out["lip_bevel_mm"] = _presets_clamp_float(out.get("lip_bevel_mm"), 0.0, 4.0, 1.0)
 
-    poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
-    out["polygon_sides"] = 0 if poly < 3 else poly
+    out["object_mode"] = "lamp" if out["object_mode"] == "lamp" else "vase"
+    # Keep imported Lamp shapes identifiable until the user selects a supported one.
+    if out["object_mode"] == "vase":
+        out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
+    elif not isinstance(out["cross_section"], str):
+        out["cross_section"] = "unsupported"
+    if out["object_mode"] == "lamp":
+        # -1 records explicitly malformed counts through import/save/reopen.
+        # Absent fields have already inherited their numeric schema defaults.
+        for field, maximum in (("polygon_sides", 24), ("section_sides", 6)):
+            value = out[field]
+            if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+                value = float(value)
+            valid = (type(value) in (int, float) and 0 <= value <= maximum and int(value) == value)
+            out[field] = int(value) if valid else -1
+    else:
+        out["section_sides"] = _presets_clamp_int(out["section_sides"], 3, 8, 4)
+        poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
+        out["polygon_sides"] = 0 if poly < 3 else poly
+    out["section_corner_mm"] = _presets_clamp_float(out["section_corner_mm"], 0, math.inf, 5)
+    # Keep incomplete or malformed measurements blank when saving an unfinished lamp.
+    lamp = out["lamp"] if isinstance(out["lamp"], dict) else {}
+    out["lamp"] = {}
+    for key in _PRESETS_FALLBACK_DEFAULT_PARAMS["lamp"]:
+        value = lamp.get(key)
+        try:
+            number = float(value) if not isinstance(value, bool) else math.nan
+        except (TypeError, ValueError, OverflowError):
+            number = math.nan
+        out["lamp"][key] = number if math.isfinite(number) else None
+
     out["polygon_roundness"] = _presets_clamp_float(out.get("polygon_roundness"), 0.0, 1.0, 0.35)
     out["use_custom_profile"] = bool(out.get("use_custom_profile", False))
 
@@ -3731,7 +4367,35 @@ BUILTIN_PRESETS: list[dict[str, Any]] = [
             }
         ),
     },
+    {
+        "id": "rounded_square", "title_pt": "Quadrado suave", "title_en": "Soft Square",
+        "category": "geometric", "description_pt": "Quatro faces lisas com cantos arredondados. Ideia do vaso quadrado sugerida por @Roman_SET.",
+        "description_en": "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.",
+        "params": _make_preset_params({"name": "Soft Square", "cross_section": "rounded_polygon",
+                                       "section_sides": 4, "section_corner_mm": 8}),
+    },
+    {
+        "id": "fluted_hexagon", "title_pt": "Hexágono canelado", "title_en": "Fluted Hexagon",
+        "category": "geometric", "description_pt": "Frisos verticais ao redor de seis faces.",
+        "description_en": "Vertical flutes around six faces.",
+        "params": _make_preset_params({"name": "Fluted Hexagon", "cross_section": "rounded_polygon",
+                                       "section_sides": 6, "section_corner_mm": 5,
+                                       "textures": {"ribbed": {"enabled": True, "count": 36, "twist_deg": 0}}}),
+    },
 ]
+
+for lamp_id, title, title_pt, section in (
+    ("lamp_round", "Round table lamp", "Luminária de mesa redonda", "legacy"),
+    ("lamp_square", "Square table lamp", "Luminária de mesa quadrada", "rounded_polygon"),
+):
+    BUILTIN_PRESETS.append({
+        "id": lamp_id, "title_en": title, "title_pt": title_pt, "category": "lamp",
+        "description_en": "Open diffuser. Enter your LED module and cable outlet measurements.",
+        "description_pt": "Cúpula aberta. Informe as medidas do módulo LED e da saída do cabo.",
+        "params": _make_preset_params({"object_mode": "lamp", "name": title, "cross_section": section,
+                                       "section_sides": 4, "section_corner_mm": 7,
+                                       "textures": {"waves": {"enabled": False}}}),
+    })
 
 
 def _slugify(value: str) -> str:
@@ -5446,6 +6110,25 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 .project-support a{display:inline-block;padding:3px 6px;color:var(--text-muted,var(--muted,#b0bac5));font-size:11px;font-weight:400;text-decoration:none;background:none;border:0}
 .project-support a:hover{text-decoration:underline}
 .project-support a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+
+.lamp-only {display:none}
+body[data-object="lamp"] .lamp-only {display:block}
+body[data-object="lamp"] .dock-tab-btn[data-tab="print"] {display:none}
+body[data-object="lamp"] .preset-name {white-space:normal; overflow-wrap:anywhere}
+.preset-select {display:flex; align-items:center; gap:7px; width:100%; min-width:0; padding:0;
+  border:0; background:transparent; text-align:inherit; color:inherit; cursor:pointer; font:inherit}
+.preset-select:focus-visible {outline:2px solid var(--orca-accent)}
+body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#btn-randomize,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
+body[data-mode="dock"]:not([data-dock-tab="shape"]) #card-lamp {display:none}
+.lamp-fields {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center}
+.lamp-fields input {width:100%}
+.lamp-fields label,.lamp-subtitle {font-size:12px}
+.lamp-subtitle {margin:10px 0 4px;font-weight:600}
+#lamp-status {min-height:1.2em;margin:5px 0}
+#object-mode {width:auto;max-width:170px}
+.lamp-fields:has(#lamp-layout) {grid-template-columns:minmax(0,1fr) minmax(105px,46%)}
+.lamp-fields select {width:100%}
+body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not([data-cat="user"]) {display:none}
 </style>
 </head>
 <body data-mode="__INITIAL_MODE__" data-dock-tab="shape">
@@ -5476,6 +6159,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     </div>
 
     <div class="header-actions">
+      <select id="object-mode" class="vp-select" aria-label="Model">
+        <option value="vase" data-local="Vase">Vase</option><option value="lamp" data-local="Table lamp">Table lamp</option>
+      </select>
       <button id="btn-undo" class="btn btn-icon" title="Undo (Ctrl+Z)" disabled>↶</button>
       <button id="btn-redo" class="btn btn-icon" title="Redo (Ctrl+Y)" disabled>↷</button>
       <button id="btn-randomize" class="btn btn-soft">
@@ -5502,6 +6188,35 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     <section class="col-panel col-left">
       <div class="col-scroll">
         <!-- Presets Gallery Card -->
+        <div id="card-lamp" class="studio-card lamp-only">
+          <div class="card-title" data-local="Model">Model</div>
+          <div class="lamp-fields">
+            <label for="lamp-layout" data-local="Preview">Preview</label>
+            <select id="lamp-layout" class="vp-select"><option value="assembled" data-local="Assembled">Assembled</option><option value="print" data-local="Print parts">Print parts</option></select>
+            <label for="lamp-part" data-local="Parts">Parts</label>
+            <select id="lamp-part" class="vp-select"><option value="both" data-local="Both parts">Both parts</option><option value="base" data-local="Base">Base</option><option value="shade" data-local="Shade">Shade</option></select>
+              <label for="lamp-fit_clearance_mm" data-local="Radial fit clearance">Radial fit clearance</label><input class="ctrl-num" id="lamp-fit_clearance_mm" data-lamp-field="fit_clearance_mm" type="number" step="any" min="0" />
+              <label for="lamp-shade_wall_mm" data-local="Diffuser wall">Diffuser wall</label><input class="ctrl-num" id="lamp-shade_wall_mm" data-lamp-field="shade_wall_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="lamp-subtitle" data-local="Base">Base</div>
+          <div class="lamp-fields">
+              <label for="lamp-base_floor_mm" data-local="Base floor">Base floor</label><input class="ctrl-num" id="lamp-base_floor_mm" data-lamp-field="base_floor_mm" type="number" step="any" min="0" />
+              <label for="lamp-base_margin_mm" data-local="Collar stock">Collar stock</label><input class="ctrl-num" id="lamp-base_margin_mm" data-lamp-field="base_margin_mm" type="number" step="any" min="0" />
+              <label for="lamp-collar_height_mm" data-local="Collar height">Collar height</label><input class="ctrl-num" id="lamp-collar_height_mm" data-lamp-field="collar_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-seat_thickness_mm" data-local="Seat thickness">Seat thickness</label><input class="ctrl-num" id="lamp-seat_thickness_mm" data-lamp-field="seat_thickness_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="lamp-subtitle" data-local="LED module (mm)">LED module (mm)</div>
+          <div class="lamp-fields">
+              <label for="lamp-module_diameter_mm" data-local="Module diameter">Module diameter</label><input class="ctrl-num" id="lamp-module_diameter_mm" data-lamp-field="module_diameter_mm" type="number" step="any" min="0" />
+              <label for="lamp-module_height_mm" data-local="Module height">Module height</label><input class="ctrl-num" id="lamp-module_height_mm" data-lamp-field="module_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_width_mm" data-local="Outlet width">Outlet width</label><input class="ctrl-num" id="lamp-outlet_width_mm" data-lamp-field="outlet_width_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_height_mm" data-local="Outlet height">Outlet height</label><input class="ctrl-num" id="lamp-outlet_height_mm" data-lamp-field="outlet_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_length_mm" data-local="Outlet projection">Outlet projection</label><input class="ctrl-num" id="lamp-outlet_length_mm" data-lamp-field="outlet_length_mm" type="number" step="any" min="0" />
+          </div>
+          <p class="helper-note" data-local="Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.">Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.</p>
+          <p class="helper-note" data-local="The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.">The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.</p>
+          <p id="lamp-status" class="helper-note" role="status"></p>
+        </div>
         <div id="card-presets" class="studio-card">
           <div class="card-head">
             <span class="card-title" data-i18n="sec_presets">Galeria de Modelos</span>
@@ -5523,6 +6238,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         <!-- Base Silhouette & Interactive 2D Curve Editor -->
         <div id="card-silhouette" class="studio-card">
+          <div data-slider="section_sides" style="margin-bottom:12px"></div>
           <div class="card-head">
             <span class="card-title" data-i18n="sec_silhouette">Silhueta & Curva 2D</span>
             <span id="poly-badge" class="card-badge">Circular</span>
@@ -5554,6 +6270,20 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
               <div data-slider="lip_flare_mm"></div>
             </div>
             <div data-slider="lip_bevel_mm"></div>
+            <label for="sel-cross-section" class="ctrl-label" data-i18n="lbl_cross_section">Cross section</label>
+            <select id="sel-cross-section" class="vp-select">
+              <option value="unsupported" disabled hidden></option>
+              <option value="circle" data-i18n="section_circle">Circular</option>
+              <option value="3" data-i18n="section_triangle">Triangular</option>
+              <option value="4" data-i18n="section_square">Square</option>
+              <option value="5" data-i18n="section_pentagon">Pentagonal</option>
+              <option value="6" data-i18n="section_hexagon">Hexagonal</option>
+              <option value="7" data-local="Heptagonal">Heptagonal</option>
+              <option value="8" data-local="Octagonal">Octagonal</option>
+              <option value="advanced" data-i18n="section_advanced">Advanced polygon</option>
+            </select>
+            <div id="section-size-note" class="helper-note" data-i18n="section_reference">Profile diameters are reference sizes. See Dimensions for outer width and depth.</div>
+            <div data-slider="section_corner_mm"></div>
             <div data-slider="polygon_sides"></div>
             <div data-slider="polygon_roundness"></div>
           </div>
@@ -6009,6 +6739,10 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     neck_diameter_mm: 82.0,
     lip_flare_mm: 4.0,
     lip_bevel_mm: 1.0,
+    lamp: {module_diameter_mm:null, module_height_mm:null, outlet_width_mm:null, outlet_height_mm:null,
+           outlet_length_mm:null, fit_clearance_mm:0.25, shade_wall_mm:1.2, base_floor_mm:3.2,
+           base_margin_mm:5, collar_height_mm:5, seat_thickness_mm:2},
+    object_mode: "vase", cross_section: "legacy", section_sides: 4, section_corner_mm: 5,
     polygon_sides: 0,
     polygon_roundness: 0.35,
     use_custom_profile: false,
@@ -6173,8 +6907,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const drnSrc = (src.drainage && typeof src.drainage === "object") ? src.drainage : {};
     const sauSrc = (src.saucer && typeof src.saucer === "object") ? src.saucer : {};
 
-    let polySides = clampInt(src.polygon_sides, 0, 0, 24);
-    if (polySides > 0 && polySides < 3) polySides = 3;
+    function lampSideCount(key, fallback, maximum) {
+      if (!(key in src)) return fallback;
+      let value = src[key];
+      if (typeof value === "string" && /^[0-9]+$/.test(value.trim())) value = Number(value);
+      return Number.isInteger(value) && value >= 0 && value <= maximum ? value : -1;
+    }
+    let polySides = src.object_mode === "lamp" ? lampSideCount("polygon_sides", 0, 24) : clampInt(src.polygon_sides, 0, 0, 24);
+    if (src.object_mode !== "lamp" && polySides > 0 && polySides < 3) polySides = 3;
+    const lamp = {};
+    for (const [key, fallback] of Object.entries(JS_DEFAULT_PARAMS.lamp)) {
+      const val = src.lamp && key in src.lamp ? src.lamp[key] : fallback;
+      lamp[key] = val == null || val === "" || typeof val === "boolean" || !Number.isFinite(Number(val)) ? null : Number(val);
+    }
 
     const pmRaw = String(src.print_mode !== undefined ? src.print_mode : "shelled_hollow").trim().toLowerCase();
     const printMode = pmRaw === "spiral_vase" ? "spiral_vase" : "shelled_hollow";
@@ -6192,6 +6937,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       neck_diameter_mm: clampFloat(src.neck_diameter_mm, 82.0, 16.0, 450.0),
       lip_flare_mm: clampFloat(src.lip_flare_mm, 4.0, -15.0, 25.0),
       lip_bevel_mm: clampFloat(src.lip_bevel_mm, 1.0, 0.0, 4.0),
+      object_mode: src.object_mode === "lamp" ? "lamp" : "vase",
+      lamp: lamp,
+      cross_section: src.object_mode === "lamp" ? (!("cross_section" in src) ? "legacy" : typeof src.cross_section === "string" ? src.cross_section : "unsupported") : src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
+      section_sides: src.object_mode === "lamp" ? lampSideCount("section_sides", 4, 6) : clampInt(src.section_sides, 4, 3, 8),
+      section_corner_mm: clampFloat(src.section_corner_mm, 5, 0, Infinity),
       polygon_sides: polySides,
       polygon_roundness: clampFloat(src.polygon_roundness, 0.35, 0.0, 1.0),
       use_custom_profile: toBool(src.use_custom_profile, false),
@@ -6284,7 +7034,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         match_vase_texture: toBool(sauSrc.match_vase_texture, true)
       }
     };
-    if(normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
+    if(normalized.object_mode==='vase' && normalized.cross_section==='legacy' && normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
       normalized.print_mode='shelled_hollow';
       normalized.polygon_sides=0;
       for(const name of ['ribbed','waves','origami','cellular']) normalized.textures[name].enabled=false;
@@ -6573,17 +7323,71 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     return dr;
   }
 
-  function evaluateRadiusGrid(rawParams, nZ, nTheta) {
+  // One face and half its corner arc. phase maps true contour length to 0..2π.
+  function roundedPolygonSection(theta, a, sides, cornerMm) {
+    const half = Math.PI / sides;
+    const local = posMod(theta + half, 2 * half) - half;
+    const u = Math.abs(local);
+    const r = Math.min(a, Math.max(0, cornerMm));
+    const straight = (a - r) * Math.tan(half);
+    let length = a * Math.tan(u);
+    let radius = a / Math.cos(u);
+    if (r > 0 && length > straight) {
+      const center = (a - r) / Math.cos(half);
+      const distance = center * Math.sin(half - u);
+      radius = center * Math.cos(half - u) + Math.sqrt(Math.max(0, (r - distance) * (r + distance)));
+      const arc = Math.atan2(radius * Math.sin(u) - straight, radius * Math.cos(u) - (a - r));
+      length = straight + r * arc;
+    }
+    return {radius, phase: theta - local + Math.sign(local) * half * length / (straight + half * r)};
+  }
+
+  function polygonRingCount(requested, sides) {
+    return 2 * sides * Math.ceil(requested / (2 * sides));
+  }
+
+  function insetPolygonRing(radii, thickness, minBore) {
+    const count = radii.length, step = TWO_PI / count;
+    const minDistance = Math.min(...radii) * Math.cos(step / 2);
+    const reach = Math.ceil(Math.asin(Math.min(1, thickness / minDistance)) / step) + 1;
+    const directions = Array.from({length:2*reach+1}, (_, k) => {
+      const angle = (k-reach) * step;
+      return [Math.cos(angle), Math.sin(angle)];
+    });
+    return radii.map((_, j) => {
+      let best = Infinity, prevX, prevY;
+      for (let k=0; k<directions.length; k++) {
+        const radius = radii[(j + k - reach + count) % count];
+        const x = radius * directions[k][0], y = radius * directions[k][1];
+        if (Math.abs(y) <= thickness) {
+          const root = Math.sqrt(Math.max(0, thickness*thickness - y*y));
+          if (x + root >= 0) best = Math.min(best, x - root);
+        }
+        if (k > 0) {
+          const dx = x - prevX, dy = y - prevY, length = Math.hypot(dx, dy);
+          const hit = Math.abs(dy) > 1e-12 ? -(prevY + thickness * dx/length) / dy : -1;
+          if (hit >= 0 && hit <= 1) best = Math.min(best, prevX - thickness * dy/length + hit*dx);
+        }
+        prevX = x;
+        prevY = y;
+      }
+      return Math.max(minBore, best);
+    });
+  }
+
+  function evaluateRadiusGrid(rawParams, nZ, nTheta, rotatingFrame=false, throughZ=Infinity) {
     const p = normalizeParams(rawParams);
-    const nz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
+    const fullNz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
     const nt = (nTheta !== undefined && nTheta !== null) ? Math.max(3, nTheta | 0) : (p.resolution_angular | 0);
 
     const heightMm = Number(p.height_mm);
+    const zStep = heightMm / (fullNz - 1);
+    // The overhang clamp has a backward pass and must see every level.
+    const nz = p.auto_clamp_overhang ? fullNz : Math.min(fullNz, Math.ceil(throughZ / zStep) + 1);
     const zVals = new Array(nz);
     const zNorms = new Array(nz);
-    const zStep = nz > 1 ? (heightMm / (nz - 1)) : 0.0;
     for (let i = 0; i < nz; i++) {
-      const zv = (nz > 1 && i === nz - 1) ? heightMm : (i * zStep);
+      const zv = (i === fullNz - 1) ? heightMm : (i * zStep);
       zVals[i] = zv;
       zNorms[i] = heightMm > 1e-9 ? (zv / heightMm) : 0.0;
     }
@@ -6630,10 +7434,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
       for (let j = 0; j < nt; j++) {
         const theta = thetaVals[j];
-        const thetaG = theta + globalTwistRad * zn;
+        let thetaG = rotatingFrame ? theta : theta + globalTwistRad * zn;
+        let textureTheta = theta;
 
         let rProf = rBase;
-        if (hasPoly) {
+        if (p.cross_section === "rounded_polygon") {
+          const section = roundedPolygonSection(thetaG, rBase, p.section_sides, p.section_corner_mm);
+          rProf = section.radius;
+          textureTheta = thetaG = section.phase;
+        } else if (hasPoly) {
           const sector = posMod(thetaG, twoAlpha) - alpha;
           const polyScale = Math.cos(alpha) / Math.cos(sector);
           rProf = rBase * ((1.0 - roundness) * polyScale + roundness);
@@ -6641,7 +7450,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         let dr = 0.0;
         if (env > 1e-9) {
-          dr = computeTextureDisplacementScalar(z, zn, theta, thetaG, p.textures, globalTwistRad);
+          dr = computeTextureDisplacementScalar(z, zn, textureTheta, thetaG, p.textures, globalTwistRad);
         }
         row[j] = Math.max(6.0, rProf + env * dr);
       }
@@ -6696,11 +7505,16 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const rBase = evalPchipScalar(spline, zn);
 
     const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
-    const thetaG = theta + globalTwistRad * zn;
+    let thetaG = theta + globalTwistRad * zn;
+    let textureTheta = theta;
 
     let rProf = rBase;
     const nSides = p.polygon_sides | 0;
-    if (nSides >= 3) {
+    if (p.cross_section === "rounded_polygon") {
+      const section = roundedPolygonSection(thetaG, rBase, p.section_sides, p.section_corner_mm);
+      rProf = section.radius;
+      textureTheta = thetaG = section.phase;
+    } else if (nSides >= 3) {
       const alpha = Math.PI / nSides;
       const sector = posMod(thetaG, 2.0 * alpha) - alpha;
       const polyScale = Math.cos(alpha) / Math.cos(sector);
@@ -6713,7 +7527,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const eTop = tfade <= 0.01 ? 1.0 : smoothstepScalar(0.0, tfade, heightMm - zClamped);
     const env = eBot * eTop;
 
-    const dr = env > 1e-9 ? computeTextureDisplacementScalar(zClamped, zn, theta, thetaG, p.textures, globalTwistRad) : 0.0;
+    const dr = env > 1e-9 ? computeTextureDisplacementScalar(zClamped, zn, textureTheta, thetaG, p.textures, globalTwistRad) : 0.0;
     return Math.max(6.0, rProf + env * dr);
   }
 
@@ -6721,6 +7535,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   globalThis.evaluateSurfaceRadius = evaluateSurfaceRadius;
   globalThis.normalizeParams = normalizeParams;
   globalThis.VaseStudioMath = {
+    roundedPolygonSection,
     ribbonPlan: ribbonPlan,
     buildRibbonMesh: buildRibbonMesh,
     normalizeParams: normalizeParams,
@@ -6803,6 +7618,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   const SLIDER_SPECS = [
+    { path: "section_sides", min: 3, max: 8, step: 1, unit: "", en: "Faces" },
     { path: "height_mm", min: 30, max: 500, step: 1, unit: "mm", en: "Total Height" },
     { path: "base_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Base Diameter" },
     { path: "belly_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Belly Diameter" },
@@ -6813,6 +7629,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     { path: "lip_flare_mm", min: -15, max: 25, step: 0.5, unit: "mm", en: "Top Lip Flare" },
     { path: "lip_bevel_mm", min: 0, max: 4, step: 0.2, unit: "mm", en: "Top Rim Bevel" },
     { path: "polygon_sides", min: 0, max: 24, step: 1, unit: "n", en: "Polygon Sides (0=Circle)" },
+    { path: "section_corner_mm", min: 0, max: 225, step: 0.1, unit: "mm", en: "Corner radius" },
     { path: "polygon_roundness", min: 0, max: 1, step: 0.02, unit: "", en: "Polygon Roundness" },
     { path: "resolution_angular", min: 64, max: 360, step: 8, unit: "seg", en: "Angular Resolution" },
     { path: "resolution_vertical", min: 60, max: 400, step: 10, unit: "cam", en: "Vertical Resolution" },
@@ -6913,6 +7730,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     presetFilter: "all",
     activePresetId: "ondas_organicas",
     params: normalizeParams(initCtx.params || BOOT_PAYLOAD.fallback_params || JS_DEFAULT_PARAMS),
+    working: Object.assign({}, initCtx.working),
+    lampLayout: "assembled",
+    lampPart: "both",
     includeSaucer: false,
     saucerLayout: "nested", // "nested" | "side"
     material: "emerald_silk",
@@ -7105,14 +7925,12 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         }, 420);
       }
     }
-    return sendToHost({
-      type: "sync_printer",
-      params: deepClone(state.params)
-    });
+    return sendToHost({type:"sync_printer"});
   }
 
   function scheduleHostAnalyze() {
     if (analyzeTimer) clearTimeout(analyzeTimer);
+    if (state.params.object_mode === "lamp") return;
     analyzeTimer = setTimeout(function () {
       sendToHost({
         type: "analyze",
@@ -7201,7 +8019,62 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return;
     }
 
+    if (msg.type === "lamp_preview") {
+      if (state.params.object_mode !== "lamp" || msg.request_id !== lampRequestId) return;
+      if (!msg.ok) {
+        clearLampPreview(msg.message_key || msg.message);
+      } else {
+        lampPreview = msg;
+        renderLampPreview();
+      }
+      return;
+    }
+    if (msg.type === "working_updated" && msg.params) {
+      const revision = msg.working_revision;
+      if (!Number.isSafeInteger(revision) || revision < workingRevision) return;
+      const own = pendingWorking && pendingWorking.id === msg.request_id;
+      if (!own && revision === workingRevision) return;
+      const pending = pendingWorking;
+      const received = normalizeParams(msg.params);
+      const localChanges = pending || JSON.stringify(state.params) !== lastWorking;
+      if (localChanges && (!own || msg.conflict || (pending.target && JSON.stringify(state.params) !== pending.sent))) {
+        showToast(msg.error || localizedText("The model changed in another edit. Your pending edit was declined. Review the current model and try again."), true);
+        nextWorkingMode = null;
+      }
+      pendingWorking = null;
+      if (!own || msg.conflict) pendingRandomize = null;
+      workingRevision = revision;
+      if (own && !msg.conflict && !pending.target &&
+          (JSON.stringify(state.params) !== pending.sent || nextWorkingMode)) {
+        flushWorking();
+        return;
+      }
+      document.getElementById("object-mode").disabled = false;
+      document.getElementById("object-mode").value = received.object_mode;
+      if (JSON.stringify(received) === JSON.stringify(state.params)) return;
+      if (received.object_mode !== state.params.object_mode) {
+        state.working[state.params.object_mode] = deepClone(state.params);
+        state.presetFilter = "all";
+        state.undoStack = [];
+        state.redoStack = [];
+        state.hostReport = null;
+      }
+      state.params = received;
+      lastWorking = JSON.stringify(received);
+      renderPresetsGrid();
+      rebuildScene(false);
+      return;
+    }
     if (msg.type === "init_state") {
+      const revision = Number(msg.working_revision || 0);
+      const localChanges = pendingWorking || JSON.stringify(state.params) !== lastWorking;
+      const acceptDocument = revision > workingRevision || (!localChanges && revision === workingRevision);
+      if (revision > workingRevision && localChanges) {
+        showToast(localizedText("The model changed in another edit. Your pending edit was declined. Review the current model and try again."), true);
+        pendingWorking = nextWorkingMode = pendingRandomize = null;
+        document.getElementById("object-mode").disabled = false;
+      }
+      if (acceptDocument && msg.working) state.working = msg.working;
       if (msg.lang && !state.manualLanguageSelected) state.lang = normalizeLanguage(msg.lang);
       if (!state.userOverrodeTheme) {
         const cssTheme = msg.theme_explicit === false ? detectInjectedOrcaTheme() : null;
@@ -7220,8 +8093,10 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       if (Array.isArray(msg.user_presets)) {
         state.userPresets = msg.user_presets;
       }
-      if (msg.params && typeof msg.params === "object") {
+      if (acceptDocument && msg.params && typeof msg.params === "object") {
+        workingRevision = revision;
         state.params = normalizeParams(msg.params);
+        lastWorking = JSON.stringify(state.params);
       }
       lastPrinterSyncMs = Date.now();
       syncDynamicPrinterBounds();
@@ -7229,7 +8104,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       renderPresetsGrid();
       syncControlsFromState();
       rebuildBedGeometry();
-      rebuildScene(false);
+      rebuildScene(state.isInteracting);
       fitCameraToVase();
       return;
     }
@@ -7278,13 +8153,17 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return;
     }
 
-    if (msg.type === "analysis_result" && msg.report) {
+    if (msg.type === "analysis_result" && msg.report && state.params.object_mode === "vase") {
+      if (msg.params && JSON.stringify(normalizeParams(msg.params)) !== JSON.stringify(state.params)) return;
       state.hostReport = msg.report;
       updatePrintabilityHud();
       return;
     }
 
     if (msg.type === "params_updated" && msg.params) {
+      if (!pendingRandomize || msg.request_id !== pendingRandomize.id ||
+          pendingRandomize.params !== JSON.stringify(state.params)) return;
+      pendingRandomize = null;
       pushUndoSnapshot(state.params);
       state.params = normalizeParams(msg.params);
       syncControlsFromState();
@@ -7523,12 +8402,37 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     );
   }
 
+  function polygonTrayAllowance(p, preview, foot, corner, seatedDepth) {
+    const count = polygonRingCount(p.resolution_angular, p.section_sides);
+    const rotating = !p.auto_clamp_overhang;
+    // Size the printable tray from production resolution even while the viewport
+    // is rendering a smaller grid. Reuse the displayed grid when it matches.
+    const grid = preview.theta_vals.length === count && preview.z_vals.length === p.resolution_vertical
+      ? preview : evaluateRadiusGrid(p, p.resolution_vertical, count, rotating, seatedDepth);
+    const half = Math.PI / p.section_sides, core = foot - corner, end = core * Math.tan(half);
+    let maxDistance = corner;
+    for (let i=0; i<grid.z_vals.length; i++) {
+      const shift = rotating ? p.global_twist_deg * DEG2RAD * grid.z_vals[i] / p.height_mm : 0;
+      for (let j=0; j<count; j++) {
+        const u = Math.abs(posMod(grid.theta_vals[j] - shift + half, 2*half) - half);
+        const r = grid.radii[i][j];
+        const dx = Math.max(0, r*Math.cos(u) - core);
+        const dy = Math.max(0, r*Math.sin(u) - end);
+        maxDistance = Math.max(maxDistance, Math.hypot(dx, dy));
+      }
+      if (grid.z_vals[i] >= seatedDepth) break;
+    }
+    return maxDistance - corner;
+  }
+
   function buildCupStudioGeometry(p, fastInteractive) {
     const collector = createChunkCollector();
     const targetNz = fastInteractive ? Math.min(p.resolution_vertical, 128) : Math.min(p.resolution_vertical, 220);
     const targetNt = fastInteractive ? Math.min(p.resolution_angular, 144) : Math.min(p.resolution_angular, 240);
 
-    const grid = evaluateRadiusGrid(p, targetNz, targetNt);
+    const polygon = p.cross_section === "rounded_polygon";
+    const rotateRings = polygon && !p.auto_clamp_overhang;
+    const grid = evaluateRadiusGrid(p, targetNz, polygon ? polygonRingCount(targetNt, p.section_sides) : targetNt, rotateRings);
     const zVals = grid.z_vals;
     const thVals = grid.theta_vals;
     const radii = grid.radii;
@@ -7555,6 +8459,18 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       sinT[j] = Math.sin(thVals[j]);
     }
 
+    const twistPerMm = rotateRings ? p.global_twist_deg * DEG2RAD / heightMm : 0;
+    const bases = new Map();
+    function basis(z) {
+      if (!twistPerMm) return [cosT, sinT];
+      if (!bases.has(z)) {
+        const angles = thVals.map(t => t - twistPerMm * z);
+        bases.set(z, [angles.map(Math.cos), angles.map(Math.sin)]);
+      }
+      return bases.get(z);
+    }
+    const polygonRelief = polygon && (p.auto_clamp_overhang || Object.values(p.textures).some(t => t.enabled && t.depth_mm !== 0));
+
     // Precompute exact inner cavity radius grid matching mesh_generator.py (up to 25.0 mm walls!)
     const minBoreR = isHollow ? 3.0 : 2.5;
     const minSkinMm = isHollow ? 0.55 : 0.40;
@@ -7576,7 +8492,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         inRow[j] = rIn;
         slRow[j] = slopeZ;
       }
-      innerGrid[i] = inRow;
+      if (polygon && polygonRelief) {
+        innerGrid[i] = insetPolygonRing(radii[i], visWallMm, minBoreR);
+      } else if (polygon) {
+        const a = grid.r_base[i], r = Math.min(a, p.section_corner_mm);
+        innerGrid[i] = thVals.map(t => roundedPolygonSection(t, Math.max(minBoreR, a-visWallMm),
+          p.section_sides, Math.max(0, r-visWallMm)).radius);
+      } else {
+        innerGrid[i] = inRow;
+      }
       slopeGrid[i] = slRow;
     }
 
@@ -7594,6 +8518,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     for (let i = 0; i < nz; i++) {
       const rowIds = new Int32Array(nt);
       const z = zVals[i];
+      const [cosT, sinT] = basis(z);
       const iPrev = Math.max(0, i - 1);
       const iNext = Math.min(nz - 1, i + 1);
       const dzSpan = Math.max(1e-5, zVals[iNext] - zVals[iPrev]);
@@ -7608,7 +8533,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         let nx = r * cosT[j] + drDth * sinT[j];
         let ny = r * sinT[j] - drDth * cosT[j];
-        let nzVal = -r * drDz;
+        let nzVal = -r * (drDz + twistPerMm * drDth);
         const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
         nx /= nLen;
         ny /= nLen;
@@ -7657,6 +8582,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const wireStepJ = Math.max(1, Math.floor(nt / 32));
     for (let i = 0; i < nz; i += wireStepI) {
       const z = zVals[i] + vaseLiftZ;
+      const [cosT, sinT] = basis(zVals[i]);
       for (let j = 0; j < nt; j++) {
         const jn = (j + 1) % nt;
         collector.addWireSeg(
@@ -7668,9 +8594,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     for (let j = 0; j < nt; j += wireStepJ) {
       for (let i = 0; i < nz - 1; i += 2) {
         const i2 = Math.min(nz - 1, i + 2);
+        const [cosT, sinT] = basis(zVals[i]);
+        const [cosNext, sinNext] = basis(zVals[i2]);
         collector.addWireSeg(
           radii[i][j] * cosT[j] + vaseOffsetX, radii[i][j] * sinT[j], zVals[i] + vaseLiftZ,
-          radii[i2][j] * cosT[j] + vaseOffsetX, radii[i2][j] * sinT[j], zVals[i2] + vaseLiftZ
+          radii[i2][j] * cosNext[j] + vaseOffsetX, radii[i2][j] * sinNext[j], zVals[i2] + vaseLiftZ
         );
       }
     }
@@ -7688,6 +8616,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     // Exact floor ring at Z = floorZ
     const floorWallRing = new Int32Array(nt);
     for (let j = 0; j < nt; j++) {
+      const [cosT, sinT] = basis(floorZ);
       const sl0 = slopeGrid[Math.min(nz - 1, floorIdxStart)][j];
       let nx = -cosT[j], ny = -sinT[j], nzVal = sl0;
       const nl = Math.hypot(nx, ny, nzVal) || 1.0;
@@ -7703,6 +8632,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     for (let i = floorIdxStart; i < nz; i++) {
       const z = zVals[i];
+      const [cosT, sinT] = basis(z);
       const ring = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         const rIn = innerGrid[i][j];
@@ -7710,6 +8640,12 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         let nx = -cosT[j];
         let ny = -sinT[j];
         let nzVal = slopeZ;
+        if (polygon) {
+          const slopeAngle = (innerGrid[i][(j+1)%nt] - innerGrid[i][(j+nt-1)%nt]) / (2*dTheta);
+          nx -= slopeAngle/rIn * sinT[j];
+          ny += slopeAngle/rIn * cosT[j];
+          nzVal += twistPerMm * slopeAngle;
+        }
         const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
         nx /= nLen;
         ny /= nLen;
@@ -7755,6 +8691,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       : 0.05;
     const midTopRim = new Int32Array(nt);
     for (let j = 0; j < nt; j++) {
+      const [cosT, sinT] = basis(heightMm);
       const rOut = radii[nz - 1][j];
       const rIn = innerGrid[nz - 1][j];
       const rMid = 0.5 * (rOut + rIn);
@@ -7808,6 +8745,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const flrInnerRing = new Int32Array(nt);
       const flrOuterRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
+        const [cosT, sinT] = basis(floorZ);
         flrInnerRing[j] = collector.addVertex(minFloorInnerR * cosT[j] + vaseOffsetX, minFloorInnerR * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
         flrOuterRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
       }
@@ -7823,7 +8761,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const flrRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         botRing[j] = collector.addVertex(radii[0][j] * cosT[j] + vaseOffsetX, radii[0][j] * sinT[j], vaseLiftZ, 0, 0, -1, 0, 0.0, 0.0);
-        flrRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
+        flrRing[j] = collector.addVertex(rInFloor[j] * basis(floorZ)[0][j] + vaseOffsetX, rInFloor[j] * basis(floorZ)[1][j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
       }
       for (let j = 0; j < nt; j++) {
         const jn = (j + 1) % nt;
@@ -7839,6 +8777,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const capCenter = spiralCapCollector.addVertex(vaseOffsetX, 0, capZ, 0, 0, 1, 0, 0.0, 2.0);
       const capRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
+        const [cosT, sinT] = basis(heightMm);
         const rCap = innerGrid[nz - 1][j];
         capRing[j] = spiralCapCollector.addVertex(rCap * cosT[j] + vaseOffsetX, rCap * sinT[j], capZ, 0, 0, 1, 0, 0.0, 2.0);
       }
@@ -7849,28 +8788,36 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     }
 
     // 4. Optional Matching 3D Saucer Mesh
-    let totalSpanX = maxX - minX;
-    let totalSpanY = maxY - minY;
+
 
     if (state.includeSaucer) {
       const s = p.saucer;
       const baseMaxR = Math.max.apply(null, radii[0]);
-      const rSaucerInner = baseMaxR + s.clearance_mm;
+      const foot = polygon ? grid.r_base[0] : baseMaxR;
+      const footCorner = Math.min(foot, p.section_corner_mm);
+      const allowance = polygon ? polygonTrayAllowance(p, grid, foot, footCorner,
+        s.rim_height_mm - s.floor_thickness_mm) : 0;
+      const rSaucerInner = foot + allowance + s.clearance_mm;
+      function traySection(th, a) {
+        return roundedPolygonSection(th, a, p.section_sides, footCorner + a - foot);
+      }
       const flareTan = Math.tan(12.0 * DEG2RAD);
       const sNz = 18;
-      const sNt = Math.min(nt, 120);
-      const saucerOffsetX = state.saucerLayout === "side"
-        ? (vaseOffsetX + (maxX - minX) * 0.5 + rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan + 12.0)
-        : 0.0;
+      const sNt = polygon ? polygonRingCount(Math.min(nt, 120), p.section_sides) : Math.min(nt, 120);
+      const saucerOffsetX = !polygon && state.saucerLayout === "side"
+        ? vaseOffsetX + (maxX-minX)*0.5 + rSaucerInner + s.wall_thickness_mm + s.rim_height_mm*flareTan + 12
+        : 0;
 
+      const trayStart = collector.vCount;
+      const archZ = polygon ? Math.max(s.floor_thickness_mm+1, s.rim_height_mm-0.5*s.wall_thickness_mm) : s.rim_height_mm;
       const sOuterRings = [];
       const sInnerRings = [];
       const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
 
       for (let i = 0; i < sNz; i++) {
         const t = i / (sNz - 1);
-        const zOut = t * s.rim_height_mm;
-        const zIn = s.floor_thickness_mm + t * (s.rim_height_mm - s.floor_thickness_mm);
+        const zOut = t * archZ;
+        const zIn = s.floor_thickness_mm + t * (archZ - s.floor_thickness_mm);
         const rIn = rSaucerInner + zOut * flareTan;
         const rOutBase = rIn + s.wall_thickness_mm;
 
@@ -7883,12 +8830,29 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
           const c = Math.cos(th);
           const sn = Math.sin(th);
           let texDr = 0.0;
-          if (s.match_vase_texture && texEnv > 1e-4) {
+          if (!polygon && s.match_vase_texture && texEnv > 1e-4) {
             texDr = 0.45 * texEnv * computeTextureDisplacementScalar(zOut, t, th, th + globalTwistRad * t, p.textures, globalTwistRad);
           }
-          const rOut = Math.max(rIn + 1.0, rOutBase + texDr);
-          oRing[j] = collector.addVertex(rOut * c + saucerOffsetX, rOut * sn, zOut, c, sn, -flareTan * 0.6, 12.0, 1.0, 0.0);
-          iRing[j] = collector.addVertex(rIn * c + saucerOffsetX, rIn * sn, zIn, -c, -sn, flareTan * 0.6, 0.0, 1.0, 1.0);
+          let inner = rIn, rOut = Math.max(rIn + 1.0, rOutBase + texDr);
+          let nx = c, ny = sn;
+          if (polygon) {
+            inner = traySection(th, rSaucerInner + (zIn-s.floor_thickness_mm)*flareTan).radius;
+            const outside = traySection(th, rOutBase);
+            const twist = globalTwistRad * 0.25;
+            const zNorm = zOut/s.rim_height_mm;
+            const relief = s.match_vase_texture ? computeTextureDisplacementScalar(zOut, zNorm, outside.phase,
+              outside.phase + twist*zNorm, p.textures, twist) : 0;
+            const fade = smoothstepScalar(0, Math.min(3.5, 0.25*s.rim_height_mm), zOut)
+              * smoothstepScalar(0, Math.min(3, 0.22*s.rim_height_mm), s.rim_height_mm-zOut);
+            const lim = 0.45 * s.wall_thickness_mm;
+            rOut = outside.radius + fade * Math.max(-lim, Math.min(lim, 0.40*relief));
+            const d = (traySection(th+0.001, rOutBase).radius - traySection(th-0.001, rOutBase).radius) / 0.002;
+            const norm = Math.hypot(outside.radius, d);
+            nx = (outside.radius*c + d*sn) / norm;
+            ny = (outside.radius*sn - d*c) / norm;
+          }
+          oRing[j] = collector.addVertex(rOut * c + saucerOffsetX, rOut * sn, zOut, nx, ny, -flareTan * 0.6, 12.0, 1.0, 0.0);
+          iRing[j] = collector.addVertex(inner * c + saucerOffsetX, inner * sn, zIn, -nx, -ny, flareTan * 0.6, 0.0, 1.0, 1.0);
         }
         sOuterRings.push(oRing);
         sInnerRings.push(iRing);
@@ -7910,27 +8874,47 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       for (let j = 0; j < sNt; j++) {
         const th = (TWO_PI * j) / sNt;
         const ribWave = s.inner_ribs_height_mm * Math.pow(0.5 * (1.0 + Math.cos(8.0 * th)), 2.0);
-        const rMid = 0.62 * rSaucerInner;
+        const rMid = 0.62 * (polygon ? traySection(th, rSaucerInner).radius : rSaucerInner);
         sFlrMidRing[j] = collector.addVertex(rMid * Math.cos(th) + saucerOffsetX, rMid * Math.sin(th), s.floor_thickness_mm + ribWave, 0, 0, 1, 0, 1.0, 1.0);
       }
 
+      let lipRing = sOuterRings[sNz-1];
+      if (polygon) {
+        for (const angle of [Math.PI/4, Math.PI/2, 3*Math.PI/4]) {
+          const ring = new Int32Array(sNt);
+          const mix = (1-Math.cos(angle))/2;
+          const z = archZ + (s.rim_height_mm-archZ)*Math.sin(angle);
+          for (let j=0; j<sNt; j++) {
+            const out = 3*sOuterRings[sNz-1][j], inside = 3*sInnerRings[sNz-1][j];
+            const x = collector.pos[out]*(1-mix) + collector.pos[inside]*mix;
+            const y = collector.pos[out+1]*(1-mix) + collector.pos[inside+1]*mix;
+            ring[j] = collector.addVertex(x, y, z, collector.nrm[out]*Math.cos(angle),
+              collector.nrm[out+1]*Math.cos(angle), Math.sin(angle), 0, 1, 2);
+          }
+          for (let j=0; j<sNt; j++) {
+            const next=(j+1)%sNt;
+            collector.addTri(lipRing[j], lipRing[next], ring[next]);
+            collector.addTri(lipRing[j], ring[next], ring[j]);
+          }
+          lipRing = ring;
+        }
+      }
       for (let j = 0; j < sNt; j++) {
         const jn = (j + 1) % sNt;
-        collector.addTri(sOuterRings[sNz - 1][j], sOuterRings[sNz - 1][jn], sInnerRings[sNz - 1][jn]);
-        collector.addTri(sOuterRings[sNz - 1][j], sInnerRings[sNz - 1][jn], sInnerRings[sNz - 1][j]);
+        collector.addTri(lipRing[j], lipRing[jn], sInnerRings[sNz - 1][jn]);
+        collector.addTri(lipRing[j], sInnerRings[sNz - 1][jn], sInnerRings[sNz - 1][j]);
         collector.addTri(sBotCenter, sOuterRings[0][jn], sOuterRings[0][j]);
         collector.addTri(sFlrCenter, sFlrMidRing[j], sFlrMidRing[jn]);
         collector.addTri(sFlrMidRing[j], sInnerRings[0][j], sInnerRings[0][jn]);
         collector.addTri(sFlrMidRing[j], sInnerRings[0][jn], sFlrMidRing[jn]);
       }
 
-      const saucerOuterMax = rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan;
-      if (state.saucerLayout === "side") {
-        totalSpanX = (saucerOffsetX + saucerOuterMax) - (vaseOffsetX + minX);
-        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
-      } else {
-        totalSpanX = Math.max(totalSpanX, 2.0 * saucerOuterMax);
-        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
+      if (polygon && state.saucerLayout === "side") {
+        // Position the measured leftmost tray vertex 12 mm beyond the vase.
+        let left = Infinity;
+        for (let i=trayStart; i<collector.vCount; i++) left = Math.min(left, collector.pos[3*i]);
+        const shift = vaseOffsetX + maxX + 12 - left;
+        for (let i=trayStart; i<collector.vCount; i++) collector.pos[3*i] += shift;
       }
     }
 
@@ -7971,8 +8955,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     const isCircBed = String(state.printer.bed_shape || "").toLowerCase() === "circular";
     const bedLimitXY = Math.min(Number(state.printer.bed_x) || 220, Number(state.printer.bed_y) || 220);
+    let occupiedMinX = Infinity, occupiedMaxX = -Infinity, occupiedMinY = Infinity, occupiedMaxY = -Infinity;
+    let radialSquared = 0;
+    for (let i=0; i<collector.pos.length; i+=3) {
+      const x = collector.pos[i], y = collector.pos[i+1];
+      occupiedMinX = Math.min(occupiedMinX, x);
+      occupiedMaxX = Math.max(occupiedMaxX, x);
+      occupiedMinY = Math.min(occupiedMinY, y);
+      occupiedMaxY = Math.max(occupiedMaxY, y);
+      radialSquared = Math.max(radialSquared, x*x + y*y);
+    }
+    const totalSpanX = occupiedMaxX-occupiedMinX, totalSpanY = occupiedMaxY-occupiedMinY;
     const fitsBed = isCircBed
-      ? (Math.max(totalSpanX, totalSpanY) <= bedLimitXY + 1e-3)
+      ? (2*Math.sqrt(radialSquared) <= bedLimitXY + 1e-3)
       : (totalSpanX <= (Number(state.printer.bed_x) || 220) + 1e-3 && totalSpanY <= (Number(state.printer.bed_y) || 220) + 1e-3);
     const fitsHeight = dz <= (Number(state.printer.max_z) || 250) + 1e-3;
 
@@ -7996,7 +8991,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     state.lastGeoData = {
       zVals: zVals,
-      thVals: thVals,
+      thVals: thVals, basis, twistPerMm,
       cosT: cosT,
       sinT: sinT,
       radii: radii,
@@ -8031,6 +9026,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
   function buildFullStudioGeometry(rawParams, fastInteractive) {
     const p=normalizeParams(rawParams),g=p.textures.geometric;
+    if (p.cross_section === "rounded_polygon" && g.enabled && g.pattern === "folded_petals")
+      throw Error("Folded petals require a circular vase. Choose Circular or disable folded petals.");
     const cup=buildCupStudioGeometry(p,fastInteractive);
     if (!(g.enabled && g.pattern==='folded_petals')) {
       state.lastRibbonGeometry=null;
@@ -8131,14 +9128,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const nt = gd.thVals.length;
     const col = createChunkCollector();
     const zCap = sl.zWorld;
+    const [cosT, sinT] = gd.basis(zLocal);
 
     if (sl.inSolidFloor) {
       const cIdx = col.addVertex(gd.vaseOffsetX, 0.0, zCap, 0, 0, 1, 0, 0.0, 2.0);
       const oRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         oRing[j] = col.addVertex(
-          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rOut[j] * gd.sinT[j],
+          sl.rOut[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
       }
@@ -8150,13 +9148,13 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const iRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         oRing[j] = col.addVertex(
-          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rOut[j] * gd.sinT[j],
+          sl.rOut[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
         iRing[j] = col.addVertex(
-          sl.rIn[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rIn[j] * gd.sinT[j],
+          sl.rIn[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rIn[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
       }
@@ -8809,6 +9807,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   };
 
   function getActiveClipUniforms() {
+    if (state.params.object_mode === "lamp") return {mode:0, val:0};
     if (state.cutAxis === "z") {
       if (state.zSlicePct >= 100) return { mode: 0.0, val: 0.0 };
       const liftZ = state.lastGeoData ? state.lastGeoData.vaseLiftZ : 0.0;
@@ -9130,8 +10129,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     }
     const angRight = posMod(measureAng, TWO_PI);
     const angLeft = posMod(measureAng + Math.PI, TWO_PI);
-    const jRight = Math.round((angRight / TWO_PI) * nt) % nt;
-    const jLeft = Math.round((angLeft / TWO_PI) * nt) % nt;
+    const jRight = Math.round((posMod(angRight + gd.twistPerMm * zInspect, TWO_PI) / TWO_PI) * nt) % nt;
+    const jLeft = Math.round((posMod(angLeft + gd.twistPerMm * zInspect, TWO_PI) / TWO_PI) * nt) % nt;
 
     let yPlaneShift = 0.0;
     if (state.cutAxis === "y" && state.crossCutPct > 0 && camFrame.clipInfo && camFrame.clipInfo.mode === 1.0) {
@@ -9304,8 +10303,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function fitCameraToVase() {
-    const h = state.params.height_mm;
     const dims = state.clientMetrics.dims;
+    const h = state.params.object_mode === "lamp" ? dims[2] : state.params.height_mm;
     const canvas = document.getElementById("gl-canvas");
     const aspect = canvas && canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : 1;
     const halfVertical = 19 * DEG2RAD;
@@ -9563,73 +10562,75 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return Math.max(minBore, Math.min(rO - minSkin, rO - visWall * Math.sqrt(1.0 + slp * slp)));
     };
 
-    // 1. Subtle recessed interior cavity fill
-    ctx.beginPath();
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const rIn = evalInnerR(zn);
-      const x = map.rToXRight(rIn);
-      const y = map.zNormToY(zn);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const rIn = evalInnerR(zn);
-      ctx.lineTo(map.rToXLeft(rIn), map.zNormToY(zn));
-    }
-    ctx.closePath();
-    ctx.fillStyle = cavityFillCol;
-    ctx.fill();
+    if (p.object_mode === "vase") {
+      // 1. Subtle recessed interior cavity fill
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const rIn = evalInnerR(zn);
+        const x = map.rToXRight(rIn);
+        const y = map.zNormToY(zn);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const rIn = evalInnerR(zn);
+        ctx.lineTo(map.rToXLeft(rIn), map.zNormToY(zn));
+      }
+      ctx.closePath();
+      ctx.fillStyle = cavityFillCol;
+      ctx.fill();
 
-    // 2. Shaded + 45-degree Hatched Solid Wall Band & Floor Slab
-    ctx.save();
-    ctx.beginPath();
-    // Right outer contour bottom -> top
-    for (let i = 0; i <= samples; i++) {
-      const zn = i / samples;
-      const r = evalPchipScalar(spline, zn);
-      const x = map.rToXRight(r);
-      const y = map.zNormToY(zn);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    // Right inner contour top -> floorZn
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXRight(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    // Across inner floor right -> left, then left inner contour floorZn -> top
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    // Left outer contour top -> bottom
-    for (let i = samples; i >= 0; i--) {
-      const zn = i / samples;
-      ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
-    }
-    ctx.closePath();
-    ctx.fillStyle = wallFillCol;
-    ctx.fill();
+      // 2. Shaded + 45-degree Hatched Solid Wall Band & Floor Slab
+      ctx.save();
+      ctx.beginPath();
+      // Right outer contour bottom -> top
+      for (let i = 0; i <= samples; i++) {
+        const zn = i / samples;
+        const r = evalPchipScalar(spline, zn);
+        const x = map.rToXRight(r);
+        const y = map.zNormToY(zn);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      // Right inner contour top -> floorZn
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXRight(evalInnerR(zn)), map.zNormToY(zn));
+      }
+      // Across inner floor right -> left, then left inner contour floorZn -> top
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+      }
+      // Left outer contour top -> bottom
+      for (let i = samples; i >= 0; i--) {
+        const zn = i / samples;
+        ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
+      }
+      ctx.closePath();
+      ctx.fillStyle = wallFillCol;
+      ctx.fill();
 
-    // Clip to solid wall + floor polygon to render CAD hatch lines + warm floor slab tint
-    ctx.clip();
-    const yFloorPx = map.zNormToY(floorZn);
-    const yBotPx = map.zNormToY(0.0);
-    ctx.fillStyle = floorFillCol;
-    ctx.fillRect(map.padL, yFloorPx, map.plotW, Math.max(2.0, yBotPx - yFloorPx));
+      // Clip to solid wall + floor polygon to render CAD hatch lines + warm floor slab tint
+      ctx.clip();
+      const yFloorPx = map.zNormToY(floorZn);
+      const yBotPx = map.zNormToY(0.0);
+      ctx.fillStyle = floorFillCol;
+      ctx.fillRect(map.padL, yFloorPx, map.plotW, Math.max(2.0, yBotPx - yFloorPx));
 
-    ctx.strokeStyle = isLight ? "rgba(0, 110, 98, 0.36)" : "rgba(120, 255, 232, 0.30)";
-    ctx.lineWidth = 1.0;
-    ctx.beginPath();
-    for (let d = -map.h; d < map.w + map.h; d += 7) {
-      ctx.moveTo(map.padL + d, map.padT);
-      ctx.lineTo(map.padL + d - map.plotH, map.padT + map.plotH);
+      ctx.strokeStyle = isLight ? "rgba(0, 110, 98, 0.36)" : "rgba(120, 255, 232, 0.30)";
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      for (let d = -map.h; d < map.w + map.h; d += 7) {
+        ctx.moveTo(map.padL + d, map.padT);
+        ctx.lineTo(map.padL + d - map.plotH, map.padT + map.plotH);
+      }
+      ctx.stroke();
+      ctx.restore();
+
     }
-    ctx.stroke();
-    ctx.restore();
-
     // 3. Outer Silhouette Stroke
     ctx.beginPath();
     for (let i = 0; i <= samples; i++) {
@@ -9651,116 +10652,118 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     ctx.lineWidth = 2.0;
     ctx.stroke();
 
-    // 4. Inner Cavity & Floor Top Contour Stroke
-    ctx.save();
-    ctx.strokeStyle = innerStrokeCol;
-    ctx.lineWidth = 1.35;
-    ctx.beginPath();
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const x = map.rToXRight(evalInnerR(zn));
-      const y = map.zNormToY(zn);
-      if (i === samples) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // Honest Spiral Mode dashed top-cap line on 2D silhouette
-    if (!isHollow) {
-      const rTopIn = evalInnerR(1.0);
-      const yTop = map.zNormToY(1.0);
-      ctx.save();
-      ctx.strokeStyle = "#ffb300";
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(map.rToXLeft(rTopIn), yTop);
-      ctx.lineTo(map.rToXRight(rTopIn), yTop);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Active Horizontal Z-Slice indicator line on 2D curve
-    if (state.cutAxis === "z" && state.zSlicePct < 100) {
-      const ySlice = map.zNormToY(state.zSlicePct / 100.0);
-      ctx.save();
-      ctx.strokeStyle = "#ffca28";
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([5, 3]);
-      ctx.beginPath();
-      ctx.moveTo(map.padL + 2, ySlice);
-      ctx.lineTo(map.w - map.padR - 2, ySlice);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // 5. Crisp `mm` Callouts: Ø Furo, Parede, Fundo
-    const rTopIn = evalInnerR(1.0);
-    const yMouthCall = map.zNormToY(0.93);
-    const xInL = map.rToXLeft(rTopIn);
-    const xInR = map.rToXRight(rTopIn);
-    if (xInR - xInL > 18) {
+    if (p.object_mode === "vase") {
+      // 4. Inner Cavity & Floor Top Contour Stroke
       ctx.save();
       ctx.strokeStyle = innerStrokeCol;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([2, 2]);
+      ctx.lineWidth = 1.35;
       ctx.beginPath();
-      ctx.moveTo(xInL, yMouthCall);
-      ctx.lineTo(xInR, yMouthCall);
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const x = map.rToXRight(evalInnerR(zn));
+        const y = map.zNormToY(zn);
+        if (i === samples) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+      }
       ctx.stroke();
       ctx.restore();
+
+      // Honest Spiral Mode dashed top-cap line on 2D silhouette
+      if (!isHollow) {
+        const rTopIn = evalInnerR(1.0);
+        const yTop = map.zNormToY(1.0);
+        ctx.save();
+        ctx.strokeStyle = "#ffb300";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(map.rToXLeft(rTopIn), yTop);
+        ctx.lineTo(map.rToXRight(rTopIn), yTop);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Active Horizontal Z-Slice indicator line on 2D curve
+      if (state.cutAxis === "z" && state.zSlicePct < 100) {
+        const ySlice = map.zNormToY(state.zSlicePct / 100.0);
+        ctx.save();
+        ctx.strokeStyle = "#ffca28";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(map.padL + 2, ySlice);
+        ctx.lineTo(map.w - map.padR - 2, ySlice);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Crisp `mm` Callouts: Ø Furo, Parede, Fundo
+      const rTopIn = evalInnerR(1.0);
+      const yMouthCall = map.zNormToY(0.93);
+      const xInL = map.rToXLeft(rTopIn);
+      const xInR = map.rToXRight(rTopIn);
+      if (xInR - xInL > 18) {
+        ctx.save();
+        ctx.strokeStyle = innerStrokeCol;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(xInL, yMouthCall);
+        ctx.lineTo(xInR, yMouthCall);
+        ctx.stroke();
+        ctx.restore();
+      }
+      const holeDiamMm = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
+        ? state.clientMetrics.mouthInnerDiam
+        : (2.0 * rTopIn);
+      draw2DMiniBadge(
+        ctx,
+        map.centerX,
+        Math.max(map.padT + 10, yMouthCall),
+        tr("lbl_2d_hole").replace("{v}", holeDiamMm.toFixed(1)),
+        innerStrokeCol,
+        isLight
+      );
+
+      // Wall thickness callout on left side (zn = 0.50) so right-side handles stay clear
+      const znMid = Math.max(floorZn + 0.12, 0.50);
+      const xWallOutL = map.rToXLeft(evalPchipScalar(spline, znMid));
+      const xWallInL = map.rToXLeft(evalInnerR(znMid));
+      const yWallMid = map.zNormToY(znMid);
+      ctx.save();
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(xWallOutL, yWallMid);
+      ctx.lineTo(xWallInL, yWallMid);
+      ctx.stroke();
+      ctx.restore();
+      draw2DMiniBadge(
+        ctx,
+        Math.max(map.padL + 44, 0.5 * (xWallOutL + xWallInL)),
+        yWallMid - 13,
+        tr("lbl_2d_wall").replace("{v}", visWall.toFixed(isHollow ? 1 : 2)),
+        strokeCol,
+        isLight
+      );
+
+      // Floor slab callout near bottom center
+      const yFlrTop = map.zNormToY(floorZn);
+      const yFlrBot = map.zNormToY(0.0);
+      draw2DMiniBadge(
+        ctx,
+        map.centerX,
+        Math.min(map.h - 10, 0.5 * (yFlrTop + yFlrBot) - 7),
+        tr("lbl_2d_floor").replace("{v}", floorMm.toFixed(1)),
+        innerStrokeCol,
+        isLight
+      );
+
     }
-    const holeDiamMm = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
-      ? state.clientMetrics.mouthInnerDiam
-      : (2.0 * rTopIn);
-    draw2DMiniBadge(
-      ctx,
-      map.centerX,
-      Math.max(map.padT + 10, yMouthCall),
-      tr("lbl_2d_hole").replace("{v}", holeDiamMm.toFixed(1)),
-      innerStrokeCol,
-      isLight
-    );
-
-    // Wall thickness callout on left side (zn = 0.50) so right-side handles stay clear
-    const znMid = Math.max(floorZn + 0.12, 0.50);
-    const xWallOutL = map.rToXLeft(evalPchipScalar(spline, znMid));
-    const xWallInL = map.rToXLeft(evalInnerR(znMid));
-    const yWallMid = map.zNormToY(znMid);
-    ctx.save();
-    ctx.strokeStyle = strokeCol;
-    ctx.lineWidth = 2.0;
-    ctx.beginPath();
-    ctx.moveTo(xWallOutL, yWallMid);
-    ctx.lineTo(xWallInL, yWallMid);
-    ctx.stroke();
-    ctx.restore();
-    draw2DMiniBadge(
-      ctx,
-      Math.max(map.padL + 44, 0.5 * (xWallOutL + xWallInL)),
-      yWallMid - 13,
-      tr("lbl_2d_wall").replace("{v}", visWall.toFixed(isHollow ? 1 : 2)),
-      strokeCol,
-      isLight
-    );
-
-    // Floor slab callout near bottom center
-    const yFlrTop = map.zNormToY(floorZn);
-    const yFlrBot = map.zNormToY(0.0);
-    draw2DMiniBadge(
-      ctx,
-      map.centerX,
-      Math.min(map.h - 10, 0.5 * (yFlrTop + yFlrBot) - 7),
-      tr("lbl_2d_floor").replace("{v}", floorMm.toFixed(1)),
-      innerStrokeCol,
-      isLight
-    );
-
     // 6. Draw draggable handles on right-hand contour
     const handles = getInteractiveHandles();
     for (let i = 0; i < handles.length; i++) {
@@ -9992,6 +10995,10 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         rangeEl.addEventListener("input", function () {
           let v = Number(rangeEl.value);
+          if (spec.path === "section_sides") {
+            if (!state.isInteracting) { beginUndoGesture(); state.isInteracting = true; }
+            state.params.cross_section = "rounded_polygon";
+          }
           if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
           setByPath(state.params, spec.path, v);
           state.params = normalizeParams(state.params);
@@ -10016,6 +11023,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         numEl.addEventListener("change", function () {
           const before = deepClone(state.params);
           let v = Number(numEl.value);
+          if (spec.path === "section_sides") state.params.cross_section = "rounded_polygon";
           if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
           setByPath(state.params, spec.path, v);
           state.params = normalizeParams(state.params);
@@ -10139,9 +11147,33 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function updateDerivedBadges() {
+    const section = document.getElementById("sel-cross-section");
+    const metricSection = state.params.cross_section === "rounded_polygon";
+    const advanced = !metricSection && state.params.polygon_sides >= 3;
+    const p = state.params;
+    const faces = sliderRefs.section_sides;
+    if (faces) {
+      const row = document.querySelector('[data-slider="section_sides"]');
+      if (row) row.style.display = p.object_mode === "vase" ? "flex" : "none";
+      faces.rangeEl.setAttribute("aria-label", localizedText("Faces"));
+      faces.numEl.setAttribute("aria-label", localizedText("Faces"));
+      faces.numEl.value = metricSection ? String(p.section_sides) : "";
+      faces.numEl.placeholder = metricSection ? "" : "—";
+      faces.rangeEl.setAttribute("aria-valuetext", metricSection ? String(p.section_sides) :
+        advanced ? tr("poly_sides_fmt").replace("{n}", String(p.polygon_sides)) : tr("poly_circle"));
+    }
+    const unsupported = p.object_mode === "lamp" && (p.section_sides < 0 || p.polygon_sides < 0 ||
+      !(p.cross_section === "legacy" && p.polygon_sides === 0 || metricSection && p.section_sides === 4));
+    if (section) section.value = unsupported ? "unsupported" : metricSection ? String(p.section_sides) : advanced ? "advanced" : "circle";
+    for (const [field, visible] of [["section_corner_mm", metricSection], ["polygon_sides", advanced && state.params.object_mode === "vase"], ["polygon_roundness", advanced && state.params.object_mode === "vase"]]) {
+      const row = document.querySelector('[data-slider="' + field + '"]');
+      if (row) row.style.display = visible ? "flex" : "none";
+    }
+    const sizeNote = document.getElementById("section-size-note");
+    if (sizeNote) sizeNote.style.display = metricSection ? "block" : "none";
     const polyBadge = document.getElementById("poly-badge");
     if (polyBadge) {
-      const n = state.params.polygon_sides | 0;
+      const n = metricSection ? state.params.section_sides : state.params.polygon_sides | 0;
       polyBadge.textContent = n < 3 ? tr("poly_circle") : tr("poly_sides_fmt").replace("{n}", String(n));
     }
 
@@ -10294,6 +11326,24 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function syncControlsFromState() {
+    document.body.dataset.object = state.params.object_mode;
+    if (state.params.object_mode === "lamp" && document.body.dataset.dockTab === "print") {
+      document.querySelector('.dock-tab-btn[data-tab="shape"]').click();
+    }
+    document.getElementById("object-mode").value = state.params.object_mode;
+    document.querySelectorAll("[data-lamp-field]").forEach(input => {
+      const value = state.params.lamp[input.dataset.lampField];
+      const displayed = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      if (input !== document.activeElement || displayed !== value) input.value = value ?? "";
+    });
+    document.querySelectorAll("#sel-cross-section option").forEach(option => {
+      if (option.value === "unsupported") {
+        option.textContent = localizedText("Lamp supports round and rounded square shades only.");
+        return;
+      }
+      option.disabled = state.params.object_mode === "lamp" && !["circle", "4"].includes(option.value);
+      option.hidden = option.disabled;
+    });
     const nameEl = document.getElementById("inp-vase-name");
     if (nameEl) nameEl.value = state.params.name;
 
@@ -10374,7 +11424,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     for (let i = 0; i < combined.length; i++) {
       const item = combined[i];
-      if (!matchesPresetCategory(item, state.presetFilter)) continue;
+      if ((item.params?.object_mode || "vase") !== state.params.object_mode || !matchesPresetCategory(item, state.presetFilter)) continue;
 
       const card = document.createElement("div");
       card.className = "preset-card" + (item.id === state.activePresetId ? " active" : "");
@@ -10382,7 +11432,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const title = item._isUser ? (item.name || item.title_pt || item.title_en || "Preset") : localizedText(item.title_en || item.title_pt || "Preset");
       const desc = item._isUser ? (item.description_en || item.description_pt || "") : localizedText(item.description_en || item.description_pt || "");
 
-      card.innerHTML =
+      const select = document.createElement("button");
+      select.type = "button";
+      select.className = "preset-select";
+      card.appendChild(select);
+      select.innerHTML =
         '<div class="preset-thumb">' + makePresetMiniSvg(item.params || {}) + '</div>' +
         '<div class="preset-meta">' +
           '<div class="preset-name"></div>' +
@@ -10409,7 +11463,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         card.appendChild(delBtn);
       }
 
-      card.addEventListener("click", function () {
+      select.addEventListener("click", function () {
         pushUndoSnapshot(state.params);
         state.activePresetId = item.id;
         state.params = normalizeParams(item.params);
@@ -10560,6 +11614,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const langSelect = document.getElementById("lang-select");
     if (langSelect) langSelect.value = state.lang;
     translateStaticAttributes();
+    document.querySelectorAll("[data-local]").forEach(node => node.textContent = localizedText(node.dataset.local));
+    if (state.params.object_mode === "lamp") refreshLampStatus();
 
     const themeBtn = document.getElementById("btn-theme");
     if (themeBtn) themeBtn.textContent = state.theme === "dark" ? "☾" : "☀";
@@ -10588,10 +11644,118 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     requestRender();
   }
 
+  let lastWorking = JSON.stringify(state.params);
+  let lampTimer = null, lampRequestId = null, lampKey = null, lampPreview = null;
+  let lampStatus = "", lampStatusField = "";
+  const lampSession = Math.random().toString(36).slice(2);
+  let lampSequence = 0;
+
+  function newLampTemplate() {
+    return state.builtinPresets.find(item => item.id === "lamp_round")?.params ||
+      Object.assign({}, JS_DEFAULT_PARAMS, {object_mode:"lamp", name:"Round table lamp"});
+  }
+  let workingRevision = Number(initCtx.working_revision || 0);
+  let pendingWorking = null, nextWorkingMode = null, pendingRandomize = null, workingSequence = 0;
+  const workingRequestId = () => lampSession + "-" + (++workingSequence);
+  function flushWorking() {
+    if (pendingWorking || !hasOrcaBridge()) return;
+    const id = workingRequestId(), target = nextWorkingMode;
+    nextWorkingMode = null;
+    pendingWorking = {id, target, sent:JSON.stringify(state.params)};
+    if (!sendToHost({type:target ? "switch_object" : "set_working", params:deepClone(state.params),
+                     object_mode:target, working_revision:workingRevision, request_id:id})) {
+      pendingWorking = null;
+      document.getElementById("object-mode").disabled = false;
+      showToast(localizedText("OrcaSlicer host bridge not connected (Standalone Preview)."), true);
+    }
+  }
+  function syncWorking() {
+    const serialized = JSON.stringify(state.params);
+    if (serialized !== lastWorking) {
+      lastWorking = serialized;
+      state.working[state.params.object_mode] = deepClone(state.params);
+      flushWorking();
+    }
+  }
+  function refreshLampStatus() {
+    const status = document.getElementById("lamp-status");
+    if (status) status.textContent = localizedText(lampStatus).replace("{field}", localizedText(lampStatusField));
+  }
+  function clearLampPreview(message, field) {
+    lampPreview = null;
+    indexCount = wireVertCount = spiralCapIndexCount = sectionCapIndexCount = 0;
+    state.lastGeoData = null; state.lastRibbonGeometry = null;
+    state.geometryError = message;
+    lampStatus = message; lampStatusField = field || "";
+    refreshLampStatus(); setActionButtonsBusy(state.busyAction); requestRender();
+  }
+  function queueLampPreview() {
+    const key = JSON.stringify([state.params, state.lampPart, getPrinterSignature(state.printer)]);
+    if (key === lampKey) {
+      if (lampPreview) renderLampPreview();
+      return;
+    }
+    lampKey = key;
+    clearTimeout(lampTimer);
+    lampRequestId = lampSession + "-" + (++lampSequence);
+    for (const [field, value] of Object.entries(state.params.lamp)) {
+      if (value == null || value < 0 || (value === 0 && field !== "outlet_length_mm")) {
+        const label = document.querySelector('label[for="lamp-' + field + '"]');
+        clearLampPreview("Check the measurement in mm: {field}.", label.dataset.local);
+        return;
+      }
+    }
+    clearLampPreview("Generating lamp preview…");
+    lampTimer = setTimeout(() => {
+      if (!sendToHost({type:"lamp_preview", request_id:lampRequestId, part:state.lampPart, params:deepClone(state.params)}))
+        clearLampPreview("OrcaSlicer host bridge not connected (Standalone Preview).");
+    }, 150);
+  }
+  function renderLampPreview() {
+    const result = lampPreview;
+    const positions = [], normals = [], indices = [], parts = [], wire = [], overhangs = [];
+    const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
+    for (const part of result.parts) {
+      const shift = state.lampLayout === "print" ? part.placement : [0,0,part.name === "shade" ? result.shade_z_mm : 0];
+      const vertices = part.vertices.map(v => v.map((value,axis) => value + shift[axis]));
+      for (const v of vertices) for (let axis=0; axis<3; axis++) {
+        min[axis]=Math.min(min[axis],v[axis]); max[axis]=Math.max(max[axis],v[axis]);
+      }
+      for (const tri of part.triangles) {
+        const [a,b,c] = tri.map(i => vertices[i]);
+        const u=b.map((value,i)=>value-a[i]), v=c.map((value,i)=>value-a[i]);
+        const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+        const length=Math.hypot(...n) || 1;
+        const normal=n.map(value=>value/length);
+        const overhang=Math.asin(Math.max(0,-normal[2])) / DEG2RAD;
+        for (const vertex of [a,b,c]) {
+          indices.push(parts.length); positions.push(...vertex); normals.push(...normal);
+          parts.push(part.name==="base" ? 1 : 0); overhangs.push(overhang);
+        }
+        if (state.wireframe) wire.push(...a,...b,...b,...c,...c,...a);
+      }
+    }
+    const dims = max.map((value,i)=>value-min[i]);
+    state.clientMetrics.dims = dims;
+    const geo = {positions:new Float32Array(positions), normals:new Float32Array(normals),
+      indices:new Uint32Array(indices), parts:new Float32Array(parts), roles:new Float32Array(parts.length),
+      overhangs:new Float32Array(overhangs), wirePositions:new Float32Array(wire)};
+    uploadMeshToGPU(geo);
+    lampStatus = result.fits ? dims.map(v=>v.toFixed(1)).join(" × ") + " mm" :
+      "Selected lamp parts do not fit the printer. Select one part or a larger printer.";
+    state.geometryError = result.fits ? null : lampStatus;
+    refreshLampStatus(); setActionButtonsBusy(state.busyAction); requestRender();
+  }
+
   function rebuildScene(fastInteractive) {
     state.params=normalizeParams(state.params);
     state.params.textures.geometric.ribbon_nozzle_mm=clampFloat(state.printer.nozzle_mm,0.4,0.2,1.2);
     syncControlsFromState();
+    if (!fastInteractive) syncWorking();
+    if (state.params.object_mode === "lamp") {
+      queueLampPreview(); draw2DCurveEditor(); return;
+    }
+    clearTimeout(lampTimer); lampRequestId = null; lampKey = null; lampPreview = null;
     let geo;
     const wasInvalid=Boolean(state.geometryError);
     const previousGeometry={data:state.lastGeoData,metrics:state.clientMetrics,ribbons:state.lastRibbonGeometry};
@@ -10631,7 +11795,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     state.busyAction = busy;
     const btns = document.querySelectorAll("[data-action]");
     for (let i = 0; i < btns.length; i++) {
-      btns[i].disabled = busy || Boolean(state.geometryError);
+      btns[i].disabled = btns[i].dataset.action !== "open_folder" && (busy || Boolean(state.geometryError));
     }
   }
 
@@ -10716,8 +11880,31 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       if (el) el.addEventListener(evt, fn);
     };
 
+    on("object-mode", "change", function(e) {
+      const next = e.target.value, previous = deepClone(state.params);
+      state.working[previous.object_mode] = previous;
+      clearTimeout(analyzeTimer);
+      if (hasOrcaBridge()) {
+        nextWorkingMode = next;
+        document.getElementById("object-mode").disabled = true;
+        flushWorking();
+        clearTimeout(lampTimer); lampRequestId = null;
+        return;
+      }
+      state.params = normalizeParams(state.working[next] || (next === "lamp" ? newLampTemplate() : JS_DEFAULT_PARAMS));
+      state.undoStack = []; state.redoStack = []; state.hostReport = null; state.presetFilter = "all";
+      lastWorking = JSON.stringify(state.params);
+      renderPresetsGrid(); rebuildScene(false); fitCameraToVase();
+    });
+    on("lamp-layout","change", e => {state.lampLayout=e.target.value; if(lampPreview) {renderLampPreview();fitCameraToVase();}});
+    on("lamp-part","change", e => {state.lampPart=e.target.value; rebuildScene(false);});
+    document.querySelectorAll("[data-lamp-field]").forEach(input => input.addEventListener("input", () => {
+      state.params.lamp[input.dataset.lampField] = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      rebuildScene(false);
+    }));
     on("inp-vase-name", "change", function (e) {
       state.params.name = String(e.target.value || "").trim().slice(0, 80) || "Vaso";
+      syncWorking();
     });
 
     on("printer-pill", "click", function () {
@@ -10775,7 +11962,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     on("btn-randomize", "click", function () {
       const seed = Math.floor(Math.random() * 99999) + 1;
-      if (!sendToHost({ type: "randomize", seed: seed, params: deepClone(state.params) })) {
+      pendingRandomize = {id:workingRequestId(), params:JSON.stringify(state.params)};
+      if (!sendToHost({type:"randomize", seed, request_id:pendingRandomize.id, params:deepClone(state.params)})) {
         pushUndoSnapshot(state.params);
         state.params = localPrintableRandomize(seed);
         syncControlsFromState();
@@ -10786,8 +11974,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     on("btn-reset", "click", function () {
       pushUndoSnapshot(state.params);
-      state.params = normalizeParams(JS_DEFAULT_PARAMS);
-      state.includeSaucer = false;
+      state.params = normalizeParams(state.params.object_mode === "lamp" ? newLampTemplate() : JS_DEFAULT_PARAMS);
+      if (state.params.object_mode === "vase") state.includeSaucer = false;
       state.xrayMode = false;
       state.caliperOverride = null;
       state.cutAxis = "y";
@@ -11058,6 +12246,20 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     bindTexChk("chk-tex-origami", "origami");
     bindTexChk("chk-tex-cellular", "cellular");
     bindTexChk("chk-tex-geometric", "geometric");
+    on("sel-cross-section", "change", function(e) {
+      pushUndoSnapshot(state.params);
+      const choice = e.target.value;
+      if (state.params.object_mode === "lamp") {state.params.polygon_sides = 0; state.params.section_sides = 4;}
+      if (choice === "circle" || choice === "advanced") {
+        state.params.cross_section = "legacy";
+        state.params.polygon_sides = choice === "circle" ? 0 : Math.max(3, state.params.polygon_sides || 4);
+      } else {
+        state.params.cross_section = "rounded_polygon";
+        state.params.section_sides = Number(choice);
+      }
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
     on("sel-geometric-pattern", "change", function (e) {
       pushUndoSnapshot(state.params);
       state.params.textures.geometric.pattern = e.target.value;
@@ -11178,6 +12380,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
           if (!sendToHost({
             type: "send_to_plater",
             params: deepClone(state.params),
+            part: state.lampPart,
             include_saucer: Boolean(state.includeSaucer)
           })) {
             setActionButtonsBusy(false);
@@ -11191,6 +12394,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
             type: "export_file",
             format: fmt,
             params: deepClone(state.params),
+            part: state.lampPart,
             include_saucer: Boolean(state.includeSaucer),
             filename: fname
           })) {
@@ -11327,6 +12531,7 @@ pass  # [bundled] resolved intra-package import
 
 # Intra-package imports (stripped cleanly when bundled into single-file PEP 723 script)
 if "normalize_params" not in globals():
+    pass  # [bundled] resolved intra-package import
     pass  # [bundled] resolved intra-package import
     pass  # [bundled] resolved intra-package import
     pass  # [bundled] resolved intra-package import
@@ -12304,6 +13509,36 @@ def _make_execution_result_success(message: str) -> Any:
 # ---------------------------------------------------------------------------
 
 
+_LAMP_FIELDS = {
+    "module_diameter_mm": "Module diameter", "module_height_mm": "Module height",
+    "outlet_width_mm": "Outlet width", "outlet_height_mm": "Outlet height",
+    "outlet_length_mm": "Outlet projection", "fit_clearance_mm": "Radial fit clearance",
+    "shade_wall_mm": "Diffuser wall", "base_floor_mm": "Base floor", "base_margin_mm": "Collar stock",
+    "collar_height_mm": "Collar height", "seat_thickness_mm": "Seat thickness",
+}
+
+
+def _lamp_message(reason, lang):
+    if reason.startswith("Enter a finite"):
+        field = next((label for key, label in _LAMP_FIELDS.items() if key in reason), "")
+        return translate_text("Check the measurement in mm: {field}.", lang).replace("{field}", translate_text(field, lang))
+    explanations = {
+        "outlet_width_mm is too wide": "The cable outlet must be narrower than the module pocket.",
+        "collar_height_mm and": "Increase the shade height or reduce the collar height and seat thickness.",
+        "Reduce collar_height_mm": "Increase the shade height or reduce the collar height and seat thickness.",
+        "shade_wall_mm leaves": "Reduce diffuser wall thickness, relief or profile slope to keep the shade open.",
+        "base_margin_mm is too thin": "Increase collar stock or angular resolution.",
+        "shade_wall_mm and": "Widen the shade base or use a smaller LED module.",
+    }
+    if "mesh precision" in reason or "mesh coordinate range" in reason:
+        reason = "Measurements exceed mesh precision. Check dimensions in mm."
+    for prefix, explanation in explanations.items():
+        if reason.startswith(prefix):
+            reason = explanation
+            break
+    return translate_text(reason, lang)
+
+
 class VaseStudioController:
     """Coordinates live host reading, mesh generation, exports, and Plater IPC."""
 
@@ -12311,6 +13546,12 @@ class VaseStudioController:
         self._lock = threading.RLock()
         self._export_fallback_dir: Path | None = None
         self._current_params: dict[str, Any] = normalize_params(DEFAULT_PARAMS)
+        self._working = {"vase": self._current_params, "lamp": normalize_params(next(p["params"] for p in BUILTIN_PRESETS if p["id"] == "lamp_round"))}
+        self._working_revision = 0
+        self._working_loaded = False
+        self._saved_working_modes = set()
+        self._preview_jobs = {}
+        self._preview_workers = set()
         self._listeners: dict[str, Callable[[dict[str, Any]], None]] = {}
         self._manual_language: str | None = None
         self._language_loaded = False
@@ -12333,16 +13574,102 @@ class VaseStudioController:
             except (OSError, ValueError, TypeError):
                 pass
 
+    def _load_working(self):
+        with self._lock:
+            if self._working_loaded:
+                return
+            self._working_loaded = True
+            try:
+                saved = json.loads((_resolve_storage_dir() / "working_models.json").read_text(encoding="utf8"))
+                self._working_revision = int(saved.get("working_revision", 0))
+                for mode in self._working:
+                    raw = saved.get(mode)
+                    if isinstance(raw, dict):
+                        self._working[mode] = normalize_params(dict(raw, object_mode=mode))
+                        self._saved_working_modes.add(mode)
+                self._current_params = self._working.get(saved.get("active"), self._working["vase"])
+            except (OSError, ValueError, TypeError, AttributeError):
+                pass
+
     @property
     def current_params(self) -> dict[str, Any]:
+        self._load_working()
         with self._lock:
             return copy.deepcopy(self._current_params)
 
     def set_current_params(self, raw: dict[str, Any] | None) -> dict[str, Any]:
         norm = normalize_params(raw)
+        self._load_working()
         with self._lock:
-            self._current_params = norm
+            self._store_working(norm, active=norm["object_mode"])
             return copy.deepcopy(norm)
+
+    def _store_working(self, params, *, active):
+        """Write a normalized document and active mode together while holding the session lock."""
+        mode = params["object_mode"]
+        if self._working[mode] == params and active == self._current_params["object_mode"]:
+            return
+        target = _resolve_storage_dir() / "working_models.json"
+        temporary = target.with_suffix(".tmp")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        working = dict(self._working, **{mode: params})
+        revision = self._working_revision + int(self._current_params != working[active])
+        temporary.write_text(json.dumps(dict(working, active=active, working_revision=revision)), encoding="utf8")
+        temporary.replace(target)
+        self._working = working
+        self._current_params = working[active]
+        self._working_revision = revision
+        self._saved_working_modes.update(working)
+
+    def apply_vase_config(self, updates, *, seed_only):
+        self._load_working()
+        with self._lock:
+            if seed_only and "vase" in self._saved_working_modes:
+                return
+            vase = normalize_params(dict(self._working["vase"], **updates))
+            active = self._current_params["object_mode"]
+            if vase == self._working["vase"]:
+                return
+            self._store_working(vase, active=active)
+            if seed_only or active != "vase":
+                return
+            message = self._working_message()
+            listeners = list(self._listeners.values())
+        self._notify_working(listeners, message)
+
+    def _working_message(self, **details):
+        return dict(type="working_updated", params=copy.deepcopy(self._current_params),
+                    working_revision=self._working_revision, **details)
+
+    @staticmethod
+    def _notify_working(listeners, message):
+        for post in listeners:
+            try:
+                post(copy.deepcopy(message))
+            except Exception:
+                continue  # A view may have closed since registering its callback.
+
+    def _edit_working(self, msg, send_fn, view):
+        """Compare and commit the outgoing model and active mode in one disk write."""
+        self._load_working()
+        with self._lock:
+            active = self._current_params["object_mode"]
+            params = normalize_params(msg.get("params") or self._current_params)
+            target = msg.get("object_mode") if msg["type"] == "switch_object" else active
+            conflict = (msg.get("working_revision") != self._working_revision
+                        or params["object_mode"] != active or target not in self._working)
+            callbacks = {view: send_fn}
+            save_error = None
+            if not conflict:
+                try:
+                    self._store_working(params, active=target)
+                except OSError as exc:
+                    save_error = str(exc)
+                else:
+                    callbacks = dict(self._listeners, **callbacks)
+            message = self._working_message(conflict=conflict or save_error is not None,
+                                            error=save_error, request_id=msg.get("request_id"))
+        self._notify_working(callbacks.values(), message)
 
     def get_presets_dir(self) -> Path:
         base = _resolve_storage_dir()
@@ -12575,6 +13902,7 @@ class VaseStudioController:
             "nozzle_mm": float(nozzle_mm),
             "layer_height_mm": float(layer_height_mm),
             "line_width_mm": float(line_width_mm),
+            "active_spiral": _bundle_get_value(bundle, "spiral_mode", active_process_preset),
             "top_shell_layers": top_shell_layers,
             "sparse_infill_density": sparse_infill_density,
         }
@@ -12639,8 +13967,13 @@ class VaseStudioController:
         host_ctx = self.read_host_context()
         presets_dir = self.get_presets_dir()
         export_dir = self.get_export_dir()
-        params = self.current_params
+        self._load_working()
+        with self._lock:
+            params = copy.deepcopy(self._current_params)
+            working = copy.deepcopy(self._working)
+            revision = self._working_revision
         return {
+            "working_revision": revision,
             "mode": mode,
             "lang": host_ctx["lang"],
             "language_override": self._manual_language is not None,
@@ -12651,6 +13984,7 @@ class VaseStudioController:
             "builtin_presets": BUILTIN_PRESETS,
             "user_presets": load_user_presets(presets_dir),
             "params": params,
+            "working": working,
             "export_dir": str(export_dir),
         }
 
@@ -12823,6 +14157,116 @@ class VaseStudioController:
         except Exception:
             pass
 
+    def _queue_lamp_preview(self, msg, ctx, post, view):
+        # Keep at most one running generation and one replacement per view.
+        job = (msg, ctx, post)
+        with self._lock:
+            self._preview_jobs[view] = job
+            if view in self._preview_workers:
+                return
+            self._preview_workers.add(view)
+
+        def work():
+            while True:
+                with self._lock:
+                    job = self._preview_jobs.pop(view, None)
+                    if job is None:
+                        self._preview_workers.discard(view)
+                        return
+                request, host_ctx, send = job
+                response = {"type": "lamp_preview", "request_id": request.get("request_id")}
+                try:
+                    if request.get("part", "both") not in ("both", "base", "shade"):
+                        raise ValueError("Select a lamp part.")
+                    full = normalize_params(request["params"])
+                    # A reduced grid can reject a valid fitting surface. Try full
+                    # angular precision first and retain the low vertical budget
+                    # where possible. Only manufacturing resolution is authoritative
+                    # when all display-resolution attempts fail.
+                    resolutions = dict.fromkeys(((64, 60), (full["resolution_angular"], 60),
+                                                 (full["resolution_angular"], full["resolution_vertical"])))
+                    for angular, vertical in resolutions:
+                        params = dict(full, resolution_angular=angular, resolution_vertical=vertical)
+                        try:
+                            lamp = generate_lamp_meshes(params, host_ctx["layer_height_mm"])
+                            break
+                        except ValueError:
+                            if (angular, vertical) == (full["resolution_angular"], full["resolution_vertical"]):
+                                raise
+                    parts = [(key, getattr(lamp, key)) for key in ("base", "shade")
+                             if request.get("part", "both") in ("both", key)]
+                    try:
+                        items = arrange_print_parts(parts, host_ctx)
+                        fits = True
+                    except ValueError:
+                        # Show the unscaled parts on a virtual plate and flag the physical bed.
+                        virtual = dict(host_ctx, bed_x=1e9, bed_y=1e9, bed_center=[0, 0],
+                                       bed_shape="rectangular", max_z=1e9)
+                        items = arrange_print_parts(parts, virtual)
+                        fits = False
+                    center = host_ctx.get("bed_center", [host_ctx["bed_x"]/2, host_ctx["bed_y"]/2]) if fits else [0, 0]
+                    response.update(ok=True, shade_z_mm=lamp.shade_z_mm, fits=fits, parts=[
+                        {"name": name, "vertices": mesh.vertices.tolist(), "triangles": mesh.triangles.tolist(),
+                         "placement": [pos[0]-center[0], pos[1]-center[1], pos[2]]}
+                        for name, mesh, pos in items])
+                except (ValueError, TypeError, KeyError) as exc:
+                    response.update(ok=False, message=_lamp_message(str(exc), host_ctx["lang"]),
+                                    message_key=_lamp_message(str(exc), "en"))
+                try:
+                    send(response)
+                except Exception:
+                    pass  # A view may have closed while the worker was generating.
+        threading.Thread(target=work, name="OrcaVaseStudio-LampPreview", daemon=True).start()
+
+    def _lamp_output(self, msg, params, ctx, post):
+        sending = msg["type"] == "send_to_plater"
+        lang = ctx["lang"]
+        if sending:
+            spiral = parse_active_spiral(ctx.get("active_spiral"))
+            if spiral is not False:
+                reason = ("Disable spiral mode in the active process or export a non-spiral 3MF."
+                          if spiral else "Cannot verify spiral mode. Check the active process or export a non-spiral 3MF.")
+                raise ValueError(translate_text(reason, lang))
+        try:
+            lamp = generate_lamp_meshes(params, ctx["layer_height_mm"])
+            selected = msg.get("part", "both")
+            parts = [(key, getattr(lamp, key)) for key in ("base", "shade") if selected in ("both", key)]
+            if not parts:
+                raise ValueError("Select a lamp part.")
+            items = arrange_print_parts(parts, ctx)
+        except ValueError as exc:
+            raise ValueError(_lamp_message(str(exc), lang)) from exc
+        output = self.get_export_dir()
+        stem = _slugify_filename(Path(msg.get("filename") or params["name"]).stem, fallback="lamp")
+        fmt = "stl" if not sending and str(msg.get("format", "")).strip().lower().lstrip(".") == "stl" else "3mf"
+        if fmt == "stl":
+            paths = [str(self._write_stl_resilient(output, f"{stem}_{key}", mesh, f"OrcaVaseStudio:{key}"))
+                     for key, mesh, _ in items]
+        else:
+            named = [(translate_text(key.title(), lang), mesh, pos) for key, mesh, pos in items]
+            target = output / (f"{stem}_plater.3mf" if sending else f"{stem}.3mf")
+            config = ctx if sending else self.read_full_host_config_snapshot(ctx)
+            paths = [str(write_orca_3mf(target, named, params, config, geometry_only=sending))]
+        response = dict(type="action_result", action=msg["type"], paths=paths, path=paths[0],
+                        format=fmt, ok=True, slicer_configured=False)
+        if not sending:
+            response["message"] = translate_text("Exported successfully: {name}", lang).replace("{name}", Path(paths[0]).name)
+            post(response)
+            return
+
+        def dispatch():
+            ok, reason = _dispatch_copydata_to_hwnd(_find_orca_mainframe_hwnd() or 0, _format_other_instance_payload(paths))
+            if not ok and sys.platform != "win32":
+                ok, reason = _dispatch_non_win32_plater_open(paths)
+            response.update(ok=ok, message=(translate_text("Sent to OrcaSlicer Plater ({n} object(s)).", lang)
+                                            .replace("{n}", str(len(parts))) if ok else str(reason)))
+            post(response)
+        worker = threading.Thread(target=dispatch, name="OrcaVaseStudio-LampDispatch", daemon=True)
+        self._last_plater_worker = worker
+        worker.start()
+        if not _is_native_orca_host():
+            worker.join(timeout=4)
+
     def handle_message(
         self,
         raw_data: Any,
@@ -12850,6 +14294,20 @@ class VaseStudioController:
         msg_type = str(msg.get("type") or "").strip()
 
         try:
+            if msg_type == "lamp_preview":
+                self._queue_lamp_preview(msg, self.read_host_context(), send_fn, default_mode)
+                return
+
+            if msg_type in ("set_working", "switch_object"):
+                self._edit_working(msg, send_fn, default_mode)
+                return
+
+            if msg_type in ("export_file", "send_to_plater"):
+                raw = msg.get("params") or self.current_params
+                if raw.get("object_mode") == "lamp":
+                    self._lamp_output(msg, normalize_params(raw), self.read_host_context(), send_fn)
+                    return
+
             if msg_type == "set_language":
                 language = normalize_language(msg.get("lang"))
                 origin_mode = "dock" if str(msg.get("mode") or default_mode) == "dock" else "page"
@@ -12887,11 +14345,14 @@ class VaseStudioController:
                 init_ctx = self.build_initial_context(mode=mode)
                 host_ctx = self.read_host_context()
                 params = init_ctx["params"]
+                if params["object_mode"] == "lamp":
+                    send_fn({"type": "init_state", **init_ctx})
+                    return
                 vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
                 report = analyze_printability(vase_mesh, params, host_context=host_ctx)
 
                 send_fn({"type": "init_state", **init_ctx})
-                send_fn({"type": "analysis_result", "report": report})
+                send_fn({"type": "analysis_result", "report": report, "params": params})
                 return
 
             if msg_type == "sync_printer":
@@ -12906,20 +14367,26 @@ class VaseStudioController:
                         "theme_explicit": bool(host_ctx.get("theme_explicit", False)),
                     }
                 )
+                current = self.current_params
                 raw_params = msg.get("params")
-                if isinstance(raw_params, dict):
-                    params = self.set_current_params(raw_params)
-                    vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
-                    report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-                    send_fn({"type": "analysis_result", "report": report})
+                if current["object_mode"] != "vase":
+                    return
+                if isinstance(raw_params, dict) and raw_params.get("object_mode", "vase") != "vase":
+                    return
+                params = normalize_params(raw_params) if isinstance(raw_params, dict) else current
+                vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
+                report = analyze_printability(vase_mesh, params, host_context=host_ctx)
+                send_fn({"type": "analysis_result", "report": report, "params": params})
                 return
 
             if msg_type == "analyze":
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                if self.current_params["object_mode"] != "vase" or (msg.get("params") or {}).get("object_mode") == "lamp":
+                    return
+                params = normalize_params(msg.get("params") or self.current_params)
                 host_ctx = self.read_host_context()
                 vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
                 report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-                send_fn({"type": "analysis_result", "report": report})
+                send_fn({"type": "analysis_result", "report": report, "params": params})
                 return
 
             if msg_type == "randomize":
@@ -12932,18 +14399,18 @@ class VaseStudioController:
                         seed_val = None
                 base_params = normalize_params(msg.get("params") or self.current_params)
                 randomized = generate_random_printable_params(seed=seed_val, current_params=base_params)
-                params = self.set_current_params(randomized)
                 send_fn(
                     {
                         "type": "params_updated",
-                        "params": params,
+                        "params": randomized,
                         "source": "randomize",
+                        "request_id": msg.get("request_id"),
                     }
                 )
                 return
 
             if msg_type == "preset_save":
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                params = normalize_params(msg.get("params") or self.current_params)
                 preset_name = str(msg.get("name") or params.get("name") or "Meu Vaso").strip() or "Meu Vaso"
                 preset_id = msg.get("id") or msg.get("preset_id")
                 preset_id_str = str(preset_id).strip() if preset_id else None
@@ -12973,7 +14440,7 @@ class VaseStudioController:
                 return
 
             if msg_type == "export_file":
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                params = normalize_params(msg.get("params") or self.current_params)
                 fmt = str(msg.get("format") or "3mf").strip().lower().lstrip(".")
                 if fmt not in ("3mf", "stl"):
                     fmt = "3mf"
@@ -13004,30 +14471,15 @@ class VaseStudioController:
                 if fmt == "3mf":
                     target_3mf = export_dir / f"{base_stem}.3mf"
                     host_cfg = self.read_full_host_config_snapshot(host_ctx)
-                    cx = host_ctx["bed_x"] / 2.0
-                    cy = host_ctx["bed_y"] / 2.0
-
                     vase_label = str(params.get("name") or translate_text("Vase", lang))
-
+                    items = [(vase_label, vase_mesh)]
                     if include_saucer:
-                        saucer_mesh = generate_saucer_mesh(effective_params)
-                        vase_rx = float(vase_mesh.bounds_mm["size"][0]) / 2.0
-                        saucer_rx = float(saucer_mesh.bounds_mm["size"][0]) / 2.0
-                        gap_mm = 10.0
-                        total_w = 2.0 * vase_rx + gap_mm + 2.0 * saucer_rx
-                        vase_pos = (round(cx - total_w / 2.0 + vase_rx, 2), round(cy, 2), 0.0)
-                        saucer_pos = (round(cx + total_w / 2.0 - saucer_rx, 2), round(cy, 2), 0.0)
-                        saucer_label = translate_text("Saucer", lang)
-                        items = [
-                            (vase_label, vase_mesh, vase_pos),
-                            (saucer_label, saucer_mesh, saucer_pos),
-                        ]
-                    else:
-                        items = [(vase_label, vase_mesh, (round(cx, 2), round(cy, 2), 0.0))]
+                        items.append((translate_text("Saucer", lang), generate_saucer_mesh(effective_params)))
 
-                    written_3mf = Path(
-                        write_orca_3mf(target_3mf, items, effective_params, host_config=host_cfg)
-                    )
+                    try:
+                        written_3mf = Path(write_orca_3mf(target_3mf, items, effective_params, host_config=host_cfg))
+                    except ValueError as exc:
+                        raise ValueError(translate_text(str(exc), lang)) from exc
                     paths.append(str(written_3mf))
                 else:
                     vase_stl = self._write_stl_resilient(
@@ -13072,7 +14524,7 @@ class VaseStudioController:
                 return
 
             if msg_type == "send_to_plater":
-                params = self.set_current_params(msg.get("params") or self.current_params)
+                params = normalize_params(msg.get("params") or self.current_params)
                 include_saucer = bool(msg.get("include_saucer", False))
                 auto_cfg = bool(params.get("auto_configure_slicer", True))
 
@@ -13308,8 +14760,9 @@ def _read_capability_config(cap: Any) -> dict[str, Any]:
 def _apply_capability_config_to_controller(
     controller: VaseStudioController,
     cfg: dict[str, Any],
+    *, seed_only: bool = True,
 ) -> None:
-    """Apply user-saved capability configuration overrides onto controller parameters."""
+    """Seed missing Vase settings at load, or apply explicitly saved fields."""
     if not cfg:
         return
     updates: dict[str, Any] = {}
@@ -13321,9 +14774,7 @@ def _apply_capability_config_to_controller(
     if isinstance(cfg.get("stl_always_open_hollow"), bool):
         updates["stl_always_open_hollow"] = cfg["stl_always_open_hollow"]
     if updates:
-        cur = controller.current_params
-        cur.update(updates)
-        controller.set_current_params(cur)
+        controller.apply_vase_config(updates, seed_only=seed_only)
 
 
 # ---------------------------------------------------------------------------
@@ -13347,6 +14798,12 @@ class VaseStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
             "auto_configure_slicer": True,
             "stl_always_open_hollow": True,
         }
+
+    def save_config(self, config: str) -> bool:
+        saved = super().save_config(config)
+        if saved:
+            _apply_capability_config_to_controller(self._controller, json.loads(config), seed_only=False)
+        return saved
 
     def on_load(self) -> None:
         _apply_capability_config_to_controller(
@@ -13438,9 +14895,11 @@ class VaseStudioPageCapability(orca.pages.PagesPluginCapabilityBase):
                 }
             )
             params = self._controller.current_params
+            if params["object_mode"] == "lamp":
+                return
             vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
             report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-            self.post_message({"type": "analysis_result", "report": report})
+            self.post_message({"type": "analysis_result", "report": report, "params": params})
         except Exception:
             pass
 
@@ -13466,6 +14925,12 @@ class VaseStudioDockCapability(orca.script.ScriptPluginCapabilityBase):
             "auto_configure_slicer": True,
             "stl_always_open_hollow": True,
         }
+
+    def save_config(self, config: str) -> bool:
+        saved = super().save_config(config)
+        if saved:
+            _apply_capability_config_to_controller(self._controller, json.loads(config), seed_only=False)
+        return saved
 
     def on_load(self) -> None:
         _apply_capability_config_to_controller(
@@ -13538,9 +15003,11 @@ class VaseStudioDockCapability(orca.script.ScriptPluginCapabilityBase):
                 }
             )
             params = self._controller.current_params
+            if params["object_mode"] == "lamp":
+                return
             vase_mesh = generate_vase_mesh(params, layer_height_mm=host_ctx["layer_height_mm"])
             report = analyze_printability(vase_mesh, params, host_context=host_ctx)
-            self._post_to_panel({"type": "analysis_result", "report": report})
+            self._post_to_panel({"type": "analysis_result", "report": report, "params": params})
         except Exception:
             pass
 

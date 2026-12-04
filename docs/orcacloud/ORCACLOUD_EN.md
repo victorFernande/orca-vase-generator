@@ -1,6 +1,6 @@
 **Your vase. Your style. Without leaving OrcaSlicer.**
 
-Create vases and planters offline with dimensional sliders or a **freeform 2D profile**. Start with 12 presets, try Surprise Me or save your own design.
+Create vases and planters offline with dimensional sliders or a **freeform 2D profile**. Start with built-in presets, try Surprise Me or save your own design.
 
 ![Orca Vase Studio — shape, texture and inspect](https://raw.githubusercontent.com/victorFernande/orca-vase-generator/main/assets/marketplace/01-vase-studio-en.png)
 
@@ -28,7 +28,8 @@ Configure drainage holes and a matching saucer with raised inner ribs. Export **
 2. Open the Vase Studio tab or dock, choose a preset and adjust it.
 3. Inspect the model, export or send to the plate, and review slicing settings.
 
-Interface in English and Portuguese. Preview diagnostics assist inspection; printing results depend on material, orientation and printer settings.
+Interface available in ten offline languages. Preview diagnostics assist inspection; printing results depend on material, orientation and printer settings.
 
+Three- to six-sided vases now have rounded corners and matching trays. Table lamp mode creates a base and an open diffuser for a round USB LED module. Enter your five kit measurements, inspect the assembly and export STL parts or a 3MF. Sending requires a non-spiral process. Special thanks to [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) for suggesting square vases for Vase Studio.
 
 [Support this project](https://buymeacoffee.com/victorfernande)

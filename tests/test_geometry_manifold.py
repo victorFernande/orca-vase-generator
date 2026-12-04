@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import math
+import json
 import sys
 
 sys.dont_write_bytecode = True
@@ -56,6 +57,7 @@ class TestGeometryManifold(unittest.TestCase):
         *,
         expected_genus: int | None = None,
         min_volume_cm3: float = 0.05,
+        expected_bbox_center_x: float = 0.0,
     ) -> dict[str, float | int]:
         """Verify MeshData obeys every geometric and topological 2-manifold invariant."""
         self.assertIsInstance(mesh, MeshData, f"{label}: must return MeshData")
@@ -103,7 +105,7 @@ class TestGeometryManifold(unittest.TestCase):
         )
         center_x = 0.5 * float(min_xyz[0] + max_xyz[0])
         center_y = 0.5 * float(min_xyz[1] + max_xyz[1])
-        self.assertLess(abs(center_x), 15.0, f"{label}: mesh X center drifted ({center_x:.2f} mm)")
+        self.assertLess(abs(center_x - expected_bbox_center_x), 15.0, f"{label}: mesh X center drifted ({center_x:.2f} mm)")
         self.assertLess(abs(center_y), 15.0, f"{label}: mesh Y center drifted ({center_y:.2f} mm)")
 
         # 4. Bounds metadata consistency
@@ -409,13 +411,12 @@ class TestGeometryManifold(unittest.TestCase):
         self.assertGreater(hollow_stats["inward_cavity_tris"], 1000)
 
     def test_03_all_12_builtin_presets_manifold(self) -> None:
-        self.assertEqual(
-            len(BUILTIN_PRESETS),
-            12,
-            f"Expected exactly 12 BUILTIN_PRESETS, got {len(BUILTIN_PRESETS)}",
-        )
-        for idx, preset in enumerate(BUILTIN_PRESETS):
-            pid = preset.get("id", f"preset_{idx}")
+        reference = json.loads((PROJECT_SRC.parent / "tests/fixtures/published_1_1_1_mesh_digests.json").read_text())
+        originals = [item["id"] for item in reference["presets"]]
+        self.assertEqual(len(originals), 12)
+        by_id = {p["id"]: p for p in BUILTIN_PRESETS}
+        for pid in originals:
+            preset = by_id[pid]
             with self.subTest(preset_id=pid):
                 raw_params = preset["params"]
                 self.assertEqual(

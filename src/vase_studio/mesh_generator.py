@@ -27,6 +27,7 @@ except ModuleNotFoundError:
         _sys.path.insert(0, _orca_pkg_dir)
     import numpy as np
 
+from .cross_sections import polygon_perimeter_phase, polygon_ring_count, rounded_polygon_radius, inset_polygon_ring
 from .schema import normalize_params
 from .geometric_patterns import geometric_displacement
 from .ribbon_geometry import ribbon_plan, build_ribbon_mesh
@@ -303,7 +304,12 @@ def evaluate_radius_grid(
     n_z: int | None = None,
     n_theta: int | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Evaluate outer vase surface radius grid (z_vals, theta_vals, radii_grid)."""
+    """Evaluate the surface along fixed world-space rays."""
+    return _evaluate_radius_grid(params, n_z, n_theta, rotating_frame=False)
+
+
+def _evaluate_radius_grid(params, n_z, n_theta, rotating_frame):
+    """In a rotating mesh frame each column follows a material meridian."""
     p = normalize_params(params)
     nz = max(2, int(n_z)) if n_z is not None else int(p["resolution_vertical"])
     nt = max(3, int(n_theta)) if n_theta is not None else int(p["resolution_angular"])
@@ -326,7 +332,17 @@ def evaluate_radius_grid(
 
     # 2. Polygonal cross-section factor
     n_sides = int(p["polygon_sides"])
-    if n_sides >= 3:
+    if p["cross_section"] == "rounded_polygon":
+        geo = p["textures"]["geometric"]
+        if geo["enabled"] and geo["pattern"] == "folded_petals":
+            raise ValueError("Folded petals require a circular vase. Choose Circular or disable folded petals.")
+        if rotating_frame:
+            theta_g = theta_grid
+        args = (theta_g, r_base_1d[:, None], p["section_sides"], p["section_corner_mm"])
+        r_prof = rounded_polygon_radius(*args)
+        theta_grid = polygon_perimeter_phase(*args)
+        theta_g = theta_grid
+    elif n_sides >= 3:
         alpha = math.pi / float(n_sides)
         two_alpha = 2.0 * alpha
         sector = np.mod(np.mod(theta_g, two_alpha) + two_alpha, two_alpha) - alpha
@@ -826,7 +842,15 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
     """Generate a 100% closed, watertight 2-manifold vase mesh for spiral_vase or shelled_hollow."""
     p = normalize_params(params)
     lh = max(0.05, min(1.0, float(layer_height_mm)))
-    z_vals, theta_vals, radii_grid = evaluate_radius_grid(p)
+    polygon = p["cross_section"] == "rounded_polygon"
+    # The overhang limiter constrains change along fixed world rays. Otherwise
+    # rotate each material meridian so sharp corners never fall between samples.
+    rotate_rings = polygon and not p["auto_clamp_overhang"]
+    if polygon:
+        count = polygon_ring_count(p["resolution_angular"], p["section_sides"])
+        z_vals, theta_vals, radii_grid = _evaluate_radius_grid(p, None, count, rotating_frame=rotate_rings)
+    else:
+        z_vals, theta_vals, radii_grid = evaluate_radius_grid(p)
     nz, _ = radii_grid.shape
     height_mm = float(p["height_mm"])
 
@@ -834,10 +858,16 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
     drain_cfg = p["drainage"]
     drain_enabled = bool(drain_cfg["enabled"])
 
+    def add_body_ring(radii, z):
+        angles = theta_vals
+        if rotate_rings:
+            angles = angles - math.radians(p["global_twist_deg"]) * (z / height_mm)
+        return mb.add_polar_ring(radii, angles, z)
+
     if p["print_mode"] == "spiral_vase":
         # Outer wall rings from Z = 0 to Z = height_mm
         outer_rings: list[np.ndarray] = [
-            mb.add_polar_ring(radii_grid[i], theta_vals, float(z_vals[i]))
+            add_body_ring(radii_grid[i], float(z_vals[i]))
             for i in range(nz)
         ]
         mb.add_tube_grid(outer_rings, reverse=False)
@@ -883,26 +913,36 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
     effective_bottom = min(float(p["bottom_thickness_mm"]), height_mm * 0.65)
     z_floor = max(1.0, effective_bottom)
 
-    if nz >= 5:
-        r_for_slope = (
-            0.25 * np.vstack((radii_grid[0:1], radii_grid[:-1]))
-            + 0.50 * radii_grid
-            + 0.25 * np.vstack((radii_grid[1:], radii_grid[-1:]))
-        )
-    else:
-        r_for_slope = radii_grid
-    slope_z = np.gradient(r_for_slope, z_vals, axis=0)
-    slope_z = np.clip(slope_z, -1.75, 1.75)
-    extra_radial = np.minimum(wall_t * (np.sqrt(1.0 + slope_z * slope_z) - 1.0), 8.0)
-    radial_wall = wall_t + extra_radial
-
-    # Smooth C1 clamp above min_inner_r = 3.0 mm so narrow waists with 25 mm walls never invert or crease
     min_inner_r = 3.0
     min_wall_gap = min(0.65, 0.80 * wall_t)
-    delta_in = (radii_grid - radial_wall) - min_inner_r
-    inner_grid = min_inner_r + 0.5 * (delta_in + np.sqrt(delta_in * delta_in + 0.16))
-    inner_grid = np.minimum(inner_grid, radii_grid - min_wall_gap)
-    inner_grid = np.maximum(min_inner_r, inner_grid)
+    if polygon:
+        has_relief = any(layer["enabled"] and layer["depth_mm"] != 0 for layer in p["textures"].values())
+        if has_relief or p["auto_clamp_overhang"]:
+            inner_grid = np.array([inset_polygon_ring(row, wall_t, min_inner_r) for row in radii_grid])
+        else:
+            a = _pchip_interpolate(*_prepare_knots(p), z_vals / height_mm)[:, None]
+            corner = np.minimum(a, p["section_corner_mm"])
+            inner_grid = rounded_polygon_radius(theta_vals, np.maximum(min_inner_r, a - wall_t),
+                                                p["section_sides"], np.maximum(0, corner - wall_t))
+    else:
+        if nz >= 5:
+            r_for_slope = (
+                0.25 * np.vstack((radii_grid[0:1], radii_grid[:-1]))
+                + 0.50 * radii_grid
+                + 0.25 * np.vstack((radii_grid[1:], radii_grid[-1:]))
+            )
+        else:
+            r_for_slope = radii_grid
+        slope_z = np.gradient(r_for_slope, z_vals, axis=0)
+        slope_z = np.clip(slope_z, -1.75, 1.75)
+        extra_radial = np.minimum(wall_t * (np.sqrt(1.0 + slope_z * slope_z) - 1.0), 8.0)
+        radial_wall = wall_t + extra_radial
+
+        # Smooth C1 clamp above min_inner_r = 3.0 mm so narrow waists with 25 mm walls never invert or crease
+        delta_in = (radii_grid - radial_wall) - min_inner_r
+        inner_grid = min_inner_r + 0.5 * (delta_in + np.sqrt(delta_in * delta_in + 0.16))
+        inner_grid = np.minimum(inner_grid, radii_grid - min_wall_gap)
+        inner_grid = np.maximum(min_inner_r, inner_grid)
 
     if p["auto_clamp_overhang"] and nz >= 2:
         dz = height_mm / float(nz - 1)
@@ -929,7 +969,7 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
         # Outer wall up to z_lip_base (keep >= 0.05 mm Z margin so adjacent rings never quantize-collapse)
         outer_mask = z_vals < (z_lip_base - 0.05)
         for i in np.nonzero(outer_mask)[0]:
-            profile_rings.append(mb.add_polar_ring(radii_grid[i], theta_vals, float(z_vals[i])))
+            profile_rings.append(add_body_ring(radii_grid[i], float(z_vals[i])))
 
         # Interpolate outer & inner radii cleanly at z_lip_base
         r_out_lip = np.array([np.interp(z_lip_base, z_vals, radii_grid[:, j]) for j in range(len(theta_vals))])
@@ -944,23 +984,23 @@ def _generate_vase_body_mesh(params: dict[str, Any], layer_height_mm: float = 0.
         for gamma in (0.0, 0.25 * math.pi, 0.5 * math.pi, 0.75 * math.pi, math.pi):
             z_a = height_mm if abs(gamma - 0.5 * math.pi) < 1e-9 else (z_lip_base + bevel * math.sin(gamma))
             r_a = r_mid + half_w * math.cos(gamma)
-            profile_rings.append(mb.add_polar_ring(r_a, theta_vals, z_a))
+            profile_rings.append(add_body_ring(r_a, z_a))
 
         z_inner_top = z_lip_base
     else:
         for i in range(nz):
-            profile_rings.append(mb.add_polar_ring(radii_grid[i], theta_vals, float(z_vals[i])))
-        profile_rings.append(mb.add_polar_ring(inner_grid[-1], theta_vals, height_mm))
+            profile_rings.append(add_body_ring(radii_grid[i], float(z_vals[i])))
+        profile_rings.append(add_body_ring(inner_grid[-1], height_mm))
         z_inner_top = height_mm
 
     # Inner cavity wall descending from below z_inner_top down to z_floor
     inner_mask = (z_vals < z_inner_top - 0.05) & (z_vals > z_floor + 0.05)
     for i in np.nonzero(inner_mask)[0][::-1]:
-        profile_rings.append(mb.add_polar_ring(inner_grid[i], theta_vals, float(z_vals[i])))
+        profile_rings.append(add_body_ring(inner_grid[i], float(z_vals[i])))
 
     r_in_floor = np.array([np.interp(z_floor, z_vals, inner_grid[:, j]) for j in range(len(theta_vals))])
     r_in_floor = np.maximum(min_inner_r, r_in_floor)
-    profile_rings.append(mb.add_polar_ring(r_in_floor, theta_vals, z_floor))
+    profile_rings.append(add_body_ring(r_in_floor, z_floor))
 
     # Connect continuous meridian revolution (outer wall -> lip -> inner cavity wall)
     mb.add_tube_grid(profile_rings, reverse=False)
@@ -1016,6 +1056,8 @@ def generate_vase_mesh(params: dict[str, Any], layer_height_mm: float = 0.2) -> 
     g = p["textures"]["geometric"]
     if not (g["enabled"] and g["pattern"] == "folded_petals"):
         return _generate_vase_body_mesh(p, layer_height_mm)
+    if p["cross_section"] == "rounded_polygon":
+        raise ValueError("Folded petals require a circular vase. Choose Circular or disable folded petals.")
     plan = ribbon_plan(p)
     if plan["triangles"] > 3_000_000:
         raise ValueError("Ribbon mesh is too large. Reduce ribbon count or choose a lower ribbon quality.")
@@ -1033,23 +1075,62 @@ def generate_vase_mesh(params: dict[str, Any], layer_height_mm: float = 0.2) -> 
     return builder.build()
 
 
+def _polygon_tray_allowance(p, foot, corner, seated_depth):
+    """Parallel offset of the foot which encloses all rings passing through the tray.
+
+    The last ring above the rim bounds triangles crossing it. The opening is convex,
+    so enclosing their projected vertices encloses the full vertical insertion sweep.
+    """
+    sides = p["section_sides"]
+    rotating = not p["auto_clamp_overhang"]
+    count = polygon_ring_count(p["resolution_angular"], sides)
+    z, theta, radii = _evaluate_radius_grid(p, None, count, rotating_frame=rotating)
+    stop = min(len(z), np.searchsorted(z, seated_depth, side="left") + 1)
+    angles = theta[None, :]
+    if rotating:
+        angles = angles - math.radians(p["global_twist_deg"]) * z[:stop, None] / p["height_mm"]
+    half = math.pi / sides
+    u = np.abs((angles + half) % (2 * half) - half)
+    # The rounded foot is the core polygon dilated by a disk of radius corner.
+    # In this folded sector the nearest core feature is the face or its end.
+    core = foot - corner
+    dx = np.maximum(0, radii[:stop] * np.cos(u) - core)
+    dy = np.maximum(0, radii[:stop] * np.sin(u) - core * math.tan(half))
+    return max(0.0, float(np.hypot(dx, dy).max()) - corner)
+
+
 def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     """Generate a watertight 2-manifold matching plant saucer tray centered at (0, 0), min(Z) == 0.0."""
     p = normalize_params(params)
     sc = p["saucer"]
 
     nt = max(96, min(240, int(p["resolution_angular"])))
+    polygon = p["cross_section"] == "rounded_polygon"
+    if polygon:
+        nt = polygon_ring_count(nt, p["section_sides"])
     theta_vals = np.linspace(0.0, 2.0 * math.pi, nt, endpoint=False, dtype=np.float64)
 
     # Account for custom profile or polygonal vase base radius so the vase always fits comfortably
-    _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
-    vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
+    if polygon:
+        vase_foot_radius = float(_prepare_knots(p)[1][0])
+    else:
+        _, _, vase_base_radii = evaluate_radius_grid(p, n_z=12, n_theta=nt)
+        vase_foot_radius = max(0.5 * float(p["base_diameter_mm"]), float(vase_base_radii[0].max()))
+    base_corner = min(vase_foot_radius, p["section_corner_mm"])
+
+    def tray_radius(apothem):
+        if polygon:
+            return rounded_polygon_radius(theta_vals, apothem, p["section_sides"],
+                                          base_corner + (apothem - vase_foot_radius))
+        return apothem
 
     r_saucer_inner = vase_foot_radius + float(sc["clearance_mm"])
     rim_h = float(sc["rim_height_mm"])
     wall_t = float(sc["wall_thickness_mm"])
     floor_t = min(float(sc["floor_thickness_mm"]), rim_h - 3.0)
     floor_t = max(1.2, floor_t)
+    if polygon:
+        r_saucer_inner += _polygon_tray_allowance(p, vase_foot_radius, base_corner, rim_h - floor_t)
     ribs_h = min(float(sc["inner_ribs_height_mm"]), 0.45 * (rim_h - floor_t))
     ribs_h = max(0.0, ribs_h)
 
@@ -1061,6 +1142,9 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     r_out_base = (r_saucer_inner + wall_t) + z_out * flare_tan
     r_out_grid = np.broadcast_to(r_out_base[:, None], (n_wall, nt)).copy()
 
+    if polygon:
+        r_out_grid = tray_radius(r_out_base[:, None])
+
     # Optional matching outer vase texture with clean bed/rim fade
     if sc["match_vase_texture"]:
         e_bot = _smoothstep(0.0, min(3.5, 0.25 * rim_h), z_out)
@@ -1070,10 +1154,15 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
 
         twist_rad = math.radians(float(p["global_twist_deg"])) * 0.25
         theta_g = theta_vals[None, :] + twist_rad * z_out_norm[:, None]
+        texture_angle = theta_vals[None, :]
+        if polygon:
+            texture_angle = polygon_perimeter_phase(texture_angle, r_out_base[:, None], p["section_sides"],
+                                                     base_corner + (r_out_base[:, None] - vase_foot_radius))
+            theta_g = texture_angle + twist_rad * z_out_norm[:, None]
         dr_tex = _compute_texture_displacement(
             z_grid=z_out[:, None],
             z_norm_grid=z_out_norm[:, None],
-            theta_grid=theta_vals[None, :],
+            theta_grid=texture_angle,
             theta_g=theta_g,
             textures=p["textures"],
             global_twist_rad=twist_rad,
@@ -1094,6 +1183,8 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     # 2. Smooth rounded top rim peaking at exact Z = rim_h
     r_outer_top = np.array([np.interp(z_arch_base, z_out, r_out_grid[:, j]) for j in range(nt)])
     r_inner_top = np.full(nt, r_saucer_inner + (z_arch_base - floor_t) * flare_tan, dtype=np.float64)
+    if polygon:
+        r_inner_top = tray_radius(r_inner_top)
     r_inner_top = np.minimum(r_inner_top, r_outer_top - 0.6)
 
     r_mid = 0.5 * (r_outer_top + r_inner_top)
@@ -1109,7 +1200,7 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     z_in = np.linspace(z_arch_base, floor_t, n_in_wall, dtype=np.float64)[1:]
     for zv in z_in:
         r_v = r_saucer_inner + (zv - floor_t) * flare_tan
-        rings.append(mb.add_polar_ring(r_v, theta_vals, float(zv)))
+        rings.append(mb.add_polar_ring(tray_radius(r_v), theta_vals, float(zv)))
 
     # 4. Inner floor radial rings with raised drainage ribs so the pot sits above water
     n_floor_rings = 22
@@ -1117,6 +1208,7 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
     n_ribs = 8
     rib_ang_profile = np.maximum(0.0, np.cos(float(n_ribs) * theta_vals)) ** 2
 
+    floor_scale = tray_radius(r_saucer_inner) / r_saucer_inner if polygon else 1.0
     for rv in r_floor_vals:
         if ribs_h > 1e-4:
             u_rad = np.clip((rv - 0.16 * r_saucer_inner) / max(0.70 * r_saucer_inner, 1e-6), 0.0, 1.0)
@@ -1124,7 +1216,7 @@ def generate_saucer_mesh(params: dict[str, Any]) -> MeshData:
             z_ring = floor_t + ribs_h * rib_env * rib_ang_profile
         else:
             z_ring = floor_t
-        rings.append(mb.add_polar_ring(rv, theta_vals, z_ring))
+        rings.append(mb.add_polar_ring(rv * floor_scale, theta_vals, z_ring))
 
     mb.add_tube_grid(rings, reverse=False)
 

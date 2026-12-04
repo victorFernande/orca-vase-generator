@@ -91,14 +91,16 @@ jobs:
           python-version: "3.12"
 
       - name: Install NumPy & Build Dist Artifacts
-        env:
-          ORCA_PLUGIN_VERSION: ${{ github.ref_name }}
         run: |
+          version="$(python -c 'from pathlib import Path; import tomllib; print(tomllib.loads(Path("pyproject.toml").read_text())["project"]["version"])')"
+          [[ "$GITHUB_REF_NAME" == "v$version" ]]
           python -m pip install --upgrade pip "numpy>=1.26"
-          python -B -W error scripts/build_and_install.py --no-install
+          ORCA_PLUGIN_VERSION="$version" python -B -W error scripts/build_and_install.py --no-install
 
       - name: Attach .py and .whl to GitHub Release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release upload "${GITHUB_REF_NAME}" dist/orca_vase_generator.py dist/orca_vase_generator_any.py dist/orca_vase_generator-*.whl src/vase_studio/icon.svg --clobber
+          wheel="dist/orca_vase_generator-${GITHUB_REF_NAME#v}-py3-none-any.whl"
+          test -f "$wheel"
+          gh release upload "${GITHUB_REF_NAME}" dist/orca_vase_generator.py dist/orca_vase_generator_any.py "$wheel" src/vase_studio/icon.svg --clobber

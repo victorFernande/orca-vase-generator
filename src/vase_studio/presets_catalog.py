@@ -23,6 +23,16 @@ _PRESETS_FALLBACK_DEFAULT_PARAMS: dict[str, Any] = {
     "neck_diameter_mm": 82.0,
     "lip_flare_mm": 4.0,
     "lip_bevel_mm": 1.0,
+    "object_mode": "vase",
+    "cross_section": "legacy",
+    "section_sides": 4,
+    "section_corner_mm": 5.0,
+    "lamp": {
+        "module_diameter_mm": None, "module_height_mm": None,
+        "outlet_width_mm": None, "outlet_height_mm": None, "outlet_length_mm": None,
+        "fit_clearance_mm": 0.25, "shade_wall_mm": 1.2, "base_floor_mm": 3.2,
+        "base_margin_mm": 5.0, "collar_height_mm": 5.0, "seat_thickness_mm": 2.0,
+    },
     "polygon_sides": 0,
     "polygon_roundness": 0.35,
     "use_custom_profile": False,
@@ -158,8 +168,37 @@ def _presets_fallback_normalize(raw: dict | None = None) -> dict[str, Any]:
     out["lip_flare_mm"] = _presets_clamp_float(out.get("lip_flare_mm"), -15.0, 25.0, 4.0)
     out["lip_bevel_mm"] = _presets_clamp_float(out.get("lip_bevel_mm"), 0.0, 4.0, 1.0)
 
-    poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
-    out["polygon_sides"] = 0 if poly < 3 else poly
+    out["object_mode"] = "lamp" if out["object_mode"] == "lamp" else "vase"
+    # Keep imported Lamp shapes identifiable until the user selects a supported one.
+    if out["object_mode"] == "vase":
+        out["cross_section"] = "rounded_polygon" if out["cross_section"] == "rounded_polygon" else "legacy"
+    elif not isinstance(out["cross_section"], str):
+        out["cross_section"] = "unsupported"
+    if out["object_mode"] == "lamp":
+        # -1 records explicitly malformed counts through import/save/reopen.
+        # Absent fields have already inherited their numeric schema defaults.
+        for field, maximum in (("polygon_sides", 24), ("section_sides", 6)):
+            value = out[field]
+            if isinstance(value, str) and re.fullmatch(r"[0-9]+", value.strip()):
+                value = float(value)
+            valid = (type(value) in (int, float) and 0 <= value <= maximum and int(value) == value)
+            out[field] = int(value) if valid else -1
+    else:
+        out["section_sides"] = _presets_clamp_int(out["section_sides"], 3, 8, 4)
+        poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
+        out["polygon_sides"] = 0 if poly < 3 else poly
+    out["section_corner_mm"] = _presets_clamp_float(out["section_corner_mm"], 0, math.inf, 5)
+    # Keep incomplete or malformed measurements blank when saving an unfinished lamp.
+    lamp = out["lamp"] if isinstance(out["lamp"], dict) else {}
+    out["lamp"] = {}
+    for key in _PRESETS_FALLBACK_DEFAULT_PARAMS["lamp"]:
+        value = lamp.get(key)
+        try:
+            number = float(value) if not isinstance(value, bool) else math.nan
+        except (TypeError, ValueError, OverflowError):
+            number = math.nan
+        out["lamp"][key] = number if math.isfinite(number) else None
+
     out["polygon_roundness"] = _presets_clamp_float(out.get("polygon_roundness"), 0.0, 1.0, 0.35)
     out["use_custom_profile"] = bool(out.get("use_custom_profile", False))
 
@@ -809,7 +848,35 @@ BUILTIN_PRESETS: list[dict[str, Any]] = [
             }
         ),
     },
+    {
+        "id": "rounded_square", "title_pt": "Quadrado suave", "title_en": "Soft Square",
+        "category": "geometric", "description_pt": "Quatro faces lisas com cantos arredondados. Ideia do vaso quadrado sugerida por @Roman_SET.",
+        "description_en": "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.",
+        "params": _make_preset_params({"name": "Soft Square", "cross_section": "rounded_polygon",
+                                       "section_sides": 4, "section_corner_mm": 8}),
+    },
+    {
+        "id": "fluted_hexagon", "title_pt": "Hexágono canelado", "title_en": "Fluted Hexagon",
+        "category": "geometric", "description_pt": "Frisos verticais ao redor de seis faces.",
+        "description_en": "Vertical flutes around six faces.",
+        "params": _make_preset_params({"name": "Fluted Hexagon", "cross_section": "rounded_polygon",
+                                       "section_sides": 6, "section_corner_mm": 5,
+                                       "textures": {"ribbed": {"enabled": True, "count": 36, "twist_deg": 0}}}),
+    },
 ]
+
+for lamp_id, title, title_pt, section in (
+    ("lamp_round", "Round table lamp", "Luminária de mesa redonda", "legacy"),
+    ("lamp_square", "Square table lamp", "Luminária de mesa quadrada", "rounded_polygon"),
+):
+    BUILTIN_PRESETS.append({
+        "id": lamp_id, "title_en": title, "title_pt": title_pt, "category": "lamp",
+        "description_en": "Open diffuser. Enter your LED module and cable outlet measurements.",
+        "description_pt": "Cúpula aberta. Informe as medidas do módulo LED e da saída do cabo.",
+        "params": _make_preset_params({"object_mode": "lamp", "name": title, "cross_section": section,
+                                       "section_sides": 4, "section_corner_mm": 7,
+                                       "textures": {"waves": {"enabled": False}}}),
+    })
 
 
 def _slugify(value: str) -> str:

@@ -197,6 +197,81 @@ def _arrange_items_on_bed(
     return placed
 
 
+def _print_positions(vertex_clouds, host_config, *, lamp):
+    """Place selected mesh bounds on the active bed. Transforms act on the original vertices."""
+    bx, by = float(host_config["bed_x"]), float(host_config["bed_y"])
+    cx, cy = host_config.get("bed_center", (bx / 2, by / 2))
+    bounds = [(points.min(axis=0), points.max(axis=0)) for points in vertex_clouds]
+    error = "Selected lamp parts do not fit the printer. Select one part or a larger printer."
+    if not lamp:
+        error = "Selected vase and tray do not fit the printer. Choose a larger plate or export separately."
+    if not vertex_clouds or any(float(hi[2] - lo[2]) > host_config.get("max_z", math.inf) for lo, hi in bounds):
+        raise ValueError(error)
+    centered = [-(lo[:2].astype(float) + hi[:2]) / 2 for lo, hi in bounds]
+    if len(vertex_clouds) == 1 and host_config.get("bed_shape") == "circular":
+        # A regular odd-sided polygon has its circumcenter at the model origin,
+        # which need not coincide with the center of its axis-aligned bounds.
+        radius = min(bx, by) / 2
+        for shift in (centered[0], np.zeros(2)):
+            if np.all(np.linalg.norm(vertex_clouds[0][:, :2] + shift, axis=1) <= radius):
+                return [(float(cx + shift[0]), float(cy + shift[1]), -float(bounds[0][0][2]))]
+        raise ValueError(error)
+    directions = [0]
+    if len(vertex_clouds) == 2:
+        directions.extend((90, 45, -45, 30, -30, 60, -60))
+        # When the bounds touch opposite corners, the free center-to-center
+        # travel depends on both part extents and the individual bed axes.
+        half_sizes = sum((hi[:2].astype(float) - lo[:2]) / 2 for lo, hi in bounds)
+        travel_x, travel_y = np.array([bx, by]) - half_sizes
+        if travel_x > 0 and travel_y > 0:
+            diagonal = math.degrees(math.atan2(travel_y, travel_x))
+            directions.extend((diagonal, -diagonal, 180 - diagonal, 180 + diagonal))
+    for degrees in directions:
+        shifts = [v.copy() for v in centered]
+        if len(vertex_clouds) == 2:
+            angle = math.radians(degrees)
+            direction = np.array([math.cos(angle), math.sin(angle)])
+            # Disjoint projection intervals guarantee clearance even for diagonal placement.
+            first = (vertex_clouds[0][:, :2] + shifts[0]) @ direction
+            second = (vertex_clouds[1][:, :2] + shifts[1]) @ direction
+            shifts[1] += direction * (float(first.max() - second.min()) + 5.0)
+        left = np.min([lo[:2] + xy for (lo, _), xy in zip(bounds, shifts)], axis=0)
+        right = np.max([hi[:2] + xy for (_, hi), xy in zip(bounds, shifts)], axis=0)
+        if right[0] - left[0] > bx or right[1] - left[1] > by:
+            continue
+        center = (left + right) / 2
+        placed = []
+        for vertices, (lo, _), shift in zip(vertex_clouds, bounds, shifts):
+            xy = shift - center
+            if host_config.get("bed_shape") == "circular":
+                points = vertices[:, :2] + xy
+                if np.any(np.sum(points * points, axis=1) > (min(bx, by) / 2) ** 2):
+                    break
+            placed.append((float(cx + xy[0]), float(cy + xy[1]), -float(lo[2])))
+        if len(placed) == len(vertex_clouds):
+            return placed
+    raise ValueError(error)
+
+
+def arrange_print_parts(parts, host_config, *, lamp=True):
+    positions = _print_positions([mesh.vertices for _, mesh in parts], host_config, lamp=lamp)
+    return [(name, mesh, pos) for (name, mesh), pos in zip(parts, positions)]
+
+
+def parse_active_spiral(raw):
+    if isinstance(raw, (list, tuple)):
+        raw = raw[0] if len(raw) == 1 else None
+    if isinstance(raw, (bool, int, float)) and raw in (0, 1):
+        return bool(raw)
+    if isinstance(raw, str):
+        value = raw.strip().lower()
+        if value in ("0", "false", "off", "no"):
+            return False
+        if value in ("1", "true", "on", "yes"):
+            return True
+    return None
+
+
 def _build_project_settings_dict(params: dict | None, host_config: dict | None) -> dict[str, Any]:
     """Merge host project settings with print-mode overrides for OrcaSlicer 2.5.1."""
     merged: dict[str, Any] = {}
@@ -206,6 +281,24 @@ def _build_project_settings_dict(params: dict | None, host_config: dict | None) 
             merged.update(raw_ps)
 
     p = params if isinstance(params, dict) else {}
+    if p.get("object_mode") == "lamp":
+        # Reuse ordinary structural settings when converting a captured spiral
+        # process. Keep positive choices and unrelated printer/filament settings.
+        spiral = merged.get("spiral_mode", (host_config or {}).get("active_spiral"))
+        if parse_active_spiral(spiral) is True:
+            for key, default, minimum in (("wall_loops", "2", 2), ("top_shell_layers", "4", 1),
+                                          ("sparse_infill_density", "15%", 0)):
+                value = merged.get(key)
+                if isinstance(value, (list, tuple)) and len(value) == 1:
+                    value = value[0]
+                try:
+                    numeric = float(str(value).strip().rstrip("%"))
+                except (TypeError, ValueError):
+                    numeric = 0
+                if not math.isfinite(numeric) or numeric <= 0 or numeric < minimum:
+                    merged[key] = default
+        merged.update(spiral_mode="0", spiral_mode_smooth="0")
+        return merged
     print_mode = str(p.get("print_mode", "spiral_vase")).strip().lower()
 
     if print_mode == "shelled_hollow":
@@ -274,9 +367,10 @@ def write_binary_stl(path: str | Path, mesh: Any, header_name: str = "OrcaVaseSt
 
 def write_orca_3mf(
     path: str | Path,
-    items: list[tuple[str, Any, tuple[float, float, float]]],
+    items: list[tuple[str, Any] | tuple[str, Any, tuple[float, float, float]]],
     params: dict,
     host_config: dict | None = None,
+    *, geometry_only: bool = False,
 ) -> Path:
     """Write an OrcaSlicer 2.5.1 compatible .3mf project archive with meshes and slicer settings."""
     if not items:
@@ -287,8 +381,6 @@ def write_orca_3mf(
         out_path.parent.mkdir(parents=True, exist_ok=True)
 
     bed_x, bed_y = _resolve_bed_dimensions(host_config)
-    cx, cy = bed_x * 0.5, bed_y * 0.5
-
     parsed_items: list[tuple[str, np.ndarray, np.ndarray, tuple[float, float]]] = []
     raw_positions: list[tuple[float, float, float] | None] = []
     z_offsets: list[float] = []
@@ -316,14 +408,14 @@ def write_orca_3mf(
             z_offsets.append(pz)
 
     extents_list = [it[3] for it in parsed_items]
-    if any(pos is None for pos in raw_positions):
-        if len(parsed_items) == 1:
-            final_positions = [(cx, cy, z_offsets[0])]
-        else:
-            final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
+    if len(items) in (1, 2) and all(pos is None for pos in raw_positions):
+        bed = {**(host_config or {}), "bed_x": bed_x, "bed_y": bed_y}
+        final_positions = _print_positions([vertices for _, vertices, _, _ in parsed_items], bed, lamp=False)
+    elif any(pos is None for pos in raw_positions):
+        final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
     else:
         concrete_positions = [pos for pos in raw_positions if pos is not None]
-        if len(concrete_positions) >= 2 and _positions_overlap(concrete_positions, extents_list, min_clearance_mm=3.0):
+        if (params or {}).get("object_mode") != "lamp" and len(concrete_positions) >= 2 and _positions_overlap(concrete_positions, extents_list, min_clearance_mm=3.0):
             final_positions = _arrange_items_on_bed(extents_list, z_offsets, bed_x, bed_y, gap_mm=10.0)
         else:
             final_positions = concrete_positions
@@ -351,7 +443,7 @@ def write_orca_3mf(
         tris_py = triangles.tolist()
 
         vertex_lines = "\n".join(
-            f'     <vertex x="{vx:.5f}" y="{vy:.5f}" z="{vz:.5f}"/>'
+            f'     <vertex x="{vx:.9g}" y="{vy:.9g}" z="{vz:.9g}"/>'
             for vx, vy, vz in verts_py
         )
         triangle_lines = "\n".join(
@@ -372,7 +464,7 @@ def write_orca_3mf(
             f"  </object>"
         )
 
-        transform_3x4 = f"1 0 0 0 1 0 0 0 1 {tx:.4f} {ty:.4f} {tz:.4f}"
+        transform_3x4 = f"1 0 0 0 1 0 0 0 1 {tx:.17g} {ty:.17g} {tz:.17g}"
         build_items_xml.append(
             f'  <item objectid="{obj_id}" p:UUID="{item_uuid}" transform="{transform_3x4}" printable="1"/>'
         )
@@ -420,6 +512,11 @@ def write_orca_3mf(
         "</model>\n"
     )
 
+    if geometry_only:
+        model_xml = model_xml.replace('xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" ', "")
+        model_xml = "\n".join(line for line in model_xml.splitlines()
+                              if not any(key in line for key in ('name="Application"', 'name="OrcaSlicer"', 'name="BambuStudio:3mfVersion"')))
+
     model_settings_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         "<config>\n"
@@ -436,14 +533,14 @@ def write_orca_3mf(
         "</config>\n"
     )
 
-    project_settings = _build_project_settings_dict(params, host_config)
-    project_settings_json = json.dumps(project_settings, indent=2, ensure_ascii=False)
-
     with zipfile.ZipFile(out_path, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=6) as zf:
         zf.writestr("[Content_Types].xml", _CONTENT_TYPES_XML)
         zf.writestr("_rels/.rels", _RELS_XML)
         zf.writestr("3D/3dmodel.model", model_xml)
-        zf.writestr("Metadata/model_settings.config", model_settings_xml)
-        zf.writestr("Metadata/project_settings.config", project_settings_json)
+        if not geometry_only:
+            project_settings = _build_project_settings_dict(params, host_config)
+            project_settings_json = json.dumps(project_settings, indent=2, ensure_ascii=False)
+            zf.writestr("Metadata/model_settings.config", model_settings_xml)
+            zf.writestr("Metadata/project_settings.config", project_settings_json)
 
     return out_path

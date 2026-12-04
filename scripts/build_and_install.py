@@ -41,8 +41,10 @@ MODULE_ORDER: list[str] = [
     "locale_catalog.py",
     "geometric_patterns.py",
     "schema.py",
+    "cross_sections.py",
     "ribbon_geometry.py",
     "mesh_generator.py",
+    "lamp_geometry.py",
     "printability.py",
     "exporters.py",
     "presets_catalog.py",
@@ -50,7 +52,7 @@ MODULE_ORDER: list[str] = [
     "plugin_main.py",
 ]
 
-DEFAULT_PLUGIN_VERSION = "1.3.5"
+DEFAULT_PLUGIN_VERSION = "1.4.1"
 PLUGIN_VERSION = os.environ.get("ORCA_PLUGIN_VERSION", "").strip().lstrip("v") or DEFAULT_PLUGIN_VERSION
 
 PEP723_HEADER = f"""\
@@ -61,7 +63,7 @@ PEP723_HEADER = f"""\
 # [tool.orcaslicer.plugin]
 # id = "orca-vase-studio"
 # name = "Orca Vase Studio"
-# description = "Parametric 3D Vase & Planter Studio with X-Ray Wall Calipers & 1-Click Plater | Estudio 3D de Vasos e Cachepos"
+# description = "Offline parametric vases, planters and modular table lamps for OrcaSlicer"
 # author = "Orca Vase Studio"
 # version = "{PLUGIN_VERSION}"
 # ///
@@ -398,9 +400,6 @@ def build_wheel() -> Path:
         raise FileNotFoundError(f"Missing package file(s) in {SRC_PKG_DIR} for wheel build: {missing}")
 
     DIST_DIR.mkdir(parents=True, exist_ok=True)
-    for stale_whl in DIST_DIR.glob("*.whl"):
-        if stale_whl != whl_path:
-            stale_whl.unlink()
 
     entries: list[tuple[str, bytes]] = []
     for rel_name in pkg_files:

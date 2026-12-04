@@ -1422,6 +1422,25 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 .project-support a{display:inline-block;padding:3px 6px;color:var(--text-muted,var(--muted,#b0bac5));font-size:11px;font-weight:400;text-decoration:none;background:none;border:0}
 .project-support a:hover{text-decoration:underline}
 .project-support a:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:2px}
+
+.lamp-only {display:none}
+body[data-object="lamp"] .lamp-only {display:block}
+body[data-object="lamp"] .dock-tab-btn[data-tab="print"] {display:none}
+body[data-object="lamp"] .preset-name {white-space:normal; overflow-wrap:anywhere}
+.preset-select {display:flex; align-items:center; gap:7px; width:100%; min-width:0; padding:0;
+  border:0; background:transparent; text-align:inherit; color:inherit; cursor:pointer; font:inherit}
+.preset-select:focus-visible {outline:2px solid var(--orca-accent)}
+body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#btn-randomize,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
+body[data-mode="dock"]:not([data-dock-tab="shape"]) #card-lamp {display:none}
+.lamp-fields {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center}
+.lamp-fields input {width:100%}
+.lamp-fields label,.lamp-subtitle {font-size:12px}
+.lamp-subtitle {margin:10px 0 4px;font-weight:600}
+#lamp-status {min-height:1.2em;margin:5px 0}
+#object-mode {width:auto;max-width:170px}
+.lamp-fields:has(#lamp-layout) {grid-template-columns:minmax(0,1fr) minmax(105px,46%)}
+.lamp-fields select {width:100%}
+body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not([data-cat="user"]) {display:none}
 </style>
 </head>
 <body data-mode="__INITIAL_MODE__" data-dock-tab="shape">
@@ -1452,6 +1471,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     </div>
 
     <div class="header-actions">
+      <select id="object-mode" class="vp-select" aria-label="Model">
+        <option value="vase" data-local="Vase">Vase</option><option value="lamp" data-local="Table lamp">Table lamp</option>
+      </select>
       <button id="btn-undo" class="btn btn-icon" title="Undo (Ctrl+Z)" disabled>↶</button>
       <button id="btn-redo" class="btn btn-icon" title="Redo (Ctrl+Y)" disabled>↷</button>
       <button id="btn-randomize" class="btn btn-soft">
@@ -1478,6 +1500,35 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     <section class="col-panel col-left">
       <div class="col-scroll">
         <!-- Presets Gallery Card -->
+        <div id="card-lamp" class="studio-card lamp-only">
+          <div class="card-title" data-local="Model">Model</div>
+          <div class="lamp-fields">
+            <label for="lamp-layout" data-local="Preview">Preview</label>
+            <select id="lamp-layout" class="vp-select"><option value="assembled" data-local="Assembled">Assembled</option><option value="print" data-local="Print parts">Print parts</option></select>
+            <label for="lamp-part" data-local="Parts">Parts</label>
+            <select id="lamp-part" class="vp-select"><option value="both" data-local="Both parts">Both parts</option><option value="base" data-local="Base">Base</option><option value="shade" data-local="Shade">Shade</option></select>
+              <label for="lamp-fit_clearance_mm" data-local="Radial fit clearance">Radial fit clearance</label><input class="ctrl-num" id="lamp-fit_clearance_mm" data-lamp-field="fit_clearance_mm" type="number" step="any" min="0" />
+              <label for="lamp-shade_wall_mm" data-local="Diffuser wall">Diffuser wall</label><input class="ctrl-num" id="lamp-shade_wall_mm" data-lamp-field="shade_wall_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="lamp-subtitle" data-local="Base">Base</div>
+          <div class="lamp-fields">
+              <label for="lamp-base_floor_mm" data-local="Base floor">Base floor</label><input class="ctrl-num" id="lamp-base_floor_mm" data-lamp-field="base_floor_mm" type="number" step="any" min="0" />
+              <label for="lamp-base_margin_mm" data-local="Collar stock">Collar stock</label><input class="ctrl-num" id="lamp-base_margin_mm" data-lamp-field="base_margin_mm" type="number" step="any" min="0" />
+              <label for="lamp-collar_height_mm" data-local="Collar height">Collar height</label><input class="ctrl-num" id="lamp-collar_height_mm" data-lamp-field="collar_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-seat_thickness_mm" data-local="Seat thickness">Seat thickness</label><input class="ctrl-num" id="lamp-seat_thickness_mm" data-lamp-field="seat_thickness_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="lamp-subtitle" data-local="LED module (mm)">LED module (mm)</div>
+          <div class="lamp-fields">
+              <label for="lamp-module_diameter_mm" data-local="Module diameter">Module diameter</label><input class="ctrl-num" id="lamp-module_diameter_mm" data-lamp-field="module_diameter_mm" type="number" step="any" min="0" />
+              <label for="lamp-module_height_mm" data-local="Module height">Module height</label><input class="ctrl-num" id="lamp-module_height_mm" data-lamp-field="module_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_width_mm" data-local="Outlet width">Outlet width</label><input class="ctrl-num" id="lamp-outlet_width_mm" data-lamp-field="outlet_width_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_height_mm" data-local="Outlet height">Outlet height</label><input class="ctrl-num" id="lamp-outlet_height_mm" data-lamp-field="outlet_height_mm" type="number" step="any" min="0" />
+              <label for="lamp-outlet_length_mm" data-local="Outlet projection">Outlet projection</label><input class="ctrl-num" id="lamp-outlet_length_mm" data-lamp-field="outlet_length_mm" type="number" step="any" min="0" />
+          </div>
+          <p class="helper-note" data-local="Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.">Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.</p>
+          <p class="helper-note" data-local="The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.">The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.</p>
+          <p id="lamp-status" class="helper-note" role="status"></p>
+        </div>
         <div id="card-presets" class="studio-card">
           <div class="card-head">
             <span class="card-title" data-i18n="sec_presets">Galeria de Modelos</span>
@@ -1499,6 +1550,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         <!-- Base Silhouette & Interactive 2D Curve Editor -->
         <div id="card-silhouette" class="studio-card">
+          <div data-slider="section_sides" style="margin-bottom:12px"></div>
           <div class="card-head">
             <span class="card-title" data-i18n="sec_silhouette">Silhueta & Curva 2D</span>
             <span id="poly-badge" class="card-badge">Circular</span>
@@ -1530,6 +1582,20 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
               <div data-slider="lip_flare_mm"></div>
             </div>
             <div data-slider="lip_bevel_mm"></div>
+            <label for="sel-cross-section" class="ctrl-label" data-i18n="lbl_cross_section">Cross section</label>
+            <select id="sel-cross-section" class="vp-select">
+              <option value="unsupported" disabled hidden></option>
+              <option value="circle" data-i18n="section_circle">Circular</option>
+              <option value="3" data-i18n="section_triangle">Triangular</option>
+              <option value="4" data-i18n="section_square">Square</option>
+              <option value="5" data-i18n="section_pentagon">Pentagonal</option>
+              <option value="6" data-i18n="section_hexagon">Hexagonal</option>
+              <option value="7" data-local="Heptagonal">Heptagonal</option>
+              <option value="8" data-local="Octagonal">Octagonal</option>
+              <option value="advanced" data-i18n="section_advanced">Advanced polygon</option>
+            </select>
+            <div id="section-size-note" class="helper-note" data-i18n="section_reference">Profile diameters are reference sizes. See Dimensions for outer width and depth.</div>
+            <div data-slider="section_corner_mm"></div>
             <div data-slider="polygon_sides"></div>
             <div data-slider="polygon_roundness"></div>
           </div>
@@ -1985,6 +2051,10 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     neck_diameter_mm: 82.0,
     lip_flare_mm: 4.0,
     lip_bevel_mm: 1.0,
+    lamp: {module_diameter_mm:null, module_height_mm:null, outlet_width_mm:null, outlet_height_mm:null,
+           outlet_length_mm:null, fit_clearance_mm:0.25, shade_wall_mm:1.2, base_floor_mm:3.2,
+           base_margin_mm:5, collar_height_mm:5, seat_thickness_mm:2},
+    object_mode: "vase", cross_section: "legacy", section_sides: 4, section_corner_mm: 5,
     polygon_sides: 0,
     polygon_roundness: 0.35,
     use_custom_profile: false,
@@ -2149,8 +2219,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const drnSrc = (src.drainage && typeof src.drainage === "object") ? src.drainage : {};
     const sauSrc = (src.saucer && typeof src.saucer === "object") ? src.saucer : {};
 
-    let polySides = clampInt(src.polygon_sides, 0, 0, 24);
-    if (polySides > 0 && polySides < 3) polySides = 3;
+    function lampSideCount(key, fallback, maximum) {
+      if (!(key in src)) return fallback;
+      let value = src[key];
+      if (typeof value === "string" && /^[0-9]+$/.test(value.trim())) value = Number(value);
+      return Number.isInteger(value) && value >= 0 && value <= maximum ? value : -1;
+    }
+    let polySides = src.object_mode === "lamp" ? lampSideCount("polygon_sides", 0, 24) : clampInt(src.polygon_sides, 0, 0, 24);
+    if (src.object_mode !== "lamp" && polySides > 0 && polySides < 3) polySides = 3;
+    const lamp = {};
+    for (const [key, fallback] of Object.entries(JS_DEFAULT_PARAMS.lamp)) {
+      const val = src.lamp && key in src.lamp ? src.lamp[key] : fallback;
+      lamp[key] = val == null || val === "" || typeof val === "boolean" || !Number.isFinite(Number(val)) ? null : Number(val);
+    }
 
     const pmRaw = String(src.print_mode !== undefined ? src.print_mode : "shelled_hollow").trim().toLowerCase();
     const printMode = pmRaw === "spiral_vase" ? "spiral_vase" : "shelled_hollow";
@@ -2168,6 +2249,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       neck_diameter_mm: clampFloat(src.neck_diameter_mm, 82.0, 16.0, 450.0),
       lip_flare_mm: clampFloat(src.lip_flare_mm, 4.0, -15.0, 25.0),
       lip_bevel_mm: clampFloat(src.lip_bevel_mm, 1.0, 0.0, 4.0),
+      object_mode: src.object_mode === "lamp" ? "lamp" : "vase",
+      lamp: lamp,
+      cross_section: src.object_mode === "lamp" ? (!("cross_section" in src) ? "legacy" : typeof src.cross_section === "string" ? src.cross_section : "unsupported") : src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
+      section_sides: src.object_mode === "lamp" ? lampSideCount("section_sides", 4, 6) : clampInt(src.section_sides, 4, 3, 8),
+      section_corner_mm: clampFloat(src.section_corner_mm, 5, 0, Infinity),
       polygon_sides: polySides,
       polygon_roundness: clampFloat(src.polygon_roundness, 0.35, 0.0, 1.0),
       use_custom_profile: toBool(src.use_custom_profile, false),
@@ -2260,7 +2346,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         match_vase_texture: toBool(sauSrc.match_vase_texture, true)
       }
     };
-    if(normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
+    if(normalized.object_mode==='vase' && normalized.cross_section==='legacy' && normalized.textures.geometric.enabled && normalized.textures.geometric.pattern==='folded_petals') {
       normalized.print_mode='shelled_hollow';
       normalized.polygon_sides=0;
       for(const name of ['ribbed','waves','origami','cellular']) normalized.textures[name].enabled=false;
@@ -2549,17 +2635,71 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     return dr;
   }
 
-  function evaluateRadiusGrid(rawParams, nZ, nTheta) {
+  // One face and half its corner arc. phase maps true contour length to 0..2π.
+  function roundedPolygonSection(theta, a, sides, cornerMm) {
+    const half = Math.PI / sides;
+    const local = posMod(theta + half, 2 * half) - half;
+    const u = Math.abs(local);
+    const r = Math.min(a, Math.max(0, cornerMm));
+    const straight = (a - r) * Math.tan(half);
+    let length = a * Math.tan(u);
+    let radius = a / Math.cos(u);
+    if (r > 0 && length > straight) {
+      const center = (a - r) / Math.cos(half);
+      const distance = center * Math.sin(half - u);
+      radius = center * Math.cos(half - u) + Math.sqrt(Math.max(0, (r - distance) * (r + distance)));
+      const arc = Math.atan2(radius * Math.sin(u) - straight, radius * Math.cos(u) - (a - r));
+      length = straight + r * arc;
+    }
+    return {radius, phase: theta - local + Math.sign(local) * half * length / (straight + half * r)};
+  }
+
+  function polygonRingCount(requested, sides) {
+    return 2 * sides * Math.ceil(requested / (2 * sides));
+  }
+
+  function insetPolygonRing(radii, thickness, minBore) {
+    const count = radii.length, step = TWO_PI / count;
+    const minDistance = Math.min(...radii) * Math.cos(step / 2);
+    const reach = Math.ceil(Math.asin(Math.min(1, thickness / minDistance)) / step) + 1;
+    const directions = Array.from({length:2*reach+1}, (_, k) => {
+      const angle = (k-reach) * step;
+      return [Math.cos(angle), Math.sin(angle)];
+    });
+    return radii.map((_, j) => {
+      let best = Infinity, prevX, prevY;
+      for (let k=0; k<directions.length; k++) {
+        const radius = radii[(j + k - reach + count) % count];
+        const x = radius * directions[k][0], y = radius * directions[k][1];
+        if (Math.abs(y) <= thickness) {
+          const root = Math.sqrt(Math.max(0, thickness*thickness - y*y));
+          if (x + root >= 0) best = Math.min(best, x - root);
+        }
+        if (k > 0) {
+          const dx = x - prevX, dy = y - prevY, length = Math.hypot(dx, dy);
+          const hit = Math.abs(dy) > 1e-12 ? -(prevY + thickness * dx/length) / dy : -1;
+          if (hit >= 0 && hit <= 1) best = Math.min(best, prevX - thickness * dy/length + hit*dx);
+        }
+        prevX = x;
+        prevY = y;
+      }
+      return Math.max(minBore, best);
+    });
+  }
+
+  function evaluateRadiusGrid(rawParams, nZ, nTheta, rotatingFrame=false, throughZ=Infinity) {
     const p = normalizeParams(rawParams);
-    const nz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
+    const fullNz = (nZ !== undefined && nZ !== null) ? Math.max(2, nZ | 0) : (p.resolution_vertical | 0);
     const nt = (nTheta !== undefined && nTheta !== null) ? Math.max(3, nTheta | 0) : (p.resolution_angular | 0);
 
     const heightMm = Number(p.height_mm);
+    const zStep = heightMm / (fullNz - 1);
+    // The overhang clamp has a backward pass and must see every level.
+    const nz = p.auto_clamp_overhang ? fullNz : Math.min(fullNz, Math.ceil(throughZ / zStep) + 1);
     const zVals = new Array(nz);
     const zNorms = new Array(nz);
-    const zStep = nz > 1 ? (heightMm / (nz - 1)) : 0.0;
     for (let i = 0; i < nz; i++) {
-      const zv = (nz > 1 && i === nz - 1) ? heightMm : (i * zStep);
+      const zv = (i === fullNz - 1) ? heightMm : (i * zStep);
       zVals[i] = zv;
       zNorms[i] = heightMm > 1e-9 ? (zv / heightMm) : 0.0;
     }
@@ -2606,10 +2746,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
       for (let j = 0; j < nt; j++) {
         const theta = thetaVals[j];
-        const thetaG = theta + globalTwistRad * zn;
+        let thetaG = rotatingFrame ? theta : theta + globalTwistRad * zn;
+        let textureTheta = theta;
 
         let rProf = rBase;
-        if (hasPoly) {
+        if (p.cross_section === "rounded_polygon") {
+          const section = roundedPolygonSection(thetaG, rBase, p.section_sides, p.section_corner_mm);
+          rProf = section.radius;
+          textureTheta = thetaG = section.phase;
+        } else if (hasPoly) {
           const sector = posMod(thetaG, twoAlpha) - alpha;
           const polyScale = Math.cos(alpha) / Math.cos(sector);
           rProf = rBase * ((1.0 - roundness) * polyScale + roundness);
@@ -2617,7 +2762,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         let dr = 0.0;
         if (env > 1e-9) {
-          dr = computeTextureDisplacementScalar(z, zn, theta, thetaG, p.textures, globalTwistRad);
+          dr = computeTextureDisplacementScalar(z, zn, textureTheta, thetaG, p.textures, globalTwistRad);
         }
         row[j] = Math.max(6.0, rProf + env * dr);
       }
@@ -2672,11 +2817,16 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const rBase = evalPchipScalar(spline, zn);
 
     const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
-    const thetaG = theta + globalTwistRad * zn;
+    let thetaG = theta + globalTwistRad * zn;
+    let textureTheta = theta;
 
     let rProf = rBase;
     const nSides = p.polygon_sides | 0;
-    if (nSides >= 3) {
+    if (p.cross_section === "rounded_polygon") {
+      const section = roundedPolygonSection(thetaG, rBase, p.section_sides, p.section_corner_mm);
+      rProf = section.radius;
+      textureTheta = thetaG = section.phase;
+    } else if (nSides >= 3) {
       const alpha = Math.PI / nSides;
       const sector = posMod(thetaG, 2.0 * alpha) - alpha;
       const polyScale = Math.cos(alpha) / Math.cos(sector);
@@ -2689,7 +2839,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const eTop = tfade <= 0.01 ? 1.0 : smoothstepScalar(0.0, tfade, heightMm - zClamped);
     const env = eBot * eTop;
 
-    const dr = env > 1e-9 ? computeTextureDisplacementScalar(zClamped, zn, theta, thetaG, p.textures, globalTwistRad) : 0.0;
+    const dr = env > 1e-9 ? computeTextureDisplacementScalar(zClamped, zn, textureTheta, thetaG, p.textures, globalTwistRad) : 0.0;
     return Math.max(6.0, rProf + env * dr);
   }
 
@@ -2697,6 +2847,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   globalThis.evaluateSurfaceRadius = evaluateSurfaceRadius;
   globalThis.normalizeParams = normalizeParams;
   globalThis.VaseStudioMath = {
+    roundedPolygonSection,
     ribbonPlan: ribbonPlan,
     buildRibbonMesh: buildRibbonMesh,
     normalizeParams: normalizeParams,
@@ -2779,6 +2930,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   const SLIDER_SPECS = [
+    { path: "section_sides", min: 3, max: 8, step: 1, unit: "", en: "Faces" },
     { path: "height_mm", min: 30, max: 500, step: 1, unit: "mm", en: "Total Height" },
     { path: "base_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Base Diameter" },
     { path: "belly_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Belly Diameter" },
@@ -2789,6 +2941,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     { path: "lip_flare_mm", min: -15, max: 25, step: 0.5, unit: "mm", en: "Top Lip Flare" },
     { path: "lip_bevel_mm", min: 0, max: 4, step: 0.2, unit: "mm", en: "Top Rim Bevel" },
     { path: "polygon_sides", min: 0, max: 24, step: 1, unit: "n", en: "Polygon Sides (0=Circle)" },
+    { path: "section_corner_mm", min: 0, max: 225, step: 0.1, unit: "mm", en: "Corner radius" },
     { path: "polygon_roundness", min: 0, max: 1, step: 0.02, unit: "", en: "Polygon Roundness" },
     { path: "resolution_angular", min: 64, max: 360, step: 8, unit: "seg", en: "Angular Resolution" },
     { path: "resolution_vertical", min: 60, max: 400, step: 10, unit: "cam", en: "Vertical Resolution" },
@@ -2889,6 +3042,9 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     presetFilter: "all",
     activePresetId: "ondas_organicas",
     params: normalizeParams(initCtx.params || BOOT_PAYLOAD.fallback_params || JS_DEFAULT_PARAMS),
+    working: Object.assign({}, initCtx.working),
+    lampLayout: "assembled",
+    lampPart: "both",
     includeSaucer: false,
     saucerLayout: "nested", // "nested" | "side"
     material: "emerald_silk",
@@ -3081,14 +3237,12 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         }, 420);
       }
     }
-    return sendToHost({
-      type: "sync_printer",
-      params: deepClone(state.params)
-    });
+    return sendToHost({type:"sync_printer"});
   }
 
   function scheduleHostAnalyze() {
     if (analyzeTimer) clearTimeout(analyzeTimer);
+    if (state.params.object_mode === "lamp") return;
     analyzeTimer = setTimeout(function () {
       sendToHost({
         type: "analyze",
@@ -3177,7 +3331,62 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return;
     }
 
+    if (msg.type === "lamp_preview") {
+      if (state.params.object_mode !== "lamp" || msg.request_id !== lampRequestId) return;
+      if (!msg.ok) {
+        clearLampPreview(msg.message_key || msg.message);
+      } else {
+        lampPreview = msg;
+        renderLampPreview();
+      }
+      return;
+    }
+    if (msg.type === "working_updated" && msg.params) {
+      const revision = msg.working_revision;
+      if (!Number.isSafeInteger(revision) || revision < workingRevision) return;
+      const own = pendingWorking && pendingWorking.id === msg.request_id;
+      if (!own && revision === workingRevision) return;
+      const pending = pendingWorking;
+      const received = normalizeParams(msg.params);
+      const localChanges = pending || JSON.stringify(state.params) !== lastWorking;
+      if (localChanges && (!own || msg.conflict || (pending.target && JSON.stringify(state.params) !== pending.sent))) {
+        showToast(msg.error || localizedText("The model changed in another edit. Your pending edit was declined. Review the current model and try again."), true);
+        nextWorkingMode = null;
+      }
+      pendingWorking = null;
+      if (!own || msg.conflict) pendingRandomize = null;
+      workingRevision = revision;
+      if (own && !msg.conflict && !pending.target &&
+          (JSON.stringify(state.params) !== pending.sent || nextWorkingMode)) {
+        flushWorking();
+        return;
+      }
+      document.getElementById("object-mode").disabled = false;
+      document.getElementById("object-mode").value = received.object_mode;
+      if (JSON.stringify(received) === JSON.stringify(state.params)) return;
+      if (received.object_mode !== state.params.object_mode) {
+        state.working[state.params.object_mode] = deepClone(state.params);
+        state.presetFilter = "all";
+        state.undoStack = [];
+        state.redoStack = [];
+        state.hostReport = null;
+      }
+      state.params = received;
+      lastWorking = JSON.stringify(received);
+      renderPresetsGrid();
+      rebuildScene(false);
+      return;
+    }
     if (msg.type === "init_state") {
+      const revision = Number(msg.working_revision || 0);
+      const localChanges = pendingWorking || JSON.stringify(state.params) !== lastWorking;
+      const acceptDocument = revision > workingRevision || (!localChanges && revision === workingRevision);
+      if (revision > workingRevision && localChanges) {
+        showToast(localizedText("The model changed in another edit. Your pending edit was declined. Review the current model and try again."), true);
+        pendingWorking = nextWorkingMode = pendingRandomize = null;
+        document.getElementById("object-mode").disabled = false;
+      }
+      if (acceptDocument && msg.working) state.working = msg.working;
       if (msg.lang && !state.manualLanguageSelected) state.lang = normalizeLanguage(msg.lang);
       if (!state.userOverrodeTheme) {
         const cssTheme = msg.theme_explicit === false ? detectInjectedOrcaTheme() : null;
@@ -3196,8 +3405,10 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       if (Array.isArray(msg.user_presets)) {
         state.userPresets = msg.user_presets;
       }
-      if (msg.params && typeof msg.params === "object") {
+      if (acceptDocument && msg.params && typeof msg.params === "object") {
+        workingRevision = revision;
         state.params = normalizeParams(msg.params);
+        lastWorking = JSON.stringify(state.params);
       }
       lastPrinterSyncMs = Date.now();
       syncDynamicPrinterBounds();
@@ -3205,7 +3416,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       renderPresetsGrid();
       syncControlsFromState();
       rebuildBedGeometry();
-      rebuildScene(false);
+      rebuildScene(state.isInteracting);
       fitCameraToVase();
       return;
     }
@@ -3254,13 +3465,17 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return;
     }
 
-    if (msg.type === "analysis_result" && msg.report) {
+    if (msg.type === "analysis_result" && msg.report && state.params.object_mode === "vase") {
+      if (msg.params && JSON.stringify(normalizeParams(msg.params)) !== JSON.stringify(state.params)) return;
       state.hostReport = msg.report;
       updatePrintabilityHud();
       return;
     }
 
     if (msg.type === "params_updated" && msg.params) {
+      if (!pendingRandomize || msg.request_id !== pendingRandomize.id ||
+          pendingRandomize.params !== JSON.stringify(state.params)) return;
+      pendingRandomize = null;
       pushUndoSnapshot(state.params);
       state.params = normalizeParams(msg.params);
       syncControlsFromState();
@@ -3499,12 +3714,37 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     );
   }
 
+  function polygonTrayAllowance(p, preview, foot, corner, seatedDepth) {
+    const count = polygonRingCount(p.resolution_angular, p.section_sides);
+    const rotating = !p.auto_clamp_overhang;
+    // Size the printable tray from production resolution even while the viewport
+    // is rendering a smaller grid. Reuse the displayed grid when it matches.
+    const grid = preview.theta_vals.length === count && preview.z_vals.length === p.resolution_vertical
+      ? preview : evaluateRadiusGrid(p, p.resolution_vertical, count, rotating, seatedDepth);
+    const half = Math.PI / p.section_sides, core = foot - corner, end = core * Math.tan(half);
+    let maxDistance = corner;
+    for (let i=0; i<grid.z_vals.length; i++) {
+      const shift = rotating ? p.global_twist_deg * DEG2RAD * grid.z_vals[i] / p.height_mm : 0;
+      for (let j=0; j<count; j++) {
+        const u = Math.abs(posMod(grid.theta_vals[j] - shift + half, 2*half) - half);
+        const r = grid.radii[i][j];
+        const dx = Math.max(0, r*Math.cos(u) - core);
+        const dy = Math.max(0, r*Math.sin(u) - end);
+        maxDistance = Math.max(maxDistance, Math.hypot(dx, dy));
+      }
+      if (grid.z_vals[i] >= seatedDepth) break;
+    }
+    return maxDistance - corner;
+  }
+
   function buildCupStudioGeometry(p, fastInteractive) {
     const collector = createChunkCollector();
     const targetNz = fastInteractive ? Math.min(p.resolution_vertical, 128) : Math.min(p.resolution_vertical, 220);
     const targetNt = fastInteractive ? Math.min(p.resolution_angular, 144) : Math.min(p.resolution_angular, 240);
 
-    const grid = evaluateRadiusGrid(p, targetNz, targetNt);
+    const polygon = p.cross_section === "rounded_polygon";
+    const rotateRings = polygon && !p.auto_clamp_overhang;
+    const grid = evaluateRadiusGrid(p, targetNz, polygon ? polygonRingCount(targetNt, p.section_sides) : targetNt, rotateRings);
     const zVals = grid.z_vals;
     const thVals = grid.theta_vals;
     const radii = grid.radii;
@@ -3531,6 +3771,18 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       sinT[j] = Math.sin(thVals[j]);
     }
 
+    const twistPerMm = rotateRings ? p.global_twist_deg * DEG2RAD / heightMm : 0;
+    const bases = new Map();
+    function basis(z) {
+      if (!twistPerMm) return [cosT, sinT];
+      if (!bases.has(z)) {
+        const angles = thVals.map(t => t - twistPerMm * z);
+        bases.set(z, [angles.map(Math.cos), angles.map(Math.sin)]);
+      }
+      return bases.get(z);
+    }
+    const polygonRelief = polygon && (p.auto_clamp_overhang || Object.values(p.textures).some(t => t.enabled && t.depth_mm !== 0));
+
     // Precompute exact inner cavity radius grid matching mesh_generator.py (up to 25.0 mm walls!)
     const minBoreR = isHollow ? 3.0 : 2.5;
     const minSkinMm = isHollow ? 0.55 : 0.40;
@@ -3552,7 +3804,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         inRow[j] = rIn;
         slRow[j] = slopeZ;
       }
-      innerGrid[i] = inRow;
+      if (polygon && polygonRelief) {
+        innerGrid[i] = insetPolygonRing(radii[i], visWallMm, minBoreR);
+      } else if (polygon) {
+        const a = grid.r_base[i], r = Math.min(a, p.section_corner_mm);
+        innerGrid[i] = thVals.map(t => roundedPolygonSection(t, Math.max(minBoreR, a-visWallMm),
+          p.section_sides, Math.max(0, r-visWallMm)).radius);
+      } else {
+        innerGrid[i] = inRow;
+      }
       slopeGrid[i] = slRow;
     }
 
@@ -3570,6 +3830,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     for (let i = 0; i < nz; i++) {
       const rowIds = new Int32Array(nt);
       const z = zVals[i];
+      const [cosT, sinT] = basis(z);
       const iPrev = Math.max(0, i - 1);
       const iNext = Math.min(nz - 1, i + 1);
       const dzSpan = Math.max(1e-5, zVals[iNext] - zVals[iPrev]);
@@ -3584,7 +3845,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         let nx = r * cosT[j] + drDth * sinT[j];
         let ny = r * sinT[j] - drDth * cosT[j];
-        let nzVal = -r * drDz;
+        let nzVal = -r * (drDz + twistPerMm * drDth);
         const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
         nx /= nLen;
         ny /= nLen;
@@ -3633,6 +3894,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const wireStepJ = Math.max(1, Math.floor(nt / 32));
     for (let i = 0; i < nz; i += wireStepI) {
       const z = zVals[i] + vaseLiftZ;
+      const [cosT, sinT] = basis(zVals[i]);
       for (let j = 0; j < nt; j++) {
         const jn = (j + 1) % nt;
         collector.addWireSeg(
@@ -3644,9 +3906,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     for (let j = 0; j < nt; j += wireStepJ) {
       for (let i = 0; i < nz - 1; i += 2) {
         const i2 = Math.min(nz - 1, i + 2);
+        const [cosT, sinT] = basis(zVals[i]);
+        const [cosNext, sinNext] = basis(zVals[i2]);
         collector.addWireSeg(
           radii[i][j] * cosT[j] + vaseOffsetX, radii[i][j] * sinT[j], zVals[i] + vaseLiftZ,
-          radii[i2][j] * cosT[j] + vaseOffsetX, radii[i2][j] * sinT[j], zVals[i2] + vaseLiftZ
+          radii[i2][j] * cosNext[j] + vaseOffsetX, radii[i2][j] * sinNext[j], zVals[i2] + vaseLiftZ
         );
       }
     }
@@ -3664,6 +3928,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     // Exact floor ring at Z = floorZ
     const floorWallRing = new Int32Array(nt);
     for (let j = 0; j < nt; j++) {
+      const [cosT, sinT] = basis(floorZ);
       const sl0 = slopeGrid[Math.min(nz - 1, floorIdxStart)][j];
       let nx = -cosT[j], ny = -sinT[j], nzVal = sl0;
       const nl = Math.hypot(nx, ny, nzVal) || 1.0;
@@ -3679,6 +3944,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     for (let i = floorIdxStart; i < nz; i++) {
       const z = zVals[i];
+      const [cosT, sinT] = basis(z);
       const ring = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         const rIn = innerGrid[i][j];
@@ -3686,6 +3952,12 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         let nx = -cosT[j];
         let ny = -sinT[j];
         let nzVal = slopeZ;
+        if (polygon) {
+          const slopeAngle = (innerGrid[i][(j+1)%nt] - innerGrid[i][(j+nt-1)%nt]) / (2*dTheta);
+          nx -= slopeAngle/rIn * sinT[j];
+          ny += slopeAngle/rIn * cosT[j];
+          nzVal += twistPerMm * slopeAngle;
+        }
         const nLen = Math.hypot(nx, ny, nzVal) || 1.0;
         nx /= nLen;
         ny /= nLen;
@@ -3731,6 +4003,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       : 0.05;
     const midTopRim = new Int32Array(nt);
     for (let j = 0; j < nt; j++) {
+      const [cosT, sinT] = basis(heightMm);
       const rOut = radii[nz - 1][j];
       const rIn = innerGrid[nz - 1][j];
       const rMid = 0.5 * (rOut + rIn);
@@ -3784,6 +4057,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const flrInnerRing = new Int32Array(nt);
       const flrOuterRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
+        const [cosT, sinT] = basis(floorZ);
         flrInnerRing[j] = collector.addVertex(minFloorInnerR * cosT[j] + vaseOffsetX, minFloorInnerR * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
         flrOuterRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
       }
@@ -3799,7 +4073,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const flrRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         botRing[j] = collector.addVertex(radii[0][j] * cosT[j] + vaseOffsetX, radii[0][j] * sinT[j], vaseLiftZ, 0, 0, -1, 0, 0.0, 0.0);
-        flrRing[j] = collector.addVertex(rInFloor[j] * cosT[j] + vaseOffsetX, rInFloor[j] * sinT[j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
+        flrRing[j] = collector.addVertex(rInFloor[j] * basis(floorZ)[0][j] + vaseOffsetX, rInFloor[j] * basis(floorZ)[1][j], floorZ + vaseLiftZ, 0, 0, 1, 0, 0.0, 1.0);
       }
       for (let j = 0; j < nt; j++) {
         const jn = (j + 1) % nt;
@@ -3815,6 +4089,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const capCenter = spiralCapCollector.addVertex(vaseOffsetX, 0, capZ, 0, 0, 1, 0, 0.0, 2.0);
       const capRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
+        const [cosT, sinT] = basis(heightMm);
         const rCap = innerGrid[nz - 1][j];
         capRing[j] = spiralCapCollector.addVertex(rCap * cosT[j] + vaseOffsetX, rCap * sinT[j], capZ, 0, 0, 1, 0, 0.0, 2.0);
       }
@@ -3825,28 +4100,36 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     }
 
     // 4. Optional Matching 3D Saucer Mesh
-    let totalSpanX = maxX - minX;
-    let totalSpanY = maxY - minY;
+
 
     if (state.includeSaucer) {
       const s = p.saucer;
       const baseMaxR = Math.max.apply(null, radii[0]);
-      const rSaucerInner = baseMaxR + s.clearance_mm;
+      const foot = polygon ? grid.r_base[0] : baseMaxR;
+      const footCorner = Math.min(foot, p.section_corner_mm);
+      const allowance = polygon ? polygonTrayAllowance(p, grid, foot, footCorner,
+        s.rim_height_mm - s.floor_thickness_mm) : 0;
+      const rSaucerInner = foot + allowance + s.clearance_mm;
+      function traySection(th, a) {
+        return roundedPolygonSection(th, a, p.section_sides, footCorner + a - foot);
+      }
       const flareTan = Math.tan(12.0 * DEG2RAD);
       const sNz = 18;
-      const sNt = Math.min(nt, 120);
-      const saucerOffsetX = state.saucerLayout === "side"
-        ? (vaseOffsetX + (maxX - minX) * 0.5 + rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan + 12.0)
-        : 0.0;
+      const sNt = polygon ? polygonRingCount(Math.min(nt, 120), p.section_sides) : Math.min(nt, 120);
+      const saucerOffsetX = !polygon && state.saucerLayout === "side"
+        ? vaseOffsetX + (maxX-minX)*0.5 + rSaucerInner + s.wall_thickness_mm + s.rim_height_mm*flareTan + 12
+        : 0;
 
+      const trayStart = collector.vCount;
+      const archZ = polygon ? Math.max(s.floor_thickness_mm+1, s.rim_height_mm-0.5*s.wall_thickness_mm) : s.rim_height_mm;
       const sOuterRings = [];
       const sInnerRings = [];
       const globalTwistRad = Number(p.global_twist_deg) * DEG2RAD;
 
       for (let i = 0; i < sNz; i++) {
         const t = i / (sNz - 1);
-        const zOut = t * s.rim_height_mm;
-        const zIn = s.floor_thickness_mm + t * (s.rim_height_mm - s.floor_thickness_mm);
+        const zOut = t * archZ;
+        const zIn = s.floor_thickness_mm + t * (archZ - s.floor_thickness_mm);
         const rIn = rSaucerInner + zOut * flareTan;
         const rOutBase = rIn + s.wall_thickness_mm;
 
@@ -3859,12 +4142,29 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
           const c = Math.cos(th);
           const sn = Math.sin(th);
           let texDr = 0.0;
-          if (s.match_vase_texture && texEnv > 1e-4) {
+          if (!polygon && s.match_vase_texture && texEnv > 1e-4) {
             texDr = 0.45 * texEnv * computeTextureDisplacementScalar(zOut, t, th, th + globalTwistRad * t, p.textures, globalTwistRad);
           }
-          const rOut = Math.max(rIn + 1.0, rOutBase + texDr);
-          oRing[j] = collector.addVertex(rOut * c + saucerOffsetX, rOut * sn, zOut, c, sn, -flareTan * 0.6, 12.0, 1.0, 0.0);
-          iRing[j] = collector.addVertex(rIn * c + saucerOffsetX, rIn * sn, zIn, -c, -sn, flareTan * 0.6, 0.0, 1.0, 1.0);
+          let inner = rIn, rOut = Math.max(rIn + 1.0, rOutBase + texDr);
+          let nx = c, ny = sn;
+          if (polygon) {
+            inner = traySection(th, rSaucerInner + (zIn-s.floor_thickness_mm)*flareTan).radius;
+            const outside = traySection(th, rOutBase);
+            const twist = globalTwistRad * 0.25;
+            const zNorm = zOut/s.rim_height_mm;
+            const relief = s.match_vase_texture ? computeTextureDisplacementScalar(zOut, zNorm, outside.phase,
+              outside.phase + twist*zNorm, p.textures, twist) : 0;
+            const fade = smoothstepScalar(0, Math.min(3.5, 0.25*s.rim_height_mm), zOut)
+              * smoothstepScalar(0, Math.min(3, 0.22*s.rim_height_mm), s.rim_height_mm-zOut);
+            const lim = 0.45 * s.wall_thickness_mm;
+            rOut = outside.radius + fade * Math.max(-lim, Math.min(lim, 0.40*relief));
+            const d = (traySection(th+0.001, rOutBase).radius - traySection(th-0.001, rOutBase).radius) / 0.002;
+            const norm = Math.hypot(outside.radius, d);
+            nx = (outside.radius*c + d*sn) / norm;
+            ny = (outside.radius*sn - d*c) / norm;
+          }
+          oRing[j] = collector.addVertex(rOut * c + saucerOffsetX, rOut * sn, zOut, nx, ny, -flareTan * 0.6, 12.0, 1.0, 0.0);
+          iRing[j] = collector.addVertex(inner * c + saucerOffsetX, inner * sn, zIn, -nx, -ny, flareTan * 0.6, 0.0, 1.0, 1.0);
         }
         sOuterRings.push(oRing);
         sInnerRings.push(iRing);
@@ -3886,27 +4186,47 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       for (let j = 0; j < sNt; j++) {
         const th = (TWO_PI * j) / sNt;
         const ribWave = s.inner_ribs_height_mm * Math.pow(0.5 * (1.0 + Math.cos(8.0 * th)), 2.0);
-        const rMid = 0.62 * rSaucerInner;
+        const rMid = 0.62 * (polygon ? traySection(th, rSaucerInner).radius : rSaucerInner);
         sFlrMidRing[j] = collector.addVertex(rMid * Math.cos(th) + saucerOffsetX, rMid * Math.sin(th), s.floor_thickness_mm + ribWave, 0, 0, 1, 0, 1.0, 1.0);
       }
 
+      let lipRing = sOuterRings[sNz-1];
+      if (polygon) {
+        for (const angle of [Math.PI/4, Math.PI/2, 3*Math.PI/4]) {
+          const ring = new Int32Array(sNt);
+          const mix = (1-Math.cos(angle))/2;
+          const z = archZ + (s.rim_height_mm-archZ)*Math.sin(angle);
+          for (let j=0; j<sNt; j++) {
+            const out = 3*sOuterRings[sNz-1][j], inside = 3*sInnerRings[sNz-1][j];
+            const x = collector.pos[out]*(1-mix) + collector.pos[inside]*mix;
+            const y = collector.pos[out+1]*(1-mix) + collector.pos[inside+1]*mix;
+            ring[j] = collector.addVertex(x, y, z, collector.nrm[out]*Math.cos(angle),
+              collector.nrm[out+1]*Math.cos(angle), Math.sin(angle), 0, 1, 2);
+          }
+          for (let j=0; j<sNt; j++) {
+            const next=(j+1)%sNt;
+            collector.addTri(lipRing[j], lipRing[next], ring[next]);
+            collector.addTri(lipRing[j], ring[next], ring[j]);
+          }
+          lipRing = ring;
+        }
+      }
       for (let j = 0; j < sNt; j++) {
         const jn = (j + 1) % sNt;
-        collector.addTri(sOuterRings[sNz - 1][j], sOuterRings[sNz - 1][jn], sInnerRings[sNz - 1][jn]);
-        collector.addTri(sOuterRings[sNz - 1][j], sInnerRings[sNz - 1][jn], sInnerRings[sNz - 1][j]);
+        collector.addTri(lipRing[j], lipRing[jn], sInnerRings[sNz - 1][jn]);
+        collector.addTri(lipRing[j], sInnerRings[sNz - 1][jn], sInnerRings[sNz - 1][j]);
         collector.addTri(sBotCenter, sOuterRings[0][jn], sOuterRings[0][j]);
         collector.addTri(sFlrCenter, sFlrMidRing[j], sFlrMidRing[jn]);
         collector.addTri(sFlrMidRing[j], sInnerRings[0][j], sInnerRings[0][jn]);
         collector.addTri(sFlrMidRing[j], sInnerRings[0][jn], sFlrMidRing[jn]);
       }
 
-      const saucerOuterMax = rSaucerInner + s.wall_thickness_mm + s.rim_height_mm * flareTan;
-      if (state.saucerLayout === "side") {
-        totalSpanX = (saucerOffsetX + saucerOuterMax) - (vaseOffsetX + minX);
-        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
-      } else {
-        totalSpanX = Math.max(totalSpanX, 2.0 * saucerOuterMax);
-        totalSpanY = Math.max(totalSpanY, 2.0 * saucerOuterMax);
+      if (polygon && state.saucerLayout === "side") {
+        // Position the measured leftmost tray vertex 12 mm beyond the vase.
+        let left = Infinity;
+        for (let i=trayStart; i<collector.vCount; i++) left = Math.min(left, collector.pos[3*i]);
+        const shift = vaseOffsetX + maxX + 12 - left;
+        for (let i=trayStart; i<collector.vCount; i++) collector.pos[3*i] += shift;
       }
     }
 
@@ -3947,8 +4267,19 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     const isCircBed = String(state.printer.bed_shape || "").toLowerCase() === "circular";
     const bedLimitXY = Math.min(Number(state.printer.bed_x) || 220, Number(state.printer.bed_y) || 220);
+    let occupiedMinX = Infinity, occupiedMaxX = -Infinity, occupiedMinY = Infinity, occupiedMaxY = -Infinity;
+    let radialSquared = 0;
+    for (let i=0; i<collector.pos.length; i+=3) {
+      const x = collector.pos[i], y = collector.pos[i+1];
+      occupiedMinX = Math.min(occupiedMinX, x);
+      occupiedMaxX = Math.max(occupiedMaxX, x);
+      occupiedMinY = Math.min(occupiedMinY, y);
+      occupiedMaxY = Math.max(occupiedMaxY, y);
+      radialSquared = Math.max(radialSquared, x*x + y*y);
+    }
+    const totalSpanX = occupiedMaxX-occupiedMinX, totalSpanY = occupiedMaxY-occupiedMinY;
     const fitsBed = isCircBed
-      ? (Math.max(totalSpanX, totalSpanY) <= bedLimitXY + 1e-3)
+      ? (2*Math.sqrt(radialSquared) <= bedLimitXY + 1e-3)
       : (totalSpanX <= (Number(state.printer.bed_x) || 220) + 1e-3 && totalSpanY <= (Number(state.printer.bed_y) || 220) + 1e-3);
     const fitsHeight = dz <= (Number(state.printer.max_z) || 250) + 1e-3;
 
@@ -3972,7 +4303,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     state.lastGeoData = {
       zVals: zVals,
-      thVals: thVals,
+      thVals: thVals, basis, twistPerMm,
       cosT: cosT,
       sinT: sinT,
       radii: radii,
@@ -4007,6 +4338,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
   function buildFullStudioGeometry(rawParams, fastInteractive) {
     const p=normalizeParams(rawParams),g=p.textures.geometric;
+    if (p.cross_section === "rounded_polygon" && g.enabled && g.pattern === "folded_petals")
+      throw Error("Folded petals require a circular vase. Choose Circular or disable folded petals.");
     const cup=buildCupStudioGeometry(p,fastInteractive);
     if (!(g.enabled && g.pattern==='folded_petals')) {
       state.lastRibbonGeometry=null;
@@ -4107,14 +4440,15 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const nt = gd.thVals.length;
     const col = createChunkCollector();
     const zCap = sl.zWorld;
+    const [cosT, sinT] = gd.basis(zLocal);
 
     if (sl.inSolidFloor) {
       const cIdx = col.addVertex(gd.vaseOffsetX, 0.0, zCap, 0, 0, 1, 0, 0.0, 2.0);
       const oRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         oRing[j] = col.addVertex(
-          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rOut[j] * gd.sinT[j],
+          sl.rOut[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
       }
@@ -4126,13 +4460,13 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const iRing = new Int32Array(nt);
       for (let j = 0; j < nt; j++) {
         oRing[j] = col.addVertex(
-          sl.rOut[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rOut[j] * gd.sinT[j],
+          sl.rOut[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rOut[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
         iRing[j] = col.addVertex(
-          sl.rIn[j] * gd.cosT[j] + gd.vaseOffsetX,
-          sl.rIn[j] * gd.sinT[j],
+          sl.rIn[j] * cosT[j] + gd.vaseOffsetX,
+          sl.rIn[j] * sinT[j],
           zCap, 0, 0, 1, 0, 0.0, 2.0
         );
       }
@@ -4785,6 +5119,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   };
 
   function getActiveClipUniforms() {
+    if (state.params.object_mode === "lamp") return {mode:0, val:0};
     if (state.cutAxis === "z") {
       if (state.zSlicePct >= 100) return { mode: 0.0, val: 0.0 };
       const liftZ = state.lastGeoData ? state.lastGeoData.vaseLiftZ : 0.0;
@@ -5106,8 +5441,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     }
     const angRight = posMod(measureAng, TWO_PI);
     const angLeft = posMod(measureAng + Math.PI, TWO_PI);
-    const jRight = Math.round((angRight / TWO_PI) * nt) % nt;
-    const jLeft = Math.round((angLeft / TWO_PI) * nt) % nt;
+    const jRight = Math.round((posMod(angRight + gd.twistPerMm * zInspect, TWO_PI) / TWO_PI) * nt) % nt;
+    const jLeft = Math.round((posMod(angLeft + gd.twistPerMm * zInspect, TWO_PI) / TWO_PI) * nt) % nt;
 
     let yPlaneShift = 0.0;
     if (state.cutAxis === "y" && state.crossCutPct > 0 && camFrame.clipInfo && camFrame.clipInfo.mode === 1.0) {
@@ -5280,8 +5615,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function fitCameraToVase() {
-    const h = state.params.height_mm;
     const dims = state.clientMetrics.dims;
+    const h = state.params.object_mode === "lamp" ? dims[2] : state.params.height_mm;
     const canvas = document.getElementById("gl-canvas");
     const aspect = canvas && canvas.clientHeight > 0 ? canvas.clientWidth / canvas.clientHeight : 1;
     const halfVertical = 19 * DEG2RAD;
@@ -5539,73 +5874,75 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       return Math.max(minBore, Math.min(rO - minSkin, rO - visWall * Math.sqrt(1.0 + slp * slp)));
     };
 
-    // 1. Subtle recessed interior cavity fill
-    ctx.beginPath();
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const rIn = evalInnerR(zn);
-      const x = map.rToXRight(rIn);
-      const y = map.zNormToY(zn);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const rIn = evalInnerR(zn);
-      ctx.lineTo(map.rToXLeft(rIn), map.zNormToY(zn));
-    }
-    ctx.closePath();
-    ctx.fillStyle = cavityFillCol;
-    ctx.fill();
+    if (p.object_mode === "vase") {
+      // 1. Subtle recessed interior cavity fill
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const rIn = evalInnerR(zn);
+        const x = map.rToXRight(rIn);
+        const y = map.zNormToY(zn);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const rIn = evalInnerR(zn);
+        ctx.lineTo(map.rToXLeft(rIn), map.zNormToY(zn));
+      }
+      ctx.closePath();
+      ctx.fillStyle = cavityFillCol;
+      ctx.fill();
 
-    // 2. Shaded + 45-degree Hatched Solid Wall Band & Floor Slab
-    ctx.save();
-    ctx.beginPath();
-    // Right outer contour bottom -> top
-    for (let i = 0; i <= samples; i++) {
-      const zn = i / samples;
-      const r = evalPchipScalar(spline, zn);
-      const x = map.rToXRight(r);
-      const y = map.zNormToY(zn);
-      if (i === 0) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    // Right inner contour top -> floorZn
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXRight(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    // Across inner floor right -> left, then left inner contour floorZn -> top
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    // Left outer contour top -> bottom
-    for (let i = samples; i >= 0; i--) {
-      const zn = i / samples;
-      ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
-    }
-    ctx.closePath();
-    ctx.fillStyle = wallFillCol;
-    ctx.fill();
+      // 2. Shaded + 45-degree Hatched Solid Wall Band & Floor Slab
+      ctx.save();
+      ctx.beginPath();
+      // Right outer contour bottom -> top
+      for (let i = 0; i <= samples; i++) {
+        const zn = i / samples;
+        const r = evalPchipScalar(spline, zn);
+        const x = map.rToXRight(r);
+        const y = map.zNormToY(zn);
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      // Right inner contour top -> floorZn
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXRight(evalInnerR(zn)), map.zNormToY(zn));
+      }
+      // Across inner floor right -> left, then left inner contour floorZn -> top
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+      }
+      // Left outer contour top -> bottom
+      for (let i = samples; i >= 0; i--) {
+        const zn = i / samples;
+        ctx.lineTo(map.rToXLeft(evalPchipScalar(spline, zn)), map.zNormToY(zn));
+      }
+      ctx.closePath();
+      ctx.fillStyle = wallFillCol;
+      ctx.fill();
 
-    // Clip to solid wall + floor polygon to render CAD hatch lines + warm floor slab tint
-    ctx.clip();
-    const yFloorPx = map.zNormToY(floorZn);
-    const yBotPx = map.zNormToY(0.0);
-    ctx.fillStyle = floorFillCol;
-    ctx.fillRect(map.padL, yFloorPx, map.plotW, Math.max(2.0, yBotPx - yFloorPx));
+      // Clip to solid wall + floor polygon to render CAD hatch lines + warm floor slab tint
+      ctx.clip();
+      const yFloorPx = map.zNormToY(floorZn);
+      const yBotPx = map.zNormToY(0.0);
+      ctx.fillStyle = floorFillCol;
+      ctx.fillRect(map.padL, yFloorPx, map.plotW, Math.max(2.0, yBotPx - yFloorPx));
 
-    ctx.strokeStyle = isLight ? "rgba(0, 110, 98, 0.36)" : "rgba(120, 255, 232, 0.30)";
-    ctx.lineWidth = 1.0;
-    ctx.beginPath();
-    for (let d = -map.h; d < map.w + map.h; d += 7) {
-      ctx.moveTo(map.padL + d, map.padT);
-      ctx.lineTo(map.padL + d - map.plotH, map.padT + map.plotH);
+      ctx.strokeStyle = isLight ? "rgba(0, 110, 98, 0.36)" : "rgba(120, 255, 232, 0.30)";
+      ctx.lineWidth = 1.0;
+      ctx.beginPath();
+      for (let d = -map.h; d < map.w + map.h; d += 7) {
+        ctx.moveTo(map.padL + d, map.padT);
+        ctx.lineTo(map.padL + d - map.plotH, map.padT + map.plotH);
+      }
+      ctx.stroke();
+      ctx.restore();
+
     }
-    ctx.stroke();
-    ctx.restore();
-
     // 3. Outer Silhouette Stroke
     ctx.beginPath();
     for (let i = 0; i <= samples; i++) {
@@ -5627,116 +5964,118 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     ctx.lineWidth = 2.0;
     ctx.stroke();
 
-    // 4. Inner Cavity & Floor Top Contour Stroke
-    ctx.save();
-    ctx.strokeStyle = innerStrokeCol;
-    ctx.lineWidth = 1.35;
-    ctx.beginPath();
-    for (let i = samples; i >= 0; i--) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      const x = map.rToXRight(evalInnerR(zn));
-      const y = map.zNormToY(zn);
-      if (i === samples) ctx.moveTo(x, y);
-      else ctx.lineTo(x, y);
-    }
-    for (let i = 0; i <= samples; i++) {
-      const zn = floorZn + (1.0 - floorZn) * (i / samples);
-      ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
-    }
-    ctx.stroke();
-    ctx.restore();
-
-    // Honest Spiral Mode dashed top-cap line on 2D silhouette
-    if (!isHollow) {
-      const rTopIn = evalInnerR(1.0);
-      const yTop = map.zNormToY(1.0);
-      ctx.save();
-      ctx.strokeStyle = "#ffb300";
-      ctx.lineWidth = 1.6;
-      ctx.setLineDash([4, 3]);
-      ctx.beginPath();
-      ctx.moveTo(map.rToXLeft(rTopIn), yTop);
-      ctx.lineTo(map.rToXRight(rTopIn), yTop);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // Active Horizontal Z-Slice indicator line on 2D curve
-    if (state.cutAxis === "z" && state.zSlicePct < 100) {
-      const ySlice = map.zNormToY(state.zSlicePct / 100.0);
-      ctx.save();
-      ctx.strokeStyle = "#ffca28";
-      ctx.lineWidth = 1.4;
-      ctx.setLineDash([5, 3]);
-      ctx.beginPath();
-      ctx.moveTo(map.padL + 2, ySlice);
-      ctx.lineTo(map.w - map.padR - 2, ySlice);
-      ctx.stroke();
-      ctx.restore();
-    }
-
-    // 5. Crisp `mm` Callouts: Ø Furo, Parede, Fundo
-    const rTopIn = evalInnerR(1.0);
-    const yMouthCall = map.zNormToY(0.93);
-    const xInL = map.rToXLeft(rTopIn);
-    const xInR = map.rToXRight(rTopIn);
-    if (xInR - xInL > 18) {
+    if (p.object_mode === "vase") {
+      // 4. Inner Cavity & Floor Top Contour Stroke
       ctx.save();
       ctx.strokeStyle = innerStrokeCol;
-      ctx.lineWidth = 1.2;
-      ctx.setLineDash([2, 2]);
+      ctx.lineWidth = 1.35;
       ctx.beginPath();
-      ctx.moveTo(xInL, yMouthCall);
-      ctx.lineTo(xInR, yMouthCall);
+      for (let i = samples; i >= 0; i--) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        const x = map.rToXRight(evalInnerR(zn));
+        const y = map.zNormToY(zn);
+        if (i === samples) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      for (let i = 0; i <= samples; i++) {
+        const zn = floorZn + (1.0 - floorZn) * (i / samples);
+        ctx.lineTo(map.rToXLeft(evalInnerR(zn)), map.zNormToY(zn));
+      }
       ctx.stroke();
       ctx.restore();
+
+      // Honest Spiral Mode dashed top-cap line on 2D silhouette
+      if (!isHollow) {
+        const rTopIn = evalInnerR(1.0);
+        const yTop = map.zNormToY(1.0);
+        ctx.save();
+        ctx.strokeStyle = "#ffb300";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.moveTo(map.rToXLeft(rTopIn), yTop);
+        ctx.lineTo(map.rToXRight(rTopIn), yTop);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // Active Horizontal Z-Slice indicator line on 2D curve
+      if (state.cutAxis === "z" && state.zSlicePct < 100) {
+        const ySlice = map.zNormToY(state.zSlicePct / 100.0);
+        ctx.save();
+        ctx.strokeStyle = "#ffca28";
+        ctx.lineWidth = 1.4;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        ctx.moveTo(map.padL + 2, ySlice);
+        ctx.lineTo(map.w - map.padR - 2, ySlice);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 5. Crisp `mm` Callouts: Ø Furo, Parede, Fundo
+      const rTopIn = evalInnerR(1.0);
+      const yMouthCall = map.zNormToY(0.93);
+      const xInL = map.rToXLeft(rTopIn);
+      const xInR = map.rToXRight(rTopIn);
+      if (xInR - xInL > 18) {
+        ctx.save();
+        ctx.strokeStyle = innerStrokeCol;
+        ctx.lineWidth = 1.2;
+        ctx.setLineDash([2, 2]);
+        ctx.beginPath();
+        ctx.moveTo(xInL, yMouthCall);
+        ctx.lineTo(xInR, yMouthCall);
+        ctx.stroke();
+        ctx.restore();
+      }
+      const holeDiamMm = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
+        ? state.clientMetrics.mouthInnerDiam
+        : (2.0 * rTopIn);
+      draw2DMiniBadge(
+        ctx,
+        map.centerX,
+        Math.max(map.padT + 10, yMouthCall),
+        tr("lbl_2d_hole").replace("{v}", holeDiamMm.toFixed(1)),
+        innerStrokeCol,
+        isLight
+      );
+
+      // Wall thickness callout on left side (zn = 0.50) so right-side handles stay clear
+      const znMid = Math.max(floorZn + 0.12, 0.50);
+      const xWallOutL = map.rToXLeft(evalPchipScalar(spline, znMid));
+      const xWallInL = map.rToXLeft(evalInnerR(znMid));
+      const yWallMid = map.zNormToY(znMid);
+      ctx.save();
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.0;
+      ctx.beginPath();
+      ctx.moveTo(xWallOutL, yWallMid);
+      ctx.lineTo(xWallInL, yWallMid);
+      ctx.stroke();
+      ctx.restore();
+      draw2DMiniBadge(
+        ctx,
+        Math.max(map.padL + 44, 0.5 * (xWallOutL + xWallInL)),
+        yWallMid - 13,
+        tr("lbl_2d_wall").replace("{v}", visWall.toFixed(isHollow ? 1 : 2)),
+        strokeCol,
+        isLight
+      );
+
+      // Floor slab callout near bottom center
+      const yFlrTop = map.zNormToY(floorZn);
+      const yFlrBot = map.zNormToY(0.0);
+      draw2DMiniBadge(
+        ctx,
+        map.centerX,
+        Math.min(map.h - 10, 0.5 * (yFlrTop + yFlrBot) - 7),
+        tr("lbl_2d_floor").replace("{v}", floorMm.toFixed(1)),
+        innerStrokeCol,
+        isLight
+      );
+
     }
-    const holeDiamMm = (state.clientMetrics && state.clientMetrics.mouthInnerDiam)
-      ? state.clientMetrics.mouthInnerDiam
-      : (2.0 * rTopIn);
-    draw2DMiniBadge(
-      ctx,
-      map.centerX,
-      Math.max(map.padT + 10, yMouthCall),
-      tr("lbl_2d_hole").replace("{v}", holeDiamMm.toFixed(1)),
-      innerStrokeCol,
-      isLight
-    );
-
-    // Wall thickness callout on left side (zn = 0.50) so right-side handles stay clear
-    const znMid = Math.max(floorZn + 0.12, 0.50);
-    const xWallOutL = map.rToXLeft(evalPchipScalar(spline, znMid));
-    const xWallInL = map.rToXLeft(evalInnerR(znMid));
-    const yWallMid = map.zNormToY(znMid);
-    ctx.save();
-    ctx.strokeStyle = strokeCol;
-    ctx.lineWidth = 2.0;
-    ctx.beginPath();
-    ctx.moveTo(xWallOutL, yWallMid);
-    ctx.lineTo(xWallInL, yWallMid);
-    ctx.stroke();
-    ctx.restore();
-    draw2DMiniBadge(
-      ctx,
-      Math.max(map.padL + 44, 0.5 * (xWallOutL + xWallInL)),
-      yWallMid - 13,
-      tr("lbl_2d_wall").replace("{v}", visWall.toFixed(isHollow ? 1 : 2)),
-      strokeCol,
-      isLight
-    );
-
-    // Floor slab callout near bottom center
-    const yFlrTop = map.zNormToY(floorZn);
-    const yFlrBot = map.zNormToY(0.0);
-    draw2DMiniBadge(
-      ctx,
-      map.centerX,
-      Math.min(map.h - 10, 0.5 * (yFlrTop + yFlrBot) - 7),
-      tr("lbl_2d_floor").replace("{v}", floorMm.toFixed(1)),
-      innerStrokeCol,
-      isLight
-    );
-
     // 6. Draw draggable handles on right-hand contour
     const handles = getInteractiveHandles();
     for (let i = 0; i < handles.length; i++) {
@@ -5968,6 +6307,10 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
         rangeEl.addEventListener("input", function () {
           let v = Number(rangeEl.value);
+          if (spec.path === "section_sides") {
+            if (!state.isInteracting) { beginUndoGesture(); state.isInteracting = true; }
+            state.params.cross_section = "rounded_polygon";
+          }
           if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
           setByPath(state.params, spec.path, v);
           state.params = normalizeParams(state.params);
@@ -5992,6 +6335,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         numEl.addEventListener("change", function () {
           const before = deepClone(state.params);
           let v = Number(numEl.value);
+          if (spec.path === "section_sides") state.params.cross_section = "rounded_polygon";
           if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
           setByPath(state.params, spec.path, v);
           state.params = normalizeParams(state.params);
@@ -6115,9 +6459,33 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function updateDerivedBadges() {
+    const section = document.getElementById("sel-cross-section");
+    const metricSection = state.params.cross_section === "rounded_polygon";
+    const advanced = !metricSection && state.params.polygon_sides >= 3;
+    const p = state.params;
+    const faces = sliderRefs.section_sides;
+    if (faces) {
+      const row = document.querySelector('[data-slider="section_sides"]');
+      if (row) row.style.display = p.object_mode === "vase" ? "flex" : "none";
+      faces.rangeEl.setAttribute("aria-label", localizedText("Faces"));
+      faces.numEl.setAttribute("aria-label", localizedText("Faces"));
+      faces.numEl.value = metricSection ? String(p.section_sides) : "";
+      faces.numEl.placeholder = metricSection ? "" : "—";
+      faces.rangeEl.setAttribute("aria-valuetext", metricSection ? String(p.section_sides) :
+        advanced ? tr("poly_sides_fmt").replace("{n}", String(p.polygon_sides)) : tr("poly_circle"));
+    }
+    const unsupported = p.object_mode === "lamp" && (p.section_sides < 0 || p.polygon_sides < 0 ||
+      !(p.cross_section === "legacy" && p.polygon_sides === 0 || metricSection && p.section_sides === 4));
+    if (section) section.value = unsupported ? "unsupported" : metricSection ? String(p.section_sides) : advanced ? "advanced" : "circle";
+    for (const [field, visible] of [["section_corner_mm", metricSection], ["polygon_sides", advanced && state.params.object_mode === "vase"], ["polygon_roundness", advanced && state.params.object_mode === "vase"]]) {
+      const row = document.querySelector('[data-slider="' + field + '"]');
+      if (row) row.style.display = visible ? "flex" : "none";
+    }
+    const sizeNote = document.getElementById("section-size-note");
+    if (sizeNote) sizeNote.style.display = metricSection ? "block" : "none";
     const polyBadge = document.getElementById("poly-badge");
     if (polyBadge) {
-      const n = state.params.polygon_sides | 0;
+      const n = metricSection ? state.params.section_sides : state.params.polygon_sides | 0;
       polyBadge.textContent = n < 3 ? tr("poly_circle") : tr("poly_sides_fmt").replace("{n}", String(n));
     }
 
@@ -6270,6 +6638,24 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
   }
 
   function syncControlsFromState() {
+    document.body.dataset.object = state.params.object_mode;
+    if (state.params.object_mode === "lamp" && document.body.dataset.dockTab === "print") {
+      document.querySelector('.dock-tab-btn[data-tab="shape"]').click();
+    }
+    document.getElementById("object-mode").value = state.params.object_mode;
+    document.querySelectorAll("[data-lamp-field]").forEach(input => {
+      const value = state.params.lamp[input.dataset.lampField];
+      const displayed = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      if (input !== document.activeElement || displayed !== value) input.value = value ?? "";
+    });
+    document.querySelectorAll("#sel-cross-section option").forEach(option => {
+      if (option.value === "unsupported") {
+        option.textContent = localizedText("Lamp supports round and rounded square shades only.");
+        return;
+      }
+      option.disabled = state.params.object_mode === "lamp" && !["circle", "4"].includes(option.value);
+      option.hidden = option.disabled;
+    });
     const nameEl = document.getElementById("inp-vase-name");
     if (nameEl) nameEl.value = state.params.name;
 
@@ -6350,7 +6736,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     for (let i = 0; i < combined.length; i++) {
       const item = combined[i];
-      if (!matchesPresetCategory(item, state.presetFilter)) continue;
+      if ((item.params?.object_mode || "vase") !== state.params.object_mode || !matchesPresetCategory(item, state.presetFilter)) continue;
 
       const card = document.createElement("div");
       card.className = "preset-card" + (item.id === state.activePresetId ? " active" : "");
@@ -6358,7 +6744,11 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       const title = item._isUser ? (item.name || item.title_pt || item.title_en || "Preset") : localizedText(item.title_en || item.title_pt || "Preset");
       const desc = item._isUser ? (item.description_en || item.description_pt || "") : localizedText(item.description_en || item.description_pt || "");
 
-      card.innerHTML =
+      const select = document.createElement("button");
+      select.type = "button";
+      select.className = "preset-select";
+      card.appendChild(select);
+      select.innerHTML =
         '<div class="preset-thumb">' + makePresetMiniSvg(item.params || {}) + '</div>' +
         '<div class="preset-meta">' +
           '<div class="preset-name"></div>' +
@@ -6385,7 +6775,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
         card.appendChild(delBtn);
       }
 
-      card.addEventListener("click", function () {
+      select.addEventListener("click", function () {
         pushUndoSnapshot(state.params);
         state.activePresetId = item.id;
         state.params = normalizeParams(item.params);
@@ -6536,6 +6926,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     const langSelect = document.getElementById("lang-select");
     if (langSelect) langSelect.value = state.lang;
     translateStaticAttributes();
+    document.querySelectorAll("[data-local]").forEach(node => node.textContent = localizedText(node.dataset.local));
+    if (state.params.object_mode === "lamp") refreshLampStatus();
 
     const themeBtn = document.getElementById("btn-theme");
     if (themeBtn) themeBtn.textContent = state.theme === "dark" ? "☾" : "☀";
@@ -6564,10 +6956,118 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     requestRender();
   }
 
+  let lastWorking = JSON.stringify(state.params);
+  let lampTimer = null, lampRequestId = null, lampKey = null, lampPreview = null;
+  let lampStatus = "", lampStatusField = "";
+  const lampSession = Math.random().toString(36).slice(2);
+  let lampSequence = 0;
+
+  function newLampTemplate() {
+    return state.builtinPresets.find(item => item.id === "lamp_round")?.params ||
+      Object.assign({}, JS_DEFAULT_PARAMS, {object_mode:"lamp", name:"Round table lamp"});
+  }
+  let workingRevision = Number(initCtx.working_revision || 0);
+  let pendingWorking = null, nextWorkingMode = null, pendingRandomize = null, workingSequence = 0;
+  const workingRequestId = () => lampSession + "-" + (++workingSequence);
+  function flushWorking() {
+    if (pendingWorking || !hasOrcaBridge()) return;
+    const id = workingRequestId(), target = nextWorkingMode;
+    nextWorkingMode = null;
+    pendingWorking = {id, target, sent:JSON.stringify(state.params)};
+    if (!sendToHost({type:target ? "switch_object" : "set_working", params:deepClone(state.params),
+                     object_mode:target, working_revision:workingRevision, request_id:id})) {
+      pendingWorking = null;
+      document.getElementById("object-mode").disabled = false;
+      showToast(localizedText("OrcaSlicer host bridge not connected (Standalone Preview)."), true);
+    }
+  }
+  function syncWorking() {
+    const serialized = JSON.stringify(state.params);
+    if (serialized !== lastWorking) {
+      lastWorking = serialized;
+      state.working[state.params.object_mode] = deepClone(state.params);
+      flushWorking();
+    }
+  }
+  function refreshLampStatus() {
+    const status = document.getElementById("lamp-status");
+    if (status) status.textContent = localizedText(lampStatus).replace("{field}", localizedText(lampStatusField));
+  }
+  function clearLampPreview(message, field) {
+    lampPreview = null;
+    indexCount = wireVertCount = spiralCapIndexCount = sectionCapIndexCount = 0;
+    state.lastGeoData = null; state.lastRibbonGeometry = null;
+    state.geometryError = message;
+    lampStatus = message; lampStatusField = field || "";
+    refreshLampStatus(); setActionButtonsBusy(state.busyAction); requestRender();
+  }
+  function queueLampPreview() {
+    const key = JSON.stringify([state.params, state.lampPart, getPrinterSignature(state.printer)]);
+    if (key === lampKey) {
+      if (lampPreview) renderLampPreview();
+      return;
+    }
+    lampKey = key;
+    clearTimeout(lampTimer);
+    lampRequestId = lampSession + "-" + (++lampSequence);
+    for (const [field, value] of Object.entries(state.params.lamp)) {
+      if (value == null || value < 0 || (value === 0 && field !== "outlet_length_mm")) {
+        const label = document.querySelector('label[for="lamp-' + field + '"]');
+        clearLampPreview("Check the measurement in mm: {field}.", label.dataset.local);
+        return;
+      }
+    }
+    clearLampPreview("Generating lamp preview…");
+    lampTimer = setTimeout(() => {
+      if (!sendToHost({type:"lamp_preview", request_id:lampRequestId, part:state.lampPart, params:deepClone(state.params)}))
+        clearLampPreview("OrcaSlicer host bridge not connected (Standalone Preview).");
+    }, 150);
+  }
+  function renderLampPreview() {
+    const result = lampPreview;
+    const positions = [], normals = [], indices = [], parts = [], wire = [], overhangs = [];
+    const min = [Infinity,Infinity,Infinity], max = [-Infinity,-Infinity,-Infinity];
+    for (const part of result.parts) {
+      const shift = state.lampLayout === "print" ? part.placement : [0,0,part.name === "shade" ? result.shade_z_mm : 0];
+      const vertices = part.vertices.map(v => v.map((value,axis) => value + shift[axis]));
+      for (const v of vertices) for (let axis=0; axis<3; axis++) {
+        min[axis]=Math.min(min[axis],v[axis]); max[axis]=Math.max(max[axis],v[axis]);
+      }
+      for (const tri of part.triangles) {
+        const [a,b,c] = tri.map(i => vertices[i]);
+        const u=b.map((value,i)=>value-a[i]), v=c.map((value,i)=>value-a[i]);
+        const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+        const length=Math.hypot(...n) || 1;
+        const normal=n.map(value=>value/length);
+        const overhang=Math.asin(Math.max(0,-normal[2])) / DEG2RAD;
+        for (const vertex of [a,b,c]) {
+          indices.push(parts.length); positions.push(...vertex); normals.push(...normal);
+          parts.push(part.name==="base" ? 1 : 0); overhangs.push(overhang);
+        }
+        if (state.wireframe) wire.push(...a,...b,...b,...c,...c,...a);
+      }
+    }
+    const dims = max.map((value,i)=>value-min[i]);
+    state.clientMetrics.dims = dims;
+    const geo = {positions:new Float32Array(positions), normals:new Float32Array(normals),
+      indices:new Uint32Array(indices), parts:new Float32Array(parts), roles:new Float32Array(parts.length),
+      overhangs:new Float32Array(overhangs), wirePositions:new Float32Array(wire)};
+    uploadMeshToGPU(geo);
+    lampStatus = result.fits ? dims.map(v=>v.toFixed(1)).join(" × ") + " mm" :
+      "Selected lamp parts do not fit the printer. Select one part or a larger printer.";
+    state.geometryError = result.fits ? null : lampStatus;
+    refreshLampStatus(); setActionButtonsBusy(state.busyAction); requestRender();
+  }
+
   function rebuildScene(fastInteractive) {
     state.params=normalizeParams(state.params);
     state.params.textures.geometric.ribbon_nozzle_mm=clampFloat(state.printer.nozzle_mm,0.4,0.2,1.2);
     syncControlsFromState();
+    if (!fastInteractive) syncWorking();
+    if (state.params.object_mode === "lamp") {
+      queueLampPreview(); draw2DCurveEditor(); return;
+    }
+    clearTimeout(lampTimer); lampRequestId = null; lampKey = null; lampPreview = null;
     let geo;
     const wasInvalid=Boolean(state.geometryError);
     const previousGeometry={data:state.lastGeoData,metrics:state.clientMetrics,ribbons:state.lastRibbonGeometry};
@@ -6607,7 +7107,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     state.busyAction = busy;
     const btns = document.querySelectorAll("[data-action]");
     for (let i = 0; i < btns.length; i++) {
-      btns[i].disabled = busy || Boolean(state.geometryError);
+      btns[i].disabled = btns[i].dataset.action !== "open_folder" && (busy || Boolean(state.geometryError));
     }
   }
 
@@ -6692,8 +7192,31 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
       if (el) el.addEventListener(evt, fn);
     };
 
+    on("object-mode", "change", function(e) {
+      const next = e.target.value, previous = deepClone(state.params);
+      state.working[previous.object_mode] = previous;
+      clearTimeout(analyzeTimer);
+      if (hasOrcaBridge()) {
+        nextWorkingMode = next;
+        document.getElementById("object-mode").disabled = true;
+        flushWorking();
+        clearTimeout(lampTimer); lampRequestId = null;
+        return;
+      }
+      state.params = normalizeParams(state.working[next] || (next === "lamp" ? newLampTemplate() : JS_DEFAULT_PARAMS));
+      state.undoStack = []; state.redoStack = []; state.hostReport = null; state.presetFilter = "all";
+      lastWorking = JSON.stringify(state.params);
+      renderPresetsGrid(); rebuildScene(false); fitCameraToVase();
+    });
+    on("lamp-layout","change", e => {state.lampLayout=e.target.value; if(lampPreview) {renderLampPreview();fitCameraToVase();}});
+    on("lamp-part","change", e => {state.lampPart=e.target.value; rebuildScene(false);});
+    document.querySelectorAll("[data-lamp-field]").forEach(input => input.addEventListener("input", () => {
+      state.params.lamp[input.dataset.lampField] = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      rebuildScene(false);
+    }));
     on("inp-vase-name", "change", function (e) {
       state.params.name = String(e.target.value || "").trim().slice(0, 80) || "Vaso";
+      syncWorking();
     });
 
     on("printer-pill", "click", function () {
@@ -6751,7 +7274,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     on("btn-randomize", "click", function () {
       const seed = Math.floor(Math.random() * 99999) + 1;
-      if (!sendToHost({ type: "randomize", seed: seed, params: deepClone(state.params) })) {
+      pendingRandomize = {id:workingRequestId(), params:JSON.stringify(state.params)};
+      if (!sendToHost({type:"randomize", seed, request_id:pendingRandomize.id, params:deepClone(state.params)})) {
         pushUndoSnapshot(state.params);
         state.params = localPrintableRandomize(seed);
         syncControlsFromState();
@@ -6762,8 +7286,8 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
 
     on("btn-reset", "click", function () {
       pushUndoSnapshot(state.params);
-      state.params = normalizeParams(JS_DEFAULT_PARAMS);
-      state.includeSaucer = false;
+      state.params = normalizeParams(state.params.object_mode === "lamp" ? newLampTemplate() : JS_DEFAULT_PARAMS);
+      if (state.params.object_mode === "vase") state.includeSaucer = false;
       state.xrayMode = false;
       state.caliperOverride = null;
       state.cutAxis = "y";
@@ -7034,6 +7558,20 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
     bindTexChk("chk-tex-origami", "origami");
     bindTexChk("chk-tex-cellular", "cellular");
     bindTexChk("chk-tex-geometric", "geometric");
+    on("sel-cross-section", "change", function(e) {
+      pushUndoSnapshot(state.params);
+      const choice = e.target.value;
+      if (state.params.object_mode === "lamp") {state.params.polygon_sides = 0; state.params.section_sides = 4;}
+      if (choice === "circle" || choice === "advanced") {
+        state.params.cross_section = "legacy";
+        state.params.polygon_sides = choice === "circle" ? 0 : Math.max(3, state.params.polygon_sides || 4);
+      } else {
+        state.params.cross_section = "rounded_polygon";
+        state.params.section_sides = Number(choice);
+      }
+      rebuildScene(false);
+      scheduleHostAnalyze();
+    });
     on("sel-geometric-pattern", "change", function (e) {
       pushUndoSnapshot(state.params);
       state.params.textures.geometric.pattern = e.target.value;
@@ -7154,6 +7692,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
           if (!sendToHost({
             type: "send_to_plater",
             params: deepClone(state.params),
+            part: state.lampPart,
             include_saucer: Boolean(state.includeSaucer)
           })) {
             setActionButtonsBusy(false);
@@ -7167,6 +7706,7 @@ body[data-mode="dock"][data-dock-tab="print"] #card-textures {
             type: "export_file",
             format: fmt,
             params: deepClone(state.params),
+            part: state.lampPart,
             include_saucer: Boolean(state.includeSaucer),
             filename: fname
           })) {
