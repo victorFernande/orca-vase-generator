@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 9,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "预设尺寸仅为示例，请替换为您的LED套件实测尺寸。",
+    "Complete the LED kit measurements": "请填写LED套件尺寸",
+    "Lamp preview unavailable": "无法显示台灯预览",
+    "Go to measurements": "前往尺寸输入",
     "Faces": "面数",
     "Heptagonal": "七边形",
     "Octagonal": "八边形",

@@ -1,5 +1,7 @@
 ## English
 
+Lamp presets include example dimensions so the preview appears immediately. Replace them with your actual LED kit measurements. Missing measurements show prominent guidance, and the camera fits the selected parts.
+
 The Faces slider (3–8) sits above Silhouette & 2D Curve and works with dimensional sliders and freeform profiles.
 
 Three- to eight-sided vases now have rounded corners and matching trays. Table lamp mode creates a base and an open diffuser for a round USB LED module. Enter your five kit measurements, inspect the assembly and export STL parts or a 3MF. Sending requires a non-spiral process. Special thanks to [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) for suggesting square vases for Vase Studio.
@@ -39,6 +41,8 @@ Interface available in ten offline languages. Preview diagnostics assist inspect
 ---
 
 ## Português
+
+Os presets de luminária incluem medidas de exemplo para a prévia aparecer ao abrir. Substitua pelos valores reais do kit LED. Campos incompletos mostram instruções em destaque e a câmera enquadra as peças selecionadas.
 
 O slider Faces (3–8) fica acima de Silhueta & Curva 2D e funciona com os controles de medidas e a curva livre.
 

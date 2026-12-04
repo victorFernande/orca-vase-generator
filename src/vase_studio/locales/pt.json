@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 0,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "As medidas dos presets são exemplos. Substitua pelas medidas reais do seu kit LED.",
+    "Complete the LED kit measurements": "Preencha as medidas do kit LED",
+    "Lamp preview unavailable": "Prévia da luminária indisponível",
+    "Go to measurements": "Ir para as medidas",
     "Faces": "Faces",
     "Heptagonal": "Heptagonal",
     "Octagonal": "Octogonal",

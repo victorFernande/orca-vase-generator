@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 7,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "Размеры шаблонов приведены для примера. Замените их фактическими размерами вашего LED-комплекта.",
+    "Complete the LED kit measurements": "Введите размеры LED-комплекта",
+    "Lamp preview unavailable": "Предпросмотр лампы недоступен",
+    "Go to measurements": "Перейти к размерам",
     "Faces": "Грани",
     "Heptagonal": "Семиугольная",
     "Octagonal": "Восьмиугольная",

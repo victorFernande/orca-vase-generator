@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 8,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "Rozměry předvoleb jsou příklady. Nahraďte je skutečnými rozměry své LED sady.",
+    "Complete the LED kit measurements": "Vyplňte rozměry LED sady",
+    "Lamp preview unavailable": "Náhled lampy není k dispozici",
+    "Go to measurements": "Přejít na rozměry",
     "Faces": "Stěny",
     "Heptagonal": "Sedmiúhelník",
     "Octagonal": "Osmiúhelník",

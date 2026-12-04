@@ -29,6 +29,7 @@ if "normalize_params" not in globals():
     )
     from .presets_catalog import (
         BUILTIN_PRESETS,
+        LAMP_PREVIEW_MEASUREMENTS,
         delete_user_preset,
         generate_random_printable_params,
         load_user_presets,
@@ -1086,6 +1087,9 @@ class VaseStudioController:
                     if isinstance(raw, dict):
                         self._working[mode] = normalize_params(dict(raw, object_mode=mode))
                         self._saved_working_modes.add(mode)
+                kit = self._working["lamp"]["lamp"]
+                if all(kit[field] is None for field in LAMP_PREVIEW_MEASUREMENTS):
+                    kit.update(LAMP_PREVIEW_MEASUREMENTS)
                 self._current_params = self._working.get(saved.get("active"), self._working["vase"])
             except (OSError, ValueError, TypeError, AttributeError):
                 pass

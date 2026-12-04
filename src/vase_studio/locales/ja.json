@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 6,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "プリセットの寸法は例です。お使いのLEDキットの実測値に変更してください。",
+    "Complete the LED kit measurements": "LEDキットの寸法を入力してください",
+    "Lamp preview unavailable": "ランプのプレビューを表示できません",
+    "Go to measurements": "寸法入力へ",
     "Faces": "面数",
     "Heptagonal": "七角形",
     "Octagonal": "八角形",

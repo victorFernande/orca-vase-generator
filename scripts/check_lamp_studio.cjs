@@ -184,11 +184,103 @@ async function checkReorderedEditors(browser) {
   }
 }
 
+async function checkLampGuidance(browser,view) {
+  const storage=fs.mkdtempSync(path.join(output,'guidance-'));
+  const page=await browser.newPage({viewport:view==='page'?{width:1560,height:950}:{width:440,height:950}});
+  try {
+    await page.evaluate(()=>{window.requests=[];window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};});
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    await page.locator('#object-mode').selectOption('lamp');
+    const switchRequest=await page.evaluate(()=>requests.find(m=>m.type==='switch_object'));
+    for(const reply of backend('message',storage,{...switchRequest,mode:view})) await page.evaluate(m=>deliver(m),reply);
+    for(const [key,value] of Object.entries({module_diameter_mm:36,module_height_mm:8,outlet_width_mm:8,outlet_height_mm:5,outlet_length_mm:0})) {
+      assert.equal(Number(await page.locator('[data-lamp-field="'+key+'"]').inputValue()),value,'Preview example '+key);
+    }
+    await page.waitForFunction(()=>requests.some(m=>m.type==='lamp_preview'));
+    const previewRequest=await page.evaluate(()=>requests.filter(m=>m.type==='lamp_preview').at(-1));
+    const previewReply=backend('message',storage,{...previewRequest,mode:view}).at(-1);
+    assert(previewReply.ok,previewReply.message);await page.evaluate(m=>deliver(m),previewReply);
+    assert.equal(await page.locator('#lamp-preview-notice').isVisible(),false,'Valid example must show the model');
+    assert(await page.locator('#card-lamp').getByText("Preset dimensions are examples. Replace them with your LED kit's actual measurements.",{exact:true}).isVisible());
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await page.screenshot({path:path.join(output,view+'-lamp-example.png')});
+    await page.locator('[data-action="export_3mf"]:visible').first().click();
+    const exportRequest=await page.evaluate(()=>requests.filter(m=>m.type==='export_file').at(-1));
+    assert(exportRequest,'Export button must reach the real controller');
+    const exports=backend('message',storage,{...exportRequest,mode:view});
+    assert(exports.at(-1).ok,JSON.stringify(exports));
+    for(const reply of exports) await page.evaluate(m=>deliver(m),reply);
+    await page.locator('[data-lamp-field="module_diameter_mm"]').fill('');
+    const notice=page.locator('#lamp-preview-notice');
+    assert(await notice.isVisible(),view+' needs prominent instructions instead of only a bare grid');
+    assert.match(await notice.innerText(),/measurement/i);
+    await notice.getByRole('button').click();
+    assert.equal(await page.locator('[data-lamp-field="module_diameter_mm"]').evaluate(el=>el===document.activeElement),true);
+    if(view==='dock') for(const tab of ['presets','textures']) {
+      await page.locator('.dock-tab-btn[data-tab="'+tab+'"]').click();
+      await notice.getByRole('button').click();
+      assert.equal(await page.locator('body').getAttribute('data-dock-tab'),'shape','Guidance must reveal Shape from '+tab);
+      assert.equal(await page.locator('[data-lamp-field="module_diameter_mm"]').evaluate(el=>el===document.activeElement),true);
+    }
+    assert(await page.locator('[data-action="export_stl"]:visible').first().isDisabled());
+    assert.equal(await page.locator('[data-lamp-field="module_diameter_mm"]').inputValue(),'');
+    await page.screenshot({path:path.join(output,view+'-lamp-measurements-required.png')});
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
+async function checkLampCamera(browser,view) {
+  const storage=fs.mkdtempSync(path.join(output,'camera-'));
+  const page=await browser.newPage({viewport:view==='page'?{width:1560,height:950}:{width:440,height:950}});
+  try {
+    const [ctx]=backend('message',storage,{type:'ready',mode:view});
+    const [lamp]=backend('message',storage,{type:'switch_object',working_revision:ctx.working_revision,params:ctx.params,object_mode:'lamp',mode:view});
+    backend('message',storage,{type:'set_working',working_revision:lamp.working_revision,
+      params:{...lamp.params,lamp:{...lamp.params.lamp,
+        module_diameter_mm:36,module_height_mm:8,outlet_width_mm:8,outlet_height_mm:5,outlet_length_mm:0}}});
+    await page.evaluate(()=>{window.requests=[];window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};});
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    async function preview(part) {
+      await page.locator('#lamp-part').selectOption(part);
+      await page.waitForFunction(part=>requests.some(m=>m.type==='lamp_preview'&&m.part===part),part);
+      const request=await page.evaluate(part=>requests.filter(m=>m.type==='lamp_preview'&&m.part===part).at(-1),part);
+      const reply=backend('message',storage,{...request,mode:view}).at(-1);
+      assert(reply.ok,reply.message);await page.evaluate(m=>deliver(m),reply);
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      return reply;
+    }
+    await page.locator('#lamp-layout').selectOption('print');
+    await preview('base');
+    if(view==='page') await page.getByRole('button',{name:'Fit View',exact:true}).click();
+    const reply=await preview('both');
+    const projection=await page.evaluate(reply=>{
+      const m=VaseStudioMath.state.lastFrameCamera.mvp;
+      let maxX=0,maxY=0;
+      for(const part of reply.parts) for(const vertex of part.vertices) {
+        const [x,y,z]=vertex.map((v,i)=>v+part.placement[i]);
+        const w=m[3]*x+m[7]*y+m[11]*z+m[15];
+        maxX=Math.max(maxX,Math.abs((m[0]*x+m[4]*y+m[8]*z+m[12])/w));
+        maxY=Math.max(maxY,Math.abs((m[1]*x+m[5]*y+m[9]*z+m[13])/w));
+      }
+      return {maxX,maxY};
+    },reply);
+    assert(projection.maxX<1 && projection.maxY<1,view+' clips the lamp after Base → Both parts: '+JSON.stringify(projection));
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.ORCA_CHROMIUM_EXECUTABLE || undefined});
   const errors = [];
   const storage = fs.mkdtempSync(path.join(output,'session-'));
   try {
+    if(process.argv.includes('--lamp-guide')) {
+      for(const view of ['page','dock']) await checkLampGuidance(browser,view);
+      console.log('PASS prominent lamp measurement guidance and focus');return;
+    }
+    for(const view of ['page','dock']) await checkLampCamera(browser,view);
+    if(process.argv.includes('--lamp-camera')) {console.log('PASS lamp camera frames both parts after base-only preview');return;}
+    for(const view of ['page','dock']) await checkLampGuidance(browser,view);
     for (const view of ['page','dock']) await checkActiveEditorControls(browser,view);
     await checkReorderedEditors(browser);
     for (const view of ['page','dock']) await checkGallery(browser,view,storage);
