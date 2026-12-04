@@ -1,6 +1,8 @@
 ## English
 
-Three- to six-sided vases now have rounded corners and matching trays. Table lamp mode creates a base and an open diffuser for a round USB LED module. Enter your five kit measurements, inspect the assembly and export STL parts or a 3MF. Sending requires a non-spiral process. Special thanks to [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) for suggesting square vases for Vase Studio.
+The Faces slider (3–8) sits above Silhouette & 2D Curve and works with dimensional sliders and freeform profiles.
+
+Three- to eight-sided vases now have rounded corners and matching trays. Table lamp mode creates a base and an open diffuser for a round USB LED module. Enter your five kit measurements, inspect the assembly and export STL parts or a 3MF. Sending requires a non-spiral process. Special thanks to [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) for suggesting square vases for Vase Studio.
 
 **Your vase. Your style. Without leaving OrcaSlicer.**
 
@@ -38,7 +40,9 @@ Interface available in ten offline languages. Preview diagnostics assist inspect
 
 ## Português
 
-Vasos de três a seis lados ganham cantos arredondados e pratinhos correspondentes. O modo luminária de mesa cria uma base e uma cúpula aberta para módulos LED USB redondos. Informe as cinco medidas do kit, confira a montagem e exporte as peças em STL ou 3MF. O envio exige um processo sem modo espiral. Agradecimento especial ao [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia de adicionar vasos quadrados ao Vase Studio.
+O slider Faces (3–8) fica acima de Silhueta & Curva 2D e funciona com os controles de medidas e a curva livre.
+
+Vasos de três a oito lados ganham cantos arredondados e pratinhos correspondentes. O modo luminária de mesa cria uma base e uma cúpula aberta para módulos LED USB redondos. Informe as cinco medidas do kit, confira a montagem e exporte as peças em STL ou 3MF. O envio exige um processo sem modo espiral. Agradecimento especial ao [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia de adicionar vasos quadrados ao Vase Studio.
 
 **Vasos do seu jeito. Sem sair do OrcaSlicer.**
 
