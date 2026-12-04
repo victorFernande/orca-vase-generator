@@ -31,6 +31,18 @@ class TestLampStudio(unittest.TestCase):
         self.controller.handle_message({"type": typ, **kwargs}, self.messages.append, "page")
         return self.messages[-1] if self.messages else {}
 
+    def test_eight_faces_survive_working_document_and_saved_preset(self):
+        self.send("set_working", params=straight(8))
+        self.send("preset_save", name="Eight faces")
+        fresh = plugin.VaseStudioController()
+        for view in ("page", "dock"):
+            ctx = fresh.build_initial_context(view)
+            self.assertEqual(ctx["params"]["section_sides"], 8)
+            self.assertEqual(ctx["user_presets"][0]["params"]["section_sides"], 8)
+        for sides in (7, 8):
+            fallback = presets_catalog._presets_fallback_normalize({"cross_section":"rounded_polygon", "section_sides":sides})
+            self.assertEqual(fallback["section_sides"], sides)
+
     def test_page_dock_and_disk_restore_distinct_documents(self):
         self.send("set_working", params={"height_mm": 143, "cross_section": "rounded_polygon", "section_sides": 5})
         self.send("switch_object", object_mode="lamp")

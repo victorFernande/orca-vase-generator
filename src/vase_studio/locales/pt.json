@@ -5,6 +5,9 @@
   "direction": "ltr",
   "order": 0,
   "translations": {
+    "Faces": "Faces",
+    "Heptagonal": "Heptagonal",
+    "Octagonal": "Octogonal",
     "The model changed in another edit. Your pending edit was declined. Review the current model and try again.": "Outra edição alterou o modelo. Sua alteração pendente foi recusada. Confira o modelo atual e tente novamente.",
     "Selected vase and tray do not fit the printer. Choose a larger plate or export separately.": "A seleção de vaso e prato não cabe na impressora. Escolha uma mesa maior ou exporte as peças separadamente.",
     "Support this project": "Apoiar este projeto",

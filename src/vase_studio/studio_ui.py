@@ -1550,6 +1550,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
 
         <!-- Base Silhouette & Interactive 2D Curve Editor -->
         <div id="card-silhouette" class="studio-card">
+          <div data-slider="section_sides" style="margin-bottom:12px"></div>
           <div class="card-head">
             <span class="card-title" data-i18n="sec_silhouette">Silhueta & Curva 2D</span>
             <span id="poly-badge" class="card-badge">Circular</span>
@@ -1589,6 +1590,8 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
               <option value="4" data-i18n="section_square">Square</option>
               <option value="5" data-i18n="section_pentagon">Pentagonal</option>
               <option value="6" data-i18n="section_hexagon">Hexagonal</option>
+              <option value="7" data-local="Heptagonal">Heptagonal</option>
+              <option value="8" data-local="Octagonal">Octagonal</option>
               <option value="advanced" data-i18n="section_advanced">Advanced polygon</option>
             </select>
             <div id="section-size-note" class="helper-note" data-i18n="section_reference">Profile diameters are reference sizes. See Dimensions for outer width and depth.</div>
@@ -2249,7 +2252,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       object_mode: src.object_mode === "lamp" ? "lamp" : "vase",
       lamp: lamp,
       cross_section: src.object_mode === "lamp" ? (!("cross_section" in src) ? "legacy" : typeof src.cross_section === "string" ? src.cross_section : "unsupported") : src.cross_section === "rounded_polygon" ? "rounded_polygon" : "legacy",
-      section_sides: src.object_mode === "lamp" ? lampSideCount("section_sides", 4, 6) : clampInt(src.section_sides, 4, 3, 6),
+      section_sides: src.object_mode === "lamp" ? lampSideCount("section_sides", 4, 6) : clampInt(src.section_sides, 4, 3, 8),
       section_corner_mm: clampFloat(src.section_corner_mm, 5, 0, Infinity),
       polygon_sides: polySides,
       polygon_roundness: clampFloat(src.polygon_roundness, 0.35, 0.0, 1.0),
@@ -2927,6 +2930,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
   }
 
   const SLIDER_SPECS = [
+    { path: "section_sides", min: 3, max: 8, step: 1, unit: "", en: "Faces" },
     { path: "height_mm", min: 30, max: 500, step: 1, unit: "mm", en: "Total Height" },
     { path: "base_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Base Diameter" },
     { path: "belly_diameter_mm", min: 20, max: 450, step: 1, unit: "mm", en: "Belly Diameter" },
@@ -6303,6 +6307,10 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
 
         rangeEl.addEventListener("input", function () {
           let v = Number(rangeEl.value);
+          if (spec.path === "section_sides") {
+            if (!state.isInteracting) { beginUndoGesture(); state.isInteracting = true; }
+            state.params.cross_section = "rounded_polygon";
+          }
           if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
           setByPath(state.params, spec.path, v);
           state.params = normalizeParams(state.params);
@@ -6327,6 +6335,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
         numEl.addEventListener("change", function () {
           const before = deepClone(state.params);
           let v = Number(numEl.value);
+          if (spec.path === "section_sides") state.params.cross_section = "rounded_polygon";
           if (spec.path === "polygon_sides" && v > 0 && v < 3) v = 3;
           setByPath(state.params, spec.path, v);
           state.params = normalizeParams(state.params);
@@ -6454,6 +6463,17 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     const metricSection = state.params.cross_section === "rounded_polygon";
     const advanced = !metricSection && state.params.polygon_sides >= 3;
     const p = state.params;
+    const faces = sliderRefs.section_sides;
+    if (faces) {
+      const row = document.querySelector('[data-slider="section_sides"]');
+      if (row) row.style.display = p.object_mode === "vase" ? "flex" : "none";
+      faces.rangeEl.setAttribute("aria-label", localizedText("Faces"));
+      faces.numEl.setAttribute("aria-label", localizedText("Faces"));
+      faces.numEl.value = metricSection ? String(p.section_sides) : "";
+      faces.numEl.placeholder = metricSection ? "" : "—";
+      faces.rangeEl.setAttribute("aria-valuetext", metricSection ? String(p.section_sides) :
+        advanced ? tr("poly_sides_fmt").replace("{n}", String(p.polygon_sides)) : tr("poly_circle"));
+    }
     const unsupported = p.object_mode === "lamp" && (p.section_sides < 0 || p.polygon_sides < 0 ||
       !(p.cross_section === "legacy" && p.polygon_sides === 0 || metricSection && p.section_sides === 4));
     if (section) section.value = unsupported ? "unsupported" : metricSection ? String(p.section_sides) : advanced ? "advanced" : "circle";

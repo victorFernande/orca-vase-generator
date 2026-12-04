@@ -5,6 +5,9 @@
   "direction": "ltr",
   "order": 8,
   "translations": {
+    "Faces": "Stěny",
+    "Heptagonal": "Sedmiúhelník",
+    "Octagonal": "Osmiúhelník",
     "The model changed in another edit. Your pending edit was declined. Review the current model and try again.": "Model byl mezitím upraven. Čekající změna byla odmítnuta. Zkontrolujte aktuální model a zkuste to znovu.",
     "Selected vase and tray do not fit the printer. Choose a larger plate or export separately.": "Vybraná váza a miska se na podložku nevejdou. Zvolte větší podložku nebo díly exportujte samostatně.",
     "Support this project": "Podpořit tento projekt",

@@ -9,7 +9,7 @@
   <img src="assets/icon.jpg" alt="Orca Vase Studio" width="210" />
 </p>
 
-<h1 align="center">Orca Vase Studio (<code>v1.4.0</code>)</h1>
+<h1 align="center">Orca Vase Studio (<code>v1.4.1</code>)</h1>
 
 <p align="center">
   <strong>Native Parametric 3D Vase &amp; Botanical Planter Studio Inside OrcaSlicer 2.5.1+</strong><br/>
@@ -69,6 +69,12 @@ Each language is now an independent JSON file. Add one file under `src/vase_stud
 
 The corrected standalone installer keeps the HTML/JavaScript template readable for security review; only language data is compressed. The wheel keeps readable source modules. Wireframe vertices are created/uploaded only while wireframe is enabled and released when it is disabled. All twelve published preset vases and the botanical saucer preserve the original vertex, triangle and normal bytes. See [languages and measured optimization](docs/MULTILINGUAL_AND_PERFORMANCE.md). Install one format only, activate it, close and reopen OrcaSlicer. No installer or test updates an existing Orca installation unless installation is explicitly requested.
 
+## 1.4.1 · Faces
+
+O slider **Faces**, de **3 a 8**, fica acima de **Silhueta & Curva 2D**, na aba e no painel. Funciona com os controles de medidas e a curva livre. Inclui vasos e pratinhos de sete e oito lados. [Notas da versão](docs/RELEASE_NOTES_1.4.1.md).
+
+The **Faces** slider, **3 through 8**, sits above **Silhouette & 2D Curve** in page and dock views. It works with dimensional sliders and freeform profiles, including seven- and eight-sided vases and matching trays. [Release notes](docs/RELEASE_NOTES_1.4.1.md).
+
 ## 1.4.0 · Vasos poligonais e luminárias / Polygon vases and table lamps
 
 Vasos de três a seis lados ganham cantos arredondados e pratinhos correspondentes. O modo luminária de mesa cria uma base e uma cúpula aberta para módulos LED USB redondos. Informe as cinco medidas do kit, confira a montagem e exporte as peças em STL ou 3MF. O envio exige um processo sem modo espiral. Agradecimento especial ao [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia de adicionar vasos quadrados ao Vase Studio.
@@ -79,7 +85,7 @@ Ajuste físico, estabilidade e difusão dependem do kit e da impressão. Physica
 
 ## English Overview
 
-**Orca Vase Studio (`orca-vase-studio` v1.4.0)** is a self-contained, single-file native Python plugin for **OrcaSlicer 2.5.1+** that embeds an interactive **WebGL2 + 2D PCHIP Curve** parametric studio right inside the slicer. Design sculptural vases, thick-walled ceramic vessels (`0.8–25.0 mm`), and botanical planters with drainage holes and matching drip saucers — then inject them directly onto your active OrcaSlicer build plate in **1 click** with automatic slicer configuration.
+**Orca Vase Studio (`orca-vase-studio` v1.4.1)** is a self-contained, single-file native Python plugin for **OrcaSlicer 2.5.1+** that embeds an interactive **WebGL2 + 2D PCHIP Curve** parametric studio right inside the slicer. Design sculptural vases, thick-walled ceramic vessels (`0.8–25.0 mm`), and botanical planters with drainage holes and matching drip saucers — then inject them directly onto your active OrcaSlicer build plate in **1 click** with automatic slicer configuration.
 
 ### Key Highlights (`v1.3.2`)
 

@@ -24,7 +24,7 @@ class TestPolygonSections(unittest.TestCase):
     def test_analytic_boundary_and_equal_perimeter_phases(self):
         self.assertIsNotNone(importlib.util.find_spec("vase_studio.cross_sections"), "Missing metric section geometry")
         from vase_studio.cross_sections import rounded_polygon_radius, polygon_perimeter_phase
-        for sides in range(3, 7):
+        for sides in range(3, 9):
             alpha = math.pi / sides
             theta = np.array([0, alpha, 2 * alpha, -alpha])
             for corner in (0, 5, 40, 80):
@@ -44,7 +44,7 @@ class TestPolygonSections(unittest.TestCase):
         self.assertEqual(old.get("cross_section"), "legacy")
         self.assertEqual((old["polygon_sides"], old["polygon_roundness"]), (4, 0.62))
         self.assertEqual((old["section_sides"], old["section_corner_mm"]), (4, 5))
-        for invalid, expected in ((2, 3), (7, 6)):
+        for invalid, expected in ((2, 3), (9, 8)):
             p = straight(invalid, -3)
             self.assertEqual((p["cross_section"], p["section_sides"], p["section_corner_mm"]),
                              ("rounded_polygon", expected, 0))
@@ -60,7 +60,7 @@ class TestPolygonSections(unittest.TestCase):
                 generate(p)
 
     def test_mesh_contains_actual_vertices_at_each_twisted_sharp_corner(self):
-        for sides in range(3, 7):
+        for sides in range(3, 9):
             p = straight(sides, 0, global_twist_deg=37)
             mesh = generate_vase_mesh(p)
             for height in (0, 19, 60):
@@ -73,7 +73,7 @@ class TestPolygonSections(unittest.TestCase):
 
     def test_inner_wall_and_matching_tray_true_parallel_offsets(self):
         check = topology.TestGeometryManifold(methodName="runTest")
-        for sides in range(3, 7):
+        for sides in range(3, 9):
             p = straight(sides)
             vase, tray = generate_vase_mesh(p), generate_saucer_mesh(p)
             alpha = math.pi / sides

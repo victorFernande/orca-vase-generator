@@ -5,6 +5,9 @@
   "direction": "ltr",
   "order": 6,
   "translations": {
+    "Faces": "面数",
+    "Heptagonal": "七角形",
+    "Octagonal": "八角形",
     "The model changed in another edit. Your pending edit was declined. Review the current model and try again.": "別の編集でモデルが変更されたため、保留中の変更は適用されませんでした。現在のモデルを確認して再度お試しください。",
     "Selected vase and tray do not fit the printer. Choose a larger plate or export separately.": "選択した花瓶と受け皿は造形プレートに収まりません。大きなプレートを選ぶか、個別にエクスポートしてください。",
     "Support this project": "このプロジェクトを支援",

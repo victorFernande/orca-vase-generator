@@ -232,10 +232,17 @@ async function checkReorderedEditors(browser) {
         const reopened=backend('reopen',storage,{});
         assert.deepEqual([reopened.height_mm,reopened.print_mode,reopened.auto_configure_slicer,reopened.stl_always_open_hollow],
           [148,'spiral_vase',false,false],'A height edit in an open view must preserve a native configuration save');
+        const faces=page.locator('[data-slider="section_sides"] input[type="range"]');
+        await faces.dispatchEvent('pointerdown');
+        await faces.fill('8');
+        await faces.dispatchEvent('pointerup');
+        await dispatch('set_working');
+        assert.equal(backend('reopen',storage,{}).section_sides,8,'Faces persists through real controller');
         await page.locator('#sel-cross-section').selectOption('5');
         await page.locator('#object-mode').selectOption('lamp');
         await dispatch('switch_object');
         assert.equal((await state()).object_mode,'lamp');
+        assert.equal(await page.locator('[data-slider="section_sides"]').isVisible(),false,'Lamp retains round/square only');
         assert.equal(await page.locator('[data-action="export_stl"]:visible').first().isDisabled(),true);
         await page.locator('#sel-cross-section').selectOption('4');
         for(const [key,val] of Object.entries({module_diameter_mm:36,module_height_mm:8,outlet_width_mm:8,outlet_height_mm:5,outlet_length_mm:0})) {

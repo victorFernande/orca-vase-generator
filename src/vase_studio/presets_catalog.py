@@ -184,7 +184,7 @@ def _presets_fallback_normalize(raw: dict | None = None) -> dict[str, Any]:
             valid = (type(value) in (int, float) and 0 <= value <= maximum and int(value) == value)
             out[field] = int(value) if valid else -1
     else:
-        out["section_sides"] = _presets_clamp_int(out["section_sides"], 3, 6, 4)
+        out["section_sides"] = _presets_clamp_int(out["section_sides"], 3, 8, 4)
         poly = _presets_clamp_int(out.get("polygon_sides"), 0, 24, 0)
         out["polygon_sides"] = 0 if poly < 3 else poly
     out["section_corner_mm"] = _presets_clamp_float(out["section_corner_mm"], 0, math.inf, 5)

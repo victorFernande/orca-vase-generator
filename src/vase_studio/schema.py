@@ -275,7 +275,7 @@ def normalize_params(raw: dict[str, Any] | None) -> dict[str, Any]:
             valid = (type(value) in (int, float) and 0 <= value <= maximum and int(value) == value)
             out[field] = int(value) if valid else -1
     else:
-        out["section_sides"] = _to_int(out["section_sides"], 4, 3, 6)
+        out["section_sides"] = _to_int(out["section_sides"], 4, 3, 8)
         poly_sides = _to_int(out["polygon_sides"], d["polygon_sides"], 0, 24)
         out["polygon_sides"] = 0 if poly_sides < 3 else poly_sides
     out["section_corner_mm"] = _to_float(out["section_corner_mm"], 5, 0, math.inf)
