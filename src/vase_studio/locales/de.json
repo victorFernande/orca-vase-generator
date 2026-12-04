@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 5,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "Die Vorlagenmaße sind Beispiele. Ersetzen Sie sie durch die tatsächlichen Maße Ihres LED-Sets.",
+    "Complete the LED kit measurements": "Maße des LED-Sets eingeben",
+    "Lamp preview unavailable": "Lampenvorschau nicht verfügbar",
+    "Go to measurements": "Zu den Maßen",
     "Faces": "Seiten",
     "Heptagonal": "Siebeneckig",
     "Octagonal": "Achteckig",
@@ -296,7 +300,7 @@
     "Outlet height": "Auslasshöhe",
     "Outlet projection": "Überstand des Auslasses",
     "Radial fit clearance": "Radiales Passungsspiel",
-    "Diffuser wall": "Schirmwandstärke",
+    "Diffuser wall": "Wandstärke des Diffusors",
     "Base floor": "Sockelboden",
     "Collar stock": "Radiale Bundstärke",
     "Collar height": "Bundhöhe",
@@ -321,6 +325,8 @@
     "Increase collar stock or angular resolution.": "Radiale Bundstärke oder Winkelauflösung erhöhen.",
     "Widen the shade base or use a smaller LED module.": "Schirmbasis verbreitern oder kleineres LED-Modul verwenden.",
     "Measurements exceed mesh precision. Check dimensions in mm.": "Maße überschreiten die Netzgenauigkeit. Abmessungen in mm prüfen.",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Vier glatte Flächen mit abgerundeten Ecken. Quadratische Vase auf Anregung von @Roman_SET."
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Vier glatte Flächen mit abgerundeten Ecken. Quadratische Vase auf Anregung von @Roman_SET.",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "Dünnere Wände lassen mehr Licht durch. Die Lichtdurchlässigkeit hängt von Filament, Farbe und Druckeinstellungen ab.",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "Die gespeicherte Wandstärke liegt außerhalb von 0,8–3,0 mm. Für diesen Bereich anpassen."
   }
 }

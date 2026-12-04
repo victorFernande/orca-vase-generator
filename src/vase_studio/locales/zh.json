@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 9,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "预设尺寸仅为示例，请替换为您的LED套件实测尺寸。",
+    "Complete the LED kit measurements": "请填写LED套件尺寸",
+    "Lamp preview unavailable": "无法显示台灯预览",
+    "Go to measurements": "前往尺寸输入",
     "Faces": "面数",
     "Heptagonal": "七边形",
     "Octagonal": "八边形",
@@ -321,6 +325,8 @@
     "Increase collar stock or angular resolution.": "请增加套环径向厚度或角向分辨率。",
     "Widen the shade base or use a smaller LED module.": "请加宽灯罩底部或使用更小的 LED 模块。",
     "Measurements exceed mesh precision. Check dimensions in mm.": "尺寸超出网格精度。请检查以毫米为单位的数值。",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "四个光滑的面通过圆角相连。 方形花瓶由 @Roman_SET 建议添加。"
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "四个光滑的面通过圆角相连。 方形花瓶由 @Roman_SET 建议添加。",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "较薄的壁透光更多。透光效果取决于耗材、颜色和打印设置。",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "已保存的厚度超出0.8–3.0 mm范围。请调整后使用此范围。"
   }
 }

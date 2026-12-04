@@ -1,5 +1,161 @@
 # Changelog
 
+## 1.4.4 — 2026-12-04
+
+### Português
+
+Espessura da difusora com slider de **0,8 a 3,0 mm**, passos de **0,1 mm** e padrão **1,2 mm**. O valor altera a parede real na prévia e no STL/3MF. A passagem de luz depende do filamento, da cor e da impressão. Valores antigos fora da faixa são preservados com aviso. Mantém vasos de **3 a 8 faces** com pratinhos, luminária com base/difusora para LED USB redondo, medidas de exemplo, orientação para campos incompletos, enquadramento das peças e correção de contraste nos temas. Substitua os exemplos pelas medidas reais do kit.
+
+### English
+
+Diffuser wall slider from **0.8 to 3.0 mm**, **0.1 mm** steps and **1.2 mm** default. It changes the actual preview and STL/3MF wall. Light transmission depends on filament, colour and printing. Existing out-of-range values are preserved with a note. Includes **3–8 face** vases and trays, table lamp base/diffuser for round USB LED modules, preview examples, missing-field guidance, part framing and theme contrast fixes. Replace examples with real kit measurements.
+
+### Español
+
+Espesor del difusor **0,8–3,0 mm**, pasos **0,1**, valor inicial **1,2 mm**; pared real en vista previa y STL/3MF. La luz depende del filamento. Conserva medidas previas, jarrones de 3–8 caras y lámparas con ejemplos, guía y contraste corregido.
+
+### Italiano
+
+Spessore del diffusore **0,8–3,0 mm**, passo **0,1**, predefinito **1,2 mm**; parete reale in anteprima e STL/3MF. La luce dipende dal filamento. Conserva misure precedenti, vasi a 3–8 facce e lampade con esempi, guida e contrasto corretto.
+
+### Français
+
+Épaisseur du diffuseur **0,8–3,0 mm**, pas **0,1**, défaut **1,2 mm**; paroi réelle en aperçu et STL/3MF. La lumière dépend du filament. Mesures existantes préservées, vases de 3–8 faces et lampes avec exemples, guide et contraste corrigé.
+
+### Deutsch
+
+Diffusorwand **0,8–3,0 mm**, Schritt **0,1**, Standard **1,2 mm**; echte Wand in Vorschau und STL/3MF. Lichtdurchlässigkeit hängt vom Filament ab. Gespeicherte Maße bleiben erhalten; Vasen mit 3–8 Seiten und Lampen mit Beispielen, Hinweisen und verbessertem Kontrast.
+
+### 日本語
+
+拡散罩の壁厚 **0.8～3.0 mm**、刻み **0.1**、初期値 **1.2 mm**。プレビューとSTL/3MFの実際の壁を変更します。透け方は素材によって変わります。既存寸法を保持し、3～8面の花瓶、ランプのサンプル寸法、入力案内、テーマの文字色修正を含みます。
+
+### Русский
+
+Толщина рассеивателя **0,8–3,0 мм**, шаг **0,1**, по умолчанию **1,2 мм**; реальная стенка в предпросмотре и STL/3MF. Светопропускание зависит от филамента. Размеры сохраняются; вазы с 3–8 гранями, лампы с примерами, подсказки и исправленный контраст.
+
+### Čeština
+
+Stěna difuzoru **0,8–3,0 mm**, krok **0,1**, výchozí **1,2 mm**; skutečná stěna v náhledu a STL/3MF. Průsvitnost závisí na filamentu. Uložené rozměry se zachovají; vázy s 3–8 stěnami, lampy s příklady, pokyny a opraveným kontrastem.
+
+### 简体中文
+
+扩散罩壁厚 **0.8–3.0 mm**，步长 **0.1**，默认 **1.2 mm**，改变预览及STL/3MF中的实际壁厚。透光效果取决于耗材。保留已存尺寸，包含3–8面花瓶、台灯示例尺寸、输入提示和主题文字颜色修复。
+
+Thanks / Obrigado [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia dos vasos quadrados / for suggesting square vases.
+
+## 1.4.3 — 2026-12-04
+
+### Português
+
+Corrige textos e títulos de texturas escuros ao alternar os temas no OrcaSlicer.
+
+Vasos com **3 a 8 faces**, cantos arredondados e pratinhos correspondentes. O modo luminária cria base e difusora removível para módulos LED USB redondos. Agora os presets já abrem com **medidas de exemplo para a prévia**: substitua pelos valores reais do kit. Campos incompletos mostram instruções em destaque; a câmera enquadra a primeira prévia e as trocas de peças. Medidas já salvas são preservadas. Exporte STL/3MF; desligue o modo espiral para enviar a luminária à mesa. Dez idiomas offline, presets e permissões de armazenamento preservados.
+
+### English
+
+Fixes dark text and texture headings when switching themes inside OrcaSlicer.
+
+Vases with **3 through 8 faces**, rounded corners and matching trays. Table lamp mode creates a base and removable diffuser for round USB LED modules. Presets now open with **example measurements for preview**: replace them with your actual kit dimensions. Missing fields show prominent instructions; the camera fits the first preview and part changes. Saved measurements are preserved. Export STL/3MF; disable spiral mode to send lamps to the plate. Ten offline languages, presets and storage permissions are preserved.
+
+### Español
+
+Corrige los títulos de texturas y otros textos oscuros al cambiar entre los temas claro y oscuro.
+
+Jarrones de **3 a 8 caras** y platos a juego. El modo lámpara incluye medidas de ejemplo para ver la base y el difusor; sustitúyalas por las reales. Instrucciones visibles para campos incompletos y encuadre automático al cambiar piezas. STL/3MF; envío sin espiral.
+
+### Italiano
+
+Corregge i titoli delle texture e altri testi scuri durante il cambio tra tema chiaro e scuro.
+
+Vasi da **3 a 8 facce** e sottovasi coordinati. La lampada include misure di esempio per vedere base e diffusore; sostituirle con quelle reali. I campi incompleti mostrano istruzioni e la vista inquadra le parti automaticamente. STL/3MF; invio senza spirale.
+
+### Français
+
+Corrige les titres des textures et les textes sombres lors du passage entre les thèmes clair et sombre.
+
+Vases de **3 à 8 faces** et soucoupes assorties. La lampe propose des mesures d’exemple pour voir le socle et le diffuseur ; remplacez-les par les mesures réelles. Instructions visibles et cadrage automatique des pièces. STL/3MF ; envoi sans spirale.
+
+### Deutsch
+
+Korrigiert dunkle Texturüberschriften und Texte beim Wechsel zwischen hellem und dunklem Design.
+
+Vasen mit **3 bis 8 Seiten** und passenden Untersetzern. Beispielmaße zeigen Sockel und Diffusor der Lampe sofort; durch echte Kit-Maße ersetzen. Fehlende Maße werden deutlich angezeigt, Teile automatisch eingerahmt. STL/3MF; Senden ohne Spiralmodus.
+
+### 日本語
+
+ライト・ダークテーマを切り替えた際の、テクスチャ見出しなどの読みにくい文字色を修正。
+
+**3～8面**の花瓶と対応する受け皿。ランプはサンプル寸法で台座とシェードをすぐに表示します。実際のキットの寸法に変更してください。未入力時の案内と部品切替時の自動表示調整を追加。STL/3MFに対応し、送信時はスパイラルモードを無効にします。
+
+### Русский
+
+Исправлены тёмные заголовки текстур и текст при переключении светлой и тёмной тем.
+
+Вазы с **3–8 гранями** и поддонами. Примерные размеры сразу показывают основание и рассеиватель лампы; замените их реальными. Подсказки для пустых полей и автоматическое кадрирование частей. STL/3MF; отправка без спирального режима.
+
+### Čeština
+
+Opraveny tmavé nadpisy textur a text při přepínání světlého a tmavého motivu.
+
+Vázy s **3 až 8 stěnami** a miskami. Ukázkové rozměry ihned zobrazí podstavec a difuzor lampy; nahraďte je skutečnými. Výrazné pokyny pro prázdná pole a automatické zarámování dílů. STL/3MF; odesílání bez spirálového režimu.
+
+### 简体中文
+
+修复切换浅色和深色主题后纹理标题等文字仍然过暗的问题。
+
+**3～8面**圆角花瓶和配套托盘。台灯预设使用示例尺寸立即显示底座和扩散罩，请替换为真实套件尺寸。新增缺失尺寸提示和部件切换自动取景。支持STL/3MF；发送前关闭螺旋模式。
+
+Thanks / Obrigado [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia dos vasos quadrados / for suggesting square vases.
+
+Dimensões de exemplo não garantem encaixe físico. Example dimensions do not establish compatibility with a real kit.
+
+## 1.4.2 — 2026-12-04
+
+### Português
+
+Vasos com **3 a 8 faces**, cantos arredondados e pratinhos correspondentes. O modo luminária cria base e difusora removível para módulos LED USB redondos. Agora os presets já abrem com **medidas de exemplo para a prévia**: substitua pelos valores reais do kit. Campos incompletos mostram instruções em destaque; a câmera enquadra a primeira prévia e as trocas de peças. Medidas já salvas são preservadas. Exporte STL/3MF; desligue o modo espiral para enviar a luminária à mesa. Dez idiomas offline, presets e permissões de armazenamento preservados.
+
+### English
+
+Vases with **3 through 8 faces**, rounded corners and matching trays. Table lamp mode creates a base and removable diffuser for round USB LED modules. Presets now open with **example measurements for preview**: replace them with your actual kit dimensions. Missing fields show prominent instructions; the camera fits the first preview and part changes. Saved measurements are preserved. Export STL/3MF; disable spiral mode to send lamps to the plate. Ten offline languages, presets and storage permissions are preserved.
+
+### Español
+
+Jarrones de **3 a 8 caras** y platos a juego. El modo lámpara incluye medidas de ejemplo para ver la base y el difusor; sustitúyalas por las reales. Instrucciones visibles para campos incompletos y encuadre automático al cambiar piezas. STL/3MF; envío sin espiral.
+
+### Italiano
+
+Vasi da **3 a 8 facce** e sottovasi coordinati. La lampada include misure di esempio per vedere base e diffusore; sostituirle con quelle reali. I campi incompleti mostrano istruzioni e la vista inquadra le parti automaticamente. STL/3MF; invio senza spirale.
+
+### Français
+
+Vases de **3 à 8 faces** et soucoupes assorties. La lampe propose des mesures d’exemple pour voir le socle et le diffuseur ; remplacez-les par les mesures réelles. Instructions visibles et cadrage automatique des pièces. STL/3MF ; envoi sans spirale.
+
+### Deutsch
+
+Vasen mit **3 bis 8 Seiten** und passenden Untersetzern. Beispielmaße zeigen Sockel und Diffusor der Lampe sofort; durch echte Kit-Maße ersetzen. Fehlende Maße werden deutlich angezeigt, Teile automatisch eingerahmt. STL/3MF; Senden ohne Spiralmodus.
+
+### 日本語
+
+**3～8面**の花瓶と対応する受け皿。ランプはサンプル寸法で台座とシェードをすぐに表示します。実際のキットの寸法に変更してください。未入力時の案内と部品切替時の自動表示調整を追加。STL/3MFに対応し、送信時はスパイラルモードを無効にします。
+
+### Русский
+
+Вазы с **3–8 гранями** и поддонами. Примерные размеры сразу показывают основание и рассеиватель лампы; замените их реальными. Подсказки для пустых полей и автоматическое кадрирование частей. STL/3MF; отправка без спирального режима.
+
+### Čeština
+
+Vázy s **3 až 8 stěnami** a miskami. Ukázkové rozměry ihned zobrazí podstavec a difuzor lampy; nahraďte je skutečnými. Výrazné pokyny pro prázdná pole a automatické zarámování dílů. STL/3MF; odesílání bez spirálového režimu.
+
+### 简体中文
+
+**3～8面**圆角花瓶和配套托盘。台灯预设使用示例尺寸立即显示底座和扩散罩，请替换为真实套件尺寸。新增缺失尺寸提示和部件切换自动取景。支持STL/3MF；发送前关闭螺旋模式。
+
+Thanks / Obrigado [@Roman_SET](https://cloud.orcaslicer.com/app/user/Roman_SET) pela ideia dos vasos quadrados / for suggesting square vases.
+
+Dimensões de exemplo não garantem encaixe físico. Example dimensions do not establish compatibility with a real kit.
+
 ## 1.4.1 — 2026-12-04
 
 ### Português

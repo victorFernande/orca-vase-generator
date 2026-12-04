@@ -48,6 +48,51 @@ with patch.object(p, '_resolve_storage_dir', return_value=Path(sys.argv[2])):
   return JSON.parse(res.stdout);
 }
 
+async function checkThemeText(browser, view) {
+  const storage=fs.mkdtempSync(path.join(output,'theme-'));
+  const page=await browser.newPage({viewport:{width:view==='dock'?440:1560,height:950}});
+  const results=[];
+  try {
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    // The native host can inject its document foreground after plugin CSS.
+    // Explicit body colors must not leak into plugin titles or field labels.
+    await page.addStyleTag({content:'body {color: #333333 !important;}'});
+    for(const object of ['vase','lamp']) {
+      await page.locator('#object-mode').selectOption(object);
+      for(const theme of ['dark','light','dark']) {
+        if(await page.locator('html').getAttribute('data-theme')!==theme) await page.locator('#btn-theme').click();
+        for(const tab of view==='dock'?['shape','textures']:['page']) {
+          if(view==='dock') await page.locator('.dock-tab-btn[data-tab="'+tab+'"]').click();
+          const readings=await page.evaluate(()=>{
+            const rgba=s=>s.match(/[\d.]+/g).map(Number);
+            const over=(fg,bg)=>fg.slice(0,3).map((n,i)=>n*(fg[3]??1)+bg[i]*(1-(fg[3]??1)));
+            const lum=c=>c.slice(0,3).map(n=>{n/=255;return n<=0.04045?n/12.92:((n+0.055)/1.055)**2.4;})
+              .reduce((v,n,i)=>v+n*[0.2126,0.7152,0.0722][i],0);
+            return [...document.querySelectorAll('.brand-title,.card-title,.tex-title-wrap [data-i18n],.lamp-fields label,.lamp-subtitle,.ctrl-label')]
+              .filter(el=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden')
+              .map(el=>{
+                const chain=[];for(let p=el;p;p=p.parentElement) chain.unshift(p);
+                let bg=[255,255,255];for(const p of chain) bg=over(rgba(getComputedStyle(p).backgroundColor),bg);
+                const foreground=getComputedStyle(el).color,fg=over(rgba(foreground),bg);
+                const a=lum(fg),b=lum(bg);
+                return {text:el.textContent.trim(),foreground,background:bg,contrast:(Math.max(a,b)+0.05)/(Math.min(a,b)+0.05)};
+              });
+          });
+          assert(readings.length>0,'Theme audit must inspect visible controls');
+          results.push({object,theme,tab,readings});
+          const failed=readings.filter(r=>r.contrast<4.5);
+          assert.deepEqual(failed,[],view+' '+object+' '+theme+' '+tab+' text contrast below 4.5:1');
+          if(object==='lamp'&&theme==='dark') await page.screenshot({path:path.join(output,view+'-theme-'+tab+'.png')});
+        }
+      }
+    }
+  } finally {
+    fs.writeFileSync(path.join(output,view+'-theme-contrast.json'),JSON.stringify(results,null,2));
+    await page.close();fs.rmSync(storage,{recursive:true,force:true});
+  }
+}
+
 async function checkGallery(browser, view, storage) {
   const page=await browser.newPage({viewport:{width:view==='dock'?360:1400,height:930}});
   try {
@@ -184,11 +229,195 @@ async function checkReorderedEditors(browser) {
   }
 }
 
+async function checkLampWallValidation(browser,view) {
+  const storage=fs.mkdtempSync(path.join(output,'wall-validation-'));
+  const page=await browser.newPage({viewport:{width:view==='dock'?440:1560,height:950}});
+  try {
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    await page.locator('#object-mode').selectOption('lamp');
+    const field=page.locator('#lamp-shade_wall_mm');
+    await field.fill('');
+    await page.locator('#btn-lamp-measurements').click();
+    assert.equal(await field.evaluate(el=>el===document.activeElement),true);
+    assert.equal(await field.getAttribute('aria-invalid'),'true');
+    assert.equal(await field.evaluate(el=>getComputedStyle(el).borderTopColor),'rgb(255, 179, 0)',
+      'Invalid wall must retain the warning border outside lamp-fields');
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
+async function checkLampWall(browser,view) {
+  const storage=fs.mkdtempSync(path.join(output,'wall-'));
+  const page=await browser.newPage({viewport:view==='page'?{width:1560,height:950}:{width:440,height:950}});
+  try {
+    const [ctx]=backend('message',storage,{type:'ready',mode:view});
+    backend('message',storage,{type:'switch_object',object_mode:'lamp',params:ctx.params,working_revision:ctx.working_revision,mode:view});
+    await page.evaluate(()=>{window.requests=[];window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};});
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    const slider=page.getByRole('slider',{name:'Diffuser wall thickness',exact:true});
+    assert.equal(await slider.count(),1,view+' needs a named diffuser wall slider');
+    const number=page.locator('#lamp-shade_wall_mm');
+    for(const input of [slider,number]) {
+      assert.equal(await input.getAttribute('min'),'0.8');assert.equal(await input.getAttribute('max'),'3');
+      assert.equal(await input.getAttribute('step'),'0.1');assert.equal(Number(await input.inputValue()),1.2);
+    }
+    assert(await page.locator('#lamp-wall-scale').isVisible());
+    assert.match(await page.locator('#lamp-wall-scale').innerText(),/0\.8 mm[\s\S]*3\.0 mm/);
+    let working=0;
+    async function settle(value) {
+      for(;;) {
+        const request=await page.evaluate(i=>requests.filter(m=>m.type==='set_working')[i],working);
+        if(!request)break;working++;
+        for(const reply of backend('message',storage,{...request,mode:view})) await page.evaluate(m=>deliver(m),reply);
+      }
+      await page.waitForFunction(v=>requests.filter(m=>m.type==='lamp_preview').at(-1)?.params.lamp.shade_wall_mm===v,value);
+      const request=await page.evaluate(v=>requests.filter(m=>m.type==='lamp_preview'&&m.params.lamp.shade_wall_mm===v).at(-1),value);
+      const reply=backend('message',storage,{...request,mode:view}).at(-1);
+      assert(reply.ok,reply.message);await page.evaluate(m=>deliver(m),reply);
+      assert.equal(await page.locator('[data-action="export_3mf"]:visible').first().isDisabled(),false,
+        JSON.stringify(await page.evaluate(()=>({wall:VaseStudioMath.state.params.lamp.shade_wall_mm,
+          error:VaseStudioMath.state.geometryError,busy:VaseStudioMath.state.busyAction}))));
+      assert.equal(backend('reopen',storage,{}).lamp.shade_wall_mm,value,'Wall must persist');
+    }
+    for(const [key,value] of [['Home',0.8],['End',3]]) {
+      await slider.focus();await slider.press(key);await settle(value);
+      assert.equal(Number(await number.inputValue()),value);
+      await page.screenshot({path:path.join(output,view+'-wall-'+value+'.png')});
+      await page.locator('[data-action="export_3mf"]:visible').first().click();
+      const request=await page.evaluate(()=>requests.filter(m=>m.type==='export_file').at(-1));
+      assert.equal(request.params.lamp.shade_wall_mm,value,'Export must use chosen physical wall');
+      const replies=backend('message',storage,{...request,mode:view});
+      assert(replies.at(-1).ok);
+      for(const reply of replies) await page.evaluate(m=>deliver(m),reply);
+      if(key==='Home') {
+        await page.locator('#btn-undo').click();assert.equal(Number(await number.inputValue()),1.2);
+        await page.locator('#btn-redo').click();assert.equal(Number(await number.inputValue()),0.8);
+      }
+    }
+    for(const [typed,value] of [['5',3],['0.1',0.8],['2.4',2.4]]) {
+      await number.fill(typed);await number.press('Tab');await settle(value);
+      assert.equal(Number(await number.inputValue()),value);assert.equal(Number(await slider.inputValue()),value);
+    }
+    for(const code of ['en','pt','de','es','fr','it','ru','cs','zh','ja']) {
+      await page.locator('#lang-select').selectOption(code);
+      const label=await page.locator('#lamp-wall-label').textContent();
+      assert(label&&(code==='en'||label!=='Diffuser wall thickness'),code+' untranslated wall label');
+      assert(await page.locator('#lamp-wall-hint').isVisible());
+    }
+    const saved=backend('message',storage,{type:'ready',mode:view})[0];
+    backend('message',storage,{type:'set_working',params:{...saved.params,lamp:{...saved.params.lamp,shade_wall_mm:4}},working_revision:saved.working_revision,mode:view});
+    await page.setContent(backend('html',storage,{view}));
+    assert.equal(Number(await number.inputValue()),4,'Existing wall must not be silently changed');
+    assert.equal(backend('reopen',storage,{}).lamp.shade_wall_mm,4);
+    assert(await page.locator('#lamp-wall-outside').isVisible());
+    await page.screenshot({path:path.join(output,view+'-wall-saved.png')});
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
+async function checkLampGuidance(browser,view) {
+  const storage=fs.mkdtempSync(path.join(output,'guidance-'));
+  const page=await browser.newPage({viewport:view==='page'?{width:1560,height:950}:{width:440,height:950}});
+  try {
+    await page.evaluate(()=>{window.requests=[];window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};});
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    await page.locator('#object-mode').selectOption('lamp');
+    const switchRequest=await page.evaluate(()=>requests.find(m=>m.type==='switch_object'));
+    for(const reply of backend('message',storage,{...switchRequest,mode:view})) await page.evaluate(m=>deliver(m),reply);
+    for(const [key,value] of Object.entries({module_diameter_mm:36,module_height_mm:8,outlet_width_mm:8,outlet_height_mm:5,outlet_length_mm:0})) {
+      assert.equal(Number(await page.locator('[data-lamp-field="'+key+'"]').inputValue()),value,'Preview example '+key);
+    }
+    await page.waitForFunction(()=>requests.some(m=>m.type==='lamp_preview'));
+    const previewRequest=await page.evaluate(()=>requests.filter(m=>m.type==='lamp_preview').at(-1));
+    const previewReply=backend('message',storage,{...previewRequest,mode:view}).at(-1);
+    assert(previewReply.ok,previewReply.message);await page.evaluate(m=>deliver(m),previewReply);
+    assert.equal(await page.locator('#lamp-preview-notice').isVisible(),false,'Valid example must show the model');
+    assert(await page.locator('#card-lamp').getByText("Preset dimensions are examples. Replace them with your LED kit's actual measurements.",{exact:true}).isVisible());
+    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+    await page.screenshot({path:path.join(output,view+'-lamp-example.png')});
+    await page.locator('[data-action="export_3mf"]:visible').first().click();
+    const exportRequest=await page.evaluate(()=>requests.filter(m=>m.type==='export_file').at(-1));
+    assert(exportRequest,'Export button must reach the real controller');
+    const exports=backend('message',storage,{...exportRequest,mode:view});
+    assert(exports.at(-1).ok,JSON.stringify(exports));
+    for(const reply of exports) await page.evaluate(m=>deliver(m),reply);
+    await page.locator('[data-lamp-field="module_diameter_mm"]').fill('');
+    const notice=page.locator('#lamp-preview-notice');
+    assert(await notice.isVisible(),view+' needs prominent instructions instead of only a bare grid');
+    assert.match(await notice.innerText(),/measurement/i);
+    await notice.getByRole('button').click();
+    assert.equal(await page.locator('[data-lamp-field="module_diameter_mm"]').evaluate(el=>el===document.activeElement),true);
+    if(view==='dock') for(const tab of ['presets','textures']) {
+      await page.locator('.dock-tab-btn[data-tab="'+tab+'"]').click();
+      await notice.getByRole('button').click();
+      assert.equal(await page.locator('body').getAttribute('data-dock-tab'),'shape','Guidance must reveal Shape from '+tab);
+      assert.equal(await page.locator('[data-lamp-field="module_diameter_mm"]').evaluate(el=>el===document.activeElement),true);
+    }
+    assert(await page.locator('[data-action="export_stl"]:visible').first().isDisabled());
+    assert.equal(await page.locator('[data-lamp-field="module_diameter_mm"]').inputValue(),'');
+    await page.screenshot({path:path.join(output,view+'-lamp-measurements-required.png')});
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
+async function checkLampCamera(browser,view) {
+  const storage=fs.mkdtempSync(path.join(output,'camera-'));
+  const page=await browser.newPage({viewport:view==='page'?{width:1560,height:950}:{width:440,height:950}});
+  try {
+    const [ctx]=backend('message',storage,{type:'ready',mode:view});
+    const [lamp]=backend('message',storage,{type:'switch_object',working_revision:ctx.working_revision,params:ctx.params,object_mode:'lamp',mode:view});
+    backend('message',storage,{type:'set_working',working_revision:lamp.working_revision,
+      params:{...lamp.params,lamp:{...lamp.params.lamp,
+        module_diameter_mm:36,module_height_mm:8,outlet_width_mm:8,outlet_height_mm:5,outlet_length_mm:0}}});
+    await page.evaluate(()=>{window.requests=[];window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};});
+    await page.setContent(backend('html',storage,{view}));
+    await page.locator('#lang-select').selectOption('en');
+    async function preview(part) {
+      await page.locator('#lamp-part').selectOption(part);
+      await page.waitForFunction(part=>requests.some(m=>m.type==='lamp_preview'&&m.part===part),part);
+      const request=await page.evaluate(part=>requests.filter(m=>m.type==='lamp_preview'&&m.part===part).at(-1),part);
+      const reply=backend('message',storage,{...request,mode:view}).at(-1);
+      assert(reply.ok,reply.message);await page.evaluate(m=>deliver(m),reply);
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      return reply;
+    }
+    await page.locator('#lamp-layout').selectOption('print');
+    await preview('base');
+    if(view==='page') await page.getByRole('button',{name:'Fit View',exact:true}).click();
+    const reply=await preview('both');
+    const projection=await page.evaluate(reply=>{
+      const m=VaseStudioMath.state.lastFrameCamera.mvp;
+      let maxX=0,maxY=0;
+      for(const part of reply.parts) for(const vertex of part.vertices) {
+        const [x,y,z]=vertex.map((v,i)=>v+part.placement[i]);
+        const w=m[3]*x+m[7]*y+m[11]*z+m[15];
+        maxX=Math.max(maxX,Math.abs((m[0]*x+m[4]*y+m[8]*z+m[12])/w));
+        maxY=Math.max(maxY,Math.abs((m[1]*x+m[5]*y+m[9]*z+m[13])/w));
+      }
+      return {maxX,maxY};
+    },reply);
+    assert(projection.maxX<1 && projection.maxY<1,view+' clips the lamp after Base → Both parts: '+JSON.stringify(projection));
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
 (async () => {
   const browser = await chromium.launch({headless:true, executablePath:process.env.ORCA_CHROMIUM_EXECUTABLE || undefined});
   const errors = [];
   const storage = fs.mkdtempSync(path.join(output,'session-'));
   try {
+    for(const view of ['page','dock']) await checkLampWallValidation(browser,view);
+    if(process.argv.includes('--lamp-wall-validation')) {console.log('PASS empty diffuser wall guidance, focus and warning border');return;}
+    for(const view of ['page','dock']) await checkLampWall(browser,view);
+    if(process.argv.includes('--lamp-wall')) {console.log('PASS diffuser wall range, numeric bounds, ten languages, persistence and real exports');return;}
+    for(const view of ['page','dock']) await checkThemeText(browser,view);
+    if(process.argv.includes('--theme')) {console.log('PASS page/dock Vase/Lamp text contrast through dark/light changes and late host CSS');return;}
+    if(process.argv.includes('--lamp-guide')) {
+      for(const view of ['page','dock']) await checkLampGuidance(browser,view);
+      console.log('PASS prominent lamp measurement guidance and focus');return;
+    }
+    for(const view of ['page','dock']) await checkLampCamera(browser,view);
+    if(process.argv.includes('--lamp-camera')) {console.log('PASS lamp camera frames both parts after base-only preview');return;}
+    for(const view of ['page','dock']) await checkLampGuidance(browser,view);
     for (const view of ['page','dock']) await checkActiveEditorControls(browser,view);
     await checkReorderedEditors(browser);
     for (const view of ['page','dock']) await checkGallery(browser,view,storage);
