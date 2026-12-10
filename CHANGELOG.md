@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.5 — 2026-12-10
+
+Surpreenda-me também na luminária: formas/texturas aleatórias com kit/parede preservados, validação das malhas reais e do encaixe, tentativas limitadas e Desfazer.
+
+Surprise Me for lamps: random shapes/textures with preserved kit/wall, real mesh and printer-fit validation, bounded retries and Undo.
+
 ## 1.4.4 — 2026-12-04
 
 ### Português

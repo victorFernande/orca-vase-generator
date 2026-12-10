@@ -1431,7 +1431,7 @@ body[data-object="lamp"] .preset-name {white-space:normal; overflow-wrap:anywher
 .preset-select {display:flex; align-items:center; gap:7px; width:100%; min-width:0; padding:0;
   border:0; background:transparent; text-align:inherit; color:inherit; cursor:pointer; font:inherit}
 .preset-select:focus-visible {outline:2px solid var(--orca-accent)}
-body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#btn-randomize,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
+body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
 body[data-mode="dock"]:not([data-dock-tab="shape"]) #card-lamp {display:none}
 .lamp-fields {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center}
 .lamp-fields input {width:100%}
@@ -3494,6 +3494,14 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       if (msg.params && JSON.stringify(normalizeParams(msg.params)) !== JSON.stringify(state.params)) return;
       state.hostReport = msg.report;
       updatePrintabilityHud();
+      return;
+    }
+
+    if (msg.type === "randomize_failed") {
+      if (!pendingRandomize || msg.request_id !== pendingRandomize.id ||
+          pendingRandomize.params !== JSON.stringify(state.params)) return;
+      pendingRandomize = null;
+      showToast(localizedWarning(msg.message), true);
       return;
     }
 
@@ -7355,6 +7363,11 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       const seed = Math.floor(Math.random() * 99999) + 1;
       pendingRandomize = {id:workingRequestId(), params:JSON.stringify(state.params)};
       if (!sendToHost({type:"randomize", seed, request_id:pendingRandomize.id, params:deepClone(state.params)})) {
+        if (state.params.object_mode === "lamp") {
+          pendingRandomize = null;
+          showToast(localizedText("OrcaSlicer host bridge not connected (Standalone Preview)."), true);
+          return;
+        }
         pushUndoSnapshot(state.params);
         state.params = localPrintableRandomize(seed);
         syncControlsFromState();

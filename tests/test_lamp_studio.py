@@ -19,6 +19,32 @@ from vase_studio import plugin_main as plugin
 
 
 class TestLampStudio(unittest.TestCase):
+    def test_randomize_lamp_preserves_hardware_and_generates_real_parts(self):
+        params = lamp_fixture()
+        for section in ("legacy", "rounded_polygon"):
+            params["cross_section"] = section
+            result = self.send("randomize", seed=731, params=params)
+            self.assertEqual(result["type"], "params_updated", result)
+            chosen = result["params"]
+            self.assertEqual(chosen["object_mode"], "lamp")
+            self.assertEqual(chosen["lamp"], plugin.normalize_params(params)["lamp"])
+            self.assertEqual(chosen["cross_section"], section)
+            self.assertNotEqual(chosen["profile_points"], params["profile_points"])
+            parts = plugin.generate_lamp_meshes(chosen)
+            self.assertGreater(len(parts.shade.triangles), 0)
+            again = self.send("randomize", seed=731, params=params)
+            self.assertEqual(again["params"], chosen)
+
+    def test_randomize_lamp_exhaustion_does_not_replace_working_document(self):
+        self.send("switch_object", object_mode="lamp")
+        self.send("set_working", params=lamp_fixture())
+        saved = (self.storage / "working_models.json").read_bytes()
+        with patch.object(plugin, "generate_lamp_meshes", side_effect=ValueError("No fitting lamp")) as generate:
+            result = self.send("randomize", seed=5, params=lamp_fixture())
+        self.assertFalse(result["ok"])
+        self.assertEqual(generate.call_count,16)
+        self.assertEqual((self.storage / "working_models.json").read_bytes(),saved)
+
     def setUp(self):
         self.storage = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch.object(plugin, "_resolve_storage_dir", return_value=self.storage))

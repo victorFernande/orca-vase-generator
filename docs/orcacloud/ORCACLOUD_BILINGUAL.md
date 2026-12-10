@@ -1,5 +1,7 @@
 ## English
 
+Surprise Me now works in Table Lamp mode, preserving LED kit measurements and diffuser wall thickness. It checks real geometry and printer fit before applying a design, and supports Undo.
+
 Adjust the diffuser wall with a 0.8–3.0 mm slider (0.1 mm steps, 1.2 mm default). The selected thickness is used in the preview and STL/3MF; light transmission depends on filament, colour and print settings.
 
 Texture headings and other text now follow the light and dark themes consistently inside OrcaSlicer.
@@ -45,6 +47,8 @@ Interface available in ten offline languages. Preview diagnostics assist inspect
 ---
 
 ## Português
+
+Surpreenda-me agora funciona no modo luminária, preservando as medidas do kit LED e a espessura da difusora. Valida a geometria real e o encaixe na mesa antes de aplicar e permite Desfazer.
 
 Ajuste a espessura da difusora com slider de 0,8–3,0 mm (passos de 0,1 mm, padrão de 1,2 mm). A espessura escolhida é usada na prévia e no STL/3MF; a passagem de luz depende do filamento, da cor e da impressão.
 

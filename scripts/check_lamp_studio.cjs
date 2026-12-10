@@ -229,6 +229,41 @@ async function checkReorderedEditors(browser) {
   }
 }
 
+async function checkLampSurprise(browser,view) {
+  const storage=fs.mkdtempSync(path.join(output,'surprise-'));
+  const page=await browser.newPage({viewport:{width:view==='dock'?440:1560,height:950}});
+  try {
+    const [ctx]=backend('message',storage,{type:'ready',mode:view});
+    backend('message',storage,{type:'switch_object',object_mode:'lamp',params:ctx.params,working_revision:ctx.working_revision,mode:view});
+    await page.evaluate(()=>{window.requests=[];window.orca={postMessage:m=>requests.push(m),onMessage:cb=>window.deliver=cb};});
+    await page.setContent(backend('html',storage,{view}));
+    const before=await page.evaluate(()=>JSON.parse(JSON.stringify(VaseStudioMath.state.params)));
+    const button=page.locator('#btn-randomize');assert(await button.isVisible(),view+' Lamp Surprise Me button');
+    await button.click();
+    const request=await page.evaluate(()=>requests.filter(m=>m.type==='randomize').at(-1));
+    const reply=backend('message',storage,{...request,mode:view}).at(-1);
+    assert.equal(reply.type,'params_updated',JSON.stringify(reply));
+    await page.evaluate(m=>deliver(m),reply);
+    const chosen=await page.evaluate(()=>VaseStudioMath.state.params);
+    assert.equal(chosen.object_mode,'lamp');assert.deepEqual(chosen.lamp,before.lamp);
+    assert.notDeepEqual(chosen.profile_points,before.profile_points);
+    await page.waitForFunction(()=>requests.filter(m=>m.type==='lamp_preview').at(-1)?.params.name===VaseStudioMath.state.params.name);
+    const preview=await page.evaluate(()=>requests.filter(m=>m.type==='lamp_preview').at(-1));
+    const rendered=backend('message',storage,{...preview,mode:view}).at(-1);
+    assert(rendered.ok,rendered.message);await page.evaluate(m=>deliver(m),rendered);
+    await page.locator('[data-action="export_3mf"]:visible').first().click();
+    const exported=await page.evaluate(()=>requests.filter(m=>m.type==='export_file').at(-1));
+    for(const result of backend('message',storage,{...exported,mode:view})) {
+      assert.notEqual(result.ok,false,result.message);await page.evaluate(m=>deliver(m),result);
+    }
+    await page.screenshot({path:path.join(output,view+'-lamp-surprise.png')});
+    await page.locator('#btn-undo').click();
+    assert.deepEqual(await page.evaluate(()=>VaseStudioMath.state.params),before,'Undo must restore measured original');
+    await page.evaluate(m=>deliver(m),reply);
+    assert.deepEqual(await page.evaluate(()=>VaseStudioMath.state.params),before,'Late randomize must not replace restored design');
+  } finally {await page.close();fs.rmSync(storage,{recursive:true,force:true});}
+}
+
 async function checkLampWallValidation(browser,view) {
   const storage=fs.mkdtempSync(path.join(output,'wall-validation-'));
   const page=await browser.newPage({viewport:{width:view==='dock'?440:1560,height:950}});
@@ -405,6 +440,8 @@ async function checkLampCamera(browser,view) {
   const errors = [];
   const storage = fs.mkdtempSync(path.join(output,'session-'));
   try {
+    for(const view of ['page','dock']) await checkLampSurprise(browser,view);
+    if(process.argv.includes('--lamp-surprise')) {console.log('PASS Lamp Surprise Me page/dock, preserved kit, real preview/export, undo and late response');return;}
     for(const view of ['page','dock']) await checkLampWallValidation(browser,view);
     if(process.argv.includes('--lamp-wall-validation')) {console.log('PASS empty diffuser wall guidance, focus and warning border');return;}
     for(const view of ['page','dock']) await checkLampWall(browser,view);
