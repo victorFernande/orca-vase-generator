@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 1,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "Preset dimensions are examples. Replace them with your LED kit's actual measurements.",
+    "Complete the LED kit measurements": "Complete the LED kit measurements",
+    "Lamp preview unavailable": "Lamp preview unavailable",
+    "Go to measurements": "Go to measurements",
     "Faces": "Faces",
     "Heptagonal": "Heptagonal",
     "Octagonal": "Octagonal",
@@ -296,7 +300,7 @@
     "Outlet height": "Outlet height",
     "Outlet projection": "Outlet projection",
     "Radial fit clearance": "Radial fit clearance",
-    "Diffuser wall": "Diffuser wall",
+    "Diffuser wall": "Diffuser wall thickness",
     "Base floor": "Base floor",
     "Collar stock": "Collar stock",
     "Collar height": "Collar height",
@@ -321,6 +325,8 @@
     "Increase collar stock or angular resolution.": "Increase collar stock or angular resolution.",
     "Widen the shade base or use a smaller LED module.": "Widen the shade base or use a smaller LED module.",
     "Measurements exceed mesh precision. Check dimensions in mm.": "Measurements exceed mesh precision. Check dimensions in mm.",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET."
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "Thinner walls let more light through. Translucency depends on filament, color and print settings.",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range."
   }
 }

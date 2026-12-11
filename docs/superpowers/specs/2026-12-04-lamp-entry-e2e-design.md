@@ -1,0 +1,9 @@
+# Lamp entry preview and native E2E
+
+Victor reported a blank Table lamp preview and requested E2E testing while the official release was still a draft. Native 1.4.1 was confirmed by SHA256. With the five kit measurements blank, the grid is shown and the validation message is hard to notice. Filling 36/8/8/5/0 mm rendered real base/shade and exported a two-object 3MF plus two valid STLs. The original manufacturing documents were restored exactly. Base-only → Both parts also clips the shade until Fit View.
+
+Victor first chose prominent instructions before generation, then explicitly requested prefilled preview measurements. Latest instruction supersedes blank defaults: round/square Lamp presets use clearly identified example measurements 36 mm module diameter, 8 mm module height, 8 mm outlet width, 5 mm outlet height, 0 mm outlet projection. These are illustrative values, not an AliExpress compatibility claim. Preserve saved measured or partially measured kits; seed only a wholly unconfigured saved kit. Keep the raw schema strict for missing imported measurements. Show prominent localized instructions when a required measurement is blank/invalid, and explicit example guidance alongside the fields.
+
+Fit the camera on the first successful Lamp preview and when part/layout changes, preserving camera orientation during ordinary parameter edits. Exercise initial mode, examples, missing fields, recovery, full model visibility and real exports in page/dock E2E. Keep ten offline languages, support footer, geometry/manufacturing limits and permissions.
+
+The v1.4.1 tag and merged PR8 already exist; its GitHub release remains draft and official OrcaCloud remains1.3.5. Do not rewrite that tag. Deliver the correction as1.4.2, validate privately/native, then finish the already-authorized official Git/Cloud release process. Preserve the dirty main worktree and protected storage plan.

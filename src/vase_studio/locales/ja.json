@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 6,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "プリセットの寸法は例です。お使いのLEDキットの実測値に変更してください。",
+    "Complete the LED kit measurements": "LEDキットの寸法を入力してください",
+    "Lamp preview unavailable": "ランプのプレビューを表示できません",
+    "Go to measurements": "寸法入力へ",
     "Faces": "面数",
     "Heptagonal": "七角形",
     "Octagonal": "八角形",
@@ -296,7 +300,7 @@
     "Outlet height": "引出口の高さ",
     "Outlet projection": "引出口の突出量",
     "Radial fit clearance": "半径方向のすき間",
-    "Diffuser wall": "ディフューザーの肉厚",
+    "Diffuser wall": "ディフューザーの壁厚",
     "Base floor": "台座の底厚",
     "Collar stock": "カラーの半径方向の厚さ",
     "Collar height": "カラーの高さ",
@@ -321,6 +325,8 @@
     "Increase collar stock or angular resolution.": "カラーの厚さか角度分解能を増やしてください。",
     "Widen the shade base or use a smaller LED module.": "シェードの底部を広げるか、より小さなLEDモジュールを選んでください。",
     "Measurements exceed mesh precision. Check dimensions in mm.": "寸法がメッシュの精度を超えます。mm単位の数値を確認してください。",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "丸い角で滑らかにつながる四つの面。 四角い花瓶は @Roman_SET さんのアイデアです。"
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "丸い角で滑らかにつながる四つの面。 四角い花瓶は @Roman_SET さんのアイデアです。",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "薄い壁ほど光を通します。透け方はフィラメント、色、印刷設定によって変わります。",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "保存された厚さは0.8～3.0 mmの範囲外です。この範囲を使うには調整してください。"
   }
 }

@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 8,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "Rozměry předvoleb jsou příklady. Nahraďte je skutečnými rozměry své LED sady.",
+    "Complete the LED kit measurements": "Vyplňte rozměry LED sady",
+    "Lamp preview unavailable": "Náhled lampy není k dispozici",
+    "Go to measurements": "Přejít na rozměry",
     "Faces": "Stěny",
     "Heptagonal": "Sedmiúhelník",
     "Octagonal": "Osmiúhelník",
@@ -296,7 +300,7 @@
     "Outlet height": "Výška vývodu",
     "Outlet projection": "Přesah vývodu",
     "Radial fit clearance": "Radiální vůle",
-    "Diffuser wall": "Stěna difuzoru",
+    "Diffuser wall": "Tloušťka stěny difuzoru",
     "Base floor": "Dno podstavce",
     "Collar stock": "Radiální tloušťka límce",
     "Collar height": "Výška límce",
@@ -321,6 +325,8 @@
     "Increase collar stock or angular resolution.": "Zvětšete tloušťku límce nebo úhlové rozlišení.",
     "Widen the shade base or use a smaller LED module.": "Rozšiřte základnu stínidla nebo použijte menší LED modul.",
     "Measurements exceed mesh precision. Check dimensions in mm.": "Rozměry přesahují přesnost sítě. Zkontrolujte rozměry v mm.",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Čtyři hladké stěny spojené zaoblenými rohy. Čtvercovou vázu navrhl uživatel @Roman_SET."
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Čtyři hladké stěny spojené zaoblenými rohy. Čtvercovou vázu navrhl uživatel @Roman_SET.",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "Tenčí stěny propouštějí více světla. Průsvitnost závisí na filamentu, barvě a nastavení tisku.",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "Uložená tloušťka je mimo rozsah 0,8–3,0 mm. Upravte ji pro použití tohoto rozsahu."
   }
 }

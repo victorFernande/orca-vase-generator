@@ -158,16 +158,22 @@ class TestLampGeometry(unittest.TestCase):
             self.assertAlmostEqual(hits[0], 4.25, places=4)
 
     def test_tapered_shade_meets_minimum_thickness_normal_to_exterior(self):
-        p = lamp_fixture(profile_points=[[0, 40], [1, 80]])
-        p["lamp"]["shade_wall_mm"] = 2.0
-        shade = lamp_geometry.generate_lamp_meshes(p).shade
-        tris = shade.vertices[shade.triangles].astype(float)
-        centers = tris.mean(axis=1)
-        outward = shade.face_normals
-        select = (centers[:, 2] > 25) & (centers[:, 2] < 60) & (outward[:, 0] > .75)
-        for center, normal in zip(centers[select][::41], outward[select][::41]):
-            hits = ray_hits(shade, center - .0001 * normal, -normal)
-            self.assertGreaterEqual(hits[0] + .0001, 1.9999)
+        for section in ("legacy", "rounded_polygon"):
+            for thickness in (0.8, 2.0, 3.0):
+                with self.subTest(section=section, thickness=thickness):
+                    p = lamp_fixture(cross_section=section, profile_points=[[0, 40], [1, 80]])
+                    p["lamp"]["shade_wall_mm"] = thickness
+                    shade = lamp_geometry.generate_lamp_meshes(p).shade
+                    topology.TestGeometryManifold().assert_strict_2_manifold(shade, "diffuser wall", expected_genus=1)
+                    tris = shade.vertices[shade.triangles].astype(float)
+                    centers = tris.mean(axis=1)
+                    outward = shade.face_normals
+                    select = (centers[:, 2] > 25) & (centers[:, 2] < 60) & (outward[:, 0] > .75)
+                    samples = list(zip(centers[select][::41], outward[select][::41]))
+                    self.assertTrue(samples)
+                    for center, normal in samples:
+                        hits = ray_hits(shade, center - .0001 * normal, -normal)
+                        self.assertGreaterEqual(hits[0] + .0001, thickness - .0001)
 
     def test_wide_slot_has_only_upward_facing_shelves_and_a_real_collar_wall(self):
         p = lamp_fixture()

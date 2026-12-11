@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest, macos-15-intel]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -61,6 +61,13 @@ jobs:
           ORCA_TEST_PYTHON: python
         run: node scripts/check_geometric_patterns.cjs
 
+      - name: Verify Lamp entry, measured preview and page/dock E2E
+        if: runner.os == 'Linux'
+        env:
+          ORCA_PLAYWRIGHT_MODULE: ${{ runner.temp }}/orca-ui-tools/node_modules/playwright
+          ORCA_TEST_PYTHON: python
+        run: node scripts/check_lamp_studio.cjs
+
       - name: Preserve multilingual UI evidence
         if: always() && runner.os == 'Linux'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -70,6 +77,7 @@ jobs:
             test-output/multilingual/
             test-output/geometric-patterns/report.json
             test-output/geometric-patterns/*.png
+            test-output/lamp-studio/*.png
           if-no-files-found: ignore
           retention-days: 14
 

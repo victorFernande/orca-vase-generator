@@ -865,6 +865,9 @@ BUILTIN_PRESETS: list[dict[str, Any]] = [
     },
 ]
 
+LAMP_PREVIEW_MEASUREMENTS = {"module_diameter_mm": 36, "module_height_mm": 8,
+                             "outlet_width_mm": 8, "outlet_height_mm": 5, "outlet_length_mm": 0}
+
 for lamp_id, title, title_pt, section in (
     ("lamp_round", "Round table lamp", "Luminária de mesa redonda", "legacy"),
     ("lamp_square", "Square table lamp", "Luminária de mesa quadrada", "rounded_polygon"),
@@ -875,6 +878,7 @@ for lamp_id, title, title_pt, section in (
         "description_pt": "Cúpula aberta. Informe as medidas do módulo LED e da saída do cabo.",
         "params": _make_preset_params({"object_mode": "lamp", "name": title, "cross_section": section,
                                        "section_sides": 4, "section_corner_mm": 7,
+                                       "lamp": LAMP_PREVIEW_MEASUREMENTS,
                                        "textures": {"waves": {"enabled": False}}}),
     })
 

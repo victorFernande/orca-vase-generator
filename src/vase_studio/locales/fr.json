@@ -5,6 +5,10 @@
   "direction": "ltr",
   "order": 4,
   "translations": {
+    "Preset dimensions are examples. Replace them with your LED kit's actual measurements.": "Les dimensions des préréglages sont des exemples. Remplacez-les par les mesures réelles de votre kit LED.",
+    "Complete the LED kit measurements": "Renseignez les dimensions du kit LED",
+    "Lamp preview unavailable": "Aperçu de la lampe indisponible",
+    "Go to measurements": "Aller aux dimensions",
     "Faces": "Faces",
     "Heptagonal": "Heptagonal",
     "Octagonal": "Octogonal",
@@ -296,7 +300,7 @@
     "Outlet height": "Hauteur de sortie",
     "Outlet projection": "Saillie de sortie",
     "Radial fit clearance": "Jeu radial",
-    "Diffuser wall": "Paroi du diffuseur",
+    "Diffuser wall": "Épaisseur du diffuseur",
     "Base floor": "Fond du socle",
     "Collar stock": "Épaisseur radiale du collet",
     "Collar height": "Hauteur du collet",
@@ -321,6 +325,8 @@
     "Increase collar stock or angular resolution.": "Augmentez l’épaisseur du collet ou la résolution angulaire.",
     "Widen the shade base or use a smaller LED module.": "Élargissez la base de l’abat-jour ou utilisez un module LED plus petit.",
     "Measurements exceed mesh precision. Check dimensions in mm.": "Les mesures dépassent la précision du maillage. Vérifiez les dimensions en mm.",
-    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Quatre faces lisses reliées par des angles arrondis. Vase carré proposé par @Roman_SET."
+    "Four smooth faces joined by rounded corners. Square vase suggested by @Roman_SET.": "Quatre faces lisses reliées par des angles arrondis. Vase carré proposé par @Roman_SET.",
+    "Thinner walls let more light through. Translucency depends on filament, color and print settings.": "Les parois fines laissent passer plus de lumière. La translucidité dépend du filament, de la couleur et des réglages.",
+    "Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.": "L’épaisseur enregistrée est hors de 0,8–3,0 mm. Ajustez-la pour utiliser cette plage."
   }
 }

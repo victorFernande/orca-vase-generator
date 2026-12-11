@@ -19,6 +19,32 @@ from vase_studio import plugin_main as plugin
 
 
 class TestLampStudio(unittest.TestCase):
+    def test_randomize_lamp_preserves_hardware_and_generates_real_parts(self):
+        params = lamp_fixture()
+        for section in ("legacy", "rounded_polygon"):
+            params["cross_section"] = section
+            result = self.send("randomize", seed=731, params=params)
+            self.assertEqual(result["type"], "params_updated", result)
+            chosen = result["params"]
+            self.assertEqual(chosen["object_mode"], "lamp")
+            self.assertEqual(chosen["lamp"], plugin.normalize_params(params)["lamp"])
+            self.assertEqual(chosen["cross_section"], section)
+            self.assertNotEqual(chosen["profile_points"], params["profile_points"])
+            parts = plugin.generate_lamp_meshes(chosen)
+            self.assertGreater(len(parts.shade.triangles), 0)
+            again = self.send("randomize", seed=731, params=params)
+            self.assertEqual(again["params"], chosen)
+
+    def test_randomize_lamp_exhaustion_does_not_replace_working_document(self):
+        self.send("switch_object", object_mode="lamp")
+        self.send("set_working", params=lamp_fixture())
+        saved = (self.storage / "working_models.json").read_bytes()
+        with patch.object(plugin, "generate_lamp_meshes", side_effect=ValueError("No fitting lamp")) as generate:
+            result = self.send("randomize", seed=5, params=lamp_fixture())
+        self.assertFalse(result["ok"])
+        self.assertEqual(generate.call_count,16)
+        self.assertEqual((self.storage / "working_models.json").read_bytes(),saved)
+
     def setUp(self):
         self.storage = Path(self.enterContext(tempfile.TemporaryDirectory()))
         self.enterContext(patch.object(plugin, "_resolve_storage_dir", return_value=self.storage))
@@ -42,6 +68,26 @@ class TestLampStudio(unittest.TestCase):
         for sides in (7, 8):
             fallback = presets_catalog._presets_fallback_normalize({"cross_section":"rounded_polygon", "section_sides":sides})
             self.assertEqual(fallback["section_sides"], sides)
+
+    def test_lamp_preview_examples_seed_only_unconfigured_kits(self):
+        expected={"module_diameter_mm":36,"module_height_mm":8,"outlet_width_mm":8,
+                  "outlet_height_mm":5,"outlet_length_mm":0}
+        for preset in presets_catalog.BUILTIN_PRESETS:
+            if preset["id"] in ("lamp_round","lamp_square"):
+                self.assertEqual({k:preset["params"]["lamp"][k] for k in expected},expected)
+        self.send("switch_object",object_mode="lamp")
+        self.assertEqual({k:self.controller.current_params["lamp"][k] for k in expected},expected)
+        self.send("set_working",params={**self.controller.current_params,"height_mm":143,
+                  "lamp":{**self.controller.current_params["lamp"],**dict.fromkeys(expected)}})
+        fresh=plugin.VaseStudioController().current_params
+        self.assertEqual({k:fresh["lamp"][k] for k in expected},expected)
+        self.assertEqual(fresh["height_mm"],143)
+        for values in ({"module_diameter_mm":47},dict(expected,module_diameter_mm=52,outlet_length_mm=7)):
+            kit={**dict.fromkeys(expected),**values}
+            self.send("set_working",params={**self.controller.current_params,
+                      "lamp":{**self.controller.current_params["lamp"],**kit}})
+            actual=plugin.VaseStudioController().current_params["lamp"]
+            self.assertEqual({k:actual[k] for k in expected},kit)
 
     def test_page_dock_and_disk_restore_distinct_documents(self):
         self.send("set_working", params={"height_mm": 143, "cross_section": "rounded_polygon", "section_sides": 5})

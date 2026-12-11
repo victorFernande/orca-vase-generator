@@ -29,6 +29,7 @@ if "normalize_params" not in globals():
     )
     from .presets_catalog import (
         BUILTIN_PRESETS,
+        LAMP_PREVIEW_MEASUREMENTS,
         delete_user_preset,
         generate_random_printable_params,
         load_user_presets,
@@ -1086,6 +1087,9 @@ class VaseStudioController:
                     if isinstance(raw, dict):
                         self._working[mode] = normalize_params(dict(raw, object_mode=mode))
                         self._saved_working_modes.add(mode)
+                kit = self._working["lamp"]["lamp"]
+                if all(kit[field] is None for field in LAMP_PREVIEW_MEASUREMENTS):
+                    kit.update(LAMP_PREVIEW_MEASUREMENTS)
                 self._current_params = self._working.get(saved.get("active"), self._working["vase"])
             except (OSError, ValueError, TypeError, AttributeError):
                 pass
@@ -1897,7 +1901,30 @@ class VaseStudioController:
                     except (TypeError, ValueError):
                         seed_val = None
                 base_params = normalize_params(msg.get("params") or self.current_params)
-                randomized = generate_random_printable_params(seed=seed_val, current_params=base_params)
+                if base_params["object_mode"] == "lamp":
+                    # Keep the measured kit and chosen diffuser wall; accept only
+                    # real lamp meshes that can be arranged on the active bed.
+                    random_seed = seed_val if seed_val is not None else int(time.time_ns())
+                    host_context = self.read_host_context()
+                    last_error = None
+                    for attempt in range(16):
+                        proposal = generate_random_printable_params(seed=random_seed + attempt, current_params=base_params)
+                        proposal.update(object_mode="lamp", cross_section=base_params["cross_section"],
+                                        section_sides=4, polygon_sides=0, lamp=copy.deepcopy(base_params["lamp"]))
+                        try:
+                            parts = generate_lamp_meshes(proposal, host_context["layer_height_mm"])
+                            arrange_print_parts([("base", parts.base), ("shade", parts.shade)], host_context)
+                        except ValueError as exc:
+                            last_error = exc
+                            continue
+                        randomized = proposal
+                        break
+                    else:
+                        send_fn({"type":"randomize_failed", "ok":False,
+                                 "request_id":msg.get("request_id"), "message":str(last_error)})
+                        return
+                else:
+                    randomized = generate_random_printable_params(seed=seed_val, current_params=base_params)
                 send_fn(
                     {
                         "type": "params_updated",

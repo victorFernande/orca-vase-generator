@@ -150,6 +150,7 @@ button, input, select {
   flex-direction: column;
   width: 100%;
   height: 100%;
+  color: var(--text-main);
 }
 
 /* Header Bar */
@@ -1430,12 +1431,21 @@ body[data-object="lamp"] .preset-name {white-space:normal; overflow-wrap:anywher
 .preset-select {display:flex; align-items:center; gap:7px; width:100%; min-width:0; padding:0;
   border:0; background:transparent; text-align:inherit; color:inherit; cursor:pointer; font:inherit}
 .preset-select:focus-visible {outline:2px solid var(--orca-accent)}
-body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#btn-randomize,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
+body[data-object="lamp"] :is(#card-gardening,#card-print-mode,#vp-hud-right,.vp-cut-bar,#btn-vp-saucer,#btn-vp-saucer-layout,#btn-vp-calipers,#btn-vp-xray,#spiral-mode-banner,#bed-alert-banner,#vp-caliper-canvas) {display:none!important}
 body[data-mode="dock"]:not([data-dock-tab="shape"]) #card-lamp {display:none}
 .lamp-fields {display:grid;grid-template-columns:minmax(0,1fr) 76px;gap:6px;align-items:center}
 .lamp-fields input {width:100%}
-.lamp-fields label,.lamp-subtitle {font-size:12px}
+.lamp-fields label,.lamp-subtitle {font-size:12px;color:var(--text-main)}
 .lamp-subtitle {margin:10px 0 4px;font-weight:600}
+.lamp-fields input[aria-invalid="true"],.lamp-wall-control input[aria-invalid="true"] {border-color:var(--status-warn)}
+.lamp-wall-control {margin-top:10px}
+.lamp-wall-scale {display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-muted)}
+#lamp-wall-outside[hidden] {display:none}
+.lamp-preview-notice {position:absolute;z-index:12;left:50%;top:50%;transform:translate(-50%,-50%);
+  width:min(400px,calc(100% - 24px));padding:18px;border:1px solid var(--orca-accent-border);
+  border-radius:10px;background:var(--bg-panel);color:var(--text-main);text-align:center;box-shadow:0 8px 24px #0003}
+.lamp-preview-notice p {margin:8px 0 12px;color:var(--text-muted)}
+#lamp-preview-notice[hidden] {display:none!important}
 #lamp-status {min-height:1.2em;margin:5px 0}
 #object-mode {width:auto;max-width:170px}
 .lamp-fields:has(#lamp-layout) {grid-template-columns:minmax(0,1fr) minmax(105px,46%)}
@@ -1508,7 +1518,16 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
             <label for="lamp-part" data-local="Parts">Parts</label>
             <select id="lamp-part" class="vp-select"><option value="both" data-local="Both parts">Both parts</option><option value="base" data-local="Base">Base</option><option value="shade" data-local="Shade">Shade</option></select>
               <label for="lamp-fit_clearance_mm" data-local="Radial fit clearance">Radial fit clearance</label><input class="ctrl-num" id="lamp-fit_clearance_mm" data-lamp-field="fit_clearance_mm" type="number" step="any" min="0" />
-              <label for="lamp-shade_wall_mm" data-local="Diffuser wall">Diffuser wall</label><input class="ctrl-num" id="lamp-shade_wall_mm" data-lamp-field="shade_wall_mm" type="number" step="any" min="0" />
+          </div>
+          <div class="ctrl-row lamp-wall-control">
+            <div class="ctrl-top">
+              <label id="lamp-wall-label" class="ctrl-label" for="lamp-shade_wall_mm" data-local="Diffuser wall">Diffuser wall thickness</label>
+              <div class="ctrl-val-wrap"><input class="ctrl-num" id="lamp-shade_wall_mm" data-lamp-field="shade_wall_mm" type="number" min="0.8" max="3" step="0.1" aria-describedby="lamp-wall-hint lamp-wall-outside" /><span class="ctrl-unit">mm</span></div>
+            </div>
+            <input id="lamp-wall-slider" class="orca-slider" type="range" min="0.8" max="3" step="0.1" aria-labelledby="lamp-wall-label" aria-describedby="lamp-wall-hint lamp-wall-outside" />
+            <div id="lamp-wall-scale" class="lamp-wall-scale"><span>0.8 mm</span><span>3.0 mm</span></div>
+            <p id="lamp-wall-hint" class="helper-note" data-local="Thinner walls let more light through. Translucency depends on filament, color and print settings.">Thinner walls let more light through. Translucency depends on filament, color and print settings.</p>
+            <p id="lamp-wall-outside" class="helper-note warn" hidden data-local="Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.">Saved thickness is outside 0.8–3.0 mm. Adjust it to use this range.</p>
           </div>
           <div class="lamp-subtitle" data-local="Base">Base</div>
           <div class="lamp-fields">
@@ -1526,6 +1545,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
               <label for="lamp-outlet_length_mm" data-local="Outlet projection">Outlet projection</label><input class="ctrl-num" id="lamp-outlet_length_mm" data-lamp-field="outlet_length_mm" type="number" step="any" min="0" />
           </div>
           <p class="helper-note" data-local="Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.">Measure the widest and tallest cable or rigid outlet, and its projection from the module edge.</p>
+          <p class="helper-note" data-local="Preset dimensions are examples. Replace them with your LED kit's actual measurements.">Preset dimensions are examples. Replace them with your LED kit's actual measurements.</p>
           <p class="helper-note" data-local="The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.">The slot starts at the pocket floor. The shade clears the module top plus outlet height. Hardware below the support plane requires a different base.</p>
           <p id="lamp-status" class="helper-note" role="status"></p>
         </div>
@@ -1616,6 +1636,11 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     <section class="viewport-col">
       <canvas id="gl-canvas"></canvas>
       <canvas id="vp-caliper-canvas"></canvas>
+      <div id="lamp-preview-notice" class="lamp-preview-notice lamp-only" role="status" hidden>
+        <strong id="lamp-preview-title"></strong>
+        <p id="lamp-preview-detail"></p>
+        <button id="btn-lamp-measurements" class="btn btn-accent" data-local="Go to measurements">Go to measurements</button>
+      </div>
 
       <!-- Top-Left Material & View Controls -->
       <div class="vp-toolbar-left">
@@ -3469,6 +3494,14 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       if (msg.params && JSON.stringify(normalizeParams(msg.params)) !== JSON.stringify(state.params)) return;
       state.hostReport = msg.report;
       updatePrintabilityHud();
+      return;
+    }
+
+    if (msg.type === "randomize_failed") {
+      if (!pendingRandomize || msg.request_id !== pendingRandomize.id ||
+          pendingRandomize.params !== JSON.stringify(state.params)) return;
+      pendingRandomize = null;
+      showToast(localizedWarning(msg.message), true);
       return;
     }
 
@@ -6648,6 +6681,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       const displayed = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
       if (input !== document.activeElement || displayed !== value) input.value = value ?? "";
     });
+    syncLampWallControl();
     document.querySelectorAll("#sel-cross-section option").forEach(option => {
       if (option.value === "unsupported") {
         option.textContent = localizedText("Lamp supports round and rounded square shades only.");
@@ -6959,8 +6993,17 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
   let lastWorking = JSON.stringify(state.params);
   let lampTimer = null, lampRequestId = null, lampKey = null, lampPreview = null;
   let lampStatus = "", lampStatusField = "";
+  let lampCameraKey = null;
   const lampSession = Math.random().toString(36).slice(2);
   let lampSequence = 0;
+
+  function syncLampWallControl() {
+    const value = state.params.lamp.shade_wall_mm;
+    const slider = document.getElementById("lamp-wall-slider");
+    if (slider && Number.isFinite(value)) slider.value = String(value);
+    const outside = document.getElementById("lamp-wall-outside");
+    if (outside) outside.hidden = !Number.isFinite(value) || (value >= 0.8 && value <= 3);
+  }
 
   function newLampTemplate() {
     return state.builtinPresets.find(item => item.id === "lamp_round")?.params ||
@@ -6991,7 +7034,21 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
   }
   function refreshLampStatus() {
     const status = document.getElementById("lamp-status");
-    if (status) status.textContent = localizedText(lampStatus).replace("{field}", localizedText(lampStatusField));
+    const message = localizedText(lampStatus).replace("{field}", localizedText(lampStatusField));
+    if (status) status.textContent = message;
+    const notice = document.getElementById("lamp-preview-notice");
+    if (notice) {
+      notice.hidden = state.params.object_mode !== "lamp" || !state.geometryError || lampPreview !== null;
+      document.getElementById("lamp-preview-title").textContent = localizedText(lampStatusField ?
+        "Complete the LED kit measurements" : lampStatus === "Generating lamp preview…" ? lampStatus : "Lamp preview unavailable");
+      document.getElementById("lamp-preview-detail").textContent = message;
+      document.getElementById("btn-lamp-measurements").hidden = !lampStatusField;
+    }
+    document.querySelectorAll("[data-lamp-field]").forEach(input => {
+      const label = document.querySelector('label[for="' + input.id + '"]');
+      if (lampStatusField && label?.dataset.local === lampStatusField) input.setAttribute("aria-invalid", "true");
+      else input.removeAttribute("aria-invalid");
+    });
   }
   function clearLampPreview(message, field) {
     lampPreview = null;
@@ -7053,6 +7110,8 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       indices:new Uint32Array(indices), parts:new Float32Array(parts), roles:new Float32Array(parts.length),
       overhangs:new Float32Array(overhangs), wirePositions:new Float32Array(wire)};
     uploadMeshToGPU(geo);
+    const cameraKey = JSON.stringify([state.lampPart,state.lampLayout]);
+    if (lampCameraKey !== cameraKey) { lampCameraKey = cameraKey; fitCameraToVase(); }
     lampStatus = result.fits ? dims.map(v=>v.toFixed(1)).join(" × ") + " mm" :
       "Selected lamp parts do not fit the printer. Select one part or a larger printer.";
     state.geometryError = result.fits ? null : lampStatus;
@@ -7067,7 +7126,7 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     if (state.params.object_mode === "lamp") {
       queueLampPreview(); draw2DCurveEditor(); return;
     }
-    clearTimeout(lampTimer); lampRequestId = null; lampKey = null; lampPreview = null;
+    clearTimeout(lampTimer); lampRequestId = null; lampKey = null; lampPreview = null; lampCameraKey = null;
     let geo;
     const wasInvalid=Boolean(state.geometryError);
     const previousGeometry={data:state.lastGeoData,metrics:state.clientMetrics,ribbons:state.lastRibbonGeometry};
@@ -7210,10 +7269,38 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
     });
     on("lamp-layout","change", e => {state.lampLayout=e.target.value; if(lampPreview) {renderLampPreview();fitCameraToVase();}});
     on("lamp-part","change", e => {state.lampPart=e.target.value; rebuildScene(false);});
+    on("btn-lamp-measurements","click", () => {
+      if (document.body.dataset.mode === "dock") document.querySelector('.dock-tab-btn[data-tab="shape"]').click();
+      const label = Array.from(document.querySelectorAll("#card-lamp label")).find(el => el.dataset.local === lampStatusField);
+      const input = label && document.getElementById(label.htmlFor);
+      if (input) { input.scrollIntoView({block:"center"}); input.focus(); }
+    });
     document.querySelectorAll("[data-lamp-field]").forEach(input => input.addEventListener("input", () => {
-      state.params.lamp[input.dataset.lampField] = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      const value = Number.isFinite(input.valueAsNumber) ? input.valueAsNumber : null;
+      if (input.dataset.lampField === "shade_wall_mm" && value !== null && (value < 0.8 || value > 3)) return;
+      state.params.lamp[input.dataset.lampField] = value;
+      syncLampWallControl();
       rebuildScene(false);
     }));
+    const wallNumber = document.getElementById("lamp-shade_wall_mm");
+    const wallSlider = document.getElementById("lamp-wall-slider");
+    on("lamp-shade_wall_mm", "change", () => {
+      if (!Number.isFinite(wallNumber.valueAsNumber)) return;
+      wallNumber.value = String(Math.round(Math.max(0.8, Math.min(3, wallNumber.valueAsNumber)) * 10) / 10);
+      wallNumber.dispatchEvent(new Event("input", {bubbles:true}));
+    });
+    on("lamp-wall-slider", "pointerdown", () => {beginUndoGesture();state.isInteracting=true;});
+    on("lamp-wall-slider", "input", () => {
+      if (!state.isInteracting) {beginUndoGesture();state.isInteracting=true;}
+      wallNumber.value = wallSlider.value;
+      wallNumber.dispatchEvent(new Event("input", {bubbles:true}));
+    });
+    const finishWall = () => {
+      if (!state.isInteracting) return;
+      state.isInteracting=false;commitUndoGesture();rebuildScene(false);scheduleHostAnalyze();
+    };
+    on("lamp-wall-slider", "pointerup", finishWall);
+    on("lamp-wall-slider", "change", finishWall);
     on("inp-vase-name", "change", function (e) {
       state.params.name = String(e.target.value || "").trim().slice(0, 80) || "Vaso";
       syncWorking();
@@ -7276,6 +7363,11 @@ body[data-object="lamp"] #preset-filters .filter-chip:not([data-cat="all"]):not(
       const seed = Math.floor(Math.random() * 99999) + 1;
       pendingRandomize = {id:workingRequestId(), params:JSON.stringify(state.params)};
       if (!sendToHost({type:"randomize", seed, request_id:pendingRandomize.id, params:deepClone(state.params)})) {
+        if (state.params.object_mode === "lamp") {
+          pendingRandomize = null;
+          showToast(localizedText("OrcaSlicer host bridge not connected (Standalone Preview)."), true);
+          return;
+        }
         pushUndoSnapshot(state.params);
         state.params = localPrintableRandomize(seed);
         syncControlsFromState();
